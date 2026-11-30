@@ -5,8 +5,8 @@ pubDate: 2026-11-30
 author: "Agentivity Team"
 tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/ai-agents-small-business-bakery.jpg"
-image: "/media/blog/bakery/desk.jpg"
-imageAlt: "Claire's Desk in the morning: a photo of croissants, the message from her team, the shortcuts to ask it, and the wedding order due on Saturday."
+image: "/media/blog/bakery/cockpit.jpg"
+imageAlt: "Claire's cockpit in the Desk the next morning: a photo of croissants, the message from her team, shortcuts to each department, the wedding order due on Saturday, the butter price and the croissant margin."
 lang: en
 faq:
   - q: "Does the team send messages, place orders or pay invoices?"
@@ -21,50 +21,77 @@ faq:
     a: "Winston, the assistant built into Agentivity, from a one-page brief: the problems to solve, a typical week of requests, the rules that matter and what exists in the space. You can change any agent afterwards in the Studio."
 ---
 
+It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning.
+
+Here is the same bakery at 5:30 the next morning.
+
 <figure>
-<a href="https://youtu.be/AXhi4Km_CDs" target="_blank" rel="noopener"><img src="/media/blog/bakery/video-cover.jpg" alt="The video's cover: A bakery with no paperwork? Watch it on YouTube." width="1280" height="720" loading="eager" decoding="async" /></a>
-<figcaption>Watch the bakery's first day on YouTube (4 min).</figcaption>
+<img src="/media/blog/bakery/cockpit.jpg" alt="Claire's cockpit in the Desk the next morning: a photo of croissants, Good morning, Claire, the box to tell the team anything, shortcuts to ask each department, the wedding order due on Saturday, 280 customers a day, AOP butter at 19.94 euros, croissant gross margin 67.8%." width="1036" height="808" loading="eager" decoding="async" />
+<figcaption>Claire's cockpit in the <a href="/desk/">Desk</a>, before the first customer. The night's messages are read, the new butter price is recorded, and the croissant margin already shows what it costs.</figcaption>
 </figure>
 
-It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning.
+Each of those problems reached the right department with an answer ready for her yes, and Claire did not spend her evening on it. Here is how her team of AI agents got there.
+
+<figure class="bp-video">
+<a href="https://youtu.be/AXhi4Km_CDs" target="_blank" rel="noopener"><img src="/media/blog/bakery/video-cover.jpg" alt="Play the video on YouTube: A bakery with no paperwork? (4 min 10 s)." width="1280" height="720" loading="lazy" decoding="async" /></a>
+<figcaption>The bakery's first day, in a 4-minute video on YouTube.</figcaption>
+</figure>
 
 Claire runs Maison Vauclair, a bakery and pastry shop in Lyon. Six people, about 300 customers a day. She loves baking. What eats her evenings is everything around it: the orders that come in at the worst moment, the suppliers, the invoices, the schedule, the bread left at night.
 
-So Winston, the AI builder in Agentivity, built her a team of AI agents. Not one chatbot: a small company, with an assistant at the top and a department for each part of the business. They read every request, check it against her records and her rules, and bring her each problem with an answer ready. She only has to decide.
+So Winston, the [AI builder in Agentivity](/assistant/), built her a [team of AI agents](/teams/). Not one chatbot: a small company, with an assistant at the top and a department for each part of the business. They read every request, check it against her records and her rules, and bring her each problem with an answer ready. She only has to decide.
 
-## Every problem the team was built for
+## Every problem, and the department that takes it
 
-Requests come from everywhere: customers, businesses, suppliers, her staff, her accountant. This is the week the team was built for, by department.
+Requests come from everywhere: customers, businesses, suppliers, her staff, her accountant. The team was built for all of these, and each one has a department. Those marked **Day one** were handled in the video, on the bakery's first day.
 
-**Orders and customers**
-- A special cake ordered on Instagram: price from the product list, the deposit, the notice it needs.
-- A gluten-free request for a celiac child: an honest answer from the house rules, never a "gluten-free" promise.
-- An allergen question, such as sesame in the seeded loaf, answered from the allergen chart only.
-- A 1-star review because the tradition baguette ran out at 18:30, again.
-- An office ordering pastries at 16:32 for 8:00 the next morning, invoiced with its purchase order number.
-- A new bistro that wants 30 baguettes a day, delivered and invoiced monthly: can we, and at what price?
-- A wedding couple who change 90 choux to 120, and praline to pistachio: a new written quote, and the ingredient to order.
-
-**Suppliers**
-- A delivery that came in short, checked against the purchase order.
-- A price increase, accepted only by Claire.
-- A supplier invoice with one price above the agreed one.
-- Ingredients running low before a busy weekend.
-
-**Production and leftovers**
-- Tomorrow's bake, planned from the same day last week, the leftovers and the orders.
-- Short flour handled before it becomes a problem.
-- The leftovers at closing, split between Too Good To Go, next-day products and the food bank.
-
-**Team planning**
-- A sick call in the middle of the night.
-- Two shop staff who want to swap shifts.
-- All within the house rules and the labour rules: only a qualified baker bakes alone, the apprentice does no night work, 10 hours a day at most.
-
-**Finance**
-- How did yesterday go, and how is the month ending?
-- The margin this week, and what a price increase really costs.
-- What the accountant needs for the monthly close.
+<div class="bp-board">
+<section class="bp-dept" style="--dept: #2563eb">
+<p class="bp-dept-name">Orders &amp; Customers</p>
+<ul>
+<li>A special cake ordered on Instagram: the price from the product list, the deposit, the notice it needs. <span class="bp-day1">Day one</span></li>
+<li>A gluten-free request for a celiac child: an honest answer from the house rules, never a "gluten-free" promise. <span class="bp-day1">Day one</span></li>
+<li>An allergen question, such as sesame in the seeded loaf, answered from the allergen chart only.</li>
+<li>A 1-star review because the tradition baguette ran out at 18:30, again.</li>
+<li>An office ordering pastries at 16:32 for 8:00 the next morning, invoiced with its purchase order number. <span class="bp-day1">Day one</span></li>
+<li>A new bistro that wants 30 baguettes a day, delivered and invoiced monthly: can we, and at what price?</li>
+<li>A wedding couple who change 90 choux to 120, and praline to pistachio: a new written quote, and the ingredient to order.</li>
+</ul>
+</section>
+<section class="bp-dept" style="--dept: #8b5cf6">
+<p class="bp-dept-name">Suppliers</p>
+<ul>
+<li>A delivery that came in short, checked against the purchase order. <span class="bp-day1">Day one</span></li>
+<li>A price increase, accepted only by Claire. <span class="bp-day1">Day one</span></li>
+<li>A supplier invoice with one price above the agreed one.</li>
+<li>Ingredients running low before a busy weekend.</li>
+</ul>
+</section>
+<section class="bp-dept" style="--dept: #d4a106">
+<p class="bp-dept-name">Production &amp; Unsold</p>
+<ul>
+<li>Tomorrow's bake, planned with the orders and the flour on hand, and updated when a late order comes in. <span class="bp-day1">Day one</span></li>
+<li>Short flour handled before it becomes a problem. <span class="bp-day1">Day one</span></li>
+<li>The leftovers at closing, split between Too Good To Go, next-day products and the food bank. <span class="bp-day1">Day one</span></li>
+</ul>
+</section>
+<section class="bp-dept" style="--dept: #0ea5e9">
+<p class="bp-dept-name">Team Planning</p>
+<ul>
+<li>A sick call in the middle of the night. <span class="bp-day1">Day one</span></li>
+<li>Two shop staff who want to swap shifts.</li>
+</ul>
+<p class="bp-dept-note">Always within the house rules and the labour rules: only a qualified baker bakes alone, the apprentice does no night work, 10 hours a day at most.</p>
+</section>
+<section class="bp-dept" style="--dept: #e11d48">
+<p class="bp-dept-name">Finance</p>
+<ul>
+<li>How did yesterday go, and how is the month ending?</li>
+<li>The margin this week, and what a price increase really costs.</li>
+<li>What the accountant needs for the monthly close.</li>
+</ul>
+</section>
+</div>
 
 When a request needs two departments, both handle it: the wedding change needs a new price and an ingredient to order.
 
@@ -85,7 +112,7 @@ The rule makes the team useful rather than worrying: it does the reading, the ch
 - **Orders & Customers, Suppliers, Production & Unsold, Team Planning** each own their area: they read the bakery's records, propose, ask Claire, and record the change after her yes.
 - **Finance** reads only: it answers with figures computed from her records, and says so when a figure is missing.
 
-Claire talks to the team in the **Desk**. She types or pastes a request, and when something needs her, a card shows up with the answer ready and a yes or no. Messages can also be placed in an inbox table, which the team checks every fifteen minutes during opening hours, one message at a time. The shop's website order form can be connected too, so that each order goes straight to the team.
+Claire talks to the team in the [Desk](/desk/). She types or pastes a request, and when something needs her, a card shows up with the answer ready and a yes or no. Messages can also be placed in an inbox [table](/knowledge-and-data/), which the team checks every fifteen minutes during opening hours, one message at a time. The shop's website order form can be connected too, so that each order goes straight to the team.
 
 ## Day one
 
@@ -147,11 +174,7 @@ Each time, a card waits for her yes.
 
 ### The next morning
 
-<figure>
-<img src="/media/blog/bakery/morning.jpg" alt="Claire's cockpit the next morning: the wedding on Saturday, 280 customers a day, AOP butter at 19.94 euros, croissant gross margin 67.8%." width="1566" height="309" loading="lazy" decoding="async" />
-</figure>
-
-At 5:30, Claire opens her Desk. Yesterday's sales, what was left and where it went, the new butter price, her croissant margin, the orders of the week. Before the first customer walks in, she knows where her bakery stands.
+At 5:30, Claire opens her Desk, the cockpit at the top of this page: the night's messages read, the new butter price, her croissant margin, Saturday's wedding order. Before the first customer walks in, she knows where her bakery stands.
 
 ## What it does not do
 
@@ -159,6 +182,6 @@ The team does not bake. And it does not replace Claire's judgment: it reads, che
 
 ## How the team was made
 
-The team was not built by hand. Winston, the assistant built into Agentivity, made it from a one-page brief: the problems above, a typical week of requests, the rule that nothing happens without Claire's yes, and what already existed in the space, her tables of products, sales, suppliers, orders and shifts, and her house rules, allergen chart and recipes. Winston chose the agents, wrote their instructions, connected them to the records, and set up the inbox check and the link that receives orders from the website's form.
+The team was not built by hand. Winston, the assistant built into Agentivity, made it from a one-page brief: the problems above, a typical week of requests, the rule that nothing happens without Claire's yes, and what already existed in the space, her [tables](/knowledge-and-data/) of products, sales, suppliers, orders and shifts, and her house rules, allergen chart and recipes. Winston chose the agents, wrote their instructions, connected them to the records, and set up the inbox check, a [workflow](/workflows/) that runs every fifteen minutes, and the link that receives orders from the website's form.
 
 The same works for any small business where requests come from everywhere: a shop, a studio, a restaurant, a small agency. Describe what lands on your desk every week and the rules that matter, and Winston builds the team. **[Start a trial](/start/)**: 14 days, no card.
