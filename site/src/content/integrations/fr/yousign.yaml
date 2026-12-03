@@ -1,0 +1,52 @@
+app: Yousign
+title: "Agents IA Yousign : signatures électroniques | Agentivity"
+description: Un agent IA Yousign envoie vos documents à signer, relance les signataires et démarre dès qu'un document est signé ou refusé.
+h1: Yousign
+h1_accent: agents IA
+lead: "Un agent IA Yousign fait signer vos contrats, devis et offres sans relance à la main : il envoie le document, relance ceux qui n'ont pas signé, et lance la suite dès que tout le monde a signé."
+does:
+  title: Ce que vos agents font dans Yousign
+  items:
+  - title: Envoyer à signer
+    body: Il envoie un PDF ou un fichier Word à un ou plusieurs signataires, qui le reçoivent par e-mail et signent avec un code reçu par e-mail. Signature simple, avancée ou qualifiée, dans la langue des signataires.
+  - title: Placer les signatures
+    body: Chaque signataire a son champ de signature en bas de la dernière page, ou là où les ancres Yousign du document l'indiquent.
+  - title: Suivre et relancer
+    body: Il liste les demandes de signature (en attente, signées, refusées, expirées…), lit l'état de chaque signataire, relance par e-mail ceux qui n'ont pas encore signé, et annule une demande.
+  - title: Démarrer sur une signature
+    body: "Un document signé par tous, un signataire qui signe, ou un refus : chacun peut lancer un agent, une équipe ou un workflow, avec le nom de la demande et votre propre identifiant."
+example:
+  title: Un exemple
+  body: Du contrat prêt au contrat signé, sans courir après personne.
+  steps:
+  - Le contrat d'un nouveau client est prêt ; le workflow l'envoie à signer au client et à votre gérant, avec l'identifiant de l'affaire.
+  - Chaque matin, une planification relance les signataires qui n'ont pas encore signé.
+  - Dès que tout le monde a signé, Yousign lance le workflow suivant, avec l'identifiant de l'affaire.
+  - Un agent prévient l'équipe dans Slack et met à jour l'affaire dans votre CRM.
+  result: Personne ne court après les signatures, et la suite démarre dès que le contrat est signé.
+connect:
+  title: Connecter Yousign
+  steps:
+  - "Dans Yousign, ouvrez Développeurs, puis Clés API, et cliquez sur Nouvelle clé API. Choisissez l'environnement Production, ou Sandbox pour essayer : une clé n'accède qu'à son environnement."
+  - "Collez-la dans une nouvelle connexion Yousign, dans Administration, Credentials, et indiquez son environnement : production ou sandbox."
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - L'API de Yousign demande une offre Plus, Pro ou Scale.
+  - "Les déclencheurs demandent une clé de production : Yousign ne crée de webhooks qu'avec elle."
+  - "Le document doit être à une adresse que le serveur peut télécharger : un PDF ou un fichier Word."
+  - La liste des demandes ne montre que celles faites par l'API.
+faq:
+  title: Questions
+  items:
+  - q: Envoie-t-il un document sans mon accord ?
+    a: "Seulement si vous l'autorisez : un agent lit par défaut, et l'envoi, la relance et l'annulation sont des droits à activer sur son outil Yousign. Placez une validation avant l'envoi pour qu'une personne relise d'abord."
+  - q: Comment signent les signataires ?
+    a: Ils reçoivent le document par e-mail et signent avec un code envoyé par e-mail.
+  - q: Quels événements peuvent lancer le travail ?
+    a: Une demande signée par tous, un signataire qui signe, et un refus.
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

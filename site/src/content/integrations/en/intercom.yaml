@@ -1,0 +1,49 @@
+app: Intercom
+title: 'Intercom AI Agents: Conversations Answered | Agentivity'
+description: An Intercom AI agent finds and reads conversations, replies as a teammate, adds notes, assigns and closes them, and keeps your contacts current.
+h1: Intercom
+h1_accent: AI agents
+lead: An Intercom AI agent takes the first pass on your conversations. It reads the conversation, writes a reply or a note as a teammate, assigns it to the right person and closes it when it is done, and keeps your users and leads up to date.
+does:
+  title: What your agents do in Intercom
+  items:
+  - title: Find and read conversations
+    body: It finds conversations by state (open, snoozed or closed) or with an Intercom search query, and reads a conversation with its messages, as plain text.
+  - title: Reply, note, assign, close
+    body: It replies to the customer, adds a note only your teammates see, assigns the conversation to a teammate, and closes it, with a last message when one is given. Each is written as the teammate you choose.
+  - title: Contacts
+    body: It finds contacts by email address, reads a contact with their company, tags and attributes, adds a user or a lead, changes a contact, and adds a note to it.
+example:
+  title: One example
+  body: Every open conversation sorted, with a draft answer.
+  steps:
+  - On a schedule you set, the workflow starts.
+  - An agent searches Intercom for the open conversations no teammate has taken yet, and reads each one.
+  - It looks for the answer in your knowledge base and adds a note with a draft reply.
+  - It assigns the conversation to the teammate who handles it, billing, technical questions or sales.
+  result: Each open conversation reaches the right teammate, with a draft answer to start from.
+connect:
+  title: Connect Intercom
+  steps:
+  - 'In Intercom, open Settings, then Integrations, then Developer Hub, and press New app: give it a name and choose your workspace.'
+  - 'In the app, open Authentication, check its permissions (read and write users and companies, read and write conversations, read admins), and copy the Access token.'
+  - 'Paste it in a new Intercom connection, in Administration, Credentials, with the workspace''s region: us, eu or au, as in the address you open Intercom at.'
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token belongs to the workspace, not to a person.
+  - Everything written in a conversation is written as a teammate you choose.
+  - 'The region must be your workspace''s: us (the default), eu or au.'
+  - An agent's Intercom tool only reads until you allow it to reply, add notes, assign, close or change contacts.
+faq:
+  title: Questions
+  items:
+  - q: Will the customer see what the agent writes?
+    a: Only a reply, or the last message when it closes a conversation. A note stays among your teammates. Put an approval before the reply when a person should read it first.
+  - q: Can it add leads?
+    a: Yes. It adds a contact as a user or a lead, with their email address or your own ID for them, and custom attributes.
+  - q: Does it work with a workspace hosted in Europe or Australia?
+    a: Yes. Give the region eu or au in the connection.

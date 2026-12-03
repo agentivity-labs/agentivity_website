@@ -1,0 +1,52 @@
+app: monday.com
+title: 'monday.com AI Agents: Boards Kept Up to Date | Agentivity'
+description: A monday.com AI agent adds and updates items on your boards, moves them between groups, posts updates, and starts work when an item changes.
+h1: monday.com
+h1_accent: AI agents
+lead: A monday.com AI agent keeps your boards up to date without anyone typing. It adds the item, fills its columns, moves it to the right group and posts an update, and starts as soon as an item is added, a value changes or someone comments.
+does:
+  title: What your agents do in monday.com
+  items:
+  - title: Read boards and items
+    body: It lists your active boards, a board's columns and groups, and its items with every column's value as text, and reads an item.
+  - title: Add and update items
+    body: It adds an item to a board, in a group, with its column values, and changes an item's values or its name. A status label that does not exist yet is created.
+  - title: Move, archive or delete
+    body: It moves an item to another group of its board, archives it or deletes it. monday.com keeps an archived or deleted item 30 days.
+  - title: Updates
+    body: It writes an update (a comment) on an item, and lists an item's updates, the newest first, with who wrote them.
+  - title: Start the work from monday.com
+    body: 'An item added, a value that changes (in any column, or in one), an update posted: each can start an agent, a team or a workflow, on the board you choose.'
+example:
+  title: One example
+  body: Requests sorted as they come in.
+  steps:
+  - 'A request is added as an item on your team''s intake board: this starts the workflow.'
+  - An agent reads the item and its columns.
+  - It sets the priority and the due date, and moves the item to the group of the team that handles it.
+  - 'It posts an update on the item: what it understood, and what is missing.'
+  result: Every request lands in the right group with a priority, and the people who follow the item see a first summary.
+connect:
+  title: Connect monday.com
+  steps:
+  - In monday.com, press your profile picture (top right), then Developers.
+  - Open My access tokens, press Show, and copy the token.
+  - Paste it in a new monday.com connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token acts for you, with your access to the boards.
+  - 'Column values are written by column ID, as monday.com writes them: List columns gives the IDs.'
+  - Updates are written in the name of the token's person.
+faq:
+  title: Questions
+  items:
+  - q: Which events can start the work?
+    a: An item created, a column value changed, with its value before and now, and an update posted, with its text. Each gives the item, its board and group, and who did it.
+  - q: Can it watch one column only?
+    a: Yes. Column value changed starts on any column, or only on the one you give, such as a status.
+  - q: Does it change items on its own?
+    a: An agent reads by default. Adding, changing, moving or deleting items must be allowed on its tool. Put an approval before a step when a person should decide.

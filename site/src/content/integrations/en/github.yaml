@@ -1,0 +1,52 @@
+app: GitHub
+title: 'GitHub AI Agents: Issues Triaged and Answered | Agentivity'
+description: A GitHub AI agent opens, labels and comments on issues, lists pull requests, and starts work when an issue, a pull request or a release comes in.
+h1: GitHub
+h1_accent: AI agents
+lead: A GitHub AI agent keeps your repository's issues in order. It opens an issue from a bug report, labels and assigns it, answers in a comment, and starts as soon as an issue or a pull request is opened, a comment is added or a release is published.
+does:
+  title: What your agents do in GitHub
+  items:
+  - title: Open and update issues
+    body: It opens an issue with a title, a text in Markdown, labels and the people it is assigned to, and changes, closes or reopens an issue.
+  - title: Read and search
+    body: It reads an issue, lists a repository's issues or pull requests (open, closed or all), and finds issues and pull requests with GitHub's search words.
+  - title: Comment
+    body: It adds a comment in Markdown to an issue or a pull request.
+  - title: Start the work from GitHub
+    body: 'An issue opened, a pull request opened, a comment added, a release published: each can start an agent, a team or a workflow, in the repository you choose.'
+example:
+  title: One example
+  body: Every new issue sorted and answered.
+  steps:
+  - 'An issue is opened in your repository: this starts the workflow, with its title, text and author.'
+  - An agent searches the repository's issues, open and closed, for the same problem.
+  - It adds the labels and assigns the issue to the person who looks after that part.
+  - 'It comments: the related issues it found, and what is missing to reproduce the bug.'
+  result: Each issue is sorted when it comes in, and its author gets a first answer.
+connect:
+  title: Connect GitHub
+  steps:
+  - Open github.com/settings/personal-access-tokens/new to make a fine-grained token.
+  - Choose its expiration, the resource owner and the repositories the workflows may use.
+  - 'Under Repository permissions, give Issues: Read and write, and Pull requests: Read-only. For the triggers, add Webhooks: Read and write.'
+  - Press Generate token, copy it (it starts with github_pat_) and paste it in a new GitHub connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - A fine-grained token sees only the repositories it was given.
+  - 'The token expires on the date you chose: make a new one and paste it in the connection.'
+  - A search gives 1,000 results at most.
+  - Pull requests are listed and commented on, not changed or merged.
+faq:
+  title: Questions
+  items:
+  - q: What does it do with pull requests?
+    a: It lists a repository's pull requests, comments on them, and can start the work when one is opened, draft or ready, with the branch it comes from and the one it goes into.
+  - q: Does it close issues on its own?
+    a: Only if changes are allowed on its tool; an agent reads by default. Put an approval before a step when a person should decide.
+  - q: Which events can start the work?
+    a: An issue opened, a pull request opened, a comment added on an issue or a pull request, and a release published, with its tag and notes.

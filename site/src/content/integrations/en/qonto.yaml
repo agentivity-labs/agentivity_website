@@ -1,0 +1,52 @@
+app: Qonto
+title: 'Qonto AI Agents: Transactions and Receipts | Agentivity'
+description: A Qonto AI agent reads your accounts and transactions, attaches receipts, and starts work when money comes in or goes out. It never moves money.
+h1: Qonto
+h1_accent: AI agents
+lead: A Qonto AI agent keeps an eye on your business account. It reads the balances and the transactions, finds those with no receipt, attaches the receipt, and starts as soon as money comes in or goes out. It never moves money.
+does:
+  title: What your agents do in Qonto
+  items:
+  - title: Accounts and balances
+    body: It lists the organization's bank accounts, with their IBAN, their balance and the balance that can be spent.
+  - title: Transactions
+    body: It lists an account's transactions, the latest settled first, money in or out, since a date, or only those with no receipt yet. It reads a transaction with its counterparty, category, labels and receipts.
+  - title: Receipts
+    body: It attaches a receipt, a PDF, JPEG or PNG at a public address, to a transaction. It also lists your labels, and your members with their email address and role.
+  - title: Start on a transaction
+    body: 'Money in or out of an account, a transfer, a card payment or a direct debit, can start an agent, a team or a workflow, with its label, amount, side, type, status and reference. Choose an account and a side, or take them all.'
+example:
+  title: One example
+  body: Missing receipts chased every week.
+  steps:
+  - 'Every Monday, a schedule starts the workflow.'
+  - An agent lists last week's money out on your main account that has no receipt yet.
+  - 'It reads each one: who was paid, how much, on which day.'
+  - It posts the list in your finance channel in Slack, so each person sends the receipts they owe.
+  result: The missing receipts are known each week, not when the books are closed.
+connect:
+  title: Connect Qonto
+  steps:
+  - In Qonto, open Settings, then Integrations and partnerships, then API key, and press Generate.
+  - Copy the login (your organization's name followed by a number) and the secret key.
+  - Paste both in a new Qonto connection, in Administration, Credentials.
+  - For a trigger, choose the account, and whether money in, money out or both start the work.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - 'It never moves money: transfers stay in Qonto, where they are approved.'
+  - The login and secret key belong to the organization, not to a person.
+  - A receipt is taken from a public address, as a PDF, JPEG or PNG.
+  - An agent's Qonto tool only reads until you allow it to attach receipts.
+faq:
+  title: Questions
+  items:
+  - q: Can it pay a supplier or make a transfer?
+    a: No. It reads the accounts and attaches receipts. Transfers stay in Qonto, where they are approved.
+  - q: Which events can start the work?
+    a: A new transaction on an account, money in, money out or both, on one account or all of them.
+  - q: Can it find the transactions with no receipt?
+    a: Yes. It lists an account's transactions with no receipt yet, money in or out, since a date you give.

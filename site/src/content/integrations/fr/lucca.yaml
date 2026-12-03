@@ -1,0 +1,50 @@
+app: Lucca
+title: "Agents IA Lucca : équipes et absences | Agentivity"
+description: Un agent IA Lucca lit vos collaborateurs, vos départements, les absences et les demandes de congés. Il ne modifie rien dans Lucca.
+h1: Lucca
+h1_accent: agents IA
+lead: "Un agent IA Lucca sait qui travaille où et qui est absent : il lit vos collaborateurs, vos départements, les absences et les demandes de congés, pour préparer un planning ou répondre à une question. Il ne modifie rien dans Lucca."
+does:
+  title: Ce que vos agents font avec Lucca
+  items:
+  - title: Collaborateurs
+    body: "Il liste les personnes en poste (ou aussi celles qui sont parties), de toute l'entreprise ou d'un département, et lit une personne : nom, e-mail, poste, département, entité, responsable et dates de contrat."
+  - title: Absences
+    body: "Il liste les demi-journées d'absence entre deux dates, de certaines personnes ou d'un département : qui, quand, matin ou après-midi, quel compteur (congés payés, RTT…), confirmée ou non."
+  - title: Demandes de congés
+    body: "Il liste les demandes de congés : qui a demandé, pour quand, sur quel compteur, et leur statut (en attente, acceptée, refusée, annulée)."
+  - title: Organisation
+    body: Il liste les départements, avec le département au-dessus et son responsable, et les entités juridiques avec leur pays.
+example:
+  title: Un exemple
+  body: Le point du lundi sur les absences de l'équipe.
+  steps:
+  - Chaque lundi matin, une planification lance le workflow.
+  - Une étape Lucca liste les absences de la semaine pour le département, une autre les demandes de congés encore en attente.
+  - "Un agent en fait un court résumé : qui est absent, quels jours, matin ou après-midi."
+  - Le résumé part à l'équipe, par e-mail ou dans Slack.
+  result: L'équipe commence la semaine en sachant qui est là, sans que personne n'ouvre Lucca.
+connect:
+  title: Connecter Lucca
+  steps:
+  - En administrateur de Lucca, ouvrez Paramètres, puis Clés API, et créez une clé. Lucca lui donne un rôle du même nom.
+  - "Dans les rôles de Lucca, donnez à ce rôle ce qu'il lit : les collaborateurs et les départements, les absences et les demandes de congés."
+  - "Collez la clé dans une nouvelle connexion Lucca, dans Administration, Credentials, avec votre compte : acme pour acme.ilucca.net."
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - "La clé lit seulement : rien n'est modifié dans Lucca."
+  - "Le rôle de la clé dit ce qu'elle peut lire : sans accès aux collaborateurs ou aux absences, Lucca refuse."
+  - Les absences se listent pour certaines personnes ou pour un département, entre deux dates.
+faq:
+  title: Questions
+  items:
+  - q: Peut-il accepter une demande de congés ?
+    a: Non. Il lit les demandes et leur statut ; la décision reste dans Lucca.
+  - q: Voit-il les personnes qui sont parties ?
+    a: "Oui, si vous le demandez : la liste des collaborateurs peut inclure celles qui ont quitté l'entreprise."
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

@@ -1,0 +1,48 @@
+app: Trello
+title: 'Trello AI Agents: Cards From Every Request | Agentivity'
+description: A Trello AI agent adds cards to your boards, moves them between lists, sets due dates, comments, and reads what a list holds.
+h1: Trello
+h1_accent: AI agents
+lead: A Trello AI agent turns requests and meeting notes into clear Trello cards, in the right list of the right board. It moves cards along, marks them done, comments, and reads what a list holds.
+does:
+  title: What your agents do in Trello
+  items:
+  - title: Add cards
+    body: It adds a card to a list, with a title, a description and a due date, on top or at the bottom of the list.
+  - title: Move and update
+    body: 'It changes a card, moves it to another list, marks its due date done, or archives it. What it is not given stays as it is.'
+  - title: Read and comment
+    body: It reads a card, lists the cards of a list, up to 1,000, and adds a comment to a card.
+example:
+  title: One example
+  body: Meeting notes that become cards.
+  steps:
+  - After a meeting, your colleague pastes the notes on the Desk.
+  - An agent picks out each action, who owns it and when it is due.
+  - It adds one card per action to the To do list of the team's board, with a short description that names who owns it, and its due date.
+  - It sends back the list of cards it added.
+  result: Every action of the meeting is on the board, and nobody retypes the notes.
+connect:
+  title: Connect Trello
+  steps:
+  - Open trello.com/power-ups/admin and press New to make a Power-Up for your workspace (its name and email are enough).
+  - Open it, then API key, and press Generate a new API key. Copy the key.
+  - On the same page, follow the Token link, allow the access, and copy the token.
+  - Paste the key and the token in a new Trello connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token acts for you, on the boards you can open.
+  - The connection needs both the API key and the token.
+  - 'Delete removes a card for good: archive it to keep it out of sight.'
+  - 'An agent reads by default: each change, such as adding, moving or deleting a card, must be allowed on its Trello tool.'
+faq:
+  title: Questions
+  items:
+  - q: Does it choose the board and the list?
+    a: 'In a workflow step, you pick the board, then the list, from menus. An agent works with the list''s ID, given in its instructions.'
+  - q: Can it close a card?
+    a: 'Yes. It marks the card''s due date done, moves it to your Done list, or archives it.'

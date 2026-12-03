@@ -1,0 +1,51 @@
+app: Freshdesk
+title: 'Freshdesk AI Agents: Support Tickets Answered | Agentivity'
+description: A Freshdesk AI agent reads tickets with their conversation, sets status, priority and tags, replies to customers and adds private notes.
+h1: Freshdesk
+h1_accent: AI agents
+lead: A Freshdesk AI agent takes the first pass on your support tickets. It reads the ticket and its conversation, sets the status, priority, type and tags, and writes a reply to the customer or a private note for your support team.
+does:
+  title: What your agents do in Freshdesk
+  items:
+  - title: Find and read tickets
+    body: It lists the tickets, newest first (those of the last 30 days, or changed since a date), finds them with Freshdesk's query language (status, priority, tag, date), and reads a ticket with its replies and notes.
+  - title: Reply or add a note
+    body: It replies to the customer, who gets the reply by email, or adds a note, private to your support agents unless you say otherwise.
+  - title: Sort and open tickets
+    body: It changes a ticket's subject, status, priority, type, tags or assigned agent, and opens a ticket for a customer by their email address. It can also move a ticket to Freshdesk's trash.
+  - title: Contacts
+    body: It finds a contact by email address or phone, reads a contact, adds one, and changes their name, email address, phone or job title.
+example:
+  title: One example
+  body: The new tickets sorted before your support agents start the day.
+  steps:
+  - 'Every morning, on a schedule, a workflow searches Freshdesk for the open tickets created since the day before.'
+  - For each one, an agent reads the ticket and its conversation.
+  - It sets the priority, the type and the tags, and assigns the ticket to the support agent who handles that kind of request.
+  - It adds a private note with a draft reply, for the support agent who takes the ticket.
+  result: Your support agents open tickets that are already sorted and assigned, with an answer to start from.
+connect:
+  title: Connect Freshdesk
+  steps:
+  - In Freshdesk, press your profile picture (top right), then Profile settings.
+  - Press View API key, and copy the key.
+  - In a new Freshdesk connection, in Administration, Credentials, give your help desk (acme for acme.freshdesk.com) and the key.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The key acts for you, with your access as a Freshdesk agent.
+  - The ticket list covers the last 30 days, unless a date is given.
+  - A search gives 300 tickets at most.
+  - 'A support agent is assigned by their Freshdesk ID, and a type by its name as set in Freshdesk.'
+faq:
+  title: Questions
+  items:
+  - q: Will the customer see what the agent writes?
+    a: Only a reply. A note stays private among your support agents unless you say otherwise. An AI agent only reads until replies are allowed on its tool; put an approval before the reply when a person should read it first.
+  - q: Can a deleted ticket come back?
+    a: Yes. Delete moves the ticket to Freshdesk's trash, where it can be restored.
+  - q: Will it add the same contact twice?
+    a: 'No: Freshdesk refuses an email address another contact already has. The agent can find the contact by email address first.'

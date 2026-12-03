@@ -1,0 +1,52 @@
+app: Asana
+title: 'Asana AI Agents: Requests Turned Into Tasks | Agentivity'
+description: An Asana AI agent creates and updates tasks in your projects, assigns them, comments, and starts work when a task is added or marked done.
+h1: Asana
+h1_accent: AI agents
+lead: An Asana AI agent turns a request into a clear Asana task, in the right project, for the right person. It follows the project's open tasks, comments, and starts the next step when a task is added or marked done.
+does:
+  title: What your agents do in Asana
+  items:
+  - title: Create tasks
+    body: It adds a task to a project, with a name, a description, a due day and an assignee, given by email address.
+  - title: Update and comment
+    body: It changes a task's name, description, assignee or due day, marks it done or not done, and adds a comment.
+  - title: Read the work
+    body: It lists a workspace's projects and people, lists a project's tasks (only the open ones, or all), and reads a task with its projects and section.
+  - title: Start the work from Asana
+    body: 'A task added to a project, a task marked done: each can start an agent, a team or a workflow, with the task''s name, description, assignee, due day and address.'
+example:
+  title: One example
+  body: A request that becomes a task, and a reply when it is done.
+  steps:
+  - A colleague sends a request on the Desk.
+  - An agent writes a clear task name and description, and picks the assignee and the due day.
+  - It adds the task to the team's Asana project, with who asked in its description.
+  - 'When the task is marked done, a second workflow starts: an agent reads the task and emails the person who asked.'
+  result: Requests reach the team as clear tasks, and the person who asked hears back when the work is done.
+connect:
+  title: Connect Asana
+  steps:
+  - 'In Asana, open your profile, then My settings, Apps, Manage developer apps.'
+  - Under Personal access tokens, press Create new token, give it a name and accept the terms.
+  - Copy the token (Asana shows it only once) and paste it in a new Asana connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token acts for you, with your access to your workspaces and projects.
+  - Comments are written in the name of the token's person.
+  - Each trigger watches one project, chosen on the trigger.
+  - A deleted task stays in Asana's trash for 30 days.
+  - 'An agent reads by default: each change, such as creating, completing or deleting a task, must be allowed on its Asana tool.'
+faq:
+  title: Questions
+  items:
+  - q: Can it assign a task to a colleague?
+    a: Yes, by their email address or their Asana ID. It can list a workspace's people to find them.
+  - q: Does it close tasks on its own?
+    a: 'Only if you allow it: marking a task done is a change, off on an agent''s Asana tool until you turn it on. Put an approval before a step when a person should decide.'
+  - q: Which events can start the work?
+    a: A task added to a project, a task completed.

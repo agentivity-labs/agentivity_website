@@ -1,0 +1,56 @@
+app: WooCommerce
+title: 'WooCommerce AI Agents: Orders and Products | Agentivity'
+description: A WooCommerce AI agent reads orders, notes them, updates products, adds customers, and starts work when an order is placed or changes.
+h1: WooCommerce
+h1_accent: AI agents
+lead: A WooCommerce AI agent takes the routine work of your store off your hands. It reads an order with its lines and addresses, adds a note or moves it to another status, keeps your products current, and starts the next step when an order is placed or changes.
+does:
+  title: What your agents do in WooCommerce
+  items:
+  - title: Read orders
+    body: It lists the orders, newest first, by status, by customer, placed after a date or with some words, and reads one with its customer, lines, totals, addresses, payment and status.
+  - title: Follow up an order
+    body: 'It adds a note to an order, private to the shop or sent to the customer by email, and moves an order to another status: on hold, completed, cancelled…'
+  - title: Products
+    body: It lists the products with their SKU, price, stock and status, finds them by words or SKU, and reads one with its descriptions, prices, categories and images. It adds a simple product as a draft, and changes a product's name, prices, SKU, descriptions, stock or status.
+  - title: Customers
+    body: It lists the customers with an account, finds one by email address, reads a customer with their addresses and number of orders, and makes a customer account.
+  - title: Start the work from WooCommerce
+    body: 'An order placed, an order that changes, a customer account made: each can start an agent, a team or a workflow, with the order''s number, status, total, lines, shipping address and what the customer wrote, or the new customer''s details.'
+example:
+  title: One example
+  body: Special requests seen before the order is packed.
+  steps:
+  - 'An order is placed in WooCommerce: this starts the workflow, with its lines, its shipping address and what the customer wrote with it.'
+  - 'An agent reads what the customer wrote: a delivery date, a gift message, a question.'
+  - When it asks for something your team must handle, the agent adds a private note to the order that says what to do, and puts the order on hold.
+  - When there is nothing to handle, it leaves the order as it is.
+  result: Your team finds each special request on the order itself, and no order with one goes out unread.
+connect:
+  title: Connect WooCommerce
+  steps:
+  - In your WordPress admin, open WooCommerce, then Settings, then Advanced, then REST API, and press Add key.
+  - 'Give it a description, choose the user it acts as, and the permissions: Read/Write for steps that change things and for the triggers, Read otherwise.'
+  - Press Generate API key, and copy the Consumer key and the Consumer secret. WooCommerce shows them once.
+  - Paste them in a new WooCommerce connection, in Administration, Credentials, with your store's address (shop.example.com).
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The key acts as the WordPress user chosen when it was made. A key made Read only cannot change anything.
+  - The store must answer over https, with pretty permalinks on.
+  - Refunds are made in WooCommerce, not by an agent.
+  - 'An agent reads by default: adding a note, changing a status or a product works only once you allow it on its WooCommerce tool.'
+faq:
+  title: Questions
+  items:
+  - q: Is the customer told when an order changes?
+    a: 'When an order is moved to completed, WooCommerce sends the customer its usual email. A note is private to the shop, unless it is set to go to the customer.'
+  - q: Will it publish products on its own?
+    a: A product it adds is a draft, unless your workflow sets another status.
+  - q: Will it create duplicate customers?
+    a: No. WooCommerce refuses a new customer account whose email address another account has.
+  - q: Which events can start the work?
+    a: An order created, paid or not yet; an order updated, such as a new status; and a customer account created.

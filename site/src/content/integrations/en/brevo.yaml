@@ -1,0 +1,51 @@
+app: Brevo
+title: 'Brevo AI Agents: Emails, Contacts and Lists | Agentivity'
+description: A Brevo AI agent sends your emails, written for the occasion or from a Brevo template, and keeps your contacts and their lists current.
+h1: Brevo
+h1_accent: AI agents
+lead: 'A Brevo AI agent sends the emails your work produces and keeps your contacts in order: a reply, a welcome, a follow-up, then the person added or updated in the right lists.'
+does:
+  title: What your agents do in Brevo
+  items:
+  - title: Send an email
+    body: 'To one or more people, from a sender verified in Brevo: written in HTML or plain text, or from one of your Brevo templates with its values filled in. It sets the reply-to address.'
+  - title: Add or update a contact
+    body: 'By email address: it adds the person, or updates them if they exist, with their attributes (FIRSTNAME, LASTNAME…) and adds them to your lists.'
+  - title: Keep the lists right
+    body: It changes a contact's attributes, adds them to lists and takes them out of others.
+  - title: Read, list, delete
+    body: It reads a contact with their attributes and lists, lists the contacts of the account or of one list, and deletes a contact for good.
+example:
+  title: One example
+  body: A new customer welcomed without copy and paste.
+  steps:
+  - 'A customer fills in your site''s form: a webhook starts the workflow.'
+  - Brevo adds them as a contact, with their first name and last name, to your list "Customers".
+  - An agent writes a welcome note that answers what they asked.
+  - Brevo sends it from your verified sender, with replies going to your sales address.
+  result: Each new customer is in the right Brevo list and gets a first email about their request.
+connect:
+  title: Connect Brevo
+  steps:
+  - In Brevo, open your name (top right), then SMTP & API, then API Keys.
+  - Press Generate a new API key, give it a name, and copy the key (it starts with xkeysib-).
+  - Paste it in a new Brevo connection, in Administration, Credentials.
+  - 'To send emails, verify the sender''s address in Brevo: Senders, Domains & Dedicated IPs, then Senders.'
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - It works with Brevo's free plan.
+  - Emails go out only from a sender verified in Brevo. Brevo may limit sending from a new account until it has reviewed it.
+  - 'An agent reads by default: sending an email or changing a contact works only once you allow it on its Brevo tool.'
+faq:
+  title: Questions
+  items:
+  - q: Can I use my Brevo templates?
+    a: 'Yes. Give the template''s number and the values to put in it, such as an order number.'
+  - q: Will it create duplicate contacts?
+    a: No. "Create or update" finds the contact by email address and updates them when they exist.
+  - q: Can an agent decide what the email says?
+    a: Yes. An agent writes the subject and the text from your instructions and the data of the workflow. Put an approval before the send when a person should read it first.

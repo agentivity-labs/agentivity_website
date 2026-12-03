@@ -1,0 +1,51 @@
+app: Brevo
+title: "Agents IA Brevo : e-mails et contacts | Agentivity"
+description: Un agent IA Brevo envoie vos e-mails, écrits pour l'occasion ou tirés d'un modèle Brevo, et tient vos contacts et vos listes à jour.
+h1: Brevo
+h1_accent: agents IA
+lead: "Un agent IA Brevo envoie vos e-mails et tient vos contacts à jour : il ajoute ou met à jour le contact, le range dans vos listes, et envoie le message, écrit pour l'occasion ou tiré d'un de vos modèles Brevo."
+does:
+  title: Ce que vos agents font dans Brevo
+  items:
+  - title: Envoyer des e-mails
+    body: Il envoie un e-mail à une ou plusieurs personnes, en texte ou en HTML, ou depuis un modèle Brevo rempli avec vos valeurs (un numéro de commande, un prénom). Il peut aussi indiquer l'adresse à laquelle répondre.
+  - title: Ajouter ou mettre à jour un contact
+    body: Il met à jour le contact qui a cette adresse e-mail, ou le crée, avec ses attributs Brevo (FIRSTNAME, LASTNAME…), et l'ajoute à vos listes.
+  - title: Tenir vos listes
+    body: Il ajoute un contact à des listes ou l'en retire, lit un contact avec ses attributs et ses listes, et liste les contacts du compte ou d'une liste.
+  - title: Supprimer un contact
+    body: Il supprime un contact définitivement, si vous lui en donnez le droit. Par défaut, un agent lit seulement ; envoyer, modifier et supprimer s'autorisent un par un sur son outil Brevo.
+example:
+  title: Un exemple
+  body: Un nouveau client accueilli sans copier-coller.
+  steps:
+  - "Un client s'inscrit sur votre formulaire : le workflow démarre."
+  - Une étape Brevo l'ajoute comme contact, avec son prénom et son nom, dans votre liste « Clients ».
+  - Un agent écrit un mot d'accueil qui répond à ce qu'il a demandé.
+  - L'e-mail part depuis votre adresse d'expéditeur vérifiée dans Brevo.
+  result: Chaque nouveau client est dans la bonne liste Brevo et reçoit un premier e-mail qui parle de sa demande.
+connect:
+  title: Connecter Brevo
+  steps:
+  - Dans Brevo, cliquez sur votre nom en haut à droite, ouvrez SMTP & API, puis l'onglet des clés d'API (https://app.brevo.com/settings/keys/api), et générez une nouvelle clé.
+  - Copiez la clé (elle commence par xkeysib-) et collez-la dans une nouvelle connexion Brevo, dans Administration, Credentials.
+  - Pour envoyer des e-mails, faites vérifier l'adresse d'expéditeur dans Brevo, dans la partie Expéditeurs.
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - Fonctionne avec l'offre gratuite de Brevo.
+  - L'adresse d'expéditeur doit être vérifiée dans Brevo, sauf avec un modèle qui en a déjà une.
+  - Brevo peut limiter les envois d'un nouveau compte tant qu'il ne l'a pas examiné.
+  - "Dans le Studio, l'étape propose vos listes et vos expéditeurs Brevo : pas besoin de chercher leurs identifiants."
+faq:
+  title: Questions
+  items:
+  - q: Peut-il utiliser mes modèles Brevo ?
+    a: "Oui. Donnez le numéro du modèle et les valeurs à y mettre : l'objet du modèle est repris, et son expéditeur s'il en a un."
+  - q: Envoie-t-il des e-mails sans mon accord ?
+    a: "Seulement si vous l'autorisez : un agent lit par défaut, et l'envoi est un droit à activer sur son outil Brevo. Placez une validation avant l'envoi pour qu'une personne relise d'abord."
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

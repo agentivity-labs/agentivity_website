@@ -1,0 +1,50 @@
+app: Qonto
+title: "Agents IA Qonto : opérations et justificatifs | Agentivity"
+description: Un agent IA Qonto lit vos comptes et vos opérations, joint les justificatifs et démarre à chaque entrée ou sortie d'argent. Il ne fait aucun virement.
+h1: Qonto
+h1_accent: agents IA
+lead: "Un agent IA Qonto suit votre compte à votre place : il lit vos opérations, joint le justificatif à la bonne transaction et démarre dès que de l'argent entre ou sort. Il ne déplace jamais d'argent."
+does:
+  title: Ce que vos agents font dans Qonto
+  items:
+  - title: Comptes et soldes
+    body: Il liste les comptes de votre organisation avec leur IBAN, leur solde et le solde disponible. Il liste aussi les étiquettes et les membres de l'organisation.
+  - title: Lire les opérations
+    body: "Il liste les opérations d'un compte, les plus récentes d'abord : les entrées ou les sorties, depuis une date, ou seulement celles sans justificatif. Il lit une opération avec sa contrepartie, sa catégorie, ses étiquettes et ses justificatifs."
+  - title: Joindre un justificatif
+    body: Il joint un reçu (un PDF, un JPEG ou un PNG à une adresse publique) à une opération, comme votre comptable le demande.
+  - title: Démarrer sur une opération
+    body: Une entrée ou une sortie d'argent, sur un compte ou sur tous, peut lancer un agent, une équipe ou un workflow, avec le montant, le libellé, le type (virement, carte, prélèvement) et la référence.
+example:
+  title: Un exemple
+  body: Chaque virement reçu rapproché de sa facture.
+  steps:
+  - "Un virement arrive sur votre compte Qonto : le workflow démarre, avec le montant, le libellé et la référence."
+  - "Un agent cherche la facture qui correspond dans votre table de factures : même montant, même référence."
+  - Si tout correspond, la facture est marquée payée dans la table. Sinon, l'agent dit ce qui ne colle pas.
+  - Les cas douteux attendent la validation d'une personne.
+  result: Chaque encaissement est rapproché de sa facture, et seuls les cas douteux demandent une personne.
+connect:
+  title: Connecter Qonto
+  steps:
+  - Dans Qonto, ouvrez les Paramètres (la roue dentée en bas à gauche), puis Intégrations et partenariats, puis Clé API, et générez la clé secrète. Qonto peut vous demander de vérifier votre numéro de téléphone.
+  - Copiez l'identifiant (le nom de votre organisation suivi d'un numéro, comme acme-1234) et la clé secrète dans une nouvelle connexion Qonto, dans Administration, Credentials.
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - "La clé lit les comptes et joint des justificatifs. Elle ne déplace jamais d'argent : les virements restent dans Qonto, où ils sont validés."
+  - La clé est celle de l'organisation, pas d'une personne.
+  - "Le justificatif doit être à une adresse publique que le serveur peut télécharger : un PDF, un JPEG ou un PNG."
+  - "Joindre un justificatif modifie l'opération : sur l'outil Qonto d'un agent, ce droit est à activer."
+faq:
+  title: Questions
+  items:
+  - q: Peut-il faire un virement ?
+    a: "Non. La connexion ne fait aucun virement : les virements restent dans Qonto, où ils sont validés."
+  - q: Quels événements peuvent lancer le travail ?
+    a: "Une opération : de l'argent qui entre ou qui sort, sur un compte ou sur tous. Vous pouvez ne garder que les entrées, ou que les sorties."
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

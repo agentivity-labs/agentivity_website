@@ -1,0 +1,55 @@
+app: Axonaut
+title: "Agents IA Axonaut : devis, factures et clients | Agentivity"
+description: Un agent IA Axonaut ajoute entreprises et contacts et crée des devis avec leurs lignes ; une étape de workflow crée la facture et note la réponse du client.
+h1: Axonaut
+h1_accent: agents IA
+lead: Un agent IA Axonaut transforme une demande client en devis dans Axonaut, avec ses lignes, pour que personne ne la ressaisisse. Il ajoute l'entreprise et son contact. Une étape de workflow crée la facture et note la réponse du client au devis.
+does:
+  title: Ce que vos agents font dans Axonaut
+  items:
+  - title: Entreprises et contacts
+    body: Il trouve une entreprise par son nom (client, prospect ou fournisseur) ou un contact par son e-mail, lit une entreprise avec son adresse, son SIRET et son numéro de TVA, et ajoute une entreprise (un prospect, sauf indication contraire) avec son contact, ou un contact à une entreprise.
+  - title: Créer des devis
+    body: Il crée un devis pour une entreprise avec ses lignes (« 2 x Journée de conseil @ 600 (20%) »), sa date de validité et un commentaire. Le devis reste en attente jusqu'à la réponse du client.
+  - title: Suivre la réponse
+    body: "Une étape de workflow note la réponse du client : accepté (Axonaut crée alors le contrat) ou refusé. Un agent liste les devis par statut, par entreprise ou depuis une date, avec l'adresse de leur PDF."
+  - title: Factures et paiements
+    body: Une étape de workflow crée une facture pour une entreprise avec ses lignes, son échéance et le numéro de commande du client. Un agent liste les factures non payées, lit une facture avec ses paiements, et liste les paiements reçus.
+example:
+  title: Un exemple
+  body: D'une demande de devis à un devis prêt dans Axonaut.
+  steps:
+  - Un client demande un devis ; votre collègue colle sa demande sur le Desk.
+  - Un agent trouve l'entreprise dans Axonaut, ou l'ajoute comme prospect avec son contact.
+  - Il crée le devis avec les lignes et les prix de votre table de tarifs.
+  - Une personne vérifie le devis dans Axonaut et l'envoie au client.
+  - Quand le client répond, une étape de workflow note le devis comme accepté ou refusé.
+  result: Le devis est prêt à vérifier dans Axonaut, avec l'entreprise et le contact déjà enregistrés.
+  link:
+    label: Voir la solution Quote Desk
+    href: /fr/solutions/quote-desk/
+connect:
+  title: Connecter Axonaut
+  steps:
+  - Dans Axonaut, ouvrez les Paramètres (la clé à molette), puis API, et affichez votre clé API.
+  - Copiez-la dans une nouvelle connexion Axonaut, dans Administration, Credentials.
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - La clé donne accès à tout le compte Axonaut.
+  - "Un agent lit par défaut : ajouter une entreprise ou un contact, créer un devis, chaque droit est à activer sur son outil Axonaut."
+  - Marquer un devis comme accepté fait créer son contrat par Axonaut.
+faq:
+  title: Questions
+  items:
+  - q: Envoie-t-il le devis au client ?
+    a: Non. L'agent crée le devis dans Axonaut ; l'envoi reste à vous.
+  - q: Les factures sont-elles créées sans moi ?
+    a: "C'est une étape de workflow qui crée la facture. Placez une validation avant elle : une personne vérifie d'abord."
+  - q: D'où viennent les prix ?
+    a: "De ce que vous lui donnez : une table de tarifs dans Agentivity, la demande elle-même, ou vos instructions."
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

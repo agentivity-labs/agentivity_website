@@ -1,0 +1,50 @@
+app: Crisp
+title: "Agents IA Crisp : chat et conversations | Agentivity"
+description: Un agent IA Crisp lit vos conversations, répond au visiteur comme un opérateur ou laisse une note à l'équipe, et résout la conversation.
+h1: Crisp
+h1_accent: agents IA
+lead: "Un agent IA Crisp répond aux questions de votre chat : il lit la conversation, écrit au visiteur comme un opérateur ou laisse une note à l'équipe, et résout la conversation une fois la réponse donnée."
+does:
+  title: Ce que vos agents font dans Crisp
+  items:
+  - title: Lire les conversations
+    body: "Il liste les conversations, les plus récentes d'abord, celles non résolues ou celles qui contiennent certains mots, et lit une conversation avec ses derniers messages : qui a écrit, quoi et quand."
+  - title: Répondre
+    body: Il écrit au visiteur dans le chat, comme un opérateur, ou laisse une note que seule l'équipe voit.
+  - title: Résoudre
+    body: Il résout une conversation, ou la remet en attente ou non résolue.
+  - title: Profils
+    body: "Il lit le profil d'une personne par son e-mail : nom, entreprise, segments et données. Il ajoute un profil avec un e-mail et un nom."
+example:
+  title: Un exemple
+  body: Les questions simples du chat traitées, les autres préparées pour l'équipe.
+  steps:
+  - Plusieurs fois par jour, une planification lance le workflow.
+  - Une étape Crisp liste les conversations non résolues.
+  - Un agent lit chaque conversation et cherche la réponse dans votre base de connaissances.
+  - S'il la trouve, il répond au visiteur et résout la conversation. Sinon, il laisse une note à l'équipe avec ce qu'il a trouvé.
+  result: Les questions simples ont leur réponse, et l'équipe trouve une note prête sur les autres.
+connect:
+  title: Connecter Crisp
+  steps:
+  - En propriétaire de l'espace de travail Crisp, ouvrez « Settings », puis « Workspace Settings », puis « Advanced configuration », et cliquez sur « Generate Token » sous « API Token ».
+  - Copiez son identifiant et sa clé (Crisp n'affiche la clé qu'une fois).
+  - Collez-les dans une nouvelle connexion Crisp, dans Administration, Credentials, avec le « Website ID » de l'espace de travail, affiché dans « Setup instructions ».
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - Le jeton est celui de l'espace de travail Crisp, pas d'une personne.
+  - Si le jeton n'accepte que certaines adresses IP, ajoutez celle de votre instance, ou retirez cette restriction.
+  - "Un agent lit par défaut : écrire dans une conversation (message au visiteur ou note), changer son état ou ajouter un profil, chaque droit est à activer sur son outil Crisp."
+faq:
+  title: Questions
+  items:
+  - q: Le visiteur voit-il les notes ?
+    a: Non. Une note n'est vue que par l'équipe ; seul un message envoyé comme opérateur arrive dans le chat.
+  - q: Répond-il sans relecture ?
+    a: "Seulement si vous l'autorisez à écrire dans la conversation : le même droit sert au message et à la note. Pour qu'une personne relise d'abord, placez une validation avant l'étape Crisp qui répond, ou réglez cette étape pour qu'elle écrive une note."
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.

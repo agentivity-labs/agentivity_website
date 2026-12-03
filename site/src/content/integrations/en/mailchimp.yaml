@@ -1,0 +1,50 @@
+app: Mailchimp
+title: 'Mailchimp AI Agents: Your Audience Kept Current | Agentivity'
+description: A Mailchimp AI agent adds and updates your audience contacts, tags them, and archives or deletes them, from your forms, orders and calls.
+h1: Mailchimp
+h1_accent: AI agents
+lead: A Mailchimp AI agent keeps your audience right without anyone exporting a file. After a form, a purchase or a call, it adds the person or updates them, and gives them the tags that fit.
+does:
+  title: What your agents do in Mailchimp
+  items:
+  - title: Add or update a contact
+    body: 'By email address, in the audience you choose: it adds the person, or updates them if they are there, with their fields (first name, last name…) and their tags.'
+  - title: Tag them
+    body: It adds tags to a contact or takes them off, for example "Customer" after a first order.
+  - title: Read and list
+    body: It reads a contact of an audience by email address, and lists the contacts of an audience, all or those with a status. It also lists your campaigns, with their subject, status and when they were sent.
+  - title: Archive or delete
+    body: It archives a contact, who leaves the audience and can be added back, or deletes them and their personal data for good.
+example:
+  title: One example
+  body: Sign-ups sorted by what people asked about.
+  steps:
+  - 'Someone signs up on your site''s form: a webhook starts the workflow with their answers.'
+  - 'An agent reads the answers: who they are, and what they want to hear about.'
+  - It adds the person to your audience with their first and last name, as pending, so Mailchimp sends them a confirmation email first.
+  - It gives them the tags of the subjects they chose, such as "Pricing" or "Product news".
+  result: Each new contact gets a confirmation email and arrives tagged, ready for the emails your team sends to those tags.
+connect:
+  title: Connect Mailchimp
+  steps:
+  - In Mailchimp, open your profile (top right), then Profile, Extras, API keys.
+  - Press Create A Key, give it a name, and copy the key.
+  - Paste it in a new Mailchimp connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - 'The key acts for the person who made it and does not expire: delete it in Mailchimp to take the access back.'
+  - '"Delete for good" erases the contact''s personal data, and Mailchimp will not let them be imported again.'
+  - 'An agent reads by default: adding, tagging, archiving or deleting a contact works only once you allow it on its Mailchimp tool.'
+faq:
+  title: Questions
+  items:
+  - q: Will it create duplicates?
+    a: No. "Create or update" finds the contact by email address and updates them when they are in the audience.
+  - q: Does a new contact get a confirmation email?
+    a: Only if they are added as pending. Otherwise they are added as subscribed, or with the status your workflow sets.
+  - q: Can an agent choose the tags?
+    a: Yes. From the form, the order or the conversation, the agent decides which tags fit, following your instructions.

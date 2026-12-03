@@ -1,0 +1,50 @@
+app: Typeform
+title: 'Typeform AI Agents: Act on Every Response | Agentivity'
+description: 'A Typeform AI agent starts on each form response, reads every answer under its question and does the work: sort, alert, reply or file.'
+h1: Typeform
+h1_accent: AI agents
+lead: A Typeform AI agent starts as soon as someone sends your form. It gets each answer under its question's title, with the hidden fields and the score, so it can sort the response, alert the right person or draft a reply without anyone copying the answers by hand.
+does:
+  title: What your agents do in Typeform
+  items:
+  - title: Start on each response
+    body: 'Choose a form: each response sent starts an agent, a team or a workflow, with the answers under their questions, the first email address given, the hidden fields and the form''s score.'
+  - title: Read forms and responses
+    body: It lists your forms, finds them by title, and reads a form's questions, hidden fields and settings. It lists a form's responses, the newest first, by date, by words in the answers, or by whether they were sent, only started or only opened.
+  - title: Clean up
+    body: It deletes responses for good, up to 1,000 at a time, for example once their data is filed elsewhere.
+example:
+  title: One example
+  body: A customer survey that flags unhappy customers.
+  steps:
+  - 'A customer sends your Typeform feedback survey: the response starts the workflow, with each answer under its question.'
+  - 'An agent reads the rating and the comment, and sorts the feedback: praise, a bug, a request, or a customer at risk.'
+  - A customer at risk is posted in your support channel in Slack, with their email address and what they wrote.
+  - Each Friday, a second workflow lists the week's responses, and an agent sums up what came up most.
+  result: Every unhappy answer reaches a person as soon as it is sent, and the team sees the trends each week.
+connect:
+  title: Connect Typeform
+  steps:
+  - In Typeform, open your account's Personal tokens page (admin.typeform.com/user/tokens) and press Generate a new token.
+  - 'Give it a name and these scopes: Forms: Read, Responses: Read (and Write to delete responses), and Webhooks: Read and Write for the trigger.'
+  - Copy the token (it starts with tfp_, and Typeform shows it once) and paste it in a new Typeform connection, in Administration, Credentials.
+  - For a trigger, choose the form whose responses start the work.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The trigger uses Typeform's webhooks, which need a paid Typeform plan. Reading forms and responses works on the free one.
+  - 'A new response can take up to 30 minutes to show in a list of responses: to act on each one, use the trigger.'
+  - It reads forms and their responses; it does not create or change forms.
+  - Deleting a response cannot be undone. An agent's Typeform tool only reads until you allow it to delete.
+faq:
+  title: Questions
+  items:
+  - q: Does it work on the free Typeform plan?
+    a: Reading forms and responses does. The trigger needs a paid plan, because it uses Typeform's webhooks.
+  - q: Are the answers named by their question?
+    a: 'In the trigger, yes: each answer comes under its question''s title. In a list of responses, each answer names its question by ID, and the agent reads the form to have the titles.'
+  - q: Can several forms start different work?
+    a: Yes. Each trigger watches one form, and you can make one per form.

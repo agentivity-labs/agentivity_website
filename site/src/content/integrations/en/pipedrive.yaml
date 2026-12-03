@@ -1,0 +1,51 @@
+app: Pipedrive
+title: 'Pipedrive AI Agents: Your Pipeline Kept Current | Agentivity'
+description: A Pipedrive AI agent finds and adds people, organizations and deals, moves deals, plans activities, and starts work when a deal is added or changes.
+h1: Pipedrive
+h1_accent: AI agents
+lead: A Pipedrive AI agent keeps your pipeline current without manual entry. It adds the person and the deal, moves the deal to its stage, plans the next call, and starts the next step when a deal is added or changes.
+does:
+  title: What your agents do in Pipedrive
+  items:
+  - title: People and organizations
+    body: It finds people by name, email address or phone number, and organizations by name or address. It adds a person or an organization, and changes a person's details.
+  - title: Deals
+    body: It adds a deal for a person or an organization, with its value, currency, stage and owner. It moves a deal to another stage, or marks it won or lost, and lists the deals of a stage.
+  - title: Activities and notes
+    body: 'It plans an activity on a deal or a person (a call, a meeting, a task, a deadline…) with its due day and owner, and adds a note to a deal, a person or an organization.'
+  - title: Start the work from Pipedrive
+    body: 'A deal added, a deal that changes (its stage, its value, won or lost), a person added: each can start an agent, a team or a workflow.'
+example:
+  title: One example
+  body: Every new contact gets a deal and a first call.
+  steps:
+  - 'A person is added in Pipedrive: this starts the workflow, with their name and email address.'
+  - An agent searches the deals by title for the person's name, so nothing is added twice.
+  - When there is none, it adds a deal for the person, in the first stage, for the right owner.
+  - 'It plans an activity on the deal: "Intro call", type call, due tomorrow, for the owner.'
+  result: No new contact waits without a deal and a next step in Pipedrive.
+connect:
+  title: Connect Pipedrive
+  steps:
+  - In Pipedrive, open your profile (top right), then Personal preferences, then API.
+  - Copy Your personal API token.
+  - 'In a new Pipedrive connection, in Administration, Credentials, paste the token and give your company domain: acme for acme.pipedrive.com.'
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token acts for you, with your access in Pipedrive.
+  - 'A note goes on a deal, a person or an organization: it needs one of their IDs.'
+  - 'It adds and changes records, and does not delete them.'
+  - 'An agent reads by default: each change, such as adding a deal or marking it won, must be allowed on its Pipedrive tool.'
+faq:
+  title: Questions
+  items:
+  - q: Can it move deals through my pipeline?
+    a: 'Yes. It moves a deal to one of your stages, chosen from a list, and marks it won or lost. Put an approval before a step when a person should decide.'
+  - q: Does it know what changed on a deal?
+    a: Yes. When a deal changes, the work starts with what changed, with the values before and now.
+  - q: Which events can start the work?
+    a: A deal created, a deal updated, a person created.

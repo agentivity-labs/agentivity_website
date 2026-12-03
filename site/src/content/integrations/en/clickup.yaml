@@ -1,0 +1,52 @@
+app: ClickUp
+title: 'ClickUp AI Agents: Tasks Triaged on Arrival | Agentivity'
+description: A ClickUp AI agent creates and updates tasks, sets their status and priority, comments, and starts work when a task is created or changes status.
+h1: ClickUp
+h1_accent: AI agents
+lead: A ClickUp AI agent keeps your lists in order. It turns a request into a task in the right list, sets its priority and status, comments, and starts the next step when a task is created or moves to another status.
+does:
+  title: What your agents do in ClickUp
+  items:
+  - title: Create tasks
+    body: It adds a task to a list, with a name, a description in Markdown, a status, a priority, a due date, assignees and tags.
+  - title: Update and comment
+    body: 'It changes a task''s name, description, status, priority or due date, closes it with the list''s closed status, and adds a comment.'
+  - title: Read the work
+    body: It lists a list's tasks, only some statuses or with the closed ones, and reads a task with its assignees, dates and address.
+  - title: Start the work from ClickUp
+    body: 'A task created, in one list or anywhere in the workspace, a task that moves to another status: each can start an agent, a team or a workflow, with the task''s name, description, status, priority, assignees, due date and list.'
+example:
+  title: One example
+  body: New tasks sorted as they arrive.
+  steps:
+  - 'A task is created in your intake list: this starts the workflow, with its name and description.'
+  - An agent reads the task and sets its priority, from Urgent to Low, by your rules.
+  - 'If something is missing, such as the steps to reproduce a bug, it adds a comment that asks for it.'
+  - It moves the task to the status your team works from.
+  result: The team starts from tasks that are sorted, with what is missing already asked.
+connect:
+  title: Connect ClickUp
+  steps:
+  - In ClickUp, open your avatar, then Settings, then Apps.
+  - Under API Token, press Generate (or Copy when you have one). It starts with pk_.
+  - Paste it in a new ClickUp connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The token acts for you, with your access to your workspaces.
+  - Comments are written in the name of the token's person.
+  - 'A status is given by its name, as in the list: to do, in progress, complete.'
+  - 'Assignees are given by their ClickUp user ID.'
+  - 'An agent reads by default: each change, such as creating, closing or deleting a task, must be allowed on its ClickUp tool.'
+faq:
+  title: Questions
+  items:
+  - q: Can it work in any list?
+    a: 'Yes. The list is chosen from the workspace, the space and the folder; a list outside any folder is given by its ID.'
+  - q: Does the trigger tell what changed?
+    a: Yes. When a task changes status, the work starts with its status before and now.
+  - q: Which events can start the work?
+    a: A task created, a task status changed.

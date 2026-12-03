@@ -1,0 +1,51 @@
+app: Calendly
+title: 'Calendly AI Agents: Act on Every Booking | Agentivity'
+description: A Calendly AI agent starts when a meeting is booked or canceled, reads your meetings and invitees, makes booking links and cancels meetings.
+h1: Calendly
+h1_accent: AI agents
+lead: A Calendly AI agent works around the meetings people book with you. It starts as soon as a meeting is booked or canceled, with the person's answers to your booking questions, and can prepare the meeting, send a one-time booking link or cancel with a reason.
+does:
+  title: What your agents do in Calendly
+  items:
+  - title: Start on a booking
+    body: 'A meeting booked, or a meeting canceled or moved: each can start an agent, a team or a workflow, with the person''s name, email address, the time, the place and their answers to the booking questions. Choose an event type, or take them all.'
+  - title: Read your meetings
+    body: It lists your event types and your meetings, planned or canceled, by date or by an invitee's email address, and reads a meeting with its hosts and the people who booked it.
+  - title: Booking links
+    body: It makes a booking link for one meeting of an event type, to send to one person. The link works once.
+  - title: Cancel a meeting
+    body: It cancels a meeting for everyone in it, with a reason. Calendly tells the invitees.
+example:
+  title: One example
+  body: Every demo prepared before it starts.
+  steps:
+  - 'Someone books a demo with you on Calendly: this starts the workflow, with their name, email address, the time and their answers to the booking questions.'
+  - An agent looks up the person and their company in your CRM by email address.
+  - 'It writes a short brief for the host: who they are, what they asked, what to show. It posts it in Slack.'
+  - If the meeting is canceled, a second workflow starts. An agent makes a one-time booking link for the same event type and drafts a note offering another time, for you to check.
+  result: Every demo starts with a brief, and a canceled one gets a new time to choose from.
+connect:
+  title: Connect Calendly
+  steps:
+  - In Calendly, open Integrations & apps, then API and webhooks.
+  - Under Personal access tokens, press Generate new token and give it a name. If Calendly asks for scopes, allow reading users, event types and scheduled events, writing scheduled events and scheduling links, and reading and writing webhooks.
+  - Copy the token (Calendly shows it once) and paste it in a new Calendly connection, in Administration, Credentials.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - 'The token acts for you: your event types and your meetings.'
+  - A booking link works for one meeting, and ends unused after 90 days.
+  - A moved meeting comes as the old time canceled, marked as rescheduled, and the new time booked.
+  - An agent's Calendly tool only reads until you allow it to cancel meetings or make booking links.
+faq:
+  title: Questions
+  items:
+  - q: Which events can start the work?
+    a: A meeting booked, and a meeting canceled or moved, with the reason when it was canceled.
+  - q: Will the invitee know when it cancels a meeting?
+    a: Yes. Calendly tells the invitees, with the reason given. Put an approval before that step when a person should decide.
+  - q: Does it see my colleagues' meetings?
+    a: It works with the meetings of the person whose token it is. A colleague's meetings need a connection with their own token.
