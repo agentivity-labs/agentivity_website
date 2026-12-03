@@ -3,7 +3,6 @@ title: "What Monitoring shows"
 description: "Monitoring follows every agent, team and workflow of the workspace: its calls, its tokens, where it fails and where it is slow. What you need, and how it measures."
 sidebar:
   order: 1
-draft: true
 editUrl: false
 lastUpdated: false
 ---

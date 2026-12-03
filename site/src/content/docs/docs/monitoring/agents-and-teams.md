@@ -3,7 +3,6 @@ title: "Agents & teams"
 description: "Every agent, team and workflow in one table with its calls, tokens, failures and latency. Tag several at once, and open the page of each."
 sidebar:
   order: 7
-draft: true
 editUrl: false
 lastUpdated: false
 ---

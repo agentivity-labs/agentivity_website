@@ -3,7 +3,6 @@ title: "The Organization"
 description: "The whole organization of the workspace as one drawing - teams, sub-teams, workflows and agents - read by groups, errors, tokens or latency."
 sidebar:
   order: 6
-draft: true
 editUrl: false
 lastUpdated: false
 ---

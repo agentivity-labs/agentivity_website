@@ -3,7 +3,6 @@ title: "Alerts"
 description: "Be told by e-mail, Slack, Teams or a webhook when a failure rate, a duration or the tokens go past a limit, or start an agent to act on it. A budget is an alert too."
 sidebar:
   order: 10
-draft: true
 editUrl: false
 lastUpdated: false
 ---

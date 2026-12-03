@@ -3,7 +3,6 @@ title: "Write an expression"
 description: "The expressions of Monitoring - measures, aggregates, filters, groups and functions, with examples to copy into the widgets of a dashboard."
 sidebar:
   order: 4
-draft: true
 editUrl: false
 lastUpdated: false
 ---

@@ -3,7 +3,6 @@ title: "The Map and tags"
 description: "See each agent, team and workflow as a hexagon, grouped, filtered and coloured by its tags. Put tags such as department:support to read the workspace your way."
 sidebar:
   order: 5
-draft: true
 editUrl: false
 lastUpdated: false
 ---

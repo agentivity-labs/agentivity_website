@@ -3,7 +3,6 @@ title: "Traces"
 description: "Each execution as a trace - what ran inside what, each step, tool call and model call in time, how long each took and where it failed."
 sidebar:
   order: 8
-draft: true
 editUrl: false
 lastUpdated: false
 ---

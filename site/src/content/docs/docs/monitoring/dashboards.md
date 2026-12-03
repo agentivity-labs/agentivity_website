@@ -3,7 +3,6 @@ title: "Dashboards"
 description: "Make dashboards of your own in Monitoring, from 13 kinds of charts built on expressions. Three come ready, and templates make them again."
 sidebar:
   order: 3
-draft: true
 editUrl: false
 lastUpdated: false
 ---

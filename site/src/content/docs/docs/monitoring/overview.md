@@ -3,7 +3,6 @@ title: "The Overview"
 description: "The first page of Monitoring - the figures of the period against the one before, the map of what ran, the rankings and the executions to look at."
 sidebar:
   order: 2
-draft: true
 editUrl: false
 lastUpdated: false
 ---

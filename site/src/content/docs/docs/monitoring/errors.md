@@ -3,7 +3,6 @@ title: "Errors"
 description: "What failed in the executions, the same error once - where, in how many executions, since when, and whether it is new or rising."
 sidebar:
   order: 9
-draft: true
 editUrl: false
 lastUpdated: false
 ---
