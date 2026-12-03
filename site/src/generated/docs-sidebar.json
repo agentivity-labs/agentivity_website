@@ -116,6 +116,15 @@
       "published": 8
     },
     {
+      "id": "monitoring",
+      "label": {
+        "en": "Monitoring",
+        "fr": "Monitoring"
+      },
+      "total": 10,
+      "published": 0
+    },
+    {
       "id": "hosted",
       "label": {
         "en": "Hosted workspaces",
@@ -139,8 +148,8 @@
         "en": "Workspace",
         "fr": "Espace de travail"
       },
-      "total": 11,
-      "published": 11
+      "total": 12,
+      "published": 12
     },
     {
       "id": "reference",

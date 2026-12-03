@@ -51,9 +51,9 @@ How many keys a plan allows is in [Plans and their limits](/docs/hosted/plans-an
    |---|---|
    | **The users of your system** | A SaaS, a client site, a mobile app with its own accounts. Your server vouches for each user, who never signs in here. |
    | **People of this workspace** | An internal app (HR, Finance…). Its users sign in with their account here and find their conversations in the Studio. |
-   | **Visitors of a demo** | A showcase or a public page. Anyone can use it without signing in, with their own conversations: a few a day, erased after a few days. |
+   | **Visitors of a demo** | A showcase or a public page, for demonstrations of Agentivity itself (internal sales use). Anyone can use it without signing in, with their own conversations. What a visitor starts is kept as the history keeps it: only what is finished goes, after the days of the plan. |
 
-7. Set the limits. **Executions a minute** (above this, the system is asked to wait a minute). For a demo: **Executions a day, for each visitor**, **Executions a day, all visitors together** (above this, the demo asks visitors to come back tomorrow, so its cost per day has a limit), and **Conversations of visitors erased after** a number of days.
+7. Set the limits. **Executions a minute** (above this, the system is asked to wait a minute). For a demo: **Executions a day, for each visitor**, **Executions a day, all visitors together** (above this, the demo asks visitors to come back tomorrow, so its cost per day has a limit), and the number of days a visitor can come back to their conversations. Deleting the demo erases everything its visitors started.
 8. Select **Make the key**.
 
 <!-- IMAGE images/api-key-new.jpg: The window New API key, with its name, space, permissions and what it opens. -->

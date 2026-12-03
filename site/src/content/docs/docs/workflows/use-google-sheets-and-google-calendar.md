@@ -37,7 +37,7 @@ A name that is not a column is an error, never a lost value: "'Phone' is not a c
 
 ## Google Calendar
 
-The step is in the category **Calendars**. Choose the connection, then **calendar**: the ID of a calendar, or nothing for the own calendar of the account.
+The step is in the category **Calendars and bookings**. Choose the connection, then **calendar**: the ID of a calendar, or nothing for the own calendar of the account.
 
 | Operation | What it does |
 |---|---|

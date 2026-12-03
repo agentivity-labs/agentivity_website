@@ -100,6 +100,28 @@ The server keeps every finished execution for the longest of the three numbers o
 | `ImageCache__WebPQuality` | `85` | The quality of the WebP pictures. |
 | `AudioCache__RetentionDays` | `7` | Days a sound is kept. |
 
+## Where the files are kept
+
+Uploaded files, generated pictures and sounds are kept on the disk of the server by default, in `_cache/uploads`, `_cache/images` and `_cache/audio`. An operator can keep them in any S3-compatible store instead: AWS S3, Cloudflare R2, SeaweedFS or any S3-compatible store.
+
+| Setting | Default | What it is |
+|---|---|---|
+| `Files__Store` | the disk | Give `s3` to keep the files in an S3-compatible store. |
+| `Files__S3__Bucket` | required with `s3` | The name of the bucket. Required with `s3`. |
+| `Files__S3__ServiceUrl` | AWS | The address of the store. Required for anything other than AWS. |
+| `Files__S3__Region` | optional | The region of the store. |
+| `Files__S3__Prefix` | optional | A prefix in the bucket. Give a different one to each workspace that shares a bucket. |
+| `Files__S3__AccessKey`, `Files__S3__SecretKey` | the AWS environment variables | The keys of the store. Without them, the standard AWS environment variables are used. |
+| `Files__S3__ForcePathStyle` | `true` | Addresses the bucket in the path of the address, as most stores other than AWS expect. |
+
+This setting is available in every edition, Community included. On Agentivity Cloud, it is set only for Enterprise workspaces.
+
+- **Switching a workspace that already has files.** The files on the disk are copied into the bucket at the next start. The folder on the disk is kept aside for 30 days, then removed.
+- **When the store cannot be reached.** A request that needs a file answers `503` with `file_store_unavailable`, which names the bucket and the address.
+- **Retention does not change.** Files are removed after the days of the history of the plan. See [How long the execution history is kept](#how-long-the-execution-history-is-kept).
+
+This setting was tried against an S3-compatible server (SeaweedFS): the signatures, the takeover of the files of an existing workspace and the errors were checked. It has not been tried against every provider: try it on a copy of your data first.
+
 ## The logs
 
 | Setting | Default | What it is |
