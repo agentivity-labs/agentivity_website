@@ -125,6 +125,28 @@ window.__gtmId = '${GTM_ID}';
 
   <ConsentBanner lang={pageLang} />
 
+  <script>
+    // The links to the trial carry where the visitor came from (utm_*, and on a landing page its slug and campaign), so that
+    // /start can keep it with the sign-up. Only in the address: nothing is stored in the browser.
+    const here = new URLSearchParams(location.search);
+    const carried = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { const v = here.get(k); if (v) carried.set(k, v); });
+    const landing = location.pathname.match(/^\/(?:fr\/)?lp\/([^/]+)\/?$/)?.[1];
+    if (landing) {
+      carried.set('landing', landing);
+      const campaign = here.get('campaign') || here.get('ref');
+      if (campaign && !carried.has('utm_campaign')) carried.set('campaign', campaign);
+    }
+    if ([...carried.keys()].length) {
+      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || !/^\/(fr\/)?start\/?$/.test(url.pathname)) return;
+        carried.forEach((v, k) => { if (!url.searchParams.has(k)) url.searchParams.set(k, v); });
+        a.href = url.pathname + url.search + url.hash;
+      });
+    }
+  </script>
+
 </body>
 </html>
 

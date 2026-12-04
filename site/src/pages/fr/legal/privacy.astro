@@ -25,7 +25,7 @@ const lang = 'fr';
     <header class="legal-hero">
       <span class="eyebrow" style="color:var(--violet)">Légal</span>
       <h1>Politique de confidentialité</h1>
-      <div class="legal-meta-bar"><span>En vigueur : juin 2026</span><span>·</span><span>Dernière mise à jour : novembre 2026</span></div>
+      <div class="legal-meta-bar"><span>En vigueur : juin 2026</span><span>·</span><span>Dernière mise à jour : décembre 2026</span></div>
     </header>
 
     <div class="legal-section">
@@ -48,7 +48,7 @@ const lang = 'fr';
         <li><strong>Informations de compte</strong> — nom, nom de l'organisation (si fourni lors de l'inscription).</li>
         <li><strong>Communications</strong> — contenu des e-mails ou messages que vous nous adressez.</li>
         <li><strong>Informations de paiement</strong> — pour les abonnements payants, le traitement est effectué par un prestataire tiers (ex. Stripe). Nous ne stockons pas vos données de carte bancaire complètes.</li>
-        <li><strong>Inscription</strong> — votre e-mail, l'adresse choisie pour votre espace de travail (<code>&lt;nom&gt;.agentivity.app</code>), l'offre choisie, votre langue.</li>
+        <li><strong>Inscription</strong> — votre e-mail, l'adresse choisie pour votre espace de travail (<code>&lt;nom&gt;.agentivity.app</code>), l'offre choisie, votre langue, et d'où vous venez quand le lien qui vous a amené l'indique (sa source, sa campagne, la page d'atterrissage), conservé avec l'essai.</li>
         <li><strong>Comptes de l'espace de travail</strong> — le nom, l'e-mail et un mot de passe (conservé sous forme hachée) de chaque personne d'un espace de travail ; son rôle ; les invitations envoyées.</li>
         <li><strong>Facturation</strong> — nom de facturation, adresse, numéro de TVA s'il est fourni, l'offre et sa période, les factures, les packs d'exécutions achetés. Les données de carte sont traitées par Stripe.</li>
       </ul>
@@ -57,6 +57,7 @@ const lang = 'fr';
         <li><strong>Données techniques</strong> — adresse IP, type et version de navigateur, système d'exploitation, URL de référence, horodatages d'accès.</li>
         <li><strong>Données d'utilisation</strong> — pages visitées, fonctionnalités utilisées, actions effectuées dans la Plateforme (service cloud uniquement), collectées sous forme anonymisée ou pseudonymisée dans la mesure du possible.</li>
         <li><strong>Utilisation du service hébergé</strong> — le nombre d'exécutions par mois, le disque utilisé, la version en fonctionnement et le fait que l'espace de travail soit utilisé ou non, afin d'appliquer les limites de votre offre, d'envoyer les alertes de consommation que vous avez demandées, de mettre à jour l'espace de travail et de dimensionner sa machine. Nous ne lisons pas le contenu de vos workflows ou de vos exécutions à cette fin.</li>
+        <li><strong>Étapes d'utilisation d'un espace hébergé</strong> — pour améliorer le produit, un espace de travail hébergé nous envoie les étapes de son utilisation : une connexion, un modèle connecté, un Template importé, une exécution réussie ou en échec et le type d'échec, les écrans ouverts dans le Studio, la consultation des offres. Jamais ce que les personnes écrivent ni ce que leurs agents traitent, et jamais une adresse e-mail : la personne qui agit n'y est qu'un identifiant opaque. Ces étapes sont envoyées par nos serveurs, sans cookie ni script tiers dans le Studio, à PostHog (voir section 5). Les administrateurs d'un espace peuvent l'arrêter dans <em>Administration › Data › Shared with Agentivity</em>. L'édition Community, installée par ses utilisateurs, n'envoie rien.</li>
         <li><strong>Données d'audience</strong> — uniquement si vous acceptez le bandeau : pages visitées, site d'origine, localisation approximative, type d'appareil et de navigateur (voir section 9).</li>
       </ul>
       <h3>2.3 Données traitées via vos agents</h3>
@@ -101,6 +102,7 @@ const lang = 'fr';
         <li><strong>Brevo</strong> (France) — la liste de diffusion, les e-mails du service, et l'e-mail qui nous apporte chaque demande envoyée avec le formulaire de contact.</li>
         <li><strong>Vercel</strong> — hébergement du site web et des points d'accès serveur qui reçoivent les inscriptions à la liste de diffusion et les demandes du formulaire de contact, et les transmettent à Brevo.</li>
         <li><strong>Google</strong> (Google Ireland Limited) — Google Tag Manager et Google Analytics 4, pour la mesure d'audience, uniquement si vous acceptez le bandeau des cookies. Voir la section 9.</li>
+        <li><strong>PostHog</strong> — reçoit les étapes d'utilisation des espaces hébergés (voir 2.2) et l'origine de chaque essai, pour nous montrer où les essais s'arrêtent ; hébergé dans l'Union européenne.</li>
       </ul>
       <p>Tous les prestataires sont contractuellement tenus de traiter vos données uniquement selon nos instructions et conformément au droit applicable en matière de protection des données.</p>
       <h3>5.2 Obligations légales</h3>
@@ -112,7 +114,7 @@ const lang = 'fr';
     <div class="legal-section">
       <h2>6. Transferts internationaux de données</h2>
       <p>Nous sommes basés en Belgique et traitons principalement les données au sein de l'Espace économique européen (EEE). Certains de nos prestataires peuvent traiter des données en dehors de l'EEE (notamment aux États-Unis). Dans ce cas, nous veillons à ce que des garanties appropriées soient en place, notamment des Clauses contractuelles types (CCT) approuvées par la Commission européenne.</p>
-      <p>Le contenu des espaces de travail hébergés est stocké dans l'Union européenne. Certains de nos prestataires sont établis aux États-Unis (Fly.io, Cloudflare, Stripe pour certains traitements, Vercel, Google) ; les transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou sur des Clauses contractuelles types, comme le prévoient les conditions de traitement des données de chaque prestataire.</p>
+      <p>Le contenu des espaces de travail hébergés est stocké dans l'Union européenne. Certains de nos prestataires sont établis aux États-Unis (Fly.io, Cloudflare, Stripe pour certains traitements, Vercel, Google, PostHog) ; les transferts reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou sur des Clauses contractuelles types, comme le prévoient les conditions de traitement des données de chaque prestataire.</p>
     </div>
 
     <div class="legal-section">
@@ -127,6 +129,7 @@ const lang = 'fr';
         <li><strong>Dossiers de transactions :</strong> Conservés 7 ans à des fins comptables et fiscales.</li>
         <li><strong>Journaux d'utilisation :</strong> Conservés sous forme anonymisée pendant 13 mois maximum.</li>
         <li><strong>Données d'audience (Google Analytics) :</strong> Conservées 14 mois, puis supprimées automatiquement.</li>
+        <li><strong>Étapes d'utilisation d'un espace hébergé (PostHog) :</strong> conservées un an.</li>
       </ul>
     </div>
 

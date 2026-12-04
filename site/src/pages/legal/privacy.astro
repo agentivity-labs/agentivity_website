@@ -25,7 +25,7 @@ const lang = 'en';
     <header class="legal-hero">
       <span class="eyebrow" style="color:var(--violet)">Legal</span>
       <h1>Privacy Policy</h1>
-      <div class="legal-meta-bar"><span>Effective: June 2026</span><span>·</span><span>Last updated: November 2026</span></div>
+      <div class="legal-meta-bar"><span>Effective: June 2026</span><span>·</span><span>Last updated: December 2026</span></div>
     </header>
 
     <div class="legal-section">
@@ -45,7 +45,7 @@ const lang = 'en';
         <li><strong>Account information</strong> — name, organisation name (if provided during registration).</li>
         <li><strong>Communications</strong> — content of emails or messages you send to us.</li>
         <li><strong>Payment information</strong> — when you subscribe to a paid plan, payment processing is handled by a third-party provider (e.g. Stripe). We do not store your full payment card details.</li>
-        <li><strong>Sign-up</strong> — your e-mail, the address chosen for your workspace (<code>&lt;name&gt;.agentivity.app</code>), the plan chosen, your language.</li>
+        <li><strong>Sign-up</strong> — your e-mail, the address chosen for your workspace (<code>&lt;name&gt;.agentivity.app</code>), the plan chosen, your language, and where you came from when the link that brought you says it (its source, its campaign, the landing page), kept with the trial.</li>
         <li><strong>Workspace accounts</strong> — name, e-mail and a password (stored hashed) of each person of a workspace; their role; the invitations sent.</li>
         <li><strong>Billing</strong> — billing name, address, VAT number if given, the plan and its period, invoices, the execution packs bought. Card details are handled by Stripe.</li>
       </ul>
@@ -54,6 +54,7 @@ const lang = 'en';
         <li><strong>Technical data</strong> — IP address, browser type and version, operating system, referring URL, and timestamps of access.</li>
         <li><strong>Usage data</strong> — pages visited, features used, actions taken within the Platform (for the hosted cloud service only). This data is collected in anonymised or pseudonymised form where possible.</li>
         <li><strong>Usage of the hosted service</strong> — the number of executions per month, the disk used, the version running and whether the workspace is in use, so that we can apply the limits of your plan, send the alerts of consumption you asked for, update the workspace and size its machine. We do not read the content of your workflows or executions for this.</li>
+        <li><strong>Steps of use of a hosted workspace</strong> — to improve the product, a hosted workspace sends us the steps of its use: a sign-in, a model connected, a Template imported, an execution that succeeded or failed and the kind of failure, the screens opened in the Studio, the plans looked at. Never what people write or what their agents work on, and never an e-mail address: the person who acts is only an opaque identifier. These steps are sent by our servers, with no cookie and no third-party script in the Studio, to PostHog (see section 5). The administrators of a workspace can stop it in <em>Administration › Data › Shared with Agentivity</em>. The Community edition, installed by its users, sends nothing.</li>
         <li><strong>Audience data</strong> — only if you accept the cookie banner: pages visited, referring site, approximate location, device and browser type (see section 9).</li>
       </ul>
       <h3>2.3 Data processed through your agents</h3>
@@ -99,6 +100,7 @@ const lang = 'en';
         <li><strong>Brevo</strong> (France) — the mailing list, the e-mails of the service, and the e-mail that brings us each enquiry sent with the contact form.</li>
         <li><strong>Vercel</strong> — website hosting and the serverless endpoints that receive mailing-list subscriptions and contact-form enquiries and pass them on to Brevo.</li>
         <li><strong>Google</strong> (Google Ireland Limited) — Google Tag Manager and Google Analytics 4, for audience measurement, only if you accept the cookie banner. See section 9.</li>
+        <li><strong>PostHog</strong> — receives the steps of use of the hosted workspaces (see 2.2) and the origin of each trial, to show us where trials stop; hosted in the European Union.</li>
       </ul>
       <p>All service providers are contractually bound to process your data only on our instructions and in accordance with applicable data protection law.</p>
       <h3>5.2 Legal requirements</h3>
@@ -111,7 +113,7 @@ const lang = 'en';
       <h2>6. International Data Transfers</h2>
       <p>We are based in Belgium and primarily process data within the European Economic Area (EEA). Some of our third-party service providers may process data outside the EEA (for example, in the United States).</p>
       <p>Where data is transferred outside the EEA, we ensure appropriate safeguards are in place, including Standard Contractual Clauses (SCCs) approved by the European Commission, or we rely on an adequacy decision. You may request information about the specific safeguards applied to international transfers by contacting us at <a href="mailto:security@agentivity.io">security@agentivity.io</a>.</p>
-      <p>The content of hosted workspaces is stored in the European Union. Some of our providers are established in the United States (Fly.io, Cloudflare, Stripe for some processing, Vercel, Google); transfers rely on the EU–US Data Privacy Framework or on Standard Contractual Clauses, as provided in each provider's data processing terms.</p>
+      <p>The content of hosted workspaces is stored in the European Union. Some of our providers are established in the United States (Fly.io, Cloudflare, Stripe for some processing, Vercel, Google, PostHog); transfers rely on the EU–US Data Privacy Framework or on Standard Contractual Clauses, as provided in each provider's data processing terms.</p>
     </div>
 
     <div class="legal-section">
@@ -127,6 +129,7 @@ const lang = 'en';
         <li><strong>Support communications:</strong> Retained for up to 3 years from the date of the last communication.</li>
         <li><strong>Usage logs:</strong> Retained in anonymised form for up to 13 months.</li>
         <li><strong>Audience data (Google Analytics):</strong> Retained for 14 months, then deleted automatically.</li>
+        <li><strong>Steps of use of a hosted workspace (PostHog):</strong> kept one year.</li>
       </ul>
       <p>We will delete or anonymise your data promptly once it is no longer required for the purpose for which it was collected.</p>
     </div>

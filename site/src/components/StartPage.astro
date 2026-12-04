@@ -143,6 +143,17 @@ const config = {
     const progress = root.querySelector<HTMLElement>('.st-progress')!;
     const turnstileBox = form.querySelector<HTMLElement>('[data-turnstile]')!;
 
+    // Where the visitor came from, kept with the trial: it travels in the address (landing pages and the links to /start
+    // copy it there), never in the browser's storage. The service cleans each value.
+    const origin = () => {
+      const q = new URLSearchParams(location.search);
+      let referrer = '';
+      try { referrer = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch { /* none */ }
+      const outside = referrer && !/(^|\.)agentivity\.(io|app)$/.test(referrer) ? referrer : '';
+      const said = { source: q.get('utm_source') || outside, medium: q.get('utm_medium'), campaign: q.get('utm_campaign') || q.get('campaign'), landing: q.get('landing') };
+      return Object.fromEntries(Object.entries(said).filter(([, v]) => v));
+    };
+
     // The plan from the address (?plan=business), when it is one of the plans offered.
     const wanted = new URLSearchParams(location.search).get('plan');
     form.querySelector<HTMLInputElement>(`input[name="plan"][value="${CSS.escape(wanted ?? '')}"]`)?.click();
@@ -220,7 +231,7 @@ const config = {
         const answer = await fetch(`${config.api}/api/v1/signup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, slug, plan: data.get('plan'), language: config.lang, turnstileToken: token }),
+          body: JSON.stringify({ email, slug, plan: data.get('plan'), language: config.lang, turnstileToken: token, ...origin() }),
         });
         const said = await answer.json().catch(() => ({}));
         if (!answer.ok) {
