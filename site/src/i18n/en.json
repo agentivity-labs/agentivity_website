@@ -59,6 +59,12 @@
               "label": "Knowledge Bases & Data Tables",
               "body": "Your documents and tables, for your agents",
               "href": "/knowledge-and-data"
+            },
+            {
+              "icon": "monitor",
+              "label": "Monitoring",
+              "body": "Tokens, traces and errors of all your work",
+              "href": "/monitoring"
             }
           ]
         },
@@ -315,6 +321,7 @@
           { "label": "Workflows", "href": "/workflows" },
           { "label": "Prompt Studio", "href": "/prompt-studio" },
           { "label": "Knowledge & Data", "href": "/knowledge-and-data" },
+          { "label": "Monitoring", "href": "/monitoring" },
           { "label": "VibeApps", "href": "/vibeapps" },
           { "label": "Solutions",      "href": "/solutions" },
           { "label": "Services",       "href": "/services" },
@@ -1324,7 +1331,7 @@
           "observation": "Observation",
           "groups": "Permissions",
           "audit": "Audit log",
-          "monitoring": "Monitoring hook-up (OpenTelemetry)"
+          "monitoring": "Monitoring, with an OpenTelemetry hook-up"
         },
         "more_seats": "Studio and Desk, one at a time",
         "unlimited": "Unlimited",
@@ -10548,6 +10555,404 @@
           {
             "q": "Is it free?",
             "a": "The Community edition is free forever, on your own server."
+          }
+        ]
+      }
+    },
+    "monitoring": {
+      "meta": {
+        "title": "AI Agent Monitoring: Tokens, Traces, Errors | Agentivity",
+        "description": "See what every agent, team and workflow does: the tokens it uses, where it fails, where it is slow. Traces, errors, dashboards and budgets. No code."
+      },
+      "hero": {
+        "name": "Monitoring",
+        "h1": "Know what your AI company is doing.",
+        "h1_accent": "Every agent, every token, every error.",
+        "sub": "Every agent, team and workflow on one screen: what ran, the tokens it used, where it failed and where it was slow. Open any execution and see each step.",
+        "secondary": {
+          "label": "See the plans",
+          "href": "/pricing"
+        },
+        "plan": "In the Business and Enterprise plans. Nothing to install, nothing to code.",
+        "media": {
+          "kind": "video",
+          "width": 1600,
+          "height": 868,
+          "bar": "Monitoring · Organization",
+          "alt": "The Organization view of Monitoring: a whole AI company, its departments and teams in their groups, zoomed and explored",
+          "pending": "Organization",
+          "src": "/media/monitoring/mo-organization.mp4",
+          "poster": "/media/monitoring/mo-organization-poster.webp"
+        },
+        "proof": [
+          {
+            "big": "8 views",
+            "small": "from the whole company down to one call"
+          },
+          {
+            "big": "Every step",
+            "small": "and every call to a tool or a model, traced"
+          },
+          {
+            "big": "13 charts",
+            "small": "for dashboards you write in words"
+          },
+          {
+            "big": "Every alert",
+            "small": "by email, Slack, Teams or a webhook, and the work goes on"
+          }
+        ]
+      },
+      "questions": {
+        "eyebrow": "The questions it answers",
+        "h2": "Ask it",
+        "h2_accent": "what you need to know.",
+        "items": [
+          {
+            "q": "What changed since last week?",
+            "a": "Each figure of the period against the one before.",
+            "view": "overview"
+          },
+          {
+            "q": "Which agents use the most tokens?",
+            "a": "Rankings by tokens, executions and errors.",
+            "view": "overview"
+          },
+          {
+            "q": "Why did last night's workflow fail?",
+            "a": "The trace shows the step and the call that failed.",
+            "view": "traces"
+          },
+          {
+            "q": "Is this error new, or getting worse?",
+            "a": "Each error once, marked new or rising.",
+            "view": "errors"
+          },
+          {
+            "q": "Which team is the slowest?",
+            "a": "The whole organization, coloured by time.",
+            "view": "organization"
+          },
+          {
+            "q": "Will we stay within this month's budget?",
+            "a": "Warned in time, with the date it will be used up.",
+            "view": "budgets"
+          }
+        ]
+      },
+      "tour": {
+        "eyebrow": "Eight views",
+        "h2": "From the whole company",
+        "h2_accent": "down to one call.",
+        "views": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "body": "The figures of the period against the one before: executions, tokens, errors, time. Rankings, and the executions to look at: those that failed, used three times their usual tokens or took twice their usual time.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 553,
+              "alt": "The Overview of Monitoring",
+              "pending": "Overview",
+              "src": "/media/monitoring/mo-overview.webp"
+            }
+          },
+          {
+            "id": "dashboards",
+            "title": "Dashboards",
+            "body": "Your own dashboards, with 13 kinds of charts. Three come ready, and you can change them.",
+            "media": {
+              "kind": "video",
+              "width": 1600,
+              "height": 868,
+              "alt": "A dashboard of Monitoring: tokens by model, the share of each, tokens in and out, and the models compared",
+              "pending": "Dashboards",
+              "src": "/media/monitoring/mo-dashboard.mp4",
+              "poster": "/media/monitoring/mo-dashboard-poster.webp"
+            }
+          },
+          {
+            "id": "map",
+            "title": "Map",
+            "body": "Each agent, team and workflow as a hexagon, grouped, filtered and coloured by its tags.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 867,
+              "alt": "The Map of Monitoring",
+              "pending": "Map",
+              "src": "/media/monitoring/mo-map.webp"
+            }
+          },
+          {
+            "id": "organization",
+            "title": "Organization",
+            "body": "Your whole organization in one graph: teams, sub-teams, workflows and agents, coloured by errors, tokens or time.",
+            "media": {
+              "kind": "video",
+              "width": 1600,
+              "height": 868,
+              "alt": "The Organization view of Monitoring",
+              "pending": "Organization",
+              "src": "/media/monitoring/mo-organization.mp4",
+              "poster": "/media/monitoring/mo-organization-poster.webp"
+            }
+          },
+          {
+            "id": "agents",
+            "title": "Agents & teams",
+            "body": "Every agent, team and workflow in one table with its figures. Change the tags of many at once; open one to see its own page.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 867,
+              "alt": "The Agents & teams table of Monitoring",
+              "pending": "Agents & teams",
+              "src": "/media/monitoring/mo-agents.webp"
+            }
+          },
+          {
+            "id": "traces",
+            "title": "Traces",
+            "body": "Each execution as a trace: every step, every call to a tool or a model, the time each took, and where it failed.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 867,
+              "alt": "A trace opened in Monitoring",
+              "pending": "Traces",
+              "src": "/media/monitoring/mo-trace.webp"
+            }
+          },
+          {
+            "id": "errors",
+            "title": "Errors",
+            "body": "The same error shown once: how many executions it hit, where, since when, and whether it is new or rising.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 867,
+              "alt": "One error in Monitoring: how often it came over the last 24 hours, and each execution it stopped",
+              "pending": "Errors",
+              "src": "/media/monitoring/mo-errors.webp"
+            }
+          },
+          {
+            "id": "budgets",
+            "title": "Alerts",
+            "body": "An alert when a figure passes a limit, with its live graph. A budget is an alert on the tokens of the day, week or month. You are told by email, on Slack, in Microsoft Teams or through a webhook.",
+            "media": {
+              "kind": "image",
+              "width": 1600,
+              "height": 867,
+              "alt": "An alert that fired: the share of failed executions of each workflow against its limit, and when each one passed it",
+              "pending": "Alerts",
+              "src": "/media/monitoring/mo-alert-page.webp"
+            }
+          }
+        ]
+      },
+      "zoom": {
+        "eyebrow": "One execution",
+        "h2": "Follow it",
+        "h2_accent": "all the way down.",
+        "sub": "Start from the whole company and open what you need: a team, its workflow, one step, then the call to a model or a tool inside it. Each level has its tokens, its time and how it ended.",
+        "tags": [
+          "Tokens",
+          "Time",
+          "Status"
+        ],
+        "levels": [
+          {
+            "kind": "Organization",
+            "name": "Your AI company"
+          },
+          {
+            "kind": "Team",
+            "name": "Customer care"
+          },
+          {
+            "kind": "Workflow",
+            "name": "Complaint handling"
+          },
+          {
+            "kind": "Step",
+            "name": "Find the likely cause"
+          },
+          {
+            "kind": "Call",
+            "name": "A model, or a tool"
+          }
+        ]
+      },
+      "deep": [
+        {
+          "id": "deep-traces",
+          "eyebrow": "Traces and errors",
+          "h2": "When it fails,",
+          "h2_accent": "see where.",
+          "body": "Each execution is kept as a trace: the execution, then each step, then each call to a tool or a model, with the time of each. When a call to a model fails, the trace keeps why.",
+          "points": [
+            "See which step took the time, and which call failed",
+            "The same error once, with the executions it hit",
+            "New errors and errors on the rise stand out"
+          ],
+          "media": {
+            "kind": "image",
+            "width": 1600,
+            "height": 867,
+            "alt": "The Traces of Monitoring: each execution with its time, its calls and its tokens",
+            "pending": "Trace, then Errors",
+            "src": "/media/monitoring/mo-traces-list.webp"
+          }
+        },
+        {
+          "id": "deep-dashboards",
+          "eyebrow": "Dashboards",
+          "h2": "Every question,",
+          "h2_accent": "its chart.",
+          "body": "Lines, bars, areas, heatmaps, donuts, radars, hexagon maps, rankings, tables: 13 kinds of charts. Whatever you want to follow, by agent, team, workflow, model or space, you can draw it, and see it take shape as you build it.",
+          "points": [
+            "13 kinds of charts, from a line to a radar",
+            "By agent, team, workflow, model or space",
+            "Three dashboards come ready, and change like yours"
+          ],
+          "media": {
+            "kind": "video",
+            "width": 1600,
+            "height": 868,
+            "alt": "A dashboard of Monitoring: tokens by model, the share of each, tokens in and out, and the models compared",
+            "pending": "Dashboard",
+            "src": "/media/monitoring/mo-dashboard.mp4",
+            "poster": "/media/monitoring/mo-dashboard-poster.webp"
+          }
+        },
+        {
+          "id": "deep-budgets",
+          "eyebrow": "Alerts",
+          "h2": "Told before it costs you,",
+          "h2_accent": "never stopped.",
+          "body": "An alert watches a figure and tells you when it passes a limit. A budget is an alert on the tokens of the day, the week or the month: it warns you at 80 %, with the date it will be used up at this pace.",
+          "points": [
+            "Each alert shows its live graph, and how many times it would have fired before you keep it",
+            "Ready templates to start from",
+            "Told by email, Slack, Microsoft Teams or a webhook; it can also start an agent or a workflow",
+            "Nothing is stopped: the work goes on"
+          ],
+          "media": {
+            "kind": "image",
+            "width": 1600,
+            "height": 867,
+            "alt": "A token budget: the tokens of the month against a warning at 40M and a limit at 50M, and when it was passed",
+            "pending": "Alerts",
+            "src": "/media/monitoring/mo-budget.webp"
+          }
+        }
+      ],
+      "who": {
+        "eyebrow": "For everyone who runs it",
+        "h2": "One place,",
+        "h2_accent": "three ways to read it.",
+        "items": [
+          {
+            "who": "The owner",
+            "asks": "Is the AI company doing its work, and what does it use? The week at a glance, and budgets that warn in time.",
+            "views": [
+              "Overview",
+              "Alerts",
+              "Organization"
+            ]
+          },
+          {
+            "who": "The operations lead",
+            "asks": "What failed, where, and is it getting worse? Errors grouped, alerts on Slack, the executions to look at.",
+            "views": [
+              "Errors",
+              "Overview",
+              "Map"
+            ]
+          },
+          {
+            "who": "The builder",
+            "asks": "Why did this execution fail, and which step is slow? Every step and every call, with its time and tokens.",
+            "views": [
+              "Traces",
+              "Dashboards",
+              "Agents & teams"
+            ]
+          }
+        ]
+      },
+      "measure": {
+        "eyebrow": "How it is measured",
+        "h2": "Tokens,",
+        "h2_accent": "never a price.",
+        "points": [
+          {
+            "title": "Tokens, not money",
+            "body": "Monitoring counts the tokens your work uses. It shows no price and no currency: your AI model provider bills you, at its own rates."
+          },
+          {
+            "title": "The work is not slowed",
+            "body": "A separate process reads the measures and adds them up. Your executions run as before."
+          },
+          {
+            "title": "The whole instance",
+            "body": "Every agent, team and workflow of your instance, on one screen."
+          }
+        ]
+      },
+      "plans": {
+        "eyebrow": "Plans",
+        "h2": "In Business",
+        "h2_accent": "and Enterprise.",
+        "items": [
+          {
+            "tag": "Business and Enterprise",
+            "title": "Monitoring",
+            "body": "All eight views, for every agent, team and workflow of your instance.",
+            "link": {
+              "label": "See the plans",
+              "href": "/pricing"
+            }
+          },
+          {
+            "tag": "From Pro",
+            "title": "Observation",
+            "body": "The Observation tab of a team or a workflow: one of them at work, and the tokens it used.",
+            "link": {
+              "label": "Read about Observation",
+              "href": "/blog/ai-company-observation"
+            }
+          }
+        ]
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "Does Monitoring slow my agents down?",
+            "a": "No. Your executions run as before: a separate process reads the measures and adds them up."
+          },
+          {
+            "q": "Does it show costs in euros or dollars?",
+            "a": "No. It counts tokens only. Your AI model provider bills you for them, at its own rates."
+          },
+          {
+            "q": "What happens when a budget is passed?",
+            "a": "A budget is an alert on the tokens of the day, week or month. It warns you before, with the date it will be used up at this pace, by email, Slack, Microsoft Teams or a webhook, and it can start an agent or a workflow. Nothing is stopped: the work goes on."
+          },
+          {
+            "q": "Can I follow one execution step by step?",
+            "a": "Yes. Traces shows each execution with every step and every call to a tool or a model, the time each took, and where it failed."
+          },
+          {
+            "q": "Do I need to add code to my agents?",
+            "a": "No. Every agent, team and workflow you build in Agentivity is measured as it runs."
+          },
+          {
+            "q": "Which plan do I need?",
+            "a": "Business or Enterprise. The Observation tab of a team or a workflow is included from Pro."
           }
         ]
       }

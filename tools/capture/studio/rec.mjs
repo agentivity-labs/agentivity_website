@@ -1,6 +1,6 @@
 // Records a short clip of the Studio in the browser kept open by session.mjs.
 //   node rec.mjs <name> '<json actions>'
-// Actions: ["move",x,y,ms] ["click",x,y] ["type",text,msPerChar] ["wait",ms] ["drag",x1,y1,x2,y2,ms] ["key",key,code,vk]
+// Actions: ["move",x,y,ms] ["click",x,y] ["type",text,msPerChar] ["wait",ms] ["drag",x1,y1,x2,y2,ms] ["wheel",x,y,deltaY,ms] ["key",key,code,vk]
 // A drawn pointer follows the mouse, since a screen recording has no cursor of its own.
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -52,12 +52,18 @@ for (const [kind, a, b, c, d, e] of JSON.parse(actionsJson)) {
   else if (kind === 'click') { await moveTo(a, b, c ?? 550); await sleep(120); await pulse(); await mouse('mousePressed', a, b); await sleep(60); await mouse('mouseReleased', a, b); await sleep(350); }
   else if (kind === 'type') { for (const ch of a) { await send('Input.insertText', { text: ch }); await sleep(b ?? 45); } }
   else if (kind === 'wait') await sleep(a);
+  // ["wheel",x,y,deltaY,ms]: a smooth zoom or scroll at (x,y), spread over ms
+  // Many small wheel events, eased in and out, so the zoom glides instead of jumping.
+  else if (kind === 'wheel') {
+    await moveTo(a, b, 450); const ms = d ?? 900, steps = Math.max(1, Math.round(ms / 16)); let done = 0;
+    for (let i = 1; i <= steps; i += 1) { const at = (1 - Math.cos((Math.PI * i) / steps)) / 2; const delta = c * at - done; done += delta; await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: a, y: b, deltaX: 0, deltaY: delta }); await sleep(ms / steps); }
+  }
   else if (kind === 'key') { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: a, code: b || a, windowsVirtualKeyCode: c || 0 }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: a, code: b || a, windowsVirtualKeyCode: c || 0 }); await sleep(200); }
   else if (kind === 'drag') {
     await moveTo(a, b, 500); await sleep(150); await pulse(); await mouse('mousePressed', a, b); await sleep(250);
-    const ms = e ?? 900, steps = Math.round(ms / 30);
-    await evaluate(`(() => { const p = document.getElementById('rec-pointer'); p.style.transition = 'transform ${ms}ms cubic-bezier(.4,0,.2,1)'; p.style.transform = 'translate(${c}px,${d}px)'; })()`);
-    for (let i = 1; i <= steps; i += 1) { await mouse('mouseMoved', a + ((c - a) * i) / steps, b + ((d - b) * i) / steps); await sleep(ms / steps); }
+    const ms = e ?? 900, steps = Math.round(ms / 16);
+    await evaluate(`(() => { const p = document.getElementById('rec-pointer'); p.style.transition = 'transform ${ms}ms cubic-bezier(.45,0,.55,1)'; p.style.transform = 'translate(${c}px,${d}px)'; })()`);
+    for (let i = 1; i <= steps; i += 1) { const at = (1 - Math.cos((Math.PI * i) / steps)) / 2; await mouse('mouseMoved', a + (c - a) * at, b + (d - b) * at); await sleep(ms / steps); }
     await sleep(200); await mouse('mouseReleased', c, d); pos = { x: c, y: d }; await sleep(400);
   }
 }

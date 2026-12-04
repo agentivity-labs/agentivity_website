@@ -1,0 +1,397 @@
+---
+// The Monitoring page of the Product menu, shared by the English and French routes. Its texts and media come from
+// "product_pages.monitoring" in the translation files. It is built like the pages of the large observability products:
+// a dark hero with the real screen, the questions it answers, a tour of its eight views held still while the page
+// scrolls (scripts/scroll-player.ts), one execution followed from the company down to one call, three closer looks,
+// who uses it, how it is measured, the plans, then questions and the free-trial call.
+// A media item without "src" is drawn as an empty frame named after its view, until the capture is in /media/monitoring/.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import VideoAutoplay from './VideoAutoplay.astro';
+import StartFree from './StartFree.astro';
+import TrialNote from './TrialNote.astro';
+import type { Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+import '../styles/scroll-player.css';
+
+type Media = { kind?: 'video' | 'image'; src?: string; poster?: string; width: number; height: number; alt: string; pending?: string };
+type Link = { label: string; href: string };
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const all = t.product_pages;
+const p = all.monitoring;
+const prefix = lang === 'fr' ? '/fr' : '';
+const ogImage = `/og/monitoring-${lang}.png`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} ogImage={ogImage} look="editorial">
+
+<SiteHeader lang={lang} />
+
+<main class="ed-page">
+
+  <!-- 1. Hero: the promise, then the real screen, large -->
+  <section class="ed-band--navy mo-hero">
+    <div class="ed-wrap mo-hero-in">
+      <p class="mo-crumb"><a href={prefix + '/how-it-works'}>{all.crumb}</a> · {p.hero.name}</p>
+      <h1>{p.hero.h1} <em>{p.hero.h1_accent}</em></h1>
+      <p class="mo-hero-sub">{p.hero.sub}</p>
+      <div class="mo-actions">
+        <a class="ed-btn ed-btn--yellow" href={prefix + '/start'}>{all.start}</a>
+        <a class="ed-btn mo-btn-ghost" href={p.hero.secondary.href}>{p.hero.secondary.label}</a>
+      </div>
+      <p class="mo-plan">{p.hero.plan}</p>
+    </div>
+    <div class="ed-wrap mo-hero-shot">
+      <figure class="mo-frame mo-frame--hero">
+        <div class="mo-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.hero.media.bar}</span></div>
+        {p.hero.media.src ? (
+          p.hero.media.kind === 'video' ? (
+            <video muted loop playsinline preload="metadata" poster={p.hero.media.poster} width={p.hero.media.width} height={p.hero.media.height} aria-label={p.hero.media.alt} data-autoplay>
+              <source src={p.hero.media.src} type="video/mp4" />
+            </video>
+          ) : <img src={p.hero.media.src} alt={p.hero.media.alt} width={p.hero.media.width} height={p.hero.media.height} />
+        ) : <div class="mo-pending" style={`aspect-ratio: ${p.hero.media.width} / ${p.hero.media.height}`}><span>{p.hero.media.pending}</span></div>}
+      </figure>
+    </div>
+    <ul class="ed-wrap mo-proof">
+      {p.hero.proof.map((item: { big: string; small: string }) => (
+        <li><strong>{item.big}</strong><span>{item.small}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 2. The questions it answers, each sent to the view that answers it -->
+  <section class="ed-wrap ed-sec" id="questions">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{p.questions.eyebrow}</p>
+      <h2 class="ed-h2">{p.questions.h2} <em>{p.questions.h2_accent}</em></h2>
+    </header>
+    <ul class="mo-questions">
+      {p.questions.items.map((item: { q: string; a: string; view: string }) => (
+        <li>
+          <a href={'#' + item.view}>
+            <strong>“{item.q}”</strong>
+            <span>{item.a}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 3. The eight views, held still while the page scrolls through them -->
+  <section class="ed-band--mist" id="tour">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.tour.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{p.tour.h2} <em>{p.tour.h2_accent}</em></h2>
+      </header>
+      <ul class="mo-views sp-list">
+        {p.tour.views.map((view: { id: string; title: string; body: string; media: Media }) => (
+          <li id={view.id}>
+            <h3>{view.title}</h3>
+            <p>{view.body}</p>
+            <figure class="ed-shot mo-shot">
+              <div class="ed-shot-frame ed-shot-frame--lift">
+                {view.media.src ? (
+                  view.media.kind === 'video' ? (
+                    <video muted loop playsinline preload="none" poster={view.media.poster} width={view.media.width} height={view.media.height} aria-label={view.media.alt} data-autoplay>
+                      <source src={view.media.src} type="video/mp4" />
+                    </video>
+                  ) : <img src={view.media.src} alt={view.media.alt} width={view.media.width} height={view.media.height} loading="lazy" />
+                ) : <div class="mo-pending mo-pending--light" style={`aspect-ratio: ${view.media.width} / ${view.media.height}`}><span>{view.media.pending}</span></div>}
+              </div>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. One execution, from the company down to one call -->
+  <section class="ed-wrap ed-sec" id="zoom">
+    <div class="mo-zoom">
+      <header class="mo-zoom-head">
+        <p class="ed-eyebrow">{p.zoom.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{p.zoom.h2} <em>{p.zoom.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.zoom.sub}</p>
+      </header>
+      <ol class="mo-levels">
+        {p.zoom.levels.map((level: { kind: string; name: string }, i: number) => (
+          <li style={`--i: ${i}`}>
+            <span class="mo-level-kind">{level.kind}</span>
+            <strong>{level.name}</strong>
+            <span class="mo-level-tags" aria-hidden="true">{p.zoom.tags.map((tag: string) => <b>{tag}</b>)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Three closer looks, screen and words side by side -->
+  {p.deep.map((row: { id: string; eyebrow: string; h2: string; h2_accent: string; body: string; points: string[]; media: Media; link?: Link }, i: number) => (
+    <section class:list={[{ 'ed-band--mist': i % 2 === 0 }]} id={row.id}>
+      <div class:list={['ed-wrap ed-sec mo-row', { 'mo-row--flip': i % 2 === 1 }]}>
+        <div class="mo-row-text">
+          <p class="ed-eyebrow">{row.eyebrow}</p>
+          <h2 class="ed-h2 ed-h2--md">{row.h2} <em>{row.h2_accent}</em></h2>
+          <p class="mo-row-body">{row.body}</p>
+          <ul class="mo-ticks">{row.points.map((point) => <li>{point}</li>)}</ul>
+          {row.link && <a class="mo-link" href={row.link.href}>{row.link.label} →</a>}
+        </div>
+        <figure class="ed-shot mo-row-shot">
+          <div class="ed-shot-frame ed-shot-frame--lift">
+            {row.media.src ? (
+              row.media.kind === 'video' ? (
+                <video muted loop playsinline preload="none" poster={row.media.poster} width={row.media.width} height={row.media.height} aria-label={row.media.alt} data-autoplay>
+                  <source src={row.media.src} type="video/mp4" />
+                </video>
+              ) : <img src={row.media.src} alt={row.media.alt} width={row.media.width} height={row.media.height} loading="lazy" />
+            ) : <div class="mo-pending mo-pending--light" style={`aspect-ratio: ${row.media.width} / ${row.media.height}`}><span>{row.media.pending}</span></div>}
+          </div>
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <!-- 6. Who looks at what -->
+  <section class="ed-wrap ed-sec" id="who">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{p.who.eyebrow}</p>
+      <h2 class="ed-h2">{p.who.h2} <em>{p.who.h2_accent}</em></h2>
+    </header>
+    <ul class="mo-who">
+      {p.who.items.map((item: { who: string; asks: string; views: string[] }) => (
+        <li>
+          <strong>{item.who}</strong>
+          <span>{item.asks}</span>
+          <ul class="mo-who-views">{item.views.map((v) => <li>{v}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 7. How it is measured -->
+  <section class="ed-band--navy" id="measure">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow mo-on-navy-eyebrow">{p.measure.eyebrow}</p>
+        <h2 class="ed-h2">{p.measure.h2} <em>{p.measure.h2_accent}</em></h2>
+      </header>
+      <ul class="mo-band">
+        {p.measure.points.map((point: { title: string; body: string }) => (
+          <li><strong>{point.title}</strong><span>{point.body}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Plans -->
+  <section class="ed-wrap ed-sec" id="plans">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{p.plans.eyebrow}</p>
+      <h2 class="ed-h2">{p.plans.h2} <em>{p.plans.h2_accent}</em></h2>
+    </header>
+    <ul class="mo-plans">
+      {p.plans.items.map((item: { tag: string; title: string; body: string; link: Link }) => (
+        <li>
+          <span class="mo-tag">{item.tag}</span>
+          <strong>{item.title}</strong>
+          <span>{item.body}</span>
+          <a href={item.link.href}>{item.link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Questions -->
+  <section class="ed-band--mist" id="faq">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{all.faq_eyebrow}</p>
+        <h2 class="ed-h2">{all.faq_h2} <em>{all.faq_h2_accent}</em></h2>
+      </header>
+      <div class="mo-faq">
+        {p.faq.items.map((item: { q: string; a: string }) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="ed-band--yellow" id="cta">
+    <div class="ed-wrap ed-final">
+      <h2>{all.cta.h2} <em>{all.cta.h2_accent}</em></h2>
+      <p class="ed-final-sub">{all.cta.sub}</p>
+      <StartFree lang={lang} />
+      <p class="ed-final-fine">{all.cta.fine} <a class="mo-fine-link" href={t.site.install_href}>{all.cta.fine_link}</a></p>
+    </div>
+  </section>
+
+</main>
+
+<SiteFooter lang={lang} />
+
+<VideoAutoplay />
+
+</Base>
+
+<script>
+  // The eight views: held still while the page scrolls through them (scripts/scroll-player.ts).
+  import { scrollPlayer } from '../scripts/scroll-player';
+  const views = document.querySelector('.mo-views') as HTMLElement | null;
+  if (views) scrollPlayer(views);
+
+  // One execution: its levels light up one after the other when the diagram comes on screen.
+  const levels = document.querySelector('.mo-levels');
+  if (levels && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) { levels.classList.add('is-on'); seen.disconnect(); }
+    }, { threshold: 0.35 });
+    seen.observe(levels);
+  } else levels?.classList.add('is-on');
+</script>
+
+<style>
+/* ---------- 1. hero, dark, with the screen large ---------- */
+.mo-hero { padding-top: clamp(44px, 6vw, 80px); overflow: hidden; background: radial-gradient(1200px 520px at 50% 108%, #2C4C8C 0%, rgba(44, 76, 140, 0) 70%), var(--ed-navy); }
+.mo-hero-in { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.mo-crumb { font-size: 14.5px; color: var(--ed-on-navy-2); }
+.mo-crumb a { color: #fff; font-weight: 600; }
+.mo-hero h1 { font-family: var(--ed-serif); font-size: clamp(40px, 5.2vw, 80px); line-height: .98; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.mo-hero h1 em { display: block; color: var(--ed-yellow); }
+.mo-hero-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-on-navy); max-width: 36em; }
+.mo-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; justify-content: center; }
+.mo-btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); }
+.mo-btn-ghost:hover { border-color: #fff; }
+.mo-plan { font-size: 14.5px; color: var(--ed-on-navy-2); }
+.mo-hero-shot { margin-top: clamp(36px, 5vw, 60px); }
+.mo-frame { margin: 0; border-radius: 16px; overflow: hidden; background: #0E1830; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .65), 0 0 0 6px rgba(255, 255, 255, .04); }
+.mo-frame-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding-inline: 14px; background: #16233F; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.mo-frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
+.mo-frame-bar span { margin-left: 12px; font-size: 12.5px; color: var(--ed-on-navy-2); }
+.mo-frame video, .mo-frame img { display: block; width: 100%; height: auto; }
+.mo-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(28px, 4vw, 44px); padding-bottom: clamp(44px, 6vw, 72px); list-style: none; }
+.mo-proof li { display: flex; flex-direction: column; gap: 4px; padding: 6px 20px; border-left: 1px solid var(--ed-navy-line); }
+.mo-proof li:first-child { border-left: 0; padding-left: 0; }
+.mo-proof strong { font-family: var(--ed-serif); font-size: clamp(26px, 2.6vw, 36px); font-weight: 400; line-height: 1.05; color: #fff; }
+.mo-proof span { font-size: 15px; line-height: 1.4; color: var(--ed-on-navy-2); }
+
+/* A capture not made yet: a frame with the name of its view. */
+.mo-pending { display: grid; place-items: center; width: 100%; background: repeating-linear-gradient(135deg, #122040 0 14px, #13234A 14px 28px); }
+.mo-pending span { padding: 8px 14px; border-radius: 8px; background: rgba(255, 255, 255, .08); color: var(--ed-on-navy-2); font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+.mo-pending--light { background: repeating-linear-gradient(135deg, #F3F5F9 0 14px, #EDF0F6 14px 28px); }
+.mo-pending--light span { background: #fff; color: var(--ed-ink-3); }
+
+/* ---------- 2. the questions ---------- */
+.mo-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; }
+.mo-questions a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fff; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.mo-questions a:hover { border-color: var(--ed-navy); transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(16, 27, 52, .45); }
+.mo-questions strong { font-family: var(--ed-serif); font-size: clamp(21px, 1.9vw, 25px); font-weight: 400; line-height: 1.2; color: var(--ed-ink); }
+.mo-questions span { color: var(--ed-ink-2); font-size: 16px; line-height: 1.5; }
+.mo-questions span::after { content: " →"; font-weight: 700; color: var(--ed-navy); }
+
+/* ---------- 3. the tour (stacked on a phone; held still on a wide screen, styles/scroll-player.css) ---------- */
+.mo-views { display: flex; flex-direction: column; gap: clamp(36px, 5vw, 56px); margin: 0; padding: 0; list-style: none; }
+.mo-views > li { display: flex; flex-direction: column; gap: 8px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); scroll-margin-top: 90px; }
+.mo-views h3 { font-size: 20px; font-weight: 700; color: var(--ed-ink); }
+.mo-shot { margin-top: 10px; }
+.mo-shot video, .mo-shot img { display: block; width: 100%; height: auto; }
+
+/* ---------- 4. one execution, level after level ---------- */
+.mo-zoom { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+.mo-zoom-head { display: flex; flex-direction: column; gap: 14px; }
+.mo-levels { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mo-levels li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-left: calc(var(--i) * clamp(12px, 2.4vw, 34px)); padding: 14px 18px; border-radius: 14px; border: 1px solid var(--ed-line-2); background: #fff; opacity: .25; transform: translateY(8px); transition: opacity .6s ease calc(var(--i) * .35s), transform .6s ease calc(var(--i) * .35s), border-color .6s ease calc(var(--i) * .35s); }
+.mo-levels.is-on li { opacity: 1; transform: none; }
+.mo-levels.is-on li:last-child { border-color: var(--ed-navy); box-shadow: 0 14px 28px -20px rgba(16, 27, 52, .5); }
+.mo-level-kind { font-size: 12.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ed-ink-3); }
+.mo-levels strong { font-size: 17px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ed-ink); }
+.mo-level-tags { display: flex; gap: 6px; }
+.mo-level-tags b { padding: 3px 8px; border-radius: 6px; background: var(--ed-mist); color: var(--ed-navy); font-size: 12px; font-weight: 700; }
+.mo-levels li:last-child .mo-level-tags b { background: var(--ed-yellow); }
+
+/* ---------- 5. closer looks ---------- */
+.mo-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+.mo-row--flip .mo-row-text { order: 2; }
+.mo-row-text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.mo-row-body { font-size: 18px; line-height: 1.55; color: var(--ed-ink-2); }
+.mo-row-shot { margin: 0; }
+.mo-row-shot video, .mo-row-shot img { display: block; width: 100%; height: auto; }
+.mo-ticks { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+.mo-ticks li { position: relative; padding-left: 30px; font-weight: 600; color: var(--ed-ink); }
+.mo-ticks li::before { content: ""; position: absolute; left: 0; top: .28em; width: 18px; height: 18px; border-radius: 50%; background: var(--ed-yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%23152844' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.mo-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; border-bottom: 1.5px solid currentColor; }
+.mo-link:hover { opacity: .7; }
+
+/* ---------- 6. who ---------- */
+.mo-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; }
+.mo-who > li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; background: var(--ed-mist); }
+.mo-who strong { font-size: 19px; color: var(--ed-ink); }
+.mo-who > li > span { color: var(--ed-ink-2); }
+.mo-who-views { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; list-style: none; }
+.mo-who-views li { padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--ed-line-2); font-size: 13.5px; font-weight: 700; color: var(--ed-navy); }
+
+/* ---------- 7. navy band ---------- */
+.mo-on-navy-eyebrow { color: var(--ed-yellow); }
+.mo-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; list-style: none; }
+.mo-band li { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; border: 1px solid var(--ed-navy-line); border-radius: 20px; background: var(--ed-navy-2); color: var(--ed-on-navy-2); }
+.mo-band strong { font-size: 19px; line-height: 1.25; color: #fff; }
+.mo-band span { font-size: 16.5px; line-height: 1.5; }
+
+/* ---------- 8. plans ---------- */
+.mo-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; list-style: none; }
+.mo-plans li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fff; }
+.mo-plans strong { font-size: 19px; color: var(--ed-ink); }
+.mo-plans span { color: var(--ed-ink-2); }
+.mo-plans .mo-tag { align-self: flex-start; padding: 5px 9px; border-radius: 6px; background: var(--ed-mist); color: var(--ed-navy); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mo-plans a { align-self: flex-start; margin-top: auto; padding-top: 6px; font-weight: 700; border-bottom: 1.5px solid currentColor; }
+
+/* ---------- questions ---------- */
+.mo-faq { max-width: 900px; border-top: 2px solid var(--ed-ink); }
+.mo-faq details { border-bottom: 1px solid var(--ed-line-2); }
+.mo-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 21px; font-weight: 700; color: var(--ed-ink); }
+.mo-faq summary::-webkit-details-marker { display: none; }
+.mo-faq summary::after { content: "+"; flex: none; font-family: var(--ed-serif); font-size: 34px; line-height: 1; font-weight: 400; }
+.mo-faq details[open] summary::after { content: "–"; }
+.mo-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
+.mo-fine-link { font-weight: 700; border-bottom: 1.5px solid currentColor; }
+
+main section[id] { scroll-margin-top: 78px; }
+
+@media (max-width: 1000px) {
+  .mo-questions, .mo-who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mo-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .mo-proof li:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 900px) {
+  .mo-zoom, .mo-row { grid-template-columns: minmax(0, 1fr); }
+  .mo-row--flip .mo-row-text { order: 0; }
+}
+@media (max-width: 640px) {
+  .mo-questions, .mo-who { grid-template-columns: minmax(0, 1fr); }
+  .mo-levels li { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-left: calc(var(--i) * 10px); }
+  .mo-faq summary { font-size: 19px; }
+  .mo-frame-bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-levels li { transition: none; opacity: 1; transform: none; }
+  .mo-questions a { transition: none; }
+}
+</style>

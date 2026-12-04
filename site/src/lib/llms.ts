@@ -65,6 +65,7 @@ const product = [
   ['Connections', '/connections/', 'the apps and AI models that automations and agents work with, today and coming soon'],
   ['Prompt Studio', '/prompt-studio/', 'test and improve the instructions of an agent'],
   ['Knowledge & Data', '/knowledge-and-data/', 'Knowledge Bases and Data Tables for your agents'],
+  ['Monitoring', '/monitoring/', 'the tokens, traces and errors of every agent, team and workflow, in Business and Enterprise'],
   ['VibeApps', '/vibeapps/', 'applications that adapt to the person, with an AI team behind them'],
   ['Assistant', '/assistant/', 'build an agent, a team or a workflow by describing it'],
   ['Desk by Agentivity', '/desk/', "your company's AI agents, teams and workflows in one place, following your rules; everyone uses the same proven tools instead of building their own"],
