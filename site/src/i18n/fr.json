@@ -169,6 +169,11 @@
           "title": "Finance",
           "items": [
             {
+              "label": "De l’achat au paiement",
+              "href": "/fr/solutions/purchase-to-pay",
+              "live": true
+            },
+            {
               "label": "Invoice Clerk",
               "href": "/fr/solutions/invoice-clerk",
               "live": true
@@ -9515,6 +9520,10 @@
         "Creators": "Pour les personnes qui font des vidéos, des podcasts et des newsletters."
       },
       "cards": {
+        "purchase-to-pay": {
+          "line": "Toute la chaîne, de la demande au paiement : vos équipes valident et paient, Agentivity fait le reste.",
+          "image": "/media/process/purchase-to-pay-card.webp"
+        },
         "hiring": {
           "line": "Toute la chaîne, de la demande au premier jour : vos équipes décident, Agentivity fait le reste.",
           "image": "/media/process/hiring-card.webp"

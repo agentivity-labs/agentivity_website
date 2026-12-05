@@ -1,0 +1,1216 @@
+{
+  "page": {
+    "meta": {
+      "title": "De l’achat au paiement | Agentivity",
+      "description": "Votre processus achat-paiement avec une équipe IA : vos équipes valident et paient dans le Desk, Agentivity fait le travail entre, dans Dynamics 365."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "purchase-to-pay",
+    "eyebrow": "Solutions · Finance",
+    "title": "Chaque achat, de la demande <em>au paiement.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de votre processus achat-paiement : il lit les demandes et les factures, vérifie le budget et les contrats, crée les commandes, rapproche ce qui a été commandé, reçu et facturé, et tient Dynamics 365 à jour. Vos équipes valident et paient, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de vos achats",
+      "href": "/contact/?topic=purchase-to-pay",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Votre processus achat-paiement, de la demande au paiement, mené avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec un ERP comme Dynamics 365 et Microsoft 365"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre processus, à vos règles de validation et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Des achats qui tiennent <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le fondateur valide chaque achat et paie les factures. Quand l’entreprise grandit, les achats ne tiennent qu’en ajoutant des valideurs, des comptables et des contrôles, et cela a un coût. Avec Agentivity, le travail par facture reste stable et chaque euro est validé par la bonne personne.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus d’achats veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Coût par facture",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            26,
+            40,
+            50,
+            56,
+            60
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            14
+          ],
+          "without_why": [
+            "Chaque facture est saisie, rapprochée et relancée à la main",
+            "Plus de factures, c’est plus de comptables fournisseurs",
+            "Des pénalités de retard et des escomptes perdus"
+          ],
+          "with_why": [
+            "Agentivity lit, rapproche et comptabilise les factures qui concordent",
+            "Vos comptables ne voient que les écarts",
+            "Plus de factures, à peu près la même équipe"
+          ],
+          "nodes": [
+            "readinv",
+            "match",
+            "post"
+          ]
+        },
+        {
+          "name": "Dépenses maîtrisées",
+          "without": [
+            88,
+            70,
+            54,
+            48,
+            50,
+            54
+          ],
+          "with": [
+            90,
+            89,
+            88,
+            88,
+            87,
+            87
+          ],
+          "without_why": [
+            "À cinq personnes, le fondateur voit chaque achat",
+            "Entre 200 et 1 000, des commandes passent hors des règles, et les validations se font par e-mail",
+            "Les grandes entreprises reprennent le contrôle, avec plus de règles et plus de monde"
+          ],
+          "with_why": [
+            "Chaque demande est validée par la bonne personne, selon votre règle de validation",
+            "Les commandes suivent vos contrats et vos prix",
+            "Qui a validé quoi, et quand, est gardé et lisible plus tard"
+          ],
+          "nodes": [
+            "budget",
+            "appr1",
+            "amt",
+            "appr2",
+            "chk"
+          ]
+        },
+        {
+          "name": "Fournisseurs payés à temps",
+          "without": [
+            86,
+            74,
+            62,
+            56,
+            53,
+            52
+          ],
+          "with": [
+            89,
+            88,
+            87,
+            87,
+            86,
+            86
+          ],
+          "without_why": [
+            "Les factures attendent dans une boîte avant que quelqu’un les lise",
+            "Les écarts bloquent le paiement pendant des semaines",
+            "Les fournisseurs appellent pour savoir ce qui a été payé"
+          ],
+          "with_why": [
+            "Les factures sont lues le jour où elles arrivent",
+            "Seuls les vrais écarts attendent une personne",
+            "Chaque fournisseur sait ce qui est payé"
+          ],
+          "nodes": [
+            "readinv",
+            "tol",
+            "notify"
+          ]
+        },
+        {
+          "name": "Protection contre les erreurs et la fraude",
+          "without": [
+            80,
+            68,
+            56,
+            50,
+            48,
+            47
+          ],
+          "with": [
+            88,
+            88,
+            87,
+            87,
+            86,
+            86
+          ],
+          "without_why": [
+            "Des factures en double sont payées deux fois",
+            "Les prix et les quantités ne sont pas vérifiés par rapport à la commande",
+            "Un changement de coordonnées bancaires par e-mail peut être payé sans vérification"
+          ],
+          "with_why": [
+            "Chaque facture est vérifiée contre les doublons et rapprochée de la commande et de la réception",
+            "Un changement de coordonnées bancaires est toujours vérifié par une personne, sur un numéro connu",
+            "Agentivity ne fait jamais partir d’argent et ne change jamais des coordonnées bancaires"
+          ],
+          "nodes": [
+            "readinv",
+            "match",
+            "bank",
+            "verify"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Les demandes arrivent par e-mail à moitié remplies, et personne ne connaît le budget restant.",
+        "Agentivity complète la demande depuis le catalogue et met le budget restant sous les yeux de celui qui valide."
+      ],
+      [
+        "Les validations dépendent de qui est là ; les gros achats passent entre les mailles.",
+        "Votre règle de validation s’applique à chaque fois : la bonne personne valide, dans le Desk."
+      ],
+      [
+        "Les commandes sont passées hors contrat, à n’importe quel prix.",
+        "Agentivity cherche d’abord le contrat et ses prix ; sans contrat, il demande des devis."
+      ],
+      [
+        "Les livraisons partielles sont oubliées, et payées en entier.",
+        "Chaque réception est enregistrée ligne par ligne ; ce qui manque est relancé."
+      ],
+      [
+        "Les factures sont saisies à la main et rapprochées à la règle.",
+        "Agentivity lit chaque facture et la rapproche de la commande et de la réception."
+      ],
+      [
+        "Les nouvelles coordonnées bancaires d’un fournisseur arrivent par e-mail, et sont payées.",
+        "Un changement de coordonnées bancaires attend toujours une personne qui rappelle sur un numéro connu."
+      ],
+      [
+        "Les fournisseurs appellent pour savoir quand ils seront payés.",
+        "Chaque fournisseur sait ce qui est payé, dès que c’est payé."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "La demande est refusée",
+        "node": "why",
+        "text": "Claire dit non. Leo reçoit la réponse et la raison dans le Desk. Rien n’est commandé."
+      },
+      {
+        "title": "Plus de 5 000 €",
+        "node": "appr2",
+        "text": "Votre règle dit que le directeur financier valide aussi. Agentivity applique la règle ; Hugo décide."
+      },
+      {
+        "title": "Pas de contrat pour ces articles",
+        "node": "cmp",
+        "text": "Agentivity demande un devis à trois fournisseurs et les met côte à côte. Amira choisit."
+      },
+      {
+        "title": "Une partie de la livraison manque",
+        "node": "chase",
+        "text": "Ben note ce qui manque ; Agentivity écrit au fournisseur avec les lignes encore dues. Seul ce qui a été reçu est payé."
+      },
+      {
+        "title": "La facture ne concorde pas",
+        "node": "disc",
+        "text": "Le prix ou la quantité diffère de la commande ou de la réception. Sofia voit les lignes qui diffèrent et règle l’écart avec l’acheteuse."
+      },
+      {
+        "title": "De nouvelles coordonnées bancaires",
+        "node": "verify",
+        "text": "Les coordonnées bancaires du fournisseur ont changé. Rien n’est payé avant que Sofia rappelle sur un numéro déjà connu."
+      }
+    ],
+    "control": {
+      "title": "Une personne valide chaque achat et chaque paiement",
+      "never": [
+        "Valider un achat, une commande ou un paiement",
+        "Faire partir de l’argent, ou changer les coordonnées bancaires d’un fournisseur",
+        "Choisir un fournisseur"
+      ],
+      "kept": [
+        "Chaque demande, validation et commande, avec qui l’a faite et quand",
+        "Ce qu’Agentivity a lu et écrit dans Dynamics 365",
+        "Chaque rapprochement, chaque écart et la façon dont il a été réglé"
+      ],
+      "note": "Agentivity prépare, rapproche et enregistre. Les décisions qui engagent de l’argent restent à vos équipes, dans le Desk."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Accueil",
+          "Lit les demandes d’achat, les complète depuis le catalogue, et demande ce qui manque."
+        ],
+        [
+          "Contrôleur budgétaire",
+          "Vérifie la ligne de budget dans Dynamics 365 et applique votre règle de validation."
+        ],
+        [
+          "Assistant achats",
+          "Trouve le contrat, demande des devis et les met côte à côte, crée et envoie les commandes."
+        ],
+        [
+          "Réception",
+          "Enregistre les réceptions ligne par ligne et relance pour ce qui manque."
+        ],
+        [
+          "Comptable fournisseurs",
+          "Lit les factures, vérifie les doublons, les rapproche de la commande et de la réception, et prépare le lot de paiements."
+        ]
+      ],
+      "rules": [
+        "Ne valide, ne paie et ne choisit jamais un fournisseur",
+        "Ne change jamais les coordonnées bancaires d’un fournisseur",
+        "Applique votre règle de validation, à chaque fois",
+        "Ne paie que ce qui a été commandé et reçu",
+        "Demande à une personne quand quelque chose ne concorde pas"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas un nouvel ERP : Dynamics 365 reste la référence",
+        "Pas un robot de paiement : vos équipes valident et lancent chaque paiement",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "d365": "Par son API",
+      "outlook": "Par Microsoft Graph",
+      "sharepoint": "Par Microsoft Graph"
+    },
+    "decides": {
+      "leo": "Demande ce dont son équipe a besoin.",
+      "claire": "Valide les demandes de son service.",
+      "hugo": "Valide les gros achats et les lots de paiements.",
+      "amira": "Choisit le fournisseur et vérifie chaque commande.",
+      "ben": "Réceptionne les marchandises et note ce qui manque.",
+      "sofia": "Règle les écarts, vérifie les nouvelles coordonnées bancaires, lance les paiements.",
+      "ken": "Confirme les commandes, livre, facture. Sait toujours ce qui est payé."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions votre processus d’achat, vos règles de validation, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à Dynamics 365, à Microsoft 365 et aux applications que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vrais achats, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : les notes de frais, le référencement des fournisseurs, les contrats."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Recrutement",
+        "De la demande de recrutement au premier jour."
+      ],
+      [
+        "Référencement des fournisseurs",
+        "Les nouveaux fournisseurs vérifiés et créés, avec la bonne personne qui décide."
+      ],
+      [
+        "Notes de frais",
+        "Les justificatifs lus, les règles appliquées, un manager qui valide."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions vos achats.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre processus, vos règles de validation, vos applications et vos besoins, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser Dynamics 365 ?",
+        "Non. C’est l’ERP de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity à l’ERP que vous utilisez, par son API."
+      ],
+      [
+        "Agentivity paie-t-il les fournisseurs ?",
+        "Non. Il prépare le lot de paiements ; une personne le valide et une personne lance les paiements."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : votre processus d’achat tel qu’il se passe vraiment, vos règles de validation, vos applications et leurs connexions, vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "De l’achat au paiement",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "sup",
+        "label": "Fournisseurs",
+        "sub": "Hors de l’entreprise",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "ops",
+        "label": "Opérations",
+        "sub": "L’équipe qui en a besoin",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "proc",
+        "label": "Achats",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "wh",
+        "label": "Entrepôt",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "ap",
+        "label": "Comptabilité fournisseurs",
+        "kind": "dept",
+        "rows": 2
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "leo",
+        "name": "Leo",
+        "role": "Responsable des opérations",
+        "color": "#FF7F50",
+        "photo": "faces/face06.jpg"
+      },
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Directrice des opérations",
+        "color": "#2FBFB0",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "hugo",
+        "name": "Hugo",
+        "role": "Directeur financier",
+        "color": "#8B6BF2",
+        "photo": "faces/face16.jpg"
+      },
+      {
+        "id": "amira",
+        "name": "Amira",
+        "role": "Acheteuse",
+        "color": "#E0A21B",
+        "photo": "faces/face17.jpg"
+      },
+      {
+        "id": "ben",
+        "name": "Ben",
+        "role": "Entrepôt",
+        "color": "#C8465C",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia",
+        "role": "Comptabilité fournisseurs",
+        "color": "#22A06B",
+        "photo": "faces/face21.jpg"
+      },
+      {
+        "id": "ken",
+        "name": "Ken",
+        "role": "Fournisseur",
+        "color": "#6B7790",
+        "photo": "faces/face24.jpg",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Budgets, commandes, réceptions, factures, paiements",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Messagerie Microsoft 365",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Contrats et tarifs",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Demande et validation",
+        "from": 0,
+        "to": 6
+      },
+      {
+        "label": "Fournisseur et commande",
+        "from": 7,
+        "to": 15
+      },
+      {
+        "label": "Livraison",
+        "from": 16,
+        "to": 18
+      },
+      {
+        "label": "Facture et rapprochement",
+        "from": 19,
+        "to": 25
+      },
+      {
+        "label": "Paiement",
+        "from": 26,
+        "to": 30
+      }
+    ],
+    "nodes": [
+      {
+        "id": "req",
+        "col": 0,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Demande un achat, dans le Desk ou par e-mail",
+        "say": "Leo a besoin de nouveaux scanners pour l’équipe de l’entrepôt. Il le demande dans le Desk, ou simplement par e-mail.",
+        "who": "leo",
+        "start": true
+      },
+      {
+        "id": "read",
+        "col": 1,
+        "lane": "ops",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit la demande, la complète depuis le catalogue",
+        "say": "Agentivity lit la demande, trouve les articles et le fournisseur habituel dans le catalogue Dynamics 365, et demande à Leo ce qui manque.",
+        "sys": [
+          [
+            "d365",
+            "Lit le catalogue d’articles",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "budget",
+        "col": 2,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie le budget et la règle de validation",
+        "say": "Il vérifie la ligne de budget du service dans Dynamics 365 et applique votre règle de validation : qui doit dire oui, pour ce montant.",
+        "sys": [
+          [
+            "d365",
+            "Lit le budget",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "appr1",
+        "col": 3,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide la demande",
+        "say": "Claire, directrice des opérations, reçoit la demande avec le budget restant dans son Desk. Elle décide.",
+        "who": "claire"
+      },
+      {
+        "id": "ok",
+        "col": 4,
+        "lane": "ops",
+        "row": 0,
+        "kind": "gate",
+        "text": "Validée ?",
+        "say": "Claire a-t-elle validé ?"
+      },
+      {
+        "id": "why",
+        "col": 4,
+        "lane": "ops",
+        "row": 1,
+        "kind": "end",
+        "text": "Leo sait pourquoi",
+        "say": "Pas validée : Leo reçoit la réponse de Claire et la raison."
+      },
+      {
+        "id": "amt",
+        "col": 5,
+        "lane": "ops",
+        "row": 0,
+        "kind": "gate",
+        "text": "Plus de 5 000 € ?",
+        "say": "Votre règle : au-dessus de 5 000 €, le directeur financier valide aussi. Agentivity l’applique ; il ne décide jamais."
+      },
+      {
+        "id": "appr2",
+        "col": 6,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide, en tant que directeur financier",
+        "say": "Hugo, le directeur financier, valide les achats les plus importants, dans son Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "src",
+        "col": 7,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Cherche un contrat, ou demande des devis",
+        "say": "Agentivity cherche un contrat-cadre avec un fournisseur dans SharePoint.",
+        "sys": [
+          [
+            "sharepoint",
+            "Lit les contrats",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "ctr",
+        "col": 8,
+        "lane": "proc",
+        "row": 0,
+        "kind": "gate",
+        "text": "Contrat en place ?",
+        "say": "Existe-t-il un contrat et un tarif pour ces articles ?"
+      },
+      {
+        "id": "rfq",
+        "col": 8,
+        "lane": "proc",
+        "row": 1,
+        "kind": "agent",
+        "text": "Envoie les demandes de devis",
+        "say": "Pas de contrat : Agentivity écrit à trois fournisseurs pour demander un devis.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie les demandes",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "quote",
+        "col": 9,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Envoient leurs devis",
+        "say": "Les fournisseurs répondent avec leurs devis.",
+        "who": "ken"
+      },
+      {
+        "id": "cmp",
+        "col": 10,
+        "lane": "proc",
+        "row": 1,
+        "kind": "agent",
+        "text": "Met les devis côte à côte",
+        "say": "Agentivity lit les devis et met côte à côte le prix, le délai de livraison et les conditions. Il ne choisit pas."
+      },
+      {
+        "id": "choose",
+        "col": 11,
+        "lane": "proc",
+        "row": 1,
+        "kind": "person",
+        "text": "Choisit le fournisseur",
+        "say": "Amira, l’acheteuse, choisit le fournisseur.",
+        "who": "amira"
+      },
+      {
+        "id": "po",
+        "col": 12,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le bon de commande",
+        "say": "Agentivity crée le bon de commande dans Dynamics 365, aux prix du contrat ou du devis choisi.",
+        "sys": [
+          [
+            "d365",
+            "Crée le bon de commande",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "chk",
+        "col": 13,
+        "lane": "proc",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie la commande",
+        "say": "Amira vérifie la commande dans son Desk avant qu’elle parte.",
+        "who": "amira"
+      },
+      {
+        "id": "send",
+        "col": 14,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie la commande",
+        "say": "Agentivity envoie la commande au fournisseur.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie le bon de commande",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "conf",
+        "col": 15,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Confirme la commande et la date",
+        "say": "Ken, chez le fournisseur, confirme la commande et la date de livraison.",
+        "who": "ken"
+      },
+      {
+        "id": "grn",
+        "col": 16,
+        "lane": "wh",
+        "row": 0,
+        "kind": "person",
+        "text": "Réceptionne, note ce qui manque",
+        "say": "Ben, à l’entrepôt, réceptionne la livraison et note ce qui manque ou est abîmé, dans le Desk sur son téléphone.",
+        "who": "ben"
+      },
+      {
+        "id": "rec",
+        "col": 17,
+        "lane": "wh",
+        "row": 0,
+        "kind": "agent",
+        "text": "Enregistre la réception",
+        "say": "Agentivity enregistre la réception dans Dynamics 365, ligne par ligne.",
+        "sys": [
+          [
+            "d365",
+            "Enregistre la réception",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "full",
+        "col": 18,
+        "lane": "wh",
+        "row": 0,
+        "kind": "gate",
+        "text": "Complète ?",
+        "say": "Tout a-t-il été livré ?"
+      },
+      {
+        "id": "chase",
+        "col": 18,
+        "lane": "wh",
+        "row": 1,
+        "kind": "agent",
+        "text": "Relance pour ce qui manque",
+        "say": "Une partie de la commande manque : Agentivity écrit au fournisseur avec les lignes encore dues.",
+        "sys": [
+          [
+            "outlook",
+            "Écrit au fournisseur",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "later",
+        "col": 19,
+        "lane": "wh",
+        "row": 1,
+        "kind": "end",
+        "text": "Le reste livré plus tard",
+        "say": "Le reste arrive plus tard et est réceptionné de la même façon."
+      },
+      {
+        "id": "inv",
+        "col": 19,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Envoie la facture",
+        "say": "Le fournisseur envoie la facture par e-mail.",
+        "who": "ken"
+      },
+      {
+        "id": "readinv",
+        "col": 20,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit la facture, vérifie que ce n’est pas un doublon",
+        "say": "Agentivity lit la facture dans la boîte de la comptabilité fournisseurs et vérifie qu’elle n’a pas déjà été reçue.",
+        "sys": [
+          [
+            "outlook",
+            "Lit la boîte de la comptabilité fournisseurs",
+            "read"
+          ],
+          [
+            "d365",
+            "Vérifie les factures passées",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "match",
+        "col": 21,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rapproche commande, réception et facture",
+        "say": "Il rapproche la facture de la commande et de la réception, ligne par ligne : quantités, prix, TVA.",
+        "sys": [
+          [
+            "d365",
+            "Lit la commande et la réception",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "tol",
+        "col": 22,
+        "lane": "ap",
+        "row": 0,
+        "kind": "gate",
+        "text": "Dans la tolérance ?",
+        "say": "Les trois concordent-ils, dans votre tolérance ?"
+      },
+      {
+        "id": "disc",
+        "col": 22,
+        "lane": "ap",
+        "row": 1,
+        "kind": "person",
+        "text": "Règle l’écart avec l’acheteuse",
+        "say": "Ils ne concordent pas : Sofia voit les lignes qui diffèrent et règle l’écart avec Amira et le fournisseur.",
+        "who": "sofia"
+      },
+      {
+        "id": "bank",
+        "col": 23,
+        "lane": "ap",
+        "row": 0,
+        "kind": "gate",
+        "text": "Mêmes coordonnées bancaires ?",
+        "say": "Les coordonnées bancaires du fournisseur sont-elles celles du dossier ?"
+      },
+      {
+        "id": "verify",
+        "col": 24,
+        "lane": "ap",
+        "row": 1,
+        "kind": "person",
+        "text": "Rappelle le fournisseur sur un numéro connu",
+        "say": "Les coordonnées bancaires ont changé : Sofia rappelle le fournisseur sur un numéro déjà connu avant tout paiement. Agentivity ne change jamais des coordonnées bancaires.",
+        "who": "sofia"
+      },
+      {
+        "id": "post",
+        "col": 25,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Comptabilise la facture pour paiement",
+        "say": "Agentivity comptabilise la facture fournisseur dans Dynamics 365, prête à être payée.",
+        "sys": [
+          [
+            "d365",
+            "Comptabilise la facture fournisseur",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "prop",
+        "col": 26,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Propose le lot de paiements",
+        "say": "Il prépare le lot de paiements : les factures à échéance, par date et par fournisseur.",
+        "sys": [
+          [
+            "d365",
+            "Lit les factures à échéance",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "pay",
+        "col": 27,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le lot de paiements",
+        "say": "Hugo valide le lot de paiements dans son Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "rel",
+        "col": 28,
+        "lane": "ap",
+        "row": 0,
+        "kind": "person",
+        "text": "Lance les paiements",
+        "say": "Sofia lance les paiements. C’est une personne qui fait partir l’argent, jamais Agentivity.",
+        "who": "sofia"
+      },
+      {
+        "id": "notify",
+        "col": 29,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Dit à chaque fournisseur ce qui est payé",
+        "say": "Agentivity envoie à chaque fournisseur la liste des factures payées.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie l’avis de paiement",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "paid",
+        "col": 30,
+        "lane": "sup",
+        "row": 0,
+        "kind": "end",
+        "text": "Payé à temps",
+        "say": "Le fournisseur est payé à temps, et sait exactement pour quoi.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "req",
+        "read"
+      ],
+      [
+        "read",
+        "budget"
+      ],
+      [
+        "budget",
+        "appr1"
+      ],
+      [
+        "appr1",
+        "ok"
+      ],
+      [
+        "ok",
+        "why",
+        "non"
+      ],
+      [
+        "ok",
+        "amt",
+        "oui"
+      ],
+      [
+        "amt",
+        "appr2",
+        "oui"
+      ],
+      [
+        "amt",
+        "src",
+        "non",
+        "h"
+      ],
+      [
+        "appr2",
+        "src"
+      ],
+      [
+        "src",
+        "ctr"
+      ],
+      [
+        "ctr",
+        "po",
+        "oui"
+      ],
+      [
+        "ctr",
+        "rfq",
+        "non"
+      ],
+      [
+        "rfq",
+        "quote",
+        "",
+        "message"
+      ],
+      [
+        "quote",
+        "cmp",
+        "",
+        "message"
+      ],
+      [
+        "cmp",
+        "choose"
+      ],
+      [
+        "choose",
+        "po"
+      ],
+      [
+        "po",
+        "chk"
+      ],
+      [
+        "chk",
+        "send"
+      ],
+      [
+        "send",
+        "conf",
+        "",
+        "message"
+      ],
+      [
+        "conf",
+        "grn",
+        "",
+        "wait"
+      ],
+      [
+        "grn",
+        "rec"
+      ],
+      [
+        "rec",
+        "full"
+      ],
+      [
+        "full",
+        "chase",
+        "non"
+      ],
+      [
+        "chase",
+        "later"
+      ],
+      [
+        "full",
+        "readinv",
+        "oui"
+      ],
+      [
+        "inv",
+        "readinv",
+        "",
+        "message"
+      ],
+      [
+        "readinv",
+        "match"
+      ],
+      [
+        "match",
+        "tol"
+      ],
+      [
+        "tol",
+        "disc",
+        "non"
+      ],
+      [
+        "tol",
+        "bank",
+        "oui"
+      ],
+      [
+        "disc",
+        "bank"
+      ],
+      [
+        "bank",
+        "verify",
+        "non"
+      ],
+      [
+        "bank",
+        "post",
+        "oui"
+      ],
+      [
+        "verify",
+        "post"
+      ],
+      [
+        "post",
+        "prop"
+      ],
+      [
+        "prop",
+        "pay"
+      ],
+      [
+        "pay",
+        "rel"
+      ],
+      [
+        "rel",
+        "notify"
+      ],
+      [
+        "notify",
+        "paid",
+        "",
+        "message"
+      ]
+    ],
+    "tour": [
+      "req",
+      "read",
+      "budget",
+      "appr1",
+      "ok",
+      "amt",
+      "appr2",
+      "src",
+      "ctr",
+      "rfq",
+      "quote",
+      "cmp",
+      "choose",
+      "po",
+      "chk",
+      "send",
+      "conf",
+      "grn",
+      "rec",
+      "full",
+      "chase",
+      "inv",
+      "readinv",
+      "match",
+      "tol",
+      "disc",
+      "bank",
+      "verify",
+      "post",
+      "prop",
+      "pay",
+      "rel",
+      "notify",
+      "paid"
+    ],
+    "run": [
+      "req",
+      "read",
+      "budget",
+      "appr1",
+      "ok",
+      "amt",
+      "appr2",
+      "src",
+      "ctr",
+      "po",
+      "chk",
+      "send",
+      "conf",
+      "grn",
+      "rec",
+      "full",
+      "readinv",
+      "match",
+      "tol",
+      "bank",
+      "post",
+      "prop",
+      "pay",
+      "rel",
+      "notify",
+      "paid"
+    ]
+  }
+}

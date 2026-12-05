@@ -1,0 +1,17 @@
+{
+  "title": "Purchase to pay, from the request to the payment | Agentivity Services",
+  "description": "How we study a purchase-to-pay process and run it with Agentivity: requests, approvals, orders, receipts, invoices and payments, in your apps.",
+  "type": "Solution",
+  "name": "Purchase to pay",
+  "kind": "Process",
+  "solution": "purchase-to-pay",
+  "summary": "A purchase-to-pay process mapped with the teams of a 500-person company, from the request to the payment: who approves, what Agentivity does between, and what it reads and writes in Dynamics 365.",
+  "h1": "Your purchase process,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how purchasing really runs in your company, with your teams: the requests, the approvals, the orders, the deliveries, the invoices and the payments, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with an ERP such as Dynamics 365 and Microsoft 365" },
+    { "label": "What you get", "value": "Your purchase-to-pay process running in the Agentivity Desk, your ERP kept up to date" }
+  ]
+}

@@ -1,0 +1,1216 @@
+{
+  "page": {
+    "meta": {
+      "title": "Purchase to pay, from the request to the payment | Agentivity",
+      "description": "Your purchase-to-pay process run with an AI team: people approve and pay in the Desk, Agentivity does the work between, in Dynamics 365."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "purchase-to-pay",
+    "eyebrow": "Solutions · Finance",
+    "title": "Every purchase, from the request <em>to the payment.</em>",
+    "lead": "Agentivity runs the work between the decisions of your purchase-to-pay process: it reads the requests and the invoices, checks the budget and the contracts, creates the orders, matches what was ordered, received and billed, and keeps Dynamics 365 up to date. Your people approve and pay, every time.",
+    "cta": {
+      "label": "Ask for a study of your purchase process",
+      "href": "/contact/?topic=purchase-to-pay",
+      "second": "Watch the process run"
+    },
+    "glance": {
+      "company": "Built for a 500-person company"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "What it is",
+        "Your purchase-to-pay process, from the request to the payment, run with an AI team in the Agentivity Desk"
+      ],
+      [
+        "For whom",
+        "Companies of 200 to 2,000 people, with an ERP such as Dynamics 365 and Microsoft 365"
+      ],
+      [
+        "How you get it",
+        "Delivered with you as a service, adapted to your process, your approval rules and your apps"
+      ]
+    ],
+    "gains": {
+      "title": "Purchasing that holds <em>as you grow</em>",
+      "lead": "At five people, the founder approves every purchase and pays the bills. As the company grows, purchasing holds only by adding approvers, clerks and controls, and that has a cost. With Agentivity, the work per invoice stays flat and every euro is approved by the right person.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employees",
+      "mark": 3,
+      "mark_label": "This process",
+      "note": "With Agentivity, more purchases still means more work, but it stays under control. The gain starts when your people work on the Desk; we measure it with you, before and after.",
+      "dims": [
+        {
+          "name": "Cost per invoice",
+          "top": "High cost",
+          "bottom": "Low cost",
+          "invert": true,
+          "without": [
+            12,
+            26,
+            40,
+            50,
+            56,
+            60
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            14
+          ],
+          "without_why": [
+            "Every invoice is keyed, matched and chased by hand",
+            "More invoices means more clerks in accounts payable",
+            "Late payment fees and lost early-payment discounts"
+          ],
+          "with_why": [
+            "Agentivity reads, matches and posts the invoices that agree",
+            "Your clerks only see the differences",
+            "More invoices, about the same team"
+          ],
+          "nodes": [
+            "readinv",
+            "match",
+            "post"
+          ]
+        },
+        {
+          "name": "Spend under control",
+          "without": [
+            88,
+            70,
+            54,
+            48,
+            50,
+            54
+          ],
+          "with": [
+            90,
+            89,
+            88,
+            88,
+            87,
+            87
+          ],
+          "without_why": [
+            "At five people, the founder sees every purchase",
+            "Between 200 and 1,000, orders are placed outside the rules, and approvals go by email",
+            "Large companies get control back, with more rules and more people"
+          ],
+          "with_why": [
+            "Every request is approved by the right person, from your approval rule",
+            "Orders follow your contracts and your prices",
+            "Who approved what, and when, is kept and can be read later"
+          ],
+          "nodes": [
+            "budget",
+            "appr1",
+            "amt",
+            "appr2",
+            "chk"
+          ]
+        },
+        {
+          "name": "Suppliers paid on time",
+          "without": [
+            86,
+            74,
+            62,
+            56,
+            53,
+            52
+          ],
+          "with": [
+            89,
+            88,
+            87,
+            87,
+            86,
+            86
+          ],
+          "without_why": [
+            "Invoices wait in a mailbox before anyone reads them",
+            "Differences block payment for weeks",
+            "Suppliers call to know what was paid"
+          ],
+          "with_why": [
+            "Invoices are read the day they arrive",
+            "Only the real differences wait for a person",
+            "Each supplier is told what is paid"
+          ],
+          "nodes": [
+            "readinv",
+            "tol",
+            "notify"
+          ]
+        },
+        {
+          "name": "Protection from errors and fraud",
+          "without": [
+            80,
+            68,
+            56,
+            50,
+            48,
+            47
+          ],
+          "with": [
+            88,
+            88,
+            87,
+            87,
+            86,
+            86
+          ],
+          "without_why": [
+            "Duplicate invoices are paid twice",
+            "Prices and quantities are not checked against the order",
+            "A change of bank details by email can be paid without a check"
+          ],
+          "with_why": [
+            "Every invoice is checked for duplicates and matched with the order and the receipt",
+            "A change of bank details is always checked by a person, on a known number",
+            "Agentivity never moves money and never changes bank details"
+          ],
+          "nodes": [
+            "readinv",
+            "match",
+            "bank",
+            "verify"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Requests arrive by email with half the information, and nobody knows the budget left.",
+        "Agentivity completes the request from the catalogue and puts the budget left in front of the approver."
+      ],
+      [
+        "Approvals depend on who is around; large purchases slip through.",
+        "Your approval rule is applied every time: the right person approves, in the Desk."
+      ],
+      [
+        "Orders are placed outside the contracts, at any price.",
+        "Agentivity finds the contract and its prices first; without one, it asks for quotes."
+      ],
+      [
+        "Partial deliveries are forgotten, and paid in full.",
+        "Every receipt is recorded line by line; the missing items are chased."
+      ],
+      [
+        "Invoices are keyed by hand and matched with a ruler.",
+        "Agentivity reads every invoice and matches it with the order and the receipt."
+      ],
+      [
+        "A supplier's new bank details arrive by email, and get paid.",
+        "A change of bank details always waits for a person who calls back on a known number."
+      ],
+      [
+        "Suppliers call to ask when they will be paid.",
+        "Each supplier is told what is paid, as soon as it is."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "The request is refused",
+        "node": "why",
+        "text": "Claire says no. Leo gets the answer and the reason in the Desk. Nothing is ordered."
+      },
+      {
+        "title": "Over €5,000",
+        "node": "appr2",
+        "text": "Your rule says the CFO approves too. Agentivity applies the rule; Hugo decides."
+      },
+      {
+        "title": "No contract for these items",
+        "node": "cmp",
+        "text": "Agentivity asks three suppliers for a quote and puts them side by side. Amira chooses."
+      },
+      {
+        "title": "Part of the delivery is missing",
+        "node": "chase",
+        "text": "Ben notes what is missing; Agentivity writes to the supplier with the lines still due. Only what was received is paid."
+      },
+      {
+        "title": "The invoice does not match",
+        "node": "disc",
+        "text": "Price or quantity differs from the order or the receipt. Sofia sees the lines that differ and settles it with the buyer."
+      },
+      {
+        "title": "New bank details",
+        "node": "verify",
+        "text": "The supplier's bank details changed. Nothing is paid until Sofia calls back on a number already on file."
+      }
+    ],
+    "control": {
+      "title": "A person approves every purchase and every payment",
+      "never": [
+        "Approves a purchase, an order or a payment",
+        "Moves money, or changes a supplier's bank details",
+        "Chooses a supplier"
+      ],
+      "kept": [
+        "Every request, approval and order, with who did it and when",
+        "What Agentivity read and wrote in Dynamics 365",
+        "Every match, and every difference and how it was settled"
+      ],
+      "note": "Agentivity prepares, matches and records. The decisions that commit money stay with your people, in the Desk."
+    },
+    "team": {
+      "title": "The Agentivity team behind it",
+      "lead": "Five agents, each with one job, working in your apps. They follow rules you can read.",
+      "members": [
+        [
+          "Intake",
+          "Reads the purchase requests, completes them from the catalogue, and asks for what is missing."
+        ],
+        [
+          "Budget controller",
+          "Checks the budget line in Dynamics 365 and applies your approval rule."
+        ],
+        [
+          "Buyer's assistant",
+          "Finds the contract, asks for quotes and lays them side by side, creates and sends the orders."
+        ],
+        [
+          "Receiving clerk",
+          "Records the receipts line by line and chases the missing items."
+        ],
+        [
+          "Accounts payable clerk",
+          "Reads the invoices, checks for duplicates, matches them with the order and the receipt, and prepares the payment run."
+        ]
+      ],
+      "rules": [
+        "Never approves, pays or chooses a supplier",
+        "Never changes a supplier's bank details",
+        "Applies your approval rule, every time",
+        "Pays only what was ordered and received",
+        "Asks a person when something does not match"
+      ]
+    },
+    "limits": {
+      "title": "What it is not",
+      "items": [
+        "Not a new ERP: Dynamics 365 stays the record",
+        "Not a payment robot: people approve and release every payment",
+        "Not a template to install alone: we deliver it with you"
+      ]
+    },
+    "apps_how": {
+      "d365": "Through its API",
+      "outlook": "Through Microsoft Graph",
+      "sharepoint": "Through Microsoft Graph"
+    },
+    "decides": {
+      "leo": "Asks for what his team needs.",
+      "claire": "Approves the requests of her department.",
+      "hugo": "Approves the large purchases and the payment runs.",
+      "amira": "Chooses the supplier and checks every order.",
+      "ben": "Receives the goods and notes what is missing.",
+      "sofia": "Settles the differences, checks new bank details, releases the payments.",
+      "ken": "Confirms the orders, delivers, invoices. Always knows what is paid."
+    },
+    "delivery": {
+      "title": "Turnkey, adapted to your company",
+      "lead": "This is a solution we deliver with you, not a template to install alone. It starts with a study of your process.",
+      "steps": [
+        [
+          "Study",
+          "A consulting mission: we study your purchase process, your approval rules, your apps and your needs with your teams, and map your process with Agentivity in it."
+        ],
+        [
+          "Connect",
+          "We connect Agentivity to Dynamics 365, Microsoft 365 and the apps you use instead."
+        ],
+        [
+          "Run alongside",
+          "Your people work in the Agentivity Desk on real purchases, with us next to them, until it runs the way you want."
+        ],
+        [
+          "Grow",
+          "The same Desk, knowledge and connections serve the next process: expenses, supplier onboarding, contracts."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Hiring",
+        "From the hire request to day one."
+      ],
+      [
+        "Supplier onboarding",
+        "New suppliers checked and set up, with the right person deciding."
+      ],
+      [
+        "Expense claims",
+        "Receipts read, policies applied, a manager approving."
+      ]
+    ],
+    "contact": {
+      "title": "Let us study your purchase process.",
+      "text": "A consulting mission, run with your teams: we study your process, your approval rules, your apps and your needs, then show you your own process running with Agentivity, and what it takes to put it in place."
+    },
+    "faq": [
+      [
+        "Do we have to use Dynamics 365?",
+        "No. It is the ERP of the company this process was mapped for. We connect Agentivity to the ERP you use, through its API."
+      ],
+      [
+        "Does Agentivity pay the suppliers?",
+        "No. It prepares the payment run; a person approves it and a person releases the payments."
+      ],
+      [
+        "How long does it take?",
+        "It depends on your process and your apps. The study tells you, before you commit to anything else."
+      ],
+      [
+        "What does the study cover?",
+        "A consulting mission with your teams: your purchase process as it really runs, your approval rules, your apps and how they connect, your exceptions, and what you need. You get the map of your process with Agentivity in it, and what it takes to run it."
+      ]
+    ],
+    "footnote": "Product names and logos identify the apps involved; they are not partners."
+  },
+  "process": {
+    "title": "Purchase to pay",
+    "company": "A 500-person company",
+    "lanes": [
+      {
+        "id": "sup",
+        "label": "Suppliers",
+        "sub": "Outside the company",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "ops",
+        "label": "Operations",
+        "sub": "The team that needs it",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "proc",
+        "label": "Procurement",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "wh",
+        "label": "Warehouse",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "ap",
+        "label": "Accounts payable",
+        "kind": "dept",
+        "rows": 2
+      }
+    ],
+    "systemsLabel": "Your systems",
+    "systemsSub": "Agentivity reads and writes through their APIs",
+    "people": [
+      {
+        "id": "leo",
+        "name": "Leo",
+        "role": "Operations manager",
+        "color": "#FF7F50",
+        "photo": "faces/face06.jpg"
+      },
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Head of operations",
+        "color": "#2FBFB0",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "hugo",
+        "name": "Hugo",
+        "role": "CFO",
+        "color": "#8B6BF2",
+        "photo": "faces/face16.jpg"
+      },
+      {
+        "id": "amira",
+        "name": "Amira",
+        "role": "Buyer",
+        "color": "#E0A21B",
+        "photo": "faces/face17.jpg"
+      },
+      {
+        "id": "ben",
+        "name": "Ben",
+        "role": "Warehouse",
+        "color": "#C8465C",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia",
+        "role": "Accounts payable",
+        "color": "#22A06B",
+        "photo": "faces/face21.jpg"
+      },
+      {
+        "id": "ken",
+        "name": "Ken",
+        "role": "Supplier",
+        "color": "#6B7790",
+        "photo": "faces/face24.jpg",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Budgets, orders, receipts, invoices, payments",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Microsoft 365 mail",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Contracts and price lists",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Request and approval",
+        "from": 0,
+        "to": 6
+      },
+      {
+        "label": "Supplier and order",
+        "from": 7,
+        "to": 15
+      },
+      {
+        "label": "Delivery",
+        "from": 16,
+        "to": 18
+      },
+      {
+        "label": "Invoice and match",
+        "from": 19,
+        "to": 25
+      },
+      {
+        "label": "Payment",
+        "from": 26,
+        "to": 30
+      }
+    ],
+    "nodes": [
+      {
+        "id": "req",
+        "col": 0,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Asks to buy, in the Desk or by email",
+        "say": "Leo needs new scanners for the warehouse team. He asks in the Desk, or simply by email.",
+        "who": "leo",
+        "start": true
+      },
+      {
+        "id": "read",
+        "col": 1,
+        "lane": "ops",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads the request, completes it from the catalogue",
+        "say": "Agentivity reads the request, finds the items and the usual supplier in the Dynamics 365 catalogue, and asks Leo for anything missing.",
+        "sys": [
+          [
+            "d365",
+            "Reads the item catalogue",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "budget",
+        "col": 2,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Checks the budget and the approval rule",
+        "say": "It checks the department's budget line in Dynamics 365 and applies your approval rule: who must say yes, for this amount.",
+        "sys": [
+          [
+            "d365",
+            "Reads the budget",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "appr1",
+        "col": 3,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the request",
+        "say": "Claire, head of operations, gets the request with the budget left in her Desk. She decides.",
+        "who": "claire"
+      },
+      {
+        "id": "ok",
+        "col": 4,
+        "lane": "ops",
+        "row": 0,
+        "kind": "gate",
+        "text": "Approved?",
+        "say": "Did Claire approve?"
+      },
+      {
+        "id": "why",
+        "col": 4,
+        "lane": "ops",
+        "row": 1,
+        "kind": "end",
+        "text": "Leo told why",
+        "say": "Not approved: Leo gets Claire's answer and the reason."
+      },
+      {
+        "id": "amt",
+        "col": 5,
+        "lane": "ops",
+        "row": 0,
+        "kind": "gate",
+        "text": "Over €5,000?",
+        "say": "Your rule: above €5,000, the CFO approves too. Agentivity applies it; it never decides."
+      },
+      {
+        "id": "appr2",
+        "col": 6,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves, as CFO",
+        "say": "Hugo, the CFO, approves the larger purchases, in his Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "src",
+        "col": 7,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Looks for a contract, or asks for quotes",
+        "say": "Agentivity looks for a framework contract with a supplier in SharePoint.",
+        "sys": [
+          [
+            "sharepoint",
+            "Reads the contracts",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "ctr",
+        "col": 8,
+        "lane": "proc",
+        "row": 0,
+        "kind": "gate",
+        "text": "Contract in place?",
+        "say": "Is there a contract and a price list for these items?"
+      },
+      {
+        "id": "rfq",
+        "col": 8,
+        "lane": "proc",
+        "row": 1,
+        "kind": "agent",
+        "text": "Sends the quote requests",
+        "say": "No contract: Agentivity writes to three suppliers to ask for a quote.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the requests",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "quote",
+        "col": 9,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Send their quotes",
+        "say": "The suppliers answer with their quotes.",
+        "who": "ken"
+      },
+      {
+        "id": "cmp",
+        "col": 10,
+        "lane": "proc",
+        "row": 1,
+        "kind": "agent",
+        "text": "Puts the quotes side by side",
+        "say": "Agentivity reads the quotes and puts price, delivery time and terms side by side. It does not choose."
+      },
+      {
+        "id": "choose",
+        "col": 11,
+        "lane": "proc",
+        "row": 1,
+        "kind": "person",
+        "text": "Chooses the supplier",
+        "say": "Amira, the buyer, chooses the supplier.",
+        "who": "amira"
+      },
+      {
+        "id": "po",
+        "col": 12,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Creates the purchase order",
+        "say": "Agentivity creates the purchase order in Dynamics 365, with the contract prices or the chosen quote.",
+        "sys": [
+          [
+            "d365",
+            "Creates the PO",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "chk",
+        "col": 13,
+        "lane": "proc",
+        "row": 0,
+        "kind": "person",
+        "text": "Checks the order",
+        "say": "Amira checks the order in her Desk before it goes out.",
+        "who": "amira"
+      },
+      {
+        "id": "send",
+        "col": 14,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sends the order",
+        "say": "Agentivity sends the order to the supplier.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the PO",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "conf",
+        "col": 15,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Confirms the order and the date",
+        "say": "Ken, at the supplier, confirms the order and the delivery date.",
+        "who": "ken"
+      },
+      {
+        "id": "grn",
+        "col": 16,
+        "lane": "wh",
+        "row": 0,
+        "kind": "person",
+        "text": "Receives the goods, notes what is missing",
+        "say": "Ben, at the warehouse, receives the delivery and notes what is missing or damaged, in the Desk on his phone.",
+        "who": "ben"
+      },
+      {
+        "id": "rec",
+        "col": 17,
+        "lane": "wh",
+        "row": 0,
+        "kind": "agent",
+        "text": "Records the receipt",
+        "say": "Agentivity records the receipt in Dynamics 365, line by line.",
+        "sys": [
+          [
+            "d365",
+            "Posts the receipt",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "full",
+        "col": 18,
+        "lane": "wh",
+        "row": 0,
+        "kind": "gate",
+        "text": "Complete?",
+        "say": "Was everything delivered?"
+      },
+      {
+        "id": "chase",
+        "col": 18,
+        "lane": "wh",
+        "row": 1,
+        "kind": "agent",
+        "text": "Chases the missing items",
+        "say": "Part of the order is missing: Agentivity writes to the supplier with the lines still due.",
+        "sys": [
+          [
+            "outlook",
+            "Writes to the supplier",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "later",
+        "col": 19,
+        "lane": "wh",
+        "row": 1,
+        "kind": "end",
+        "text": "Rest delivered later",
+        "say": "The rest comes later and is received the same way."
+      },
+      {
+        "id": "inv",
+        "col": 19,
+        "lane": "sup",
+        "row": 0,
+        "kind": "outside",
+        "text": "Sends the invoice",
+        "say": "The supplier sends the invoice by email.",
+        "who": "ken"
+      },
+      {
+        "id": "readinv",
+        "col": 20,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads the invoice, checks it is not a duplicate",
+        "say": "Agentivity reads the invoice in the accounts payable mailbox and checks that it was not already received.",
+        "sys": [
+          [
+            "outlook",
+            "Reads the AP mailbox",
+            "read"
+          ],
+          [
+            "d365",
+            "Checks past invoices",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "match",
+        "col": 21,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Matches order, receipt and invoice",
+        "say": "It matches the invoice with the order and the receipt, line by line: quantities, prices, VAT.",
+        "sys": [
+          [
+            "d365",
+            "Reads the order and receipt",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "tol",
+        "col": 22,
+        "lane": "ap",
+        "row": 0,
+        "kind": "gate",
+        "text": "Within tolerance?",
+        "say": "Do the three agree, within your tolerance?"
+      },
+      {
+        "id": "disc",
+        "col": 22,
+        "lane": "ap",
+        "row": 1,
+        "kind": "person",
+        "text": "Resolves the difference with the buyer",
+        "say": "They do not agree: Sofia sees the lines that differ and settles it with Amira and the supplier.",
+        "who": "sofia"
+      },
+      {
+        "id": "bank",
+        "col": 23,
+        "lane": "ap",
+        "row": 0,
+        "kind": "gate",
+        "text": "Same bank details?",
+        "say": "Are the supplier's bank details the ones on file?"
+      },
+      {
+        "id": "verify",
+        "col": 24,
+        "lane": "ap",
+        "row": 1,
+        "kind": "person",
+        "text": "Calls the supplier back on a known number",
+        "say": "The bank details changed: Sofia calls the supplier back on a number already on file before anything is paid. Agentivity never changes bank details.",
+        "who": "sofia"
+      },
+      {
+        "id": "post",
+        "col": 25,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Posts the invoice for payment",
+        "say": "Agentivity posts the vendor invoice in Dynamics 365, ready for payment.",
+        "sys": [
+          [
+            "d365",
+            "Posts the vendor invoice",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "prop",
+        "col": 26,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Proposes the payment run",
+        "say": "It prepares the payment run: the invoices due, by date and supplier.",
+        "sys": [
+          [
+            "d365",
+            "Reads the invoices due",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "pay",
+        "col": 27,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the payment run",
+        "say": "Hugo approves the payment run in his Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "rel",
+        "col": 28,
+        "lane": "ap",
+        "row": 0,
+        "kind": "person",
+        "text": "Releases the payments",
+        "say": "Sofia releases the payments. A person moves the money, never Agentivity.",
+        "who": "sofia"
+      },
+      {
+        "id": "notify",
+        "col": 29,
+        "lane": "ap",
+        "row": 0,
+        "kind": "agent",
+        "text": "Tells each supplier what is paid",
+        "say": "Agentivity sends each supplier the list of invoices paid.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the remittance advice",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "paid",
+        "col": 30,
+        "lane": "sup",
+        "row": 0,
+        "kind": "end",
+        "text": "Paid on time",
+        "say": "The supplier is paid on time, and knows exactly for what.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "req",
+        "read"
+      ],
+      [
+        "read",
+        "budget"
+      ],
+      [
+        "budget",
+        "appr1"
+      ],
+      [
+        "appr1",
+        "ok"
+      ],
+      [
+        "ok",
+        "why",
+        "no"
+      ],
+      [
+        "ok",
+        "amt",
+        "yes"
+      ],
+      [
+        "amt",
+        "appr2",
+        "yes"
+      ],
+      [
+        "amt",
+        "src",
+        "no",
+        "h"
+      ],
+      [
+        "appr2",
+        "src"
+      ],
+      [
+        "src",
+        "ctr"
+      ],
+      [
+        "ctr",
+        "po",
+        "yes"
+      ],
+      [
+        "ctr",
+        "rfq",
+        "no"
+      ],
+      [
+        "rfq",
+        "quote",
+        "",
+        "message"
+      ],
+      [
+        "quote",
+        "cmp",
+        "",
+        "message"
+      ],
+      [
+        "cmp",
+        "choose"
+      ],
+      [
+        "choose",
+        "po"
+      ],
+      [
+        "po",
+        "chk"
+      ],
+      [
+        "chk",
+        "send"
+      ],
+      [
+        "send",
+        "conf",
+        "",
+        "message"
+      ],
+      [
+        "conf",
+        "grn",
+        "",
+        "wait"
+      ],
+      [
+        "grn",
+        "rec"
+      ],
+      [
+        "rec",
+        "full"
+      ],
+      [
+        "full",
+        "chase",
+        "no"
+      ],
+      [
+        "chase",
+        "later"
+      ],
+      [
+        "full",
+        "readinv",
+        "yes"
+      ],
+      [
+        "inv",
+        "readinv",
+        "",
+        "message"
+      ],
+      [
+        "readinv",
+        "match"
+      ],
+      [
+        "match",
+        "tol"
+      ],
+      [
+        "tol",
+        "disc",
+        "no"
+      ],
+      [
+        "tol",
+        "bank",
+        "yes"
+      ],
+      [
+        "disc",
+        "bank"
+      ],
+      [
+        "bank",
+        "verify",
+        "no"
+      ],
+      [
+        "bank",
+        "post",
+        "yes"
+      ],
+      [
+        "verify",
+        "post"
+      ],
+      [
+        "post",
+        "prop"
+      ],
+      [
+        "prop",
+        "pay"
+      ],
+      [
+        "pay",
+        "rel"
+      ],
+      [
+        "rel",
+        "notify"
+      ],
+      [
+        "notify",
+        "paid",
+        "",
+        "message"
+      ]
+    ],
+    "tour": [
+      "req",
+      "read",
+      "budget",
+      "appr1",
+      "ok",
+      "amt",
+      "appr2",
+      "src",
+      "ctr",
+      "rfq",
+      "quote",
+      "cmp",
+      "choose",
+      "po",
+      "chk",
+      "send",
+      "conf",
+      "grn",
+      "rec",
+      "full",
+      "chase",
+      "inv",
+      "readinv",
+      "match",
+      "tol",
+      "disc",
+      "bank",
+      "verify",
+      "post",
+      "prop",
+      "pay",
+      "rel",
+      "notify",
+      "paid"
+    ],
+    "run": [
+      "req",
+      "read",
+      "budget",
+      "appr1",
+      "ok",
+      "amt",
+      "appr2",
+      "src",
+      "ctr",
+      "po",
+      "chk",
+      "send",
+      "conf",
+      "grn",
+      "rec",
+      "full",
+      "readinv",
+      "match",
+      "tol",
+      "bank",
+      "post",
+      "prop",
+      "pay",
+      "rel",
+      "notify",
+      "paid"
+    ]
+  }
+}

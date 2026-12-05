@@ -31,11 +31,11 @@ const t = useTranslations(lang) as any;
 const local = (path: string) => getLocalePath(lang, path);
 
 // Solutions already on the site that sit next to this one (shown with the next processes).
-const RELATED: Record<string, string[]> = { hiring: ['cv-screener'] };
+const RELATED: Record<string, string[]> = { hiring: ['cv-screener', 'purchase-to-pay'] };
 const navItems = t.nav.solutions.groups.flatMap((g: any) => g.items);
 const related = (RELATED[pg.slug] ?? []).map((slug) => ({
   href: local('/solutions/' + slug),
-  label: navItems.find((item: any) => item.href === '/solutions/' + slug)?.label ?? slug,
+  label: navItems.find((item: any) => item.href?.endsWith('/solutions/' + slug))?.label ?? slug,
   line: t.use_cases_page.catalogue.cards[slug]?.line ?? '',
 }));
 
@@ -241,8 +241,12 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
       ? <p class="sp-solution-link"><a class="ed-btn ed-btn--navy" href={local('/solutions/' + pg.slug)}>{s.case_link}</a></p>
       : (
         <ul class="sp-next">
-          {pg.next.map(([name, what]: string[]) => <li><b>{name}</b><span>{what}</span></li>)}
-          {related.map((r) => <li><a href={r.href}><b>{r.label} →</b><span>{r.line}</span></a></li>)}
+          {pg.next.map(([name, what]: string[]) => {
+            // A next process that is already a page of the site (its name in the Solutions menu) links to it.
+            const page = navItems.find((item: any) => item.href && item.label === name);
+            return page ? <li><a href={page.href}><b>{name} →</b><span>{what}</span></a></li> : <li><b>{name}</b><span>{what}</span></li>;
+          })}
+          {related.filter((r) => !pg.next.some(([name]: string[]) => name === r.label)).map((r) => <li><a href={r.href}><b>{r.label} →</b><span>{r.line}</span></a></li>)}
         </ul>
       )}
   </section>
