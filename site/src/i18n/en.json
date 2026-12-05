@@ -183,6 +183,11 @@
           "title": "People (HR)",
           "items": [
             {
+              "label": "Hiring",
+              "href": "/solutions/hiring",
+              "live": true
+            },
+            {
               "label": "CV Screener",
               "href": "/solutions/cv-screener",
               "live": true
@@ -9410,6 +9415,11 @@
         "Creators": "For people who make videos, podcasts and newsletters."
       },
       "cards": {
+        "hiring": {
+          "line": "The whole chain, from the request to day one: your people decide, Agentivity does the rest.",
+          "type": "A turnkey solution",
+          "image": "/media/process/hiring-card.webp"
+        },
         "product-compare-team": {
           "line": "A product compared across stores, with a visual report.",
           "type": "A team of 9"

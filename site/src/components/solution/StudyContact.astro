@@ -1,0 +1,83 @@
+---
+// "Ask for a study": the contact block of a Solution page or a Services case page. The study is a consulting mission
+// (founder, 2026-12-05). The enquiry goes through the same relay as the /services form (/api/contact), with the topic
+// "study" and the page it was sent from; if the relay fails, the visitor gets an e-mail link with the same message.
+import type { Lang } from '../../i18n/utils';
+import { useTranslations } from '../../i18n/utils';
+import { solutionStrings } from './strings';
+
+interface Props { lang: Lang; title: string; text: string; page: string; id?: string }
+const { lang, title, text, page, id = 'study' } = Astro.props;
+const f = (useTranslations(lang) as any).services_page.contact.form;
+const s = solutionStrings(lang).form;
+---
+<section class="ed-band--navy sc-study" id={id}>
+  <div class="ed-wrap ed-sec sc-grid">
+    <div class="sc-text">
+      <h2 class="ed-h2 ed-h2--md" set:html={title} />
+      <p>{text}</p>
+      <p class="sc-mail"><a href="mailto:hello@agentivity.io">hello@agentivity.io</a></p>
+    </div>
+    <form class="sc-form" data-study data-lang={lang} data-page={page}>
+      <input class="sc-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="sc-row">
+        <label>{f.name}<input type="text" name="name" placeholder={f.name_ph} required autocomplete="name" /></label>
+        <label>{f.email}<input type="email" name="email" placeholder={f.email_ph} required autocomplete="email" /></label>
+      </div>
+      <label>{s.message}<textarea name="message" placeholder={s.message_ph} rows="4"></textarea></label>
+      <button type="submit" class="ed-btn ed-btn--yellow" data-sending={f.sending}>{s.submit}</button>
+      <p class="sc-failed" role="alert" hidden>{f.failed} <a href="mailto:hello@agentivity.io" data-mailto>hello@agentivity.io</a></p>
+      <p class="sc-note">{f.note}</p>
+      <p class="sc-sent" role="status" hidden>{f.sent}</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-study]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const failed = form.querySelector<HTMLElement>('.sc-failed')!;
+    const sent = form.querySelector<HTMLElement>('.sc-sent')!;
+    const label = button.textContent;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const field = (name: string) => String(data.get(name) ?? '');
+      const body = { name: field('name'), email: field('email'), service: 'study', message: field('message'), language: form.dataset.lang, website: field('website'), page: form.dataset.page };
+      failed.hidden = true;
+      button.disabled = true;
+      button.textContent = button.dataset.sending ?? label;
+      let ok = false;
+      try { ok = (await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).ok; } catch { ok = false; }
+      button.disabled = false;
+      button.textContent = label;
+      if (ok) { form.classList.add('is-sent'); sent.hidden = false; return; }
+      const mail = `${body.message}\n\n${body.name}`.slice(0, 1500);
+      form.querySelector<HTMLAnchorElement>('[data-mailto]')!.href = `mailto:hello@agentivity.io?subject=${encodeURIComponent('Study: ' + body.page)}&body=${encodeURIComponent(mail)}`;
+      failed.hidden = false;
+    });
+  }
+</script>
+
+<style>
+.sc-study { scroll-margin-top: 78px; }
+.sc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.sc-text { display: flex; flex-direction: column; gap: 18px; }
+.sc-text h2 { color: #fff; }
+.sc-text :global(em) { color: var(--ed-yellow); }
+.sc-text p { font-size: 18px; line-height: 1.55; color: var(--ed-on-navy); max-width: 32em; }
+.sc-mail a { color: #fff; font-weight: 700; border-bottom: 1.5px solid currentColor; }
+.sc-form { display: flex; flex-direction: column; gap: 14px; background: #fff; color: var(--ed-ink); border-radius: 24px; padding: clamp(20px, 3vw, 32px); }
+.sc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sc-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
+.sc-form input, .sc-form textarea { font: 400 16px var(--ed-sans); padding: 12px 14px; border: 1.5px solid var(--ed-line-2); border-radius: 12px; color: var(--ed-ink); background: #fff; }
+.sc-form input:focus, .sc-form textarea:focus { outline: 3px solid var(--ed-yellow); outline-offset: 1px; }
+.sc-form button { align-self: flex-start; }
+.sc-hp { position: absolute; left: -9999px; }
+.sc-note { font-size: 13px; color: var(--ed-ink-3); }
+.sc-failed, .sc-sent { font-size: 15px; font-weight: 600; }
+.sc-failed a { border-bottom: 1.5px solid currentColor; }
+.sc-form.is-sent label, .sc-form.is-sent button, .sc-form.is-sent .sc-note { display: none; }
+@media (max-width: 860px) { .sc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .sc-row { grid-template-columns: 1fr; } }
+</style>

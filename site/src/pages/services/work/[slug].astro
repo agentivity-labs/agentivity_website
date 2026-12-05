@@ -1,11 +1,18 @@
 ---
-// One page per case file: adding a file to src/content/cases adds a page here and a card on /services/work.
-import { getCollection } from 'astro:content';
+// One page per case file: adding a file to src/content/cases adds a page here and a card on /services/work. A case that
+// shows a Solution with its process (its `solution` field) is drawn by SolutionProcessPage in its case framing.
+import { getCollection, getEntry } from 'astro:content';
 import CaseFilePage from '../../../components/casefile/CaseFilePage.astro';
+import SolutionProcessPage from '../../../components/solution/SolutionProcessPage.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('cases')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
+const solution = entry.data.solution ? (await getEntry('solutions', `en/${entry.data.solution}`))?.data : undefined;
+if (entry.data.solution && !solution) throw new Error(`Case "${entry.id}": no solution "${entry.data.solution}" in src/content/solutions/en`);
 ---
-<CaseFilePage entry={entry} />
+{solution
+  ? <SolutionProcessPage solution={solution} lang="en" frame="case" title={entry.data.title} description={entry.data.description}
+      caseHero={{ eyebrow: `Services · ${entry.data.name}`, h1: entry.data.h1, h1_accent: entry.data.h1_accent, lead: entry.data.lead, facts: entry.data.facts }} />
+  : <CaseFilePage entry={entry} />}

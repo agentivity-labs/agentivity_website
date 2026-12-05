@@ -99,6 +99,20 @@ test('the subject and the page follow the language and an empty topic', async ()
   assert.match(calls[0].body.textContent, /\(no message\)/);
 });
 
+test('a study asked from a Solution page names the study and that page', async () => {
+  const { handler, calls } = setup();
+  await call(handler, { body: validBody({ service: 'study', page: '/solutions/hiring/' }) });
+  assert.equal(calls[0].body.subject, 'Services enquiry: A study of a process (Jane Doe)');
+  assert.ok(calls[0].body.textContent.includes("Page: /solutions/hiring/"));
+});
+
+test('a page that is not a path of this site is refused', async () => {
+  const { handler, calls } = setup();
+  const res = await call(handler, { body: validBody({ page: 'https://example.com/x' }) });
+  assert.equal(res.statusCode, 400);
+  assert.equal(calls.length, 0);
+});
+
 test('a filled honeypot answers success and sends nothing', async () => {
   const { handler, calls } = setup();
   const res = await call(handler, { body: validBody({ website: 'http://spam.example' }) });

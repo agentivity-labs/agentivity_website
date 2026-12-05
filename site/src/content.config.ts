@@ -121,8 +121,12 @@ const cases = defineCollection({
     title: z.string().max(70),
     description: z.string().min(50).max(160),
     ogImage: z.string().optional(),
-    // "Concept": built to show an idea; "Client mission": real work for a client, explained with its agreement.
-    type: z.enum(['Concept', 'Client mission']),
+    // "Concept": built to show an idea; "Client mission": real work for a client, explained with its agreement;
+    // "Solution": one of our turnkey Solutions, delivered as a service (shown with its process, see `solution`).
+    type: z.enum(['Concept', 'Client mission', 'Solution']),
+    // A case that shows a Solution with its process (src/content/solutions/en/<slug>.json): the page is drawn by
+    // SolutionProcessPage in its "case" framing, from this file's hero and the solution's process.
+    solution: z.string().optional(),
     name: z.string(),
     kind: z.string(),
     // One or two sentences for the list of case files.
@@ -236,4 +240,48 @@ const integrations = defineCollection({
   }),
 });
 
-export const collections = { blog, docs, landings, cases, integrations };
+// A Solution drawn with its process (the "Solution with process" format, 2026-12-05): one file per language,
+// src/content/solutions/<lang>/<slug>.json, holding the words of the page (page) and the process the canvas draws (process).
+// The English file comes from the Solutions team (node tools/sync-process.mjs <slug>); the French one is written here.
+// Served at /solutions/<slug> (and /fr/solutions/<slug>), and in its case framing at /services/work/<slug>.
+const pair = z.tuple([z.string(), z.string()]);
+const solutions = defineCollection({
+  loader: glob({ pattern: '*/*.json', base: './src/content/solutions' }),
+  schema: z.object({
+    page: z.object({
+      slug: z.string(),
+      eyebrow: z.string(),
+      title: z.string(),
+      lead: z.string(),
+      // A shorter title and description for search engines and shares; the title above is the h1.
+      meta: z.object({ title: z.string().max(70), description: z.string().min(50).max(160) }).optional(),
+      cta: z.object({ label: z.string(), href: z.string(), second: z.string() }),
+      facts: z.array(pair),
+      pains: z.array(pair),
+      cases: z.array(z.object({ title: z.string(), node: z.string(), text: z.string() })),
+      control: z.object({ title: z.string(), never: z.array(z.string()), kept: z.array(z.string()), note: z.string() }),
+      limits: z.object({ title: z.string(), items: z.array(z.string()) }),
+      team: z.object({ title: z.string(), lead: z.string(), members: z.array(pair), rules: z.array(z.string()) }),
+      apps_how: z.record(z.string()),
+      decides: z.record(z.string()),
+      delivery: z.object({ title: z.string(), lead: z.string(), steps: z.array(pair) }),
+      next: z.array(pair),
+      contact: z.object({ title: z.string(), text: z.string() }),
+      faq: z.array(pair),
+      footnote: z.string(),
+      gains: z.object({
+        title: z.string(), lead: z.string(), sizes: z.array(z.string()), axis: z.string(), mark: z.number().optional(),
+        mark_label: z.string().optional(), note: z.string(),
+        dims: z.array(z.object({
+          name: z.string(), without: z.array(z.number()), with: z.array(z.number()),
+          without_why: z.array(z.string()), with_why: z.array(z.string()), nodes: z.array(z.string()),
+          top: z.string().optional(), bottom: z.string().optional(), invert: z.boolean().optional(),
+        })),
+      }),
+    }).passthrough(),
+    // The library's own data (see agentivity-process-canvas.js and its README): checked by the library, not here.
+    process: z.object({ people: z.array(z.any()), systems: z.array(z.any()), phases: z.array(z.any()), nodes: z.array(z.any()) }).passthrough(),
+  }),
+});
+
+export const collections = { blog, docs, landings, cases, integrations, solutions };

@@ -1,0 +1,110 @@
+---
+// Four small charts, "with Agentivity" against "without", as the company grows (the x axis is the number of employees).
+// Drawn here as SVG, so they read without JavaScript; SolutionProcessPage's script adds the panel ("See why"), the hover
+// sentence and the link to the process. No figure on the scale: only better and worse (or, for a cost, high and low).
+// The space between the lines goes from blue against the "with" line to red against the "without" line, in thin strips.
+import type { Lang } from '../../i18n/utils';
+import { solutionStrings } from './strings';
+
+interface Dim { name: string; without: number[]; with: number[]; top?: string; bottom?: string; invert?: boolean }
+interface Props { gains: { sizes: string[]; axis: string; mark?: number; dims: Dim[] }; lang: Lang }
+const { gains, lang } = Astro.props;
+const s = solutionStrings(lang);
+
+const W = 460, H = 250, X0 = 66, X1 = W - 20, Y0 = 18, Y1 = 186;
+const xs = gains.sizes.map((_, i) => X0 + (i * (X1 - X0)) / (gains.sizes.length - 1));
+const y = (v: number) => Y1 - (v / 100) * (Y1 - Y0);
+const r = (n: number) => Math.round(n * 10) / 10;
+
+// A smooth line through the points (Catmull-Rom as cubic Béziers), and the same line sampled finely, to fill under it.
+type P = [number, number];
+const segments = (pts: P[]) => pts.slice(0, -1).map((p1, i) => {
+  const p0 = pts[i - 1] ?? p1, p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+  return [p1, [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6], p2] as P[];
+});
+const path = (pts: P[]) => `M${r(pts[0][0])} ${r(pts[0][1])}` + segments(pts).map(([, c1, c2, p2]) => ` C${r(c1[0])} ${r(c1[1])} ${r(c2[0])} ${r(c2[1])} ${r(p2[0])} ${r(p2[1])}`).join('');
+const sample = (pts: P[]) => segments(pts).flatMap(([a, b, c, d]) => Array.from({ length: 24 }, (_, k) => {
+  const t = k / 24, u = 1 - t;
+  return [u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]] as P;
+})).concat([pts[pts.length - 1]]);
+const at = (line: P[], x: number) => {
+  const i = Math.max(1, line.findIndex(([px]) => px >= x));
+  const [ax, ay] = line[i - 1], [bx, by] = line[i];
+  return bx === ax ? ay : ay + ((x - ax) * (by - ay)) / (bx - ax);
+};
+
+const STRIPS = 48;
+const charts = gains.dims.map((d, n) => {
+  const pw = d.without.map((v, k) => [xs[k], y(v)] as P), pi = d.with.map((v, k) => [xs[k], y(v)] as P);
+  const lw = sample(pw), li = sample(pi);
+  const strips = Array.from({ length: STRIPS }, (_, k) => {
+    const xa = X0 + (k * (X1 - X0)) / STRIPS, xb = Math.min(X1, X0 + ((k + 1) * (X1 - X0)) / STRIPS + (k < STRIPS - 1 ? 1.2 : 0));
+    const ta = at(li, xa), tb = at(li, xb), ba = at(lw, xa), bb = at(lw, xb);
+    return { id: `g${n}-${k}`, y1: r((ta + tb) / 2), y2: r((ba + bb) / 2), points: `${r(xa)},${r(ta)} ${r(xb)},${r(tb)} ${r(xb)},${r(bb)} ${r(xa)},${r(ba)}` };
+  });
+  return { d, n, without: path(pw), with: path(pi), dots: pi, strips };
+});
+---
+<div class="oc-keys">
+  <span><i class="oc-kw"></i>{s.keys.with}</span>
+  <span><i class="oc-ko"></i>{s.keys.without}</span>
+</div>
+<div class="oc-minis" data-charts>
+  {charts.map(({ d, n, without, with: withPath, dots, strips }) => (
+    <div class="oc-chart" tabindex="0" role="button" data-dim={n} aria-pressed={n === 0 ? 'true' : 'false'}>
+      <div class="oc-head"><b>{d.name}</b><span>{s.see_why}</span></div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${d.name}: ${s.chart_aria}`}>
+        <defs>
+          {strips.map((st) => (
+            <linearGradient id={st.id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={st.y1} y2={st.y2}>
+              <stop offset="0" stop-color="#CEDFF3" /><stop offset="1" stop-color="#F6D1D0" />
+            </linearGradient>
+          ))}
+        </defs>
+        <line class="oc-grid" x1={X0} x2={X1} y1={(Y0 + Y1) / 2} y2={(Y0 + Y1) / 2} />
+        <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#C3CBDA" />
+        <text class="oc-axs" x={X0 - 8} y={Y0 + 8} text-anchor="end">{d.top ?? s.better}</text>
+        <text class="oc-axs" x={X0 - 8} y={Y1} text-anchor="end">{d.bottom ?? s.worse}</text>
+        {gains.sizes.map((size, i) => <text class="oc-ax" x={r(xs[i])} y={Y1 + 22} text-anchor="middle">{size}</text>)}
+        <text class="oc-axt" x={(X0 + X1) / 2} y={Y1 + 46} text-anchor="middle">{gains.axis} →</text>
+        {gains.mark != null && <line x1={r(xs[gains.mark])} x2={r(xs[gains.mark])} y1={Y0} y2={Y1} stroke="#152844" stroke-dasharray="2 4" opacity=".3" />}
+        <g>{strips.map((st) => <polygon points={st.points} fill={`url(#${st.id})`} />)}</g>
+        <path class="oc-ln" d={without} stroke="#d63b3a" stroke-dasharray="7 5" />
+        <path class="oc-ln oc-with" d={withPath} stroke="#2a78d6" />
+        {dots.map(([cx, cy]) => <circle cx={r(cx)} cy={r(cy)} r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />)}
+        <rect class="oc-cols" x={X0 - 20} y={Y0 - 8} width={X1 - X0 + 40} height={Y1 - Y0 + 8} fill="transparent" />
+      </svg>
+      <div class="oc-tip" aria-hidden="true"></div>
+    </div>
+  ))}
+</div>
+
+<style>
+.oc-keys { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 14px; font-size: 14px; color: var(--ed-ink-2); }
+.oc-keys span { display: inline-flex; align-items: center; gap: 8px; }
+.oc-keys i { display: inline-block; width: 26px; height: 0; }
+.oc-kw { border-top: 3px solid #2a78d6; }
+.oc-ko { border-top: 2.5px dashed #d63b3a; }
+.oc-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.oc-chart { position: relative; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fcfcfb; padding: 12px 10px 4px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.oc-chart:hover { border-color: var(--ed-ink-3); }
+.oc-chart[aria-pressed='true'] { border-color: var(--ed-navy); box-shadow: inset 0 0 0 1.5px var(--ed-navy); }
+.oc-chart:focus-visible { outline: 3px solid var(--ed-yellow); outline-offset: 2px; }
+.oc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 6px 2px; }
+.oc-head b { font-family: var(--ed-serif); font-weight: 400; font-size: 23px; line-height: 1.1; }
+.oc-head span { font-size: 12.5px; font-weight: 700; color: var(--ed-navy); white-space: nowrap; }
+.oc-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.oc-grid { stroke: #E8EBF1; stroke-width: 1; }
+.oc-ax { font: 600 13px var(--ed-sans); fill: var(--ed-ink-2); }
+.oc-axs { font: 500 12px var(--ed-sans); fill: var(--ed-ink-3); }
+.oc-axt { font: 700 12px var(--ed-sans); letter-spacing: .06em; text-transform: uppercase; fill: var(--ed-ink-3); }
+.oc-ln { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.oc-tip { position: absolute; top: 40px; pointer-events: none; background: var(--ed-navy); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; max-width: 240px; opacity: 0; transition: opacity .15s; z-index: 3; }
+.oc-tip b { display: block; font-family: var(--ed-serif); font-weight: 400; font-size: 18px; margin-bottom: 2px; }
+
+/* On a phone the four charts sit side by side in a row you swipe, one at a time: a chart's height, not four. */
+@media (max-width: 640px) {
+  .oc-minis { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(var(--ed-pad) * -1); padding-inline: var(--ed-pad); scroll-padding-inline: var(--ed-pad); }
+  .oc-chart { scroll-snap-align: start; }
+}
+</style>

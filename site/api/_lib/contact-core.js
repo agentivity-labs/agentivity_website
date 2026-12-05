@@ -22,13 +22,17 @@ const TOPICS = {
   'agent-teams': 'AI teams and automation',
   workshops: 'Workshop or training',
   other: 'Not sure yet',
+  // The "Ask for a study" form of a Solution page or a Services case page (SolutionStudyContact.astro).
+  study: 'A study of a process',
 };
 const LANGUAGES = ['en', 'fr'];
-const ALLOWED_FIELDS = new Set(['name', 'email', 'service', 'message', 'language', 'website']);
+const ALLOWED_FIELDS = new Set(['name', 'email', 'service', 'message', 'language', 'website', 'page']);
+// The page the form was sent from, when it is not /services: a path of this site.
+const PAGE = /^\/[a-z0-9\/-]{0,120}$/;
 const MAX_NAME_LENGTH = 100;
 const MAX_MESSAGE_LENGTH = 5000;
 
-// Only the /services page of this site calls it: unlike the subscription, it answers no other origin.
+// Only the pages of this site call it (/services and the study forms): unlike the subscription, it answers no other origin.
 function send(res, status, payload, extraHeaders = {}) {
   for (const [name, value] of Object.entries({ 'Cache-Control': 'no-store', ...extraHeaders })) {
     res.setHeader(name, value);
@@ -61,20 +65,23 @@ function validate(body) {
   const language = body.language === undefined ? 'en' : body.language;
   if (!LANGUAGES.includes(language)) return { error: 'invalid_language' };
 
-  return { value: { name, email, service, message, language } };
+  const page = body.page === undefined || body.page === '' ? '' : body.page;
+  if (page !== '' && (typeof page !== 'string' || !PAGE.test(page))) return { error: 'invalid_page' };
+
+  return { value: { name, email, service, message, language, page } };
 }
 
 function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-function composeEmail({ name, email, service, message, language }) {
+function composeEmail({ name, email, service, message, language, page }) {
   const topic = service ? TOPICS[service] : 'Not given';
   const lines = [
     ['Name', name],
     ['E-mail', email],
     ['About', topic],
-    ['Page', language === 'fr' ? '/fr/services' : '/services'],
+    ['Page', page || (language === 'fr' ? '/fr/services' : '/services')],
   ];
   const context = message || '(no message)';
   const textContent = lines.map(([label, value]) => `${label}: ${value}`).join('\n') + '\n\n' + context + '\n';

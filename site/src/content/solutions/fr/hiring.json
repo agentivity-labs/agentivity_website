@@ -1,0 +1,1489 @@
+{
+  "page": {
+    "meta": {
+      "title": "Recrutement, de la demande au premier jour | Agentivity",
+      "description": "Votre recrutement avec Agentivity entre les décisions : demandes, CV, entretiens, offre et premier jour, dans vos applications. Une personne décide."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "hiring",
+    "eyebrow": "Solutions · Ressources humaines",
+    "title": "Chaque recrutement, de la demande <em>au premier jour.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de votre processus de recrutement : il lit les demandes et les CV, vérifie le budget, rédige, planifie, et tient à jour Workday, Dynamics 365, LinkedIn et Microsoft 365. Vos équipes décident, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de votre recrutement",
+      "href": "/contact/?topic=hiring",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "pains": [
+      [
+        "Un manager demande un recrutement par e-mail ; les RH courent après les informations manquantes pendant des jours.",
+        "Agentivity lit la demande et demande au manager ce qui manque, le jour même."
+      ],
+      [
+        "La Finance approuve un effectif sans avoir le budget sous les yeux.",
+        "La ligne de budget de Dynamics 365 arrive avec la demande, dans le Desk de la Finance."
+      ],
+      [
+        "Chaque fiche de poste part d’une page blanche.",
+        "Un brouillon à partir du profil de poste Workday et de votre modèle, prêt à être corrigé par le manager."
+      ],
+      [
+        "Les CV arrivent dans une boîte partagée et personne ne sait pour quel poste.",
+        "Chaque CV est lu, classé sous le bon poste dans Workday et résumé, avec des faits seulement."
+      ],
+      [
+        "Les recruteurs filtrent des CV sur des compétences qu’ils n’ont pas, et le manager les voit tard.",
+        "La présélection arrive dans le Desk du manager, chaque CV avec son résumé, avant qu’un entretien soit réservé."
+      ],
+      [
+        "L’entretien technique est fait par qui est libre, et personne ne voit les deux retours côte à côte.",
+        "Le manager choisit à chaque fois un intervieweur qualifié ; les RH reçoivent les deux retours en une synthèse avant de décider ensemble."
+      ],
+      [
+        "Les candidats non retenus n’ont jamais de réponse.",
+        "Une réponse courtoise est rédigée pour chacun ; un recruteur l’envoie."
+      ],
+      [
+        "Le premier jour, le portable et le compte ne sont pas prêts.",
+        "Le salarié, le compte et la demande à l’IT sont créés dès que l’offre est signée."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Le poste est déjà ouvert",
+        "node": "linked",
+        "text": "Agentivity le trouve dans Workday, y rattache la demande et prévient le manager. Pas de deuxième réquisition, pas d’offre en double."
+      },
+      {
+        "title": "La Finance dit non",
+        "node": "why",
+        "text": "Le processus s’arrête là. Le manager reçoit la réponse et la raison, dans le Desk. Rien n’est publié."
+      },
+      {
+        "title": "Il faut un cabinet",
+        "node": "po",
+        "text": "Agentivity prépare la demande de bon de commande ; les Achats l’approuvent dans le Desk ; le bon de commande est émis dans Dynamics 365."
+      },
+      {
+        "title": "Le candidat n’est pas retenu",
+        "node": "send",
+        "text": "Sam, ou Maya après avoir lu la présélection, décide. Agentivity rédige une réponse courtoise ; Sam la relit et l’envoie. Chaque candidat reçoit une réponse."
+      },
+      {
+        "title": "Pas d’offre après les entretiens",
+        "node": "send2",
+        "text": "Inès et Maya décident ensemble. Agentivity rédige une réponse personnelle à partir des deux entretiens ; Inès la relit et l’envoie."
+      },
+      {
+        "title": "Des conditions hors du contrat standard",
+        "node": "legal",
+        "text": "Agentivity repère les conditions que le modèle ne couvre pas. Le contrat va à Nadia, au Juridique, avant d’être envoyé."
+      }
+    ],
+    "control": {
+      "title": "Une personne décide pour chaque candidat",
+      "never": [
+        "Noter, classer ou écarter un candidat",
+        "Approuver un budget, une fiche de poste ou une offre",
+        "Envoyer une offre ou un refus sans le oui d’une personne"
+      ],
+      "kept": [
+        "Chaque demande, décision et réponse, avec qui l’a faite et quand",
+        "Ce qu’Agentivity a lu et écrit dans chaque application",
+        "Les résumés qu’il a écrits, à côté des CV qu’ils décrivent"
+      ],
+      "note": "Le recrutement est un usage à haut risque au sens de l’AI Act européen. Agentivity lit, classe, résume et prépare ; il ne juge jamais une personne."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions votre processus, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à vos applications : Workday, Dynamics 365, LinkedIn ou votre outil de multidiffusion, Microsoft 365, ou celles que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vraies demandes, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : l’intégration, les demandes d’achat, les congés."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Intégration",
+        "De l’offre signée à la fin de la période d’essai."
+      ],
+      [
+        "Demandes d’achat",
+        "D’un besoin à un bon de commande, avec le responsable du budget qui décide."
+      ],
+      [
+        "Congés et absences",
+        "Demandes, validations et mise à jour de la paie, sans les e-mails."
+      ]
+    ],
+    "faq": [
+      [
+        "Faut-il utiliser Workday et Dynamics 365 ?",
+        "Non. Ce sont les applications de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity aux applications que vous utilisez, par leurs API."
+      ],
+      [
+        "Agentivity choisit-il les candidats ?",
+        "Non. Il ne note, ne classe et n’écarte jamais personne. Il résume des faits ; une personne décide."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : votre processus de recrutement tel qu’il se passe vraiment, vos applications et leurs connexions, vos règles et vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires.",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Votre processus de recrutement, de la demande au premier jour, mené avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec une suite RH, un ERP et Microsoft 365"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre processus et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Un recrutement qui tient <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, l’e-mail suffit. Quand l’entreprise grandit, le recrutement ne tient qu’en ajoutant des recruteurs, des règles et des relances, et cela a un coût. Avec Agentivity, le travail par recrutement reste stable.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus de monde veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Coût par recrutement",
+          "without": [
+            12,
+            24,
+            36,
+            46,
+            53,
+            58
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            14
+          ],
+          "without_why": [
+            "Pour suivre, vous ajoutez des recruteurs et des coordinateurs en grandissant",
+            "Des cabinets comblent les trous quand l’équipe est débordée",
+            "Les managers passent plus d’heures à relancer, relire et replanifier"
+          ],
+          "with_why": [
+            "Le travail entre les décisions est fait par Agentivity, quel que soit le volume",
+            "Vos recruteurs passent leur temps avec les candidats, pas sur l’administratif",
+            "Plus de recrutements, à peu près la même équipe"
+          ],
+          "nodes": [
+            "read",
+            "cv",
+            "sum",
+            "sched",
+            "prep",
+            "hire"
+          ],
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true
+        },
+        {
+          "name": "Efficacité opérationnelle",
+          "without": [
+            86,
+            74,
+            62,
+            54,
+            49,
+            46
+          ],
+          "with": [
+            89,
+            88,
+            87,
+            86,
+            85,
+            84
+          ],
+          "without_why": [
+            "Chaque recrutement coûte plus d’administratif : e-mails, relances, ressaisies dans Workday",
+            "Plus de passages de relais entre RH, managers, Finance et IT",
+            "La réponse : plus de recruteurs et de coordinateurs"
+          ],
+          "with_why": [
+            "Agentivity fait le travail entre les décisions : lire, classer, rédiger, réserver, mettre à jour vos applications",
+            "Chaque personne ne reçoit que ses décisions, avec les faits réunis",
+            "Plus de recrutements, le même administratif par recrutement"
+          ],
+          "nodes": [
+            "read",
+            "budget",
+            "cv",
+            "sched",
+            "hire"
+          ]
+        },
+        {
+          "name": "Qualité",
+          "without": [
+            72,
+            68,
+            65,
+            63,
+            63,
+            63
+          ],
+          "with": [
+            78,
+            81,
+            83,
+            84,
+            85,
+            86
+          ],
+          "without_why": [
+            "La qualité ne tient qu’en ajoutant des recruteurs et des RH en grandissant",
+            "Chaque équipe écrit ses fiches de poste à sa façon",
+            "Les retours d’entretien éparpillés dans les e-mails"
+          ],
+          "with_why": [
+            "Les mêmes étapes et les mêmes modèles pour chaque recrutement, et ils s’améliorent à chaque fois",
+            "Le manager relit la présélection ; un ingénieur qualifié fait l’entretien technique",
+            "Les deux entretiens en une synthèse, côte à côte"
+          ],
+          "nodes": [
+            "draft",
+            "mreview",
+            "techint",
+            "fb"
+          ]
+        },
+        {
+          "name": "Expérience candidat",
+          "without": [
+            84,
+            77,
+            70,
+            66,
+            64,
+            63
+          ],
+          "with": [
+            87,
+            87,
+            86,
+            86,
+            86,
+            86
+          ],
+          "without_why": [
+            "À cinq personnes, chaque candidat parle au fondateur",
+            "Avec le volume, certains candidats attendent des semaines ou n’ont jamais de réponse",
+            "On ajoute des recruteurs pour suivre, et l’expérience dépend de qui vous tombez"
+          ],
+          "with_why": [
+            "Chaque candidat reçoit une réponse",
+            "Les entretiens sont réservés vite",
+            "L’offre part dès qu’elle est décidée"
+          ],
+          "nodes": [
+            "send",
+            "sched",
+            "send_offer"
+          ]
+        }
+      ]
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Accueil",
+          "Lit les demandes et les CV dans la boîte des RH, demande ce qui manque, classe tout sous le bon poste."
+        ],
+        [
+          "Assistant Finance",
+          "Lit le budget du service dans Dynamics 365 et prépare la synthèse sur laquelle la Finance décide ; émet le bon de commande une fois approuvé."
+        ],
+        [
+          "Rédacteur",
+          "Rédige la fiche de poste, les réponses aux candidats, l’offre et le contrat, à partir de vos modèles."
+        ],
+        [
+          "Coordinateur du recrutement",
+          "Publie l’offre, réserve l’entretien RH et l’entretien technique dans Outlook, réunit les deux retours en une synthèse."
+        ],
+        [
+          "Intégration",
+          "Crée le salarié dans Workday, le compte Microsoft 365 et la demande à l’IT une fois l’offre signée."
+        ]
+      ],
+      "rules": [
+        "Ne note, ne classe et n’écarte jamais un candidat",
+        "Les résumés ne contiennent que des faits du CV, jamais une opinion",
+        "Chaque message à un candidat est envoyé par une personne",
+        "N’écrit dans une application qu’une fois la décision de l’étape prise",
+        "Demande à une personne quand quelque chose n’est pas clair, au lieu de deviner",
+        "Les contrats viennent du modèle du Juridique ; toute autre condition passe d’abord par le Juridique"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas un logiciel de suivi des candidatures : votre suite RH reste la référence",
+        "Pas un robot recruteur : il ne juge jamais les personnes",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "d365": "Par son API",
+      "workday": "Par son API",
+      "linkedin": "Par le programme partenaires de LinkedIn ou un outil de multidiffusion",
+      "outlook": "Par Microsoft Graph",
+      "sharepoint": "Par Microsoft Graph",
+      "entra": "Par Microsoft Graph"
+    },
+    "decides": {
+      "maya": "Demande le recrutement, relit la fiche de poste et la présélection, choisit qui fait l’entretien technique, décide de l’offre avec les RH.",
+      "tom": "Approuve l’effectif au regard du budget.",
+      "ines": "Valide le niveau, la fourchette et la formulation. Fait l’entretien RH. Décide de l’offre avec le manager.",
+      "sam": "Choisit les canaux. Lit chaque CV et fait la première présélection.",
+      "lena": "Approuve le bon de commande du cabinet.",
+      "raj": "Prépare le portable et les accès.",
+      "alex": "Postule, passe deux entretiens, signe. Reçoit toujours une réponse.",
+      "daniel": "Fait l’entretien technique, choisi par le manager pour ce recrutement.",
+      "nadia": "Fournit le contrat standard. Relit toute condition qui en sort."
+    },
+    "contact": {
+      "title": "Étudions votre recrutement.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre processus, vos applications et vos besoins, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    }
+  },
+  "process": {
+    "title": "Le recrutement, de la demande au premier jour",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "cand",
+        "label": "Candidats",
+        "sub": "Hors de l’entreprise",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "eng",
+        "label": "Ingénierie",
+        "sub": "L’équipe qui recrute",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "hr",
+        "label": "RH",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "legal",
+        "label": "Juridique",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "ta",
+        "label": "Acquisition de talents",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "proc",
+        "label": "Achats",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "it",
+        "label": "IT",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "Manager qui recrute",
+        "color": "#FF7F50",
+        "photo": "faces/face07.jpg"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "Finance",
+        "color": "#2FBFB0",
+        "photo": "faces/face12.jpg"
+      },
+      {
+        "id": "ines",
+        "name": "Inès",
+        "role": "RH business partner",
+        "color": "#8B6BF2",
+        "photo": "faces/face09.jpg"
+      },
+      {
+        "id": "sam",
+        "name": "Sam",
+        "role": "Acquisition de talents",
+        "color": "#E0A21B",
+        "photo": "faces/face18.jpg"
+      },
+      {
+        "id": "lena",
+        "name": "Lena",
+        "role": "Achats",
+        "color": "#C8465C",
+        "photo": "faces/face15.jpg"
+      },
+      {
+        "id": "raj",
+        "name": "Raj",
+        "role": "IT",
+        "color": "#22A06B",
+        "photo": "faces/face19.jpg"
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "Ingénieur senior",
+        "color": "#2FBFB0",
+        "photo": "faces/face13.jpg"
+      },
+      {
+        "id": "nadia",
+        "name": "Nadia",
+        "role": "Juriste",
+        "color": "#8B6BF2",
+        "photo": "faces/face05.jpg"
+      },
+      {
+        "id": "alex",
+        "name": "Alex",
+        "role": "Candidat",
+        "color": "#6B7790",
+        "outside": true,
+        "photo": "faces/face03.jpg"
+      }
+    ],
+    "systems": [
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Budgets, bons de commande",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "workday",
+        "label": "Workday",
+        "sub": "Postes, recrutement, salariés",
+        "logo": "logos/workday.svg"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "sub": "Offres, candidatures",
+        "logo": "logos/linkedin.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Messagerie et agenda Microsoft 365",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Documents Microsoft 365",
+        "logo": "logos/sharepoint.svg"
+      },
+      {
+        "id": "entra",
+        "label": "Entra ID",
+        "sub": "Comptes Microsoft 365",
+        "logo": "logos/microsoft.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Demande et budget",
+        "from": 0,
+        "to": 7
+      },
+      {
+        "label": "Fiche de poste",
+        "from": 7,
+        "to": 11
+      },
+      {
+        "label": "Sourcing",
+        "from": 12,
+        "to": 17
+      },
+      {
+        "label": "Candidats",
+        "from": 18,
+        "to": 30
+      },
+      {
+        "label": "Offre et premier jour",
+        "from": 31,
+        "to": 40
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ask",
+        "col": 0,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Demande un recrutement, par e-mail ou dans le Desk",
+        "say": "Maya a besoin d’un nouvel ingénieur. Elle écrit aux RH par e-mail, ou remplit la demande dans le Desk.",
+        "who": "maya",
+        "start": true
+      },
+      {
+        "id": "read",
+        "col": 1,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit la demande, demande ce qui manque",
+        "say": "Agentivity lit la demande dans la boîte des RH et demande à Maya ce qui manque : poste, équipe, date d’arrivée.",
+        "sys": [
+          [
+            "outlook",
+            "Lit la boîte des RH",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "look",
+        "col": 2,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Cherche un poste ouvert",
+        "say": "Il vérifie dans Workday si un poste ouvert couvre déjà le besoin.",
+        "sys": [
+          [
+            "workday",
+            "Lit les postes",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "open",
+        "col": 3,
+        "lane": "hr",
+        "row": 0,
+        "kind": "gate",
+        "text": "Déjà ouvert ?",
+        "say": "Un poste est-il déjà ouvert pour ce besoin ?"
+      },
+      {
+        "id": "linked",
+        "col": 3,
+        "lane": "eng",
+        "row": 0,
+        "kind": "end",
+        "text": "Rattachée, Maya prévenue",
+        "say": "Un poste existe : la demande y est rattachée et Maya est prévenue. Rien d’autre à faire."
+      },
+      {
+        "id": "budget",
+        "col": 4,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare la synthèse du budget",
+        "say": "Sinon, il lit le budget d’effectif du service dans Dynamics 365 et en écrit une courte synthèse.",
+        "sys": [
+          [
+            "d365",
+            "Lit le budget",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "appr",
+        "col": 5,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Approuve l’effectif",
+        "say": "Tom, à la Finance, reçoit la demande et la synthèse du budget dans son Desk. Il décide.",
+        "who": "tom"
+      },
+      {
+        "id": "ok",
+        "col": 6,
+        "lane": "fin",
+        "row": 0,
+        "kind": "gate",
+        "text": "Approuvé ?",
+        "say": "La Finance a-t-elle approuvé ?"
+      },
+      {
+        "id": "why",
+        "col": 6,
+        "lane": "eng",
+        "row": 0,
+        "kind": "end",
+        "text": "Maya sait pourquoi",
+        "say": "Pas approuvé : Maya reçoit la réponse de Tom et la raison."
+      },
+      {
+        "id": "draft",
+        "col": 7,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rédige la fiche de poste",
+        "say": "Agentivity rédige la fiche de poste à partir du profil de poste Workday et du modèle de l’entreprise.",
+        "sys": [
+          [
+            "workday",
+            "Lit le profil de poste",
+            "read"
+          ],
+          [
+            "sharepoint",
+            "Utilise le modèle",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "review",
+        "col": 8,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Relit la fiche de poste",
+        "say": "Maya relit le brouillon dans son Desk et demande des changements si besoin.",
+        "who": "maya"
+      },
+      {
+        "id": "chg",
+        "col": 9,
+        "lane": "eng",
+        "row": 0,
+        "kind": "gate",
+        "text": "Des changements ?",
+        "say": "Les changements repartent vers Agentivity, autant de fois que Maya le veut."
+      },
+      {
+        "id": "grade",
+        "col": 10,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le niveau, la fourchette et la formulation",
+        "say": "Inès, RH business partner, valide le niveau, la fourchette de salaire et la formulation.",
+        "who": "ines"
+      },
+      {
+        "id": "req",
+        "col": 11,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Ouvre la réquisition",
+        "say": "Agentivity ouvre la réquisition dans Workday.",
+        "sys": [
+          [
+            "workday",
+            "Crée la réquisition",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "chan",
+        "col": 12,
+        "lane": "ta",
+        "row": 0,
+        "kind": "person",
+        "text": "Choisit les canaux",
+        "say": "Sam, à l’acquisition de talents, choisit où publier : LinkedIn, le site carrières, un cabinet.",
+        "who": "sam"
+      },
+      {
+        "id": "agency",
+        "col": 13,
+        "lane": "ta",
+        "row": 0,
+        "kind": "gate",
+        "text": "Un cabinet ?",
+        "say": "Un cabinet demande d’abord un bon de commande."
+      },
+      {
+        "id": "poreq",
+        "col": 14,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare la demande de bon de commande",
+        "say": "Agentivity prépare la demande de bon de commande pour le cabinet."
+      },
+      {
+        "id": "po",
+        "col": 15,
+        "lane": "proc",
+        "row": 0,
+        "kind": "person",
+        "text": "Approuve le bon de commande",
+        "say": "Lena, aux Achats, l’approuve dans son Desk.",
+        "who": "lena"
+      },
+      {
+        "id": "raise",
+        "col": 16,
+        "lane": "proc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Émet le bon de commande",
+        "say": "Agentivity émet le bon de commande dans Dynamics 365.",
+        "sys": [
+          [
+            "d365",
+            "Crée le bon de commande",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "post",
+        "col": 17,
+        "lane": "ta",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie l’offre",
+        "say": "Agentivity publie l’offre sur LinkedIn et sur le site carrières Workday.",
+        "sys": [
+          [
+            "linkedin",
+            "Publie l’offre",
+            "write"
+          ],
+          [
+            "workday",
+            "Site carrières",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "apply",
+        "col": 18,
+        "lane": "cand",
+        "row": 0,
+        "kind": "outside",
+        "text": "Postule sur LinkedIn ou par e-mail",
+        "say": "Alex voit l’offre et postule.",
+        "who": "alex"
+      },
+      {
+        "id": "cv",
+        "col": 19,
+        "lane": "ta",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit le CV, le classe sous le poste",
+        "say": "Agentivity lit chaque CV, le classe sous le bon poste et ajoute le candidat dans Workday.",
+        "sys": [
+          [
+            "linkedin",
+            "Récupère la candidature",
+            "read"
+          ],
+          [
+            "workday",
+            "Ajoute le candidat",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "sum",
+        "col": 20,
+        "lane": "ta",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit un résumé factuel, sans note",
+        "say": "Il écrit un résumé factuel de chaque CV : expérience, compétences, langues, disponibilité. Pas de note, pas de classement."
+      },
+      {
+        "id": "dec",
+        "col": 21,
+        "lane": "ta",
+        "row": 0,
+        "kind": "person",
+        "text": "Lit le CV, fait la présélection",
+        "say": "Sam lit chaque CV et son résumé, et fait la première présélection. Une personne décide pour chaque candidat.",
+        "who": "sam"
+      },
+      {
+        "id": "short",
+        "col": 22,
+        "lane": "ta",
+        "row": 0,
+        "kind": "gate",
+        "text": "Présélectionné ?",
+        "say": "Le CV va-t-il à Maya ? Sam décide."
+      },
+      {
+        "id": "send",
+        "col": 24,
+        "lane": "ta",
+        "row": 1,
+        "kind": "person",
+        "text": "Envoie la réponse rédigée par Agentivity",
+        "say": "Pas retenu, par Sam ou par Maya : Agentivity rédige une réponse courtoise, Sam la relit et l’envoie. Chaque candidat reçoit une réponse.",
+        "who": "sam"
+      },
+      {
+        "id": "answer",
+        "col": 25,
+        "lane": "cand",
+        "row": 0,
+        "kind": "end",
+        "text": "Reçoit une réponse",
+        "say": "Chaque candidat reçoit une réponse."
+      },
+      {
+        "id": "mreview",
+        "col": 23,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "who": "maya",
+        "text": "Relit les CV présélectionnés",
+        "say": "La présélection arrive dans le Desk de Maya : chaque CV avec son résumé factuel. Elle a les compétences pour juger le profil ; Sam n’a pas à deviner."
+      },
+      {
+        "id": "mgate",
+        "col": 24,
+        "lane": "eng",
+        "row": 0,
+        "kind": "gate",
+        "text": "Un entretien ?",
+        "say": "Maya veut-elle rencontrer le candidat ? Elle décide."
+      },
+      {
+        "id": "pick",
+        "col": 25,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Choisit qui fait l’entretien technique",
+        "say": "Maya choisit qui fait l’entretien technique : elle-même, ou l’ingénieur qui connaît le mieux le sujet. Cette fois, Daniel.",
+        "who": "maya"
+      },
+      {
+        "id": "sched",
+        "col": 26,
+        "lane": "ta",
+        "row": 0,
+        "kind": "agent",
+        "text": "Planifie les deux entretiens",
+        "say": "Agentivity planifie l’entretien RH et l’entretien technique dans Outlook, sur les créneaux libres d’Inès, de Daniel et d’Alex.",
+        "sys": [
+          [
+            "outlook",
+            "Réserve les créneaux",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "split",
+        "col": 27,
+        "lane": "ta",
+        "row": 0,
+        "kind": "gate",
+        "text": "Deux entretiens",
+        "say": "Deux entretiens, dans n’importe quel ordre.",
+        "symbol": "+"
+      },
+      {
+        "id": "hrint",
+        "col": 28,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Fait l’entretien RH, écrit son retour",
+        "say": "Inès fait l’entretien RH : motivation, conditions, adéquation avec l’entreprise. Elle écrit son retour dans le Desk.",
+        "who": "ines"
+      },
+      {
+        "id": "techint",
+        "col": 28,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Fait l’entretien technique, écrit son retour",
+        "say": "Daniel fait l’entretien technique, celui que les RH ne peuvent pas faire. Il écrit son retour dans le Desk.",
+        "who": "daniel"
+      },
+      {
+        "id": "join",
+        "col": 29,
+        "lane": "hr",
+        "row": 0,
+        "kind": "gate",
+        "text": "",
+        "say": "Quand les deux entretiens sont faits.",
+        "symbol": "+"
+      },
+      {
+        "id": "fb",
+        "col": 30,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Réunit les deux entretiens en une synthèse",
+        "say": "Agentivity réunit le retour RH et le retour technique en une synthèse, côte à côte, sans comparer les candidats. Inès la complète."
+      },
+      {
+        "id": "decide",
+        "col": 31,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Décident ensemble d’une offre",
+        "say": "Inès et Maya lisent la synthèse et décident ensemble de faire une offre ou non, et à quelles conditions.",
+        "who": [
+          "ines",
+          "maya"
+        ]
+      },
+      {
+        "id": "odec",
+        "col": 32,
+        "lane": "hr",
+        "row": 0,
+        "kind": "gate",
+        "text": "Une offre ?",
+        "say": "Une offre, ou non ? Inès et Maya décident."
+      },
+      {
+        "id": "send2",
+        "col": 32,
+        "lane": "hr",
+        "row": 1,
+        "kind": "person",
+        "text": "Envoie la réponse rédigée par Agentivity",
+        "say": "Pas d’offre : Agentivity rédige une réponse personnelle à partir des retours d’entretien ; Inès la relit et l’envoie.",
+        "who": "ines"
+      },
+      {
+        "id": "answer2",
+        "col": 34,
+        "lane": "cand",
+        "row": 0,
+        "kind": "end",
+        "text": "Reçoit une réponse",
+        "say": "Alex reçoit une réponse personnelle."
+      },
+      {
+        "id": "prep",
+        "col": 33,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare l’offre et le contrat",
+        "say": "Agentivity prépare l’offre dans Workday et le contrat à partir du modèle standard du Juridique, aux conditions convenues par Inès et Maya.",
+        "sys": [
+          [
+            "workday",
+            "Crée l’offre",
+            "write"
+          ],
+          [
+            "sharepoint",
+            "Utilise le modèle de contrat du Juridique",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "std",
+        "col": 34,
+        "lane": "hr",
+        "row": 0,
+        "kind": "gate",
+        "text": "Conditions standard ?",
+        "say": "Les conditions restent-elles dans le contrat standard du Juridique ? Agentivity les vérifie par rapport au modèle ; Inès confirme."
+      },
+      {
+        "id": "legal",
+        "col": 35,
+        "lane": "legal",
+        "row": 0,
+        "kind": "person",
+        "text": "Relit les conditions hors standard",
+        "say": "Seulement quand les conditions sortent du contrat standard : Nadia, au Juridique, les relit dans son Desk et les approuve, ou renvoie ses changements.",
+        "who": "nadia"
+      },
+      {
+        "id": "send_offer",
+        "col": 36,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie l’offre et le contrat",
+        "say": "Agentivity envoie l’offre et le contrat à Alex pour signature.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie l’offre",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "sign",
+        "col": 37,
+        "lane": "cand",
+        "row": 0,
+        "kind": "outside",
+        "text": "Signe l’offre et le contrat",
+        "say": "Alex signe.",
+        "who": "alex"
+      },
+      {
+        "id": "hire",
+        "col": 38,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le salarié et le compte",
+        "say": "Agentivity embauche le salarié dans Workday, crée le compte Microsoft 365 et ouvre la demande à l’IT.",
+        "sys": [
+          [
+            "workday",
+            "Embauche le salarié",
+            "write"
+          ],
+          [
+            "entra",
+            "Crée le compte",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "prov",
+        "col": 39,
+        "lane": "it",
+        "row": 0,
+        "kind": "person",
+        "text": "Prépare le portable et les accès",
+        "say": "Raj, à l’IT, prépare le portable et les accès.",
+        "who": "raj"
+      },
+      {
+        "id": "ready",
+        "col": 40,
+        "lane": "it",
+        "row": 0,
+        "kind": "end",
+        "text": "Prêt pour le premier jour",
+        "say": "Premier jour : Alex a un portable, un compte, un contrat signé et un manager qui l’attend.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "ask",
+        "read"
+      ],
+      [
+        "read",
+        "look"
+      ],
+      [
+        "look",
+        "open"
+      ],
+      [
+        "open",
+        "linked",
+        "oui"
+      ],
+      [
+        "open",
+        "budget",
+        "non",
+        "h"
+      ],
+      [
+        "budget",
+        "appr"
+      ],
+      [
+        "appr",
+        "ok"
+      ],
+      [
+        "ok",
+        "why",
+        "non"
+      ],
+      [
+        "ok",
+        "draft",
+        "oui"
+      ],
+      [
+        "draft",
+        "review"
+      ],
+      [
+        "review",
+        "chg"
+      ],
+      [
+        "chg",
+        "draft",
+        "oui",
+        "back"
+      ],
+      [
+        "chg",
+        "grade",
+        "non"
+      ],
+      [
+        "grade",
+        "req"
+      ],
+      [
+        "req",
+        "chan"
+      ],
+      [
+        "chan",
+        "agency"
+      ],
+      [
+        "agency",
+        "poreq",
+        "oui"
+      ],
+      [
+        "poreq",
+        "po"
+      ],
+      [
+        "po",
+        "raise"
+      ],
+      [
+        "raise",
+        "post"
+      ],
+      [
+        "agency",
+        "post",
+        "non",
+        ""
+      ],
+      [
+        "post",
+        "apply",
+        "",
+        "wait"
+      ],
+      [
+        "apply",
+        "cv",
+        "",
+        "message"
+      ],
+      [
+        "cv",
+        "sum"
+      ],
+      [
+        "sum",
+        "dec"
+      ],
+      [
+        "dec",
+        "short"
+      ],
+      [
+        "send",
+        "answer",
+        "",
+        "message"
+      ],
+      [
+        "short",
+        "send",
+        "non"
+      ],
+      [
+        "short",
+        "mreview",
+        "oui"
+      ],
+      [
+        "mreview",
+        "mgate"
+      ],
+      [
+        "mgate",
+        "send",
+        "non"
+      ],
+      [
+        "mgate",
+        "pick",
+        "oui"
+      ],
+      [
+        "pick",
+        "sched"
+      ],
+      [
+        "sched",
+        "split"
+      ],
+      [
+        "split",
+        "techint"
+      ],
+      [
+        "split",
+        "hrint"
+      ],
+      [
+        "techint",
+        "join"
+      ],
+      [
+        "hrint",
+        "join"
+      ],
+      [
+        "join",
+        "fb"
+      ],
+      [
+        "fb",
+        "decide"
+      ],
+      [
+        "decide",
+        "odec"
+      ],
+      [
+        "odec",
+        "send2",
+        "non"
+      ],
+      [
+        "send2",
+        "answer2",
+        "",
+        "message"
+      ],
+      [
+        "odec",
+        "prep",
+        "oui"
+      ],
+      [
+        "prep",
+        "std"
+      ],
+      [
+        "std",
+        "send_offer",
+        "oui"
+      ],
+      [
+        "std",
+        "legal",
+        "non"
+      ],
+      [
+        "legal",
+        "send_offer"
+      ],
+      [
+        "send_offer",
+        "sign",
+        "",
+        "message"
+      ],
+      [
+        "sign",
+        "hire",
+        "",
+        "message"
+      ],
+      [
+        "hire",
+        "prov"
+      ],
+      [
+        "prov",
+        "ready"
+      ]
+    ],
+    "tour": [
+      "ask",
+      "read",
+      "look",
+      "open",
+      "budget",
+      "appr",
+      "ok",
+      "draft",
+      "review",
+      "chg",
+      "grade",
+      "req",
+      "chan",
+      "agency",
+      "poreq",
+      "po",
+      "raise",
+      "post",
+      "apply",
+      "cv",
+      "sum",
+      "dec",
+      "short",
+      "mreview",
+      "mgate",
+      "send",
+      "pick",
+      "sched",
+      "split",
+      "hrint",
+      "techint",
+      "join",
+      "fb",
+      "decide",
+      "odec",
+      "send2",
+      "prep",
+      "std",
+      "legal",
+      "send_offer",
+      "sign",
+      "hire",
+      "prov",
+      "ready"
+    ],
+    "run": [
+      "ask",
+      "read",
+      "look",
+      "open",
+      "budget",
+      "appr",
+      "ok",
+      "draft",
+      "review",
+      "chg",
+      "grade",
+      "req",
+      "chan",
+      "agency",
+      "poreq",
+      "po",
+      "raise",
+      "post",
+      "apply",
+      "cv",
+      "sum",
+      "dec",
+      "short",
+      "mreview",
+      "mgate",
+      "pick",
+      "sched",
+      "split",
+      [
+        "techint",
+        "hrint"
+      ],
+      "join",
+      "fb",
+      "decide",
+      "odec",
+      "prep",
+      "std",
+      "send_offer",
+      "sign",
+      "hire",
+      "prov",
+      "ready"
+    ]
+  }
+}

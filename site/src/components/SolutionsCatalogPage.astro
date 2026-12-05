@@ -74,6 +74,8 @@ const doors = (t as any).home_v3.built_for.cards;
                           </video>
                         : entry.item?.image
                           ? <img src={entry.item.image} alt={entry.item.alt} width={entry.item.width} height={entry.item.height} loading="lazy" />
+                          : entry.card?.image
+                            ? <img src={entry.card.image} alt="" width="1418" height="770" loading="lazy" />
                           : <span class="sc-card-placeholder">{p.labels.placeholder}</span>}
                     </span>
                     <span class="sc-card-text">

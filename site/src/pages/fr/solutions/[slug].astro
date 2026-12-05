@@ -1,11 +1,17 @@
 ---
+import { getCollection } from 'astro:content';
 import SolutionStoryPage from '../../../components/SolutionStoryPage.astro';
+import SolutionProcessPage from '../../../components/solution/SolutionProcessPage.astro';
 import { useTranslations } from '../../../i18n/utils';
 
-// The French solution pages, written to the Solution page playbook as the English ones (2026-11-19).
-export function getStaticPaths() {
-  return (useTranslations('fr').use_cases_page.cases as any[]).filter((item) => item.story).map((item) => ({ params: { slug: item.slug } }));
+// The French solution pages, written to the Solution page playbook as the English ones (2026-11-19), and those drawn with
+// their process (src/content/solutions/fr/<slug>.json).
+export async function getStaticPaths() {
+  const processed = (await getCollection('solutions')).filter((entry) => entry.id.startsWith('fr/'));
+  const stories = (useTranslations('fr').use_cases_page.cases as any[]).filter((item) => item.story).map((item) => ({ params: { slug: item.slug }, props: {} }));
+  return [...stories, ...processed.map((entry) => ({ params: { slug: entry.data.page.slug }, props: { solution: entry.data } }))];
 }
 const { slug } = Astro.params;
+const { solution } = Astro.props as { solution?: any };
 ---
-<SolutionStoryPage slug={slug} lang="fr" />
+{solution ? <SolutionProcessPage solution={solution} lang="fr" /> : <SolutionStoryPage slug={slug} lang="fr" />}

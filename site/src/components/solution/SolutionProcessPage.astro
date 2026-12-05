@@ -1,0 +1,434 @@
+---
+// The "Solution with process" page (founder's decision KB-0366, 2026-12-05): a turnkey solution, delivered as a service,
+// shown as its business process running. One file per solution and language (src/content/solutions/<lang>/<slug>.json).
+// Two framings of the same blocks:
+//   solution  /solutions/<slug>: the whole page, from the hero to the FAQ;
+//   case      /services/work/<slug>: the mission (the study, the process, how it is delivered), then a link to the solution.
+// The call to action is a study, a consulting mission: the form at the end of the page.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import OutcomeCharts from './OutcomeCharts.astro';
+import ProcessCanvas from './ProcessCanvas.astro';
+import StudyContact from './StudyContact.astro';
+import { useTranslations, getLocalePath, type Lang } from '../../i18n/utils';
+import { solutionStrings } from './strings';
+
+interface CaseHero { eyebrow: string; h1: string; h1_accent: string; lead: string; facts: { label: string; value: string }[] }
+interface Props {
+  solution: { page: any; process: any };
+  lang: Lang;
+  frame?: 'solution' | 'case';
+  /** The hero of the Services case file, for the case framing. */
+  caseHero?: CaseHero;
+  title?: string;
+  description?: string;
+}
+const { solution, lang, frame = 'solution', caseHero } = Astro.props;
+const { page: pg, process: pr } = solution;
+const s = solutionStrings(lang);
+const t = useTranslations(lang) as any;
+const local = (path: string) => getLocalePath(lang, path);
+
+// Solutions already on the site that sit next to this one (shown with the next processes).
+const RELATED: Record<string, string[]> = { hiring: ['cv-screener'] };
+const navItems = t.nav.solutions.groups.flatMap((g: any) => g.items);
+const related = (RELATED[pg.slug] ?? []).map((slug) => ({
+  href: local('/solutions/' + slug),
+  label: navItems.find((item: any) => item.href === '/solutions/' + slug)?.label ?? slug,
+  line: t.use_cases_page.catalogue.cards[slug]?.line ?? '',
+}));
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const firstSentences = (text: string, max: number) => {
+  let out = '';
+  for (const part of text.match(/[^.]+\.\s*/g) ?? [text]) { if ((out + part).trim().length > max) break; out += part; }
+  return (out || text.slice(0, max - 1) + '…').trim();
+};
+const title = Astro.props.title ?? pg.meta?.title ?? `${plain(pg.title)} | Agentivity`;
+const description = Astro.props.description ?? pg.meta?.description ?? firstSentences(pg.lead, 160);
+
+const media = (path: string) => '/media/process/' + path;
+const people = pr.people.filter((p: any) => !p.outside);
+const agentSteps = pr.nodes.filter((n: any) => n.kind === 'agent');
+const appsUse: Record<string, [string, string][]> = {};
+agentSteps.forEach((n: any) => (n.sys ?? []).forEach(([sid, what, rw]: string[]) => (appsUse[sid] ??= []).push([what, rw])));
+const g = pg.gains;
+const lvl = (v: number, invert?: boolean) => {
+  const band = v < 35 ? 'low' : v < 65 ? 'medium' : 'high';
+  return invert ? s.table_cost[band] : band === 'low' ? s.table_low : band === 'medium' ? s.table_medium : s.table_high;
+};
+// What the script needs: the reasons of each chart, the steps they light on the map, and the hover sentences.
+const script = {
+  dims: g.dims.map((d: any) => ({ name: d.name, without: d.without, with: d.with, invert: !!d.invert, without_why: d.without_why, with_why: d.with_why, nodes: d.nodes })),
+  sizes: g.sizes,
+  words: { whyWithout: s.why_without, whyWith: s.why_with, see: s.see_in_process, level: s.level, tipTitle: g.sizes.map((size: string) => s.tip_title(size)) },
+  tip: { without: s.tip('', '§W', '§A') },
+};
+const isCase = frame === 'case';
+const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/fr' : ''}/solutions/${pg.slug}/`;
+---
+<Base title={title} description={description} lang={lang} look="editorial">
+
+<SiteHeader lang={lang} ctaHref="#study" ctaLabel={s.form.submit} />
+
+<main class="ed-page sp">
+  <!-- 1. Hero: what it is, the study, the process at a glance -->
+  <section class="ed-wrap sp-hero">
+    <a class="sp-back" href={isCase ? '/services/work/' : local('/solutions')}>{isCase ? s.case_back : s.back}</a>
+    <p class="ed-eyebrow">{isCase ? caseHero?.eyebrow : pg.eyebrow}</p>
+    {isCase && caseHero
+      ? <h1>{caseHero.h1} <em class="ed-mark">{caseHero.h1_accent}</em></h1>
+      : <h1 set:html={pg.title} />}
+    <p class="sp-lead">{isCase && caseHero ? caseHero.lead : pg.lead}</p>
+    <div class="sp-act">
+      <a class="ed-btn ed-btn--navy" href="#study">{pg.cta.label}</a>
+      <button class="ed-btn ed-btn--line" type="button" data-watch>▶ {pg.cta.second}</button>
+    </div>
+    <div class="sp-glance">
+      <div><b>{pr.phases.length}</b>{s.stages}</div>
+      <div><span class="sp-faces">{people.map((p: any) => <img src={media(p.photo)} alt={p.name} title={`${p.name}, ${p.role}`} width="34" height="34" loading="lazy" />)}</span>{people.length} {s.people_decide}</div>
+      <div><span class="sp-logos">{pr.systems.map((x: any) => <img src={media(x.logo)} alt={x.label} title={x.label} width="28" height="28" />)}</span>{pr.systems.length} {s.apps}</div>
+      <div><b>{agentSteps.length}</b>{s.agent_steps}</div>
+    </div>
+    <dl class="sp-facts">
+      {(isCase && caseHero ? caseHero.facts.map((f) => [f.label, f.value]) : pg.facts).map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </section>
+
+  <!-- 2. As the company grows: four small charts, with and without Agentivity -->
+  {!isCase && (
+    <section class="ed-wrap ed-sec" id="gains">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md" set:html={g.title} />
+        <p class="ed-sec-sub">{g.lead}</p>
+      </header>
+      <div class="sp-gain">
+        <div>
+          <OutcomeCharts gains={g} lang={lang} />
+          <p class="sp-note">{g.note}</p>
+          <details class="sp-table">
+            <summary>{s.table}</summary>
+            <div class="sp-table-scroll">
+              <table>
+                <tr><th>{g.axis}</th>{g.sizes.map((size: string) => <th>{size}</th>)}</tr>
+                {g.dims.map((d: any) => [
+                  <tr><th>{d.name}, {s.table_without}</th>{d.without.map((v: number) => <td>{lvl(v, d.invert)}</td>)}</tr>,
+                  <tr><th>{d.name}, {s.table_with}</th>{d.with.map((v: number) => <td>{lvl(v, d.invert)}</td>)}</tr>,
+                ])}
+              </table>
+            </div>
+          </details>
+        </div>
+        <aside class="sp-why" data-why aria-live="polite">
+          <p class="sp-why-k">{g.dims[0].name}</p>
+          <h3>{s.why_without}</h3>
+          <ul class="sp-why-wo">{g.dims[0].without_why.map((w: string) => <li>{w}</li>)}</ul>
+          <h3>{s.why_with}</h3>
+          <ul>{g.dims[0].with_why.map((w: string) => <li>{w}</li>)}</ul>
+          <button class="ed-btn ed-btn--yellow ed-btn--sm" type="button" data-why-see>{s.see_in_process}</button>
+        </aside>
+      </div>
+    </section>
+  )}
+
+  <!-- 3. The process, running -->
+  <section class="ed-band--mist" id="map">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">{s.map_h2} <em>{s.map_h2_accent}</em></h2>
+        <p class="ed-sec-sub">{s.map_sub}</p>
+      </header>
+      <ProcessCanvas process={pr} lang={lang} />
+    </div>
+  </section>
+
+  {!isCase && (
+    <>
+      {/* 4. What changes for the teams */}
+      <section class="ed-wrap ed-sec">
+        <header class="ed-sec-head">
+          <h2 class="ed-h2 ed-h2--md">{s.changes_h2}</h2>
+          <p class="ed-sec-sub">{s.changes_sub}</p>
+        </header>
+        <div class="sp-ww">
+          <div class="sp-ww-head"><span>{s.today}</span><span>{s.with}</span></div>
+          {pg.pains.map(([a, b]: string[]) => <div class="sp-ww-row"><div>{a}</div><div>{b}</div></div>)}
+        </div>
+      </section>
+
+      {/* 5. The hard cases, each shown on the map */}
+      <section class="ed-wrap ed-sec ed-sec--tight-bottom">
+        <header class="ed-sec-head">
+          <h2 class="ed-h2 ed-h2--md">{s.cases_h2}</h2>
+          <p class="ed-sec-sub">{s.cases_sub}</p>
+        </header>
+        <div class="sp-cases">
+          {pg.cases.map((c: any) => <button class="sp-case" type="button" data-node={c.node}><b>{c.title}</b><p>{c.text}</p><span>{s.see_on_map}</span></button>)}
+        </div>
+      </section>
+
+      {/* 6. The people in the loop, and what Agentivity never does (with what it is not) */}
+      <section class="ed-wrap ed-sec">
+        <div class="sp-two">
+          <div>
+            <header class="ed-sec-head">
+              <h2 class="ed-h2 ed-h2--md">{s.loop_h2}</h2>
+              <p class="ed-sec-sub">{s.loop_sub}</p>
+            </header>
+            <ul class="sp-cast">
+              {pr.people.map((p: any) => (
+                <li><img src={media(p.photo)} alt="" width="46" height="46" loading="lazy" /><div><small>{p.role}{p.outside ? '' : ` · ${s.in_desk}`}</small><b>{p.name}</b><p>{pg.decides[p.id] ?? ''}</p></div></li>
+              ))}
+            </ul>
+          </div>
+          <div class="sp-ctrl">
+            <h3>{pg.control.title}</h3>
+            <h4>{s.never}</h4>
+            <ul>{pg.control.never.map((x: string) => <li>{x}</li>)}</ul>
+            <h4>{s.kept}</h4>
+            <ul>{pg.control.kept.map((x: string) => <li>{x}</li>)}</ul>
+            <h4>{pg.limits.title}</h4>
+            <ul>{pg.limits.items.map((x: string) => <li>{x}</li>)}</ul>
+            <p class="sp-ctrl-note">{pg.control.note}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. The Agentivity team, next to the apps it works in */}
+      <section class="ed-band--mist">
+        <div class="ed-wrap ed-sec sp-two sp-two--even">
+          <div>
+            <header class="ed-sec-head">
+              <h2 class="ed-h2 ed-h2--md">{pg.team.title}</h2>
+              <p class="ed-sec-sub">{pg.team.lead}</p>
+            </header>
+            <ul class="sp-team">
+              {pg.team.members.map(([name, what]: string[]) => <li><span class="sp-ag"><img src={media('logos/agentivity-white.svg')} alt="" width="19" height="19" /></span><div><b>{name}</b><p>{what}</p></div></li>)}
+            </ul>
+            <ul class="sp-rules">{pg.team.rules.map((rule: string) => <li>✓ {rule}</li>)}</ul>
+          </div>
+          <div>
+            <header class="ed-sec-head">
+              <h2 class="ed-h2 ed-h2--md">{s.apps_h2}</h2>
+              <p class="ed-sec-sub">{s.apps_sub}</p>
+            </header>
+            <ul class="sp-apps">
+              {pr.systems.filter((x: any) => appsUse[x.id]).map((x: any) => (
+                <li>
+                  <div class="sp-app-h"><img src={media(x.logo)} alt="" width="30" height="30" /><h3>{x.label}</h3></div>
+                  <ul>{appsUse[x.id].map(([what, rw]) => <li><i>{rw === 'write' ? '↓' : '↑'}</i> {what}</li>)}</ul>
+                  {pg.apps_how[x.id] && <span class="sp-how">{pg.apps_how[x.id]}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- 8. Turnkey: how it is delivered, and what comes next -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">{pg.delivery.title}</h2>
+      <p class="ed-sec-sub">{pg.delivery.lead}</p>
+    </header>
+    <ol class="sp-steps">
+      {pg.delivery.steps.map(([name, what]: string[], i: number) => <li><b><span>{i + 1}</span>{name}</b><p>{what}</p></li>)}
+    </ol>
+    {isCase
+      ? <p class="sp-solution-link"><a class="ed-btn ed-btn--navy" href={local('/solutions/' + pg.slug)}>{s.case_link}</a></p>
+      : (
+        <ul class="sp-next">
+          {pg.next.map(([name, what]: string[]) => <li><b>{name}</b><span>{what}</span></li>)}
+          {related.map((r) => <li><a href={r.href}><b>{r.label} →</b><span>{r.line}</span></a></li>)}
+        </ul>
+      )}
+  </section>
+
+  <StudyContact lang={lang} title={pg.contact.title} text={pg.contact.text} page={studyPage} />
+
+  {!isCase && (
+    <section class="ed-wrap ed-sec">
+      <h2 class="ed-h2 ed-h2--md">{s.faq}</h2>
+      <div class="sp-faq">
+        {pg.faq.map(([q, a]: string[]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+  )}
+  <p class="ed-wrap sp-foot">{pg.footnote}</p>
+
+  <script type="application/json" data-solution-script set:html={JSON.stringify(script).replace(/</g, String.fromCharCode(92) + 'u003c')} />
+</main>
+
+<SiteFooter lang={lang} />
+
+</Base>
+
+<script>
+  // The page talks to the live map (see ProcessCanvas): "Watch the process run", the hard cases and the charts' "See it in
+  // the process" scroll to it and play, show or light steps. The charts' panel and hover sentence are filled here.
+  const conf = JSON.parse(document.querySelector('[data-solution-script]')?.textContent ?? '{}');
+  const map = document.querySelector<HTMLElement>('[data-process]');
+  const withApi = (run: (api: any) => void) => {
+    map?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const go = () => { const api = (map as any)?.processApi; if (api) setTimeout(() => run(api), 500); else setTimeout(go, 100); };
+    go();
+  };
+  document.querySelector('[data-watch]')?.addEventListener('click', () => withApi((api) => api.play()));
+  document.querySelectorAll<HTMLElement>('[data-node]').forEach((b) => b.addEventListener('click', () => withApi((api) => api.show(b.dataset.node))));
+
+  // The charts: pick one, the panel says why; hover a size, a short sentence.
+  const why = document.querySelector<HTMLElement>('[data-why]');
+  const charts = [...document.querySelectorAll<HTMLElement>('[data-dim]')];
+  let picked = 0;
+  const list = (items: string[], cls = '') => { const ul = document.createElement('ul'); if (cls) ul.className = cls; items.forEach((x) => { const li = document.createElement('li'); li.textContent = x; ul.append(li); }); return ul; };
+  const pick = (i: number) => {
+    const d = conf.dims?.[i]; if (!d || !why) return;
+    picked = i;
+    charts.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
+    const k = document.createElement('p'); k.className = 'sp-why-k'; k.textContent = d.name;
+    const h1 = document.createElement('h3'); h1.textContent = conf.words.whyWithout;
+    const h2 = document.createElement('h3'); h2.textContent = conf.words.whyWith;
+    const see = why.querySelector('[data-why-see]')!;
+    why.replaceChildren(k, h1, list(d.without_why, 'sp-why-wo'), h2, list(d.with_why), see);
+  };
+  why?.querySelector('[data-why-see]')?.addEventListener('click', () => {
+    const d = conf.dims[picked];
+    withApi((api) => api.highlight(d.nodes, d.name, d.with_why.join('. ') + '.'));
+  });
+  charts.forEach((chart, i) => {
+    chart.addEventListener('click', () => pick(i));
+    chart.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+    const svg = chart.querySelector('svg')!, cols = chart.querySelector('.oc-cols'), tip = chart.querySelector<HTMLElement>('.oc-tip')!;
+    const d = conf.dims[i], n = conf.sizes.length;
+    const level = (v: number) => { const q = d.invert ? 100 - v : v; return q < 55 ? conf.words.level.strained : q < 72 ? conf.words.level.holding : conf.words.level.control; };
+    cols?.addEventListener('mousemove', (e: Event) => {
+      const r = svg.getBoundingClientRect(), x = (((e as MouseEvent).clientX - r.left) / r.width) * 460;
+      const k = Math.max(0, Math.min(n - 1, Math.round(((x - 66) / (440 - 66)) * (n - 1))));
+      const b = document.createElement('b'); b.textContent = conf.words.tipTitle[k];
+      tip.replaceChildren(b, conf.tip.without.replace('§W', level(d.without[k])).replace('§A', level(d.with[k])));
+      tip.style.left = Math.min(r.width - 230, ((66 + (k * (440 - 66)) / (n - 1)) / 460) * r.width + 10) + 'px';
+      tip.style.opacity = '1';
+    });
+    cols?.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+  });
+</script>
+
+<style>
+/* Tighter than the site's other pages: this one has many sections. */
+.sp .ed-sec { padding-block: clamp(52px, 6.5vw, 88px); }
+.sp .ed-sec-head { margin-bottom: clamp(26px, 3.4vw, 40px); }
+.sp-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+.sp-back { font-size: 14.5px; font-weight: 600; color: var(--ed-ink-3); }
+.sp-back:hover { color: var(--ed-ink); }
+.sp-hero h1 { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(44px, 6.6vw, 96px); line-height: .98; letter-spacing: -.02em; max-width: 15ch; text-wrap: balance; }
+.sp-hero h1 :global(em) { color: var(--ed-navy); }
+.sp-lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
+.sp-act { display: flex; flex-wrap: wrap; gap: 10px; }
+/* A long label (the French one) wraps instead of running past a phone's edge. */
+.sp-act .ed-btn { white-space: normal; text-align: center; max-width: 100%; padding-block: 12px; line-height: 1.25; }
+.sp-glance { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--ed-line); font-size: 14.5px; color: var(--ed-ink-2); }
+.sp-glance > div { display: flex; align-items: center; gap: 10px; }
+.sp-glance b { font-family: var(--ed-serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ed-ink); }
+.sp-faces { display: flex; }
+.sp-faces img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2.5px solid #fff; margin-left: -8px; box-shadow: 0 1px 4px rgba(21, 40, 68, .2); }
+.sp-faces img:first-child { margin-left: 0; }
+.sp-logos { display: flex; gap: 8px; }
+.sp-logos img { width: 28px; height: 28px; }
+.sp-facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border: 1px solid var(--ed-line-2); border-radius: 18px; overflow: hidden; }
+.sp-facts > div { padding: 16px 18px; border-right: 1px solid var(--ed-line); }
+.sp-facts > div:last-child { border-right: 0; }
+.sp-facts dt { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); margin-bottom: 4px; }
+.sp-facts dd { margin: 0; font-size: 15.5px; font-weight: 600; }
+
+.sp-gain { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+.sp-note { font-size: 14px; color: var(--ed-ink-3); margin: 14px 2px 0; }
+.sp-table { margin-top: 10px; font-size: 14px; }
+.sp-table summary { cursor: pointer; color: var(--ed-ink-3); font-weight: 600; }
+.sp-table-scroll { overflow-x: auto; }
+.sp-table table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+.sp-table th, .sp-table td { border-bottom: 1px solid var(--ed-line); padding: 6px 8px; text-align: left; white-space: nowrap; }
+.sp-why { position: sticky; top: 90px; border-radius: 20px; background: var(--ed-navy); color: #fff; padding: 22px; }
+.sp-why-k { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B9C6DE; }
+.sp-why h3 { margin: 14px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-yellow); }
+.sp-why ul { list-style: disc; margin: 0 0 14px; padding-left: 18px; font-size: 15px; color: #E3E8F2; display: grid; gap: 5px; }
+.sp-why ul.sp-why-wo { color: #AEB9CF; }
+
+.sp-ww { display: grid; gap: 10px; }
+.sp-ww-head, .sp-ww-row { display: grid; grid-template-columns: 1fr 1fr; }
+.sp-ww-head { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); padding: 0 18px; }
+.sp-ww-row { border: 1px solid var(--ed-line-2); border-radius: 16px; overflow: hidden; background: #fff; }
+.sp-ww-row > div { padding: 14px 18px; font-size: 16px; }
+.sp-ww-row > div:first-child { color: var(--ed-ink-3); background: #FAFBFD; border-right: 1px solid var(--ed-line); }
+.sp-ww-row > div:last-child { font-weight: 600; }
+
+.sp-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.sp-case { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid var(--ed-line-2); border-radius: 18px; padding: 18px; background: #fff; transition: border-color .2s, transform .2s; }
+.sp-case:hover { border-color: var(--ed-ink); transform: translateY(-2px); }
+.sp-case:focus-visible { outline: 3px solid var(--ed-yellow); outline-offset: 2px; }
+.sp-case b { font-family: var(--ed-serif); font-weight: 400; font-size: 24px; line-height: 1.12; }
+.sp-case p { font-size: 15px; color: var(--ed-ink-2); }
+.sp-case span { margin-top: auto; font-size: 13.5px; font-weight: 700; color: var(--ed-navy); }
+
+.sp-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.sp-two--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sp-cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; }
+.sp-cast li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--ed-line-2); border-radius: 14px; padding: 12px; background: #fff; }
+.sp-cast img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
+.sp-cast small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7A5000; }
+.sp-cast b { display: block; font-size: 15.5px; }
+.sp-cast p { margin-top: 3px; font-size: 14px; color: var(--ed-ink-2); }
+.sp-ctrl { border-radius: 22px; background: var(--ed-navy); color: #fff; padding: clamp(22px, 3vw, 30px); }
+.sp-ctrl h3 { font-family: var(--ed-serif); font-weight: 400; font-size: 32px; line-height: 1.08; margin-bottom: 8px; }
+.sp-ctrl h4 { margin: 16px 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B9C6DE; }
+.sp-ctrl ul { list-style: disc; padding-left: 18px; font-size: 15.5px; display: grid; gap: 4px; }
+.sp-ctrl-note { margin-top: 18px; padding: 10px 12px; border-left: 4px solid var(--ed-yellow); background: rgba(255, 255, 255, .07); border-radius: 0 10px 10px 0; font-size: 14.5px; color: #DCE3F0; }
+
+.sp-team { display: grid; gap: 10px; }
+.sp-team li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--ed-line-2); border-radius: 16px; padding: 14px; background: #fff; }
+.sp-ag { width: 34px; height: 34px; border-radius: 50%; background: var(--ed-navy); display: grid; place-items: center; flex: none; }
+.sp-team b { font-size: 16px; }
+.sp-team p { font-size: 14.5px; color: var(--ed-ink-2); }
+.sp-rules { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-rules li { padding: 7px 13px; border-radius: 999px; background: #FFF4D1; border: 1px solid #F3DC9A; font-size: 14px; font-weight: 600; color: #5C4300; }
+.sp-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+.sp-apps > li { display: flex; flex-direction: column; border: 1px solid var(--ed-line-2); border-radius: 16px; padding: 16px; background: #fff; }
+.sp-app-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.sp-app-h h3 { font-size: 16.5px; }
+.sp-apps ul { display: grid; gap: 3px; margin-bottom: 12px; font-size: 14.5px; color: var(--ed-ink-2); }
+.sp-apps i { font-style: normal; font-weight: 700; color: var(--ed-navy); }
+.sp-how { margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--ed-mist); color: var(--ed-ink-2); }
+
+.sp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px 20px; }
+.sp-steps li { border-top: 3px solid var(--ed-navy); padding-top: 14px; }
+.sp-steps b { display: flex; align-items: center; gap: 10px; font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1; margin-bottom: 8px; }
+.sp-steps b span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ed-yellow); font: 700 14px var(--ed-sans); }
+.sp-steps p { font-size: 15.5px; color: var(--ed-ink-2); }
+.sp-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 32px; }
+.sp-next > li { border: 1.5px solid var(--ed-line-2); border-radius: 16px; padding: 16px; }
+.sp-next > li:has(a) { padding: 0; border-color: var(--ed-navy); }
+.sp-next a { display: block; padding: 16px; height: 100%; }
+.sp-next b { display: block; font-family: var(--ed-serif); font-weight: 400; font-size: 22px; }
+.sp-next span { font-size: 14.5px; color: var(--ed-ink-3); }
+.sp-solution-link { margin-top: 32px; }
+
+.sp-faq details { border-bottom: 1px solid var(--ed-line); padding: 16px 0; }
+.sp-faq summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+.sp-faq p { margin-top: 8px; color: var(--ed-ink-2); font-size: 16px; max-width: 75ch; }
+.sp-foot { font-size: 13px; color: var(--ed-ink-3); padding-block: 8px 48px; }
+
+@media (max-width: 960px) {
+  .sp-gain { grid-template-columns: minmax(0, 1fr); }
+  .sp-why { position: static; }
+  .sp-two, .sp-two--even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .sp-ww-head, .sp-ww-row { grid-template-columns: 1fr; }
+  .sp-ww-row > div:first-child { border-right: 0; border-bottom: 1px solid var(--ed-line); }
+  .sp-ww-head span:last-child { display: none; }
+  .sp-facts > div { border-right: 0; border-bottom: 1px solid var(--ed-line); }
+  .sp-facts > div:last-child { border-bottom: 0; }
+}
+</style>

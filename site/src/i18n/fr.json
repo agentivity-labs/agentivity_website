@@ -198,6 +198,11 @@
           "title": "RH",
           "items": [
             {
+              "label": "Recrutement",
+              "href": "/fr/solutions/hiring",
+              "live": true
+            },
+            {
               "label": "CV Screener",
               "href": "/fr/solutions/cv-screener",
               "live": true
@@ -9511,6 +9516,11 @@
         "Creators": "Pour les personnes qui font des vidéos, des podcasts et des newsletters."
       },
       "cards": {
+        "hiring": {
+          "line": "Toute la chaîne, de la demande au premier jour : vos équipes décident, Agentivity fait le reste.",
+          "type": "Une solution clé en main",
+          "image": "/media/process/hiring-card.webp"
+        },
         "product-compare-team": {
           "line": "Un produit comparé entre plusieurs boutiques, avec un rapport visuel.",
           "type": "Une équipe de 9"

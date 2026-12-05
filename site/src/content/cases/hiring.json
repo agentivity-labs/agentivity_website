@@ -1,0 +1,17 @@
+{
+  "title": "Hiring, from the request to day one | Agentivity Services",
+  "description": "How we study a hiring process and run it with Agentivity: every department, every decision, every app, from the request to day one.",
+  "type": "Solution",
+  "name": "Hiring",
+  "kind": "Process",
+  "solution": "hiring",
+  "summary": "A hiring process mapped with the teams of a 500-person company, from the request to day one: who decides, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your hiring process,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how hiring really runs in your company, with your teams: the requests, the approvals, the interviews, the offer and day one, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with an HR suite, an ERP and Microsoft 365" },
+    { "label": "What you get", "value": "Your hiring process running in the Agentivity Desk, your apps kept up to date" }
+  ]
+}

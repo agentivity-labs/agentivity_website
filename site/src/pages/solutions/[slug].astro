@@ -1,13 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import UseCasePage from '../../components/UseCasePage.astro';
 import SolutionStoryPage from '../../components/SolutionStoryPage.astro';
+import SolutionProcessPage from '../../components/solution/SolutionProcessPage.astro';
 import { useTranslations } from '../../i18n/utils';
 
-export function getStaticPaths() {
-  return useTranslations('en').use_cases_page.cases.map((item) => ({ params: { slug: item.slug } }));
+// A solution drawn with its process (src/content/solutions/en/<slug>.json) has the "Solution with process" layout; the
+// others keep theirs: a case written to the Solution page playbook (a "story" block) has its own, the rest the first one.
+export async function getStaticPaths() {
+  const processed = (await getCollection('solutions')).filter((entry) => entry.id.startsWith('en/'));
+  const slugs = new Set([
+    ...useTranslations('en').use_cases_page.cases.map((item) => item.slug),
+    ...processed.map((entry) => entry.data.page.slug),
+  ]);
+  return [...slugs].map((slug) => ({ params: { slug }, props: { solution: processed.find((entry) => entry.data.page.slug === slug)?.data } }));
 }
 const { slug } = Astro.params;
-// A case written to the Solution page playbook (a "story" block) has its own layout; the others keep the first one.
+const { solution } = Astro.props;
 const story = (useTranslations('en').use_cases_page.cases as any[]).find((item) => item.slug === slug)?.story;
 ---
-{story ? <SolutionStoryPage slug={slug} /> : <UseCasePage lang="en" slug={slug} />}
+{solution
+  ? <SolutionProcessPage solution={solution} lang="en" />
+  : story ? <SolutionStoryPage slug={slug} /> : <UseCasePage lang="en" slug={slug} />}

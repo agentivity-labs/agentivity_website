@@ -1,0 +1,53 @@
+---
+// A business process drawn by the process canvas library (public/agentivity-process-canvas.js, copied from the Solutions
+// team's library by tools/sync-process.mjs). The page first holds the library's static outline, written here at build
+// time, so the process reads before the script and without it; the script then draws the live map in its place.
+// The live map's controls ({ go, show, highlight, play, pause }) are on the element, as `processApi`, once it is drawn.
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import type { Lang } from '../../i18n/utils';
+import { solutionStrings } from './strings';
+
+interface Props { process: any; lang: Lang; id?: string }
+const { process: data, lang, id = 'process' } = Astro.props;
+const labels = solutionStrings(lang).canvas;
+// The site's package is an ES module, so the file loads as one and its library lands on globalThis, not module.exports.
+createRequire(import.meta.url)(join(process.cwd(), 'public', 'agentivity-process-canvas.js'));
+const library = (globalThis as any).AgentivityProcess;
+const outline: string = library.outline(data, { labels });
+// Logos and faces live under /media/process/ (logos/…, faces/…), as the process data names them.
+const options = { base: '/media/process/', labels };
+---
+<div class="pc">
+  <div class="pc-legend" data-process-legend></div>
+  <div class="pc-map" id={id} data-process set:html={outline} />
+  <script type="application/json" data-process-data set:html={JSON.stringify({ data, options }).replace(/</g, String.fromCharCode(92) + 'u003c')} />
+</div>
+
+<script is:inline src="/agentivity-process-canvas.js" defer></script>
+<script>
+  // Once the library is there, the live map replaces the outline; its controls go on the element for the rest of the page.
+  const start = () => {
+    const lib = (window as any).AgentivityProcess;
+    if (!lib) return void setTimeout(start, 50);
+    document.querySelectorAll<HTMLElement>('.pc').forEach((box) => {
+      const map = box.querySelector<HTMLElement>('[data-process]')!;
+      if ((map as any).processApi) return;
+      const { data, options } = JSON.parse(box.querySelector('[data-process-data]')!.textContent ?? '{}');
+      lib.legend(box.querySelector('[data-process-legend]'), options);
+      map.innerHTML = '';
+      (map as any).processApi = lib.render(map, data, options);
+      map.dispatchEvent(new CustomEvent('process:ready', { bubbles: true }));
+    });
+  };
+  start();
+</script>
+
+<style>
+.pc-legend { margin: 0 0 14px; }
+.pc-map { scroll-margin-top: 84px; }
+.pc-map :global(.apc-outline) { display: grid; gap: 18px; }
+.pc-map :global(.apc-outline h3) { font-family: var(--ed-serif); font-weight: 400; font-size: 24px; margin: 0 0 6px; }
+.pc-map :global(.apc-outline ol) { list-style: decimal; padding-left: 22px; display: grid; gap: 4px; color: var(--ed-ink-2); }
+.pc-map :global(.apc-outline small) { color: var(--ed-ink-3); }
+</style>
