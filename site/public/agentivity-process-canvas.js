@@ -98,10 +98,12 @@ background:var(--white);font:600 14px var(--sans);color:var(--ink);cursor:pointe
 .apc-frame{position:relative;display:flex;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;background:var(--white)}
 .apc-gutter{position:relative;flex:none;width:${G.GUTTER}px;border-right:1px solid var(--line);background:var(--white);z-index:2}
 .apc-lab{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;padding:0 12px;overflow:hidden;border-bottom:1px solid var(--line)}
-.apc-lab{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px}
+.apc-lab{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;justify-content:flex-start;gap:4px 9px}
+.apc-lab .apc-tx{flex:1 0 92px}
 .apc-lab .apc-faces{order:-1;flex:none}
 .apc-lab .apc-tx{min-width:0;display:flex;flex-direction:column}
-.apc-lab .apc-faces{display:flex;padding-left:8px}.apc-lab .apc-faces .apc-ph{--s:30px;margin-left:-8px}
+.apc-lab .apc-faces{display:flex;align-items:center;padding-left:8px}
+.apc-more{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:-8px;border-radius:50%;background:var(--mist);border:2.5px solid #fff;font:700 11px var(--sans);color:var(--ink-2)}.apc-lab .apc-faces .apc-ph{--s:30px;margin-left:-8px}
 .apc-lab b{font-size:15px;line-height:1.15}.apc-lab small{font-size:12px;line-height:1.25;color:var(--ink-3)}
 .apc-lab.apc-sys{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;border:0}
 .apc-lab .apc-logos{display:grid;grid-template-columns:repeat(3,24px);gap:6px}.apc-lab .apc-logos img{width:24px;height:24px}
@@ -141,6 +143,7 @@ color:#7A5000;background:var(--yellow-soft);border:1px solid #F3DC9A;padding:1px
 .apc-node.apc-end{display:grid;place-items:center;border-radius:50%;border:4px solid var(--ink);background:#fff;cursor:pointer}
 .apc-node.apc-end.apc-goal{background:var(--yellow)}
 .apc-node.apc-end .apc-i{font-size:16px}
+.apc-node.apc-gate.apc-qbelow span{bottom:auto;top:100%;margin:3px 0 0}
 .apc-node.apc-gate.apc-qleft span{left:auto;right:58%;transform:none;text-align:right}
 .apc-node.apc-end.apc-lside span{top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 8px;width:110px;text-align:left}
 .apc-node.apc-end span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;width:130px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2}
@@ -386,11 +389,12 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
     }
 
     // edges
-    const edgeEls = [], edgeBy = {}, upFrom = new Set(), intoBottom = new Set();
+    const edgeEls = [], edgeBy = {}, upFrom = new Set(), downFrom = new Set(), intoBottom = new Set();
     for (const [from, to, label, mode] of data.edges) {
       const a = P[from], b = P[to]; if (!a || !b) continue;
       const pts = route(a, b, mode || ''), d = roundPath(pts, G.R);
       if (Math.abs(pts[1][0] - pts[0][0]) < 1 && pts[1][1] < pts[0][1]) upFrom.add(from);
+      if (Math.abs(pts[1][0] - pts[0][0]) < 1 && pts[1][1] > pts[0][1]) downFrom.add(from);
       if (pts[pts.length - 1][1] < pts[pts.length - 2][1]) intoBottom.add(to);
       const msg = mode === 'message' || mode === 'wait';
       path(d, { stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .9 });
@@ -416,7 +420,7 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
     const nodeEls = {};
     for (const n of Object.values(P)) {
       let d;
-      if (n.kind === 'gate') d = el('div', 'apc-node apc-gate' + (n.symbol === '+' ? ' apc-and' : '') + (upFrom.has(n.id) ? ' apc-qleft' : ''), `<b>${esc(n.symbol || '?')}</b><span>${esc(n.text || '')}</span>`);
+      if (n.kind === 'gate') d = el('div', 'apc-node apc-gate' + (n.symbol === '+' ? ' apc-and' : '') + (upFrom.has(n.id) ? (downFrom.has(n.id) ? ' apc-qleft' : ' apc-qbelow') : ''), `<b>${esc(n.symbol || '?')}</b><span>${esc(n.text || '')}</span>`);
       else if (n.kind === 'end') d = el('div', 'apc-node apc-end' + (n.done ? ' apc-goal' : '') + (intoBottom.has(n.id) ? ' apc-lside' : ''), `${n.done ? icon('check') : ''}<span>${esc(n.text)}</span>`);
       else {
         const whoTxt = n.kind === 'agent' ? esc(T.agentivity) : esc(whoLine(n, false));
@@ -441,7 +445,8 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
     for (const lane of L.lanes) {
       const inLane = Object.values(P).filter((n) => n.lane === lane.id);
       const whos = [...new Set(inLane.filter((n) => n.kind !== 'agent').flatMap(whoList))];
-      const faces = whos.map((w) => tag(w)).join('') + (inLane.some((n) => n.kind === 'agent') ? tag(null, 'agent') : '');
+      const shown = whos.slice(0, 2), more = whos.length - shown.length;
+      const faces = shown.map((w) => tag(w)).join('') + (more > 0 ? `<span class="apc-more">+${more}</span>` : '') + (inLane.some((n) => n.kind === 'agent') ? tag(null, 'agent') : '');
       const names = whos.map((w) => people[w] ? people[w].name : '').join(', ');
       const inner = `<span class="apc-tx"><b>${esc(lane.label)}</b><small>${esc(lane.sub || names)}</small></span><span class="apc-faces">${faces}</span>`;
       const d = el('div', 'apc-lab apc-' + lane.kind, inner);
