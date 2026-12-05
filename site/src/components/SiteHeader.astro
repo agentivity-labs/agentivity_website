@@ -2,6 +2,7 @@
 // Header of the pages in the editorial look.
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
+import { getCollection } from 'astro:content';
 import GitHubIcon from './GitHubIcon.astro';
 
 interface Props {
@@ -29,6 +30,10 @@ const product = t.nav.product;
 // "coming soon".
 const solutions = 'solutions' in t.nav ? (t.nav as typeof import('../i18n/en.json')['nav']).solutions : undefined;
 const groups = solutions?.groups.filter((group) => group.items.some((item: any) => item.live)) ?? [];
+// Each live solution says what it is (founder, 2026-12-05): "Turnkey", a process we deliver with you from a study (a
+// solution drawn with its process, src/content/solutions), or "Template", a small example to try alone.
+const turnkey = new Set((await getCollection('solutions')).map((entry) => entry.data.page.slug));
+const kind = (href: string) => (turnkey.has(href.split('/').filter(Boolean).pop() ?? '') ? 'turnkey' : 'template');
 const here = Astro.url.pathname.replace(/\/$/, '');
 const isHere = (href: string) => !href.includes('#') && href.replace(/\/$/, '') === here;
 const productHere = product.groups.some((group) => group.items.some((item) => isHere(item.href))) || isHere(product.intro.href);
@@ -103,7 +108,7 @@ const icons: Record<string, string> = {
                     {group.items.map((item: any) => (
                       <li>
                         {item.href
-                          ? <a class:list={['sm-sol', { 'is-current': isHere(item.href) }]} href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}>{item.label}</a>
+                          ? <a class:list={['sm-sol', { 'is-current': isHere(item.href) }]} href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}>{item.label} <span class={'sm-kind sm-kind--' + kind(item.href)}>{solutions[kind(item.href)]}</span></a>
                           : <span class="sm-sol sm-sol--soon">{item.label} <span class="sm-soon">{solutions.soon}</span></span>}
                       </li>
                     ))}
@@ -178,7 +183,7 @@ const icons: Record<string, string> = {
               <>
                 <p>{group.title}</p>
                 {group.items.map((item: any) => item.href
-                  ? <a href={item.href}>{item.label}</a>
+                  ? <a href={item.href}>{item.label} <span class={'sm-kind sm-kind--' + kind(item.href)}>{solutions[kind(item.href)]}</span></a>
                   : <span class="sh-menu-soon">{item.label} <span class="sm-soon">{solutions.soon}</span></span>)}
               </>
             ))}
@@ -279,6 +284,9 @@ const icons: Record<string, string> = {
 a.sm-sol { font-weight: 600; color: var(--ed-ink); }
 a.sm-sol:hover, a.sm-sol.is-current { color: var(--ed-ink); text-decoration: underline; text-underline-offset: 3px; }
 .sm-sol--soon { color: var(--ed-ink-3); }
+.sm-kind { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+.sm-kind--turnkey { background: var(--ed-navy); color: #fff; }
+.sm-kind--template { background: transparent; box-shadow: inset 0 0 0 1px var(--ed-line-2); color: var(--ed-ink-2); }
 .sm-soon { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--ed-mist); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); vertical-align: 1px; }
 .sm-all { display: inline-block; margin: 16px 12px 0; font-size: 15px; font-weight: 600; color: var(--ed-ink-2); }
 .sm-all:hover { color: var(--ed-ink); }

@@ -122,6 +122,8 @@
       "label": "Solutions",
       "by_department": "Par département",
       "soon": "Bientôt",
+      "turnkey": "Clé en main",
+      "template": "Template",
       "groups": [
         {
           "title": "Ventes",
@@ -9515,52 +9517,40 @@
       "cards": {
         "hiring": {
           "line": "Toute la chaîne, de la demande au premier jour : vos équipes décident, Agentivity fait le reste.",
-          "type": "Une solution clé en main",
           "image": "/media/process/hiring-card.webp"
         },
         "product-compare-team": {
-          "line": "Un produit comparé entre plusieurs boutiques, avec un rapport visuel.",
-          "type": "Une équipe de 9"
+          "line": "Un produit comparé entre plusieurs boutiques, avec un rapport visuel."
         },
         "service-desk": {
-          "line": "Résolvez un problème une fois, et le prochain employé qui pose la question a la réponse en quelques secondes.",
-          "type": "Deux équipes"
+          "line": "Résolvez un problème une fois, et le prochain employé qui pose la question a la réponse en quelques secondes."
         },
         "invoice-clerk": {
-          "line": "Les factures fournisseurs lues, classées et vérifiées.",
-          "type": "Un agent"
+          "line": "Les factures fournisseurs lues, classées et vérifiées."
         },
         "cv-screener": {
-          "line": "Chaque CV noté par rapport au poste, avec les raisons.",
-          "type": "Une automatisation"
+          "line": "Chaque CV noté par rapport au poste, avec les raisons."
         },
         "image-creator": {
-          "line": "Des visuels à votre marque pour chaque réseau, vérifiés avant que vous les voyiez.",
-          "type": "Une automatisation"
+          "line": "Des visuels à votre marque pour chaque réseau, vérifiés avant que vous les voyiez."
         },
         "quote-desk": {
-          "line": "Un devis à partir de la demande, chiffré sur votre grille de prix, dans le respect de vos règles.",
-          "type": "Une automatisation"
+          "line": "Un devis à partir de la demande, chiffré sur votre grille de prix, dans le respect de vos règles."
         },
         "contract-checker": {
-          "line": "Les contrats fournisseurs vérifiés selon vos règles : le juridique décide.",
-          "type": "Un agent"
+          "line": "Les contrats fournisseurs vérifiés selon vos règles : le juridique décide."
         },
         "expense-checker": {
-          "line": "Chaque ligne de frais vérifiée selon votre politique : le manager décide des exceptions.",
-          "type": "Un workflow"
+          "line": "Chaque ligne de frais vérifiée selon votre politique : le manager décide des exceptions."
         },
         "purchase-request-desk": {
-          "line": "Un achat vérifié selon votre budget et votre politique, les devis comparés : la bonne personne valide.",
-          "type": "Un workflow"
+          "line": "Un achat vérifié selon votre budget et votre politique, les devis comparés : la bonne personne valide."
         },
         "trip-planner": {
-          "line": "Tout un voyage organisé avec vous, à partir d'une phrase.",
-          "type": "Une équipe de 13 · une démonstration"
+          "line": "Tout un voyage organisé avec vous, à partir d'une phrase."
         },
         "training-coach": {
-          "line": "Un plan d'entraînement qui suit votre semaine.",
-          "type": "Une équipe de 5 · pas un avis médical"
+          "line": "Un plan d'entraînement qui suit votre semaine."
         }
       },
       "soon": {

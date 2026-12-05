@@ -107,6 +107,8 @@
       "label": "Solutions",
       "by_department": "By department",
       "soon": "Soon",
+      "turnkey": "Turnkey",
+      "template": "Template",
       "groups": [
         {
           "title": "Sales",
@@ -9414,52 +9416,40 @@
       "cards": {
         "hiring": {
           "line": "The whole chain, from the request to day one: your people decide, Agentivity does the rest.",
-          "type": "A turnkey solution",
           "image": "/media/process/hiring-card.webp"
         },
         "product-compare-team": {
-          "line": "A product compared across stores, with a visual report.",
-          "type": "A team of 9"
+          "line": "A product compared across stores, with a visual report."
         },
         "service-desk": {
-          "line": "Solve a problem once, and the next employee who asks gets the answer in seconds.",
-          "type": "Two teams"
+          "line": "Solve a problem once, and the next employee who asks gets the answer in seconds."
         },
         "invoice-clerk": {
-          "line": "Supplier invoices read, filed and checked.",
-          "type": "One agent"
+          "line": "Supplier invoices read, filed and checked."
         },
         "cv-screener": {
-          "line": "Each CV scored against the job, with the reasons.",
-          "type": "An automation"
+          "line": "Each CV scored against the job, with the reasons."
         },
         "image-creator": {
-          "line": "Visuals in your brand for every network, checked before you see them.",
-          "type": "An automation"
+          "line": "Visuals in your brand for every network, checked before you see them."
         },
         "quote-desk": {
-          "line": "A quote from the request, priced from your list, within your rules.",
-          "type": "An automation"
+          "line": "A quote from the request, priced from your list, within your rules."
         },
         "contract-checker": {
-          "line": "Supplier contracts checked against your rules; legal decides.",
-          "type": "One agent"
+          "line": "Supplier contracts checked against your rules; legal decides."
         },
         "expense-checker": {
-          "line": "Every expense line checked against your policy; the manager decides the exceptions.",
-          "type": "A workflow"
+          "line": "Every expense line checked against your policy; the manager decides the exceptions."
         },
         "purchase-request-desk": {
-          "line": "A purchase checked against your budget and policy, the quotes compared; the right person approves.",
-          "type": "A workflow"
+          "line": "A purchase checked against your budget and policy, the quotes compared; the right person approves."
         },
         "trip-planner": {
-          "line": "A whole trip planned with you, from one sentence.",
-          "type": "A team of 13 · a demo"
+          "line": "A whole trip planned with you, from one sentence."
         },
         "training-coach": {
-          "line": "A training plan that follows your week.",
-          "type": "A team of 5 · not medical advice"
+          "line": "A training plan that follows your week."
         }
       },
       "soon": {
