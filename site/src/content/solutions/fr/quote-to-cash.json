@@ -1,0 +1,1125 @@
+{
+  "page": {
+    "meta": {
+      "title": "Du devis à l’encaissement | Agentivity",
+      "description": "Votre processus du devis à l’encaissement avec une équipe IA : vos équipes chiffrent, valident et décident dans le Desk, Agentivity fait le travail entre."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "quote-to-cash",
+    "eyebrow": "Solutions · Ventes",
+    "title": "Chaque affaire, du devis <em>à l’encaissement.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de votre processus du devis à l’encaissement : il lit les demandes, prépare les devis, vérifie le crédit, rédige les contrats, crée les commandes et les factures, relance les retards de paiement, et tient Dynamics 365 à jour. Vos équipes chiffrent, valident et décident, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de vos ventes",
+      "href": "/contact/?topic=quote-to-cash",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Votre processus du devis à l’encaissement, de la demande du client au paiement, mené avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec un CRM, un ERP comme Dynamics 365, et Microsoft 365"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre processus, à vos règles de prix et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Des ventes qui tiennent <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le fondateur fait les devis, les factures et appelle les retardataires. Quand l’entreprise grandit, les ventes ne tiennent qu’en ajoutant des assistants, des contrôleurs et des relances, et l’argent rentre plus tard. Avec Agentivity, le travail par affaire reste stable et chaque prix et chaque condition est validé par la bonne personne.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus d’affaires veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Délai du devis à l’encaissement",
+          "top": "Lent",
+          "bottom": "Rapide",
+          "invert": true,
+          "without": [
+            14,
+            26,
+            38,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "without_why": [
+            "Les devis attendent que quelqu’un les prépare",
+            "Les contrats font des allers-retours par e-mail",
+            "Les factures partent tard, et les retards de paiement se voient tard"
+          ],
+          "with_why": [
+            "Le devis est prêt le jour où la demande arrive",
+            "Les contrats partent du modèle du Juridique et passent en signature électronique",
+            "La facture suit la livraison, et les relances partent à temps"
+          ],
+          "nodes": [
+            "draft",
+            "esign",
+            "inv",
+            "remind"
+          ]
+        },
+        {
+          "name": "Coût par affaire",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            13,
+            14
+          ],
+          "without_why": [
+            "Chaque devis, commande et facture est saisi à la main, parfois deux fois",
+            "Plus d’affaires, c’est plus d’assistants commerciaux et de facturiers",
+            "Les recouvreurs passent leurs journées sur les relances"
+          ],
+          "with_why": [
+            "Agentivity prépare les devis, les commandes et les factures",
+            "Vos équipes ne font que vérifier et décider",
+            "Plus d’affaires, à peu près la même équipe"
+          ],
+          "nodes": [
+            "lead",
+            "draft",
+            "order",
+            "inv",
+            "match"
+          ]
+        },
+        {
+          "name": "Prix et conditions maîtrisés",
+          "without": [
+            88,
+            72,
+            56,
+            50,
+            52,
+            55
+          ],
+          "with": [
+            90,
+            89,
+            88,
+            88,
+            87,
+            87
+          ],
+          "without_why": [
+            "À cinq personnes, le fondateur voit chaque remise",
+            "Entre 200 et 1 000, les remises et les conditions de paiement varient selon le commercial",
+            "Les grandes entreprises reprennent le contrôle, avec plus de règles et plus de monde"
+          ],
+          "with_why": [
+            "Chaque remise au-dessus de votre seuil est validée par le directeur commercial",
+            "Les limites de crédit et les conditions sont fixées par la finance, avec les faits",
+            "Les contrats suivent le modèle du Juridique ; les autres conditions passent par le Juridique"
+          ],
+          "nodes": [
+            "disc",
+            "marc",
+            "omar",
+            "cl"
+          ]
+        },
+        {
+          "name": "Expérience client",
+          "without": [
+            86,
+            76,
+            66,
+            61,
+            59,
+            58
+          ],
+          "with": [
+            89,
+            88,
+            88,
+            87,
+            87,
+            87
+          ],
+          "without_why": [
+            "Les devis prennent des jours",
+            "Les factures arrivent avec des erreurs",
+            "Les relances partent sans que personne ne connaisse le compte"
+          ],
+          "with_why": [
+            "Un devis le jour même",
+            "Des factures qui correspondent à la commande et à la livraison",
+            "Des relances courtoises et justes, et une personne qui décide quand ça devient délicat"
+          ],
+          "nodes": [
+            "sendq",
+            "deliv",
+            "sendinv",
+            "frank2"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Les demandes de devis attendent dans une boîte partagée.",
+        "Agentivity lit chaque demande et prépare le devis à partir de votre tarif, le jour même."
+      ],
+      [
+        "Chaque commercial donne la remise qu’il veut.",
+        "Au-dessus de votre seuil, le directeur commercial valide, dans le Desk."
+      ],
+      [
+        "Les nouveaux clients reçoivent un crédit que personne n’a vérifié.",
+        "Le crédit et l’historique du client sont sous les yeux de la finance avant que les conditions soient fixées."
+      ],
+      [
+        "Les contrats font des allers-retours par e-mail pendant des semaines.",
+        "Les contrats partent du modèle du Juridique et passent en signature électronique ; seules les autres conditions vont au Juridique."
+      ],
+      [
+        "Les factures partent en retard, ou avec des erreurs.",
+        "La facture est préparée à partir de la commande et de la livraison, et une personne la vérifie."
+      ],
+      [
+        "Les retards de paiement se voient en fin de mois.",
+        "Une relance courtoise part à l’échéance ; une personne décide de la suite."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Une forte remise",
+        "node": "marc",
+        "text": "Nora propose plus de 15 %. Votre règle l’envoie à Marc, le directeur commercial, qui décide."
+      },
+      {
+        "title": "Pas assez de crédit",
+        "node": "dep",
+        "text": "Omar fixe les conditions ; Agentivity demande un acompte au client avant toute livraison."
+      },
+      {
+        "title": "Le client veut d’autres conditions",
+        "node": "victor",
+        "text": "Le contrat sort du modèle du Juridique. Victor relit les changements avant l’envoi en signature."
+      },
+      {
+        "title": "La facture n’est pas payée",
+        "node": "remind",
+        "text": "Agentivity envoie une relance courtoise à l’échéance."
+      },
+      {
+        "title": "Toujours pas payée",
+        "node": "frank2",
+        "text": "Frank décide de la suite : un appel, un échéancier, ou la suspension des prochaines livraisons. Agentivity ne menace ni ne bloque jamais un client de lui-même."
+      }
+    ],
+    "control": {
+      "title": "Une personne valide chaque prix, chaque condition et chaque escalade",
+      "never": [
+        "Accorder une remise ou fixer des conditions de paiement",
+        "Changer les conditions d’un contrat",
+        "Escalader un retard de paiement, ou bloquer un client"
+      ],
+      "kept": [
+        "Chaque devis, validation et contrat, avec qui l’a fait et quand",
+        "Ce qu’Agentivity a lu et écrit dans votre CRM et dans Dynamics 365",
+        "Chaque relance envoyée, et chaque décision sur un retard de paiement"
+      ],
+      "note": "Agentivity prépare, envoie et enregistre. Les décisions qui engagent l’entreprise restent à vos équipes, dans le Desk."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Assistant commercial",
+          "Lit les demandes, ouvre les opportunités et prépare les devis à partir de votre tarif."
+        ],
+        [
+          "Analyste crédit",
+          "Lit le compte et l’historique du client, et prépare les faits sur lesquels la finance décide."
+        ],
+        [
+          "Rédacteur de contrats",
+          "Rédige les contrats à partir du modèle du Juridique et les envoie à la signature."
+        ],
+        [
+          "Administration des ventes",
+          "Crée les commandes, enregistre les livraisons et prévient le client."
+        ],
+        [
+          "Facturation et recouvrement",
+          "Prépare et envoie les factures, rapproche les paiements et envoie les relances."
+        ]
+      ],
+      "rules": [
+        "N’accorde jamais de remise et ne fixe jamais de conditions",
+        "Ne change jamais les conditions d’un contrat",
+        "Applique vos règles de remise et de crédit, à chaque fois",
+        "Ne facture que ce qui a été livré",
+        "Demande à une personne avant toute escalade"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas un nouveau CRM ni un nouvel ERP : vos applications restent la référence",
+        "Pas un recouvreur : vos équipes décident de chaque retard de paiement",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "crm": "Par son API",
+      "d365": "Par son API",
+      "docusign": "Par son API",
+      "outlook": "Par Microsoft Graph",
+      "sharepoint": "Par Microsoft Graph"
+    },
+    "decides": {
+      "nora": "Ajuste et porte chaque devis.",
+      "marc": "Valide les remises au-dessus du seuil.",
+      "omar": "Fixe les limites de crédit et les conditions de paiement.",
+      "victor": "Relit toute condition de contrat hors du modèle.",
+      "theo": "Confirme la date de livraison et livre.",
+      "frank": "Vérifie les factures, décide quoi faire des retards de paiement.",
+      "julia": "Demande, signe, reçoit, paie. Sait toujours où en est sa commande."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions votre processus commercial, vos règles de prix et de crédit, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à votre CRM, à Dynamics 365, à votre outil de signature électronique et à Microsoft 365, ou aux applications que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vraies affaires, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : de l’achat au paiement, l’accueil des clients, les renouvellements."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "De l’achat au paiement",
+        "D’une demande d’achat au fournisseur payé."
+      ],
+      [
+        "Recrutement",
+        "De la demande de recrutement au premier jour."
+      ],
+      [
+        "Renouvellements",
+        "Les contrats qui arrivent à échéance, préparés avant que quelqu’un doive s’en souvenir."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions vos ventes.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre processus, vos règles de prix et de crédit, vos applications et vos besoins, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser Dynamics 365 ?",
+        "Non. C’est le CRM et l’ERP de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity aux applications que vous utilisez, par leurs API."
+      ],
+      [
+        "Agentivity relance-t-il nos clients tout seul ?",
+        "Il envoie la relance courtoise à l’échéance. Tout ce qui suit est décidé par une personne."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : votre processus commercial tel qu’il se passe vraiment, vos règles de prix et de crédit, vos applications et leurs connexions, vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "Du devis à l’encaissement",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "cust",
+        "label": "Clients",
+        "sub": "Hors de l’entreprise",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "sales",
+        "label": "Ventes",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "legal",
+        "label": "Juridique",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "dlv",
+        "label": "Livraison",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "nora",
+        "name": "Nora",
+        "role": "Commerciale",
+        "color": "#FF7F50",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Directeur commercial",
+        "color": "#2FBFB0",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "victor",
+        "name": "Victor",
+        "role": "Juriste",
+        "color": "#8B6BF2",
+        "photo": "faces/face23.jpg"
+      },
+      {
+        "id": "omar",
+        "name": "Omar",
+        "role": "Credit manager",
+        "color": "#E0A21B",
+        "photo": "faces/face08.jpg"
+      },
+      {
+        "id": "frank",
+        "name": "Frank",
+        "role": "Comptabilité clients",
+        "color": "#C8465C",
+        "photo": "faces/face20.jpg"
+      },
+      {
+        "id": "theo",
+        "name": "Theo",
+        "role": "Responsable des livraisons",
+        "color": "#22A06B",
+        "photo": "faces/face22.jpg"
+      },
+      {
+        "id": "julia",
+        "name": "Julia",
+        "role": "Cliente",
+        "color": "#6B7790",
+        "photo": "faces/face11.jpg",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "crm",
+        "label": "Dynamics 365 Sales",
+        "sub": "Opportunités, tarifs, devis",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Clients, commandes, factures, paiements",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "docusign",
+        "label": "DocuSign",
+        "sub": "Signature électronique",
+        "logo": "logos/docusign.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Messagerie Microsoft 365",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Modèles de contrat",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Devis",
+        "from": 0,
+        "to": 6
+      },
+      {
+        "label": "Crédit et contrat",
+        "from": 7,
+        "to": 13
+      },
+      {
+        "label": "Commande et livraison",
+        "from": 14,
+        "to": 16
+      },
+      {
+        "label": "Facture",
+        "from": 17,
+        "to": 19
+      },
+      {
+        "label": "Paiement",
+        "from": 20,
+        "to": 23
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ask",
+        "col": 0,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Demande un devis",
+        "say": "Julia, chez un client, demande un devis par e-mail.",
+        "who": "julia",
+        "start": true
+      },
+      {
+        "id": "lead",
+        "col": 1,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit la demande, ouvre l’opportunité",
+        "say": "Agentivity lit la demande dans la boîte des ventes, trouve ou crée le client et ouvre l’opportunité dans Dynamics 365 Sales.",
+        "sys": [
+          [
+            "outlook",
+            "Lit la boîte des ventes",
+            "read"
+          ],
+          [
+            "crm",
+            "Ouvre l’opportunité",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "draft",
+        "col": 2,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare le devis depuis le tarif",
+        "say": "Il prépare le devis à partir de votre tarif et des commandes passées du client.",
+        "sys": [
+          [
+            "crm",
+            "Lit le tarif",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "nora",
+        "col": 3,
+        "lane": "sales",
+        "row": 0,
+        "kind": "person",
+        "text": "Ajuste et vérifie le devis",
+        "say": "Nora, la commerciale, ajuste le devis dans son Desk : quantités, options, remise.",
+        "who": "nora"
+      },
+      {
+        "id": "disc",
+        "col": 4,
+        "lane": "sales",
+        "row": 0,
+        "kind": "gate",
+        "text": "Remise de plus de 15 % ?",
+        "say": "Votre règle : au-dessus de 15 %, le directeur commercial valide. Agentivity l’applique ; il ne décide jamais."
+      },
+      {
+        "id": "marc",
+        "col": 4,
+        "lane": "sales",
+        "row": 1,
+        "kind": "person",
+        "text": "Valide la remise",
+        "say": "Marc, le directeur commercial, valide les remises les plus fortes, dans son Desk.",
+        "who": "marc"
+      },
+      {
+        "id": "sendq",
+        "col": 5,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie le devis",
+        "say": "Agentivity envoie le devis au client et l’enregistre dans Dynamics 365 Sales.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie le devis",
+            "write"
+          ],
+          [
+            "crm",
+            "Enregistre le devis",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "accept",
+        "col": 6,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Accepte le devis",
+        "say": "Julia accepte le devis.",
+        "who": "julia"
+      },
+      {
+        "id": "credit",
+        "col": 7,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie le crédit et l’historique de paiement",
+        "say": "Agentivity lit le compte du client dans Dynamics 365 : limite de crédit, factures ouvertes, façon dont il a payé jusqu’ici.",
+        "sys": [
+          [
+            "d365",
+            "Lit le compte client",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "omar",
+        "col": 8,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Fixe la limite de crédit et les conditions",
+        "say": "Omar, le credit manager, fixe la limite de crédit et les conditions de paiement, avec les faits sous les yeux.",
+        "who": "omar"
+      },
+      {
+        "id": "cgate",
+        "col": 9,
+        "lane": "fin",
+        "row": 0,
+        "kind": "gate",
+        "text": "Crédit suffisant ?",
+        "say": "Le crédit est-il suffisant pour ces conditions ? Omar décide."
+      },
+      {
+        "id": "dep",
+        "col": 9,
+        "lane": "fin",
+        "row": 1,
+        "kind": "agent",
+        "text": "Demande un acompte",
+        "say": "Crédit insuffisant : Agentivity écrit au client pour demander un acompte, aux conditions d’Omar.",
+        "sys": [
+          [
+            "outlook",
+            "Demande un acompte",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "contract",
+        "col": 10,
+        "lane": "legal",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rédige le contrat depuis le modèle",
+        "say": "Agentivity rédige le contrat à partir du modèle standard du Juridique, avec le prix et les conditions convenus.",
+        "sys": [
+          [
+            "sharepoint",
+            "Utilise le modèle de contrat",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "cl",
+        "col": 11,
+        "lane": "legal",
+        "row": 0,
+        "kind": "gate",
+        "text": "Conditions standard ?",
+        "say": "Les conditions restent-elles dans le contrat standard du Juridique ?"
+      },
+      {
+        "id": "victor",
+        "col": 11,
+        "lane": "legal",
+        "row": 1,
+        "kind": "person",
+        "text": "Relit les changements",
+        "say": "Le client a demandé d’autres conditions : Victor, au Juridique, les relit dans son Desk.",
+        "who": "victor"
+      },
+      {
+        "id": "esign",
+        "col": 12,
+        "lane": "legal",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie le contrat à la signature",
+        "say": "Agentivity envoie le contrat en signature électronique.",
+        "sys": [
+          [
+            "docusign",
+            "Envoie à la signature",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "signc",
+        "col": 13,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Signe le contrat",
+        "say": "Julia signe.",
+        "who": "julia"
+      },
+      {
+        "id": "order",
+        "col": 14,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée la commande, planifie la livraison",
+        "say": "Agentivity crée la commande client dans Dynamics 365 et propose une date de livraison.",
+        "sys": [
+          [
+            "d365",
+            "Crée la commande client",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "theo",
+        "col": 15,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "person",
+        "text": "Livre",
+        "say": "Theo, le responsable des livraisons, confirme la date et livre.",
+        "who": "theo"
+      },
+      {
+        "id": "deliv",
+        "col": 16,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "agent",
+        "text": "Enregistre la livraison, prévient le client",
+        "say": "Agentivity enregistre la livraison et envoie le bon de livraison.",
+        "sys": [
+          [
+            "d365",
+            "Enregistre la livraison",
+            "write"
+          ],
+          [
+            "outlook",
+            "Envoie le bon de livraison",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "inv",
+        "col": 17,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare la facture",
+        "say": "Il prépare la facture dans Dynamics 365, à partir de la commande et de ce qui a été livré.",
+        "sys": [
+          [
+            "d365",
+            "Crée la facture",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank",
+        "col": 18,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie la facture",
+        "say": "Frank, à la comptabilité clients, vérifie la facture dans son Desk.",
+        "who": "frank"
+      },
+      {
+        "id": "sendinv",
+        "col": 19,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie la facture",
+        "say": "Agentivity envoie la facture au client.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie la facture",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "due",
+        "col": 20,
+        "lane": "fin",
+        "row": 0,
+        "kind": "gate",
+        "text": "Payée à l’échéance ?",
+        "say": "Le paiement est-il arrivé à temps ?"
+      },
+      {
+        "id": "remind",
+        "col": 20,
+        "lane": "fin",
+        "row": 1,
+        "kind": "agent",
+        "text": "Envoie une relance courtoise",
+        "say": "En retard : Agentivity envoie une relance courtoise avec la facture jointe.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie la relance",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank2",
+        "col": 21,
+        "lane": "fin",
+        "row": 1,
+        "kind": "person",
+        "text": "Décide de la suite",
+        "say": "Toujours impayée : Frank décide de la suite : un appel, un échéancier, ou la suspension des prochaines livraisons.",
+        "who": "frank"
+      },
+      {
+        "id": "payc",
+        "col": 21,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Paie la facture",
+        "say": "Le client paie.",
+        "who": "julia"
+      },
+      {
+        "id": "match",
+        "col": 22,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rapproche le paiement de la facture",
+        "say": "Agentivity rapproche le paiement de la facture dans Dynamics 365.",
+        "sys": [
+          [
+            "d365",
+            "Enregistre le paiement",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "cash",
+        "col": 23,
+        "lane": "fin",
+        "row": 0,
+        "kind": "end",
+        "text": "Encaissé",
+        "say": "La facture est payée, et le compte du client est à jour.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "ask",
+        "lead",
+        "",
+        "message"
+      ],
+      [
+        "lead",
+        "draft"
+      ],
+      [
+        "draft",
+        "nora"
+      ],
+      [
+        "nora",
+        "disc"
+      ],
+      [
+        "disc",
+        "marc",
+        "oui"
+      ],
+      [
+        "disc",
+        "sendq",
+        "non"
+      ],
+      [
+        "marc",
+        "sendq"
+      ],
+      [
+        "sendq",
+        "accept",
+        "",
+        "message"
+      ],
+      [
+        "accept",
+        "credit",
+        "",
+        "message"
+      ],
+      [
+        "credit",
+        "omar"
+      ],
+      [
+        "omar",
+        "cgate"
+      ],
+      [
+        "cgate",
+        "dep",
+        "non"
+      ],
+      [
+        "cgate",
+        "contract",
+        "oui"
+      ],
+      [
+        "dep",
+        "contract"
+      ],
+      [
+        "contract",
+        "cl"
+      ],
+      [
+        "cl",
+        "victor",
+        "non"
+      ],
+      [
+        "cl",
+        "esign",
+        "oui"
+      ],
+      [
+        "victor",
+        "esign"
+      ],
+      [
+        "esign",
+        "signc",
+        "",
+        "message"
+      ],
+      [
+        "signc",
+        "order",
+        "",
+        "message"
+      ],
+      [
+        "order",
+        "theo"
+      ],
+      [
+        "theo",
+        "deliv"
+      ],
+      [
+        "deliv",
+        "inv"
+      ],
+      [
+        "inv",
+        "frank"
+      ],
+      [
+        "frank",
+        "sendinv"
+      ],
+      [
+        "sendinv",
+        "due",
+        "",
+        "wait"
+      ],
+      [
+        "due",
+        "remind",
+        "non"
+      ],
+      [
+        "remind",
+        "frank2"
+      ],
+      [
+        "frank2",
+        "match"
+      ],
+      [
+        "due",
+        "match",
+        "oui"
+      ],
+      [
+        "payc",
+        "match",
+        "",
+        "message"
+      ],
+      [
+        "match",
+        "cash"
+      ]
+    ],
+    "tour": [
+      "ask",
+      "lead",
+      "draft",
+      "nora",
+      "disc",
+      "marc",
+      "sendq",
+      "accept",
+      "credit",
+      "omar",
+      "cgate",
+      "dep",
+      "contract",
+      "cl",
+      "victor",
+      "esign",
+      "signc",
+      "order",
+      "theo",
+      "deliv",
+      "inv",
+      "frank",
+      "sendinv",
+      "due",
+      "remind",
+      "payc",
+      "frank2",
+      "match",
+      "cash"
+    ],
+    "run": [
+      "ask",
+      "lead",
+      "draft",
+      "nora",
+      "disc",
+      "sendq",
+      "accept",
+      "credit",
+      "omar",
+      "cgate",
+      "contract",
+      "cl",
+      "esign",
+      "signc",
+      "order",
+      "theo",
+      "deliv",
+      "inv",
+      "frank",
+      "sendinv",
+      "due",
+      "match",
+      "cash"
+    ]
+  }
+}

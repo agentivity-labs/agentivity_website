@@ -243,7 +243,9 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
         <ul class="sp-next">
           {pg.next.map(([name, what]: string[]) => {
             // A next process that is already a page of the site (its name in the Solutions menu) links to it.
-            const page = navItems.find((item: any) => item.href && item.label === name);
+            const low = (x: string) => x.toLowerCase();
+            const page = navItems.find((item: any) => item.href && item.label === name)
+              ?? navItems.find((item: any) => item.href && (low(item.label).endsWith(' ' + low(name)) || low(item.label).startsWith(low(name) + ' ')));
             return page ? <li><a href={page.href}><b>{name} →</b><span>{what}</span></a></li> : <li><b>{name}</b><span>{what}</span></li>;
           })}
           {related.filter((r) => !pg.next.some(([name]: string[]) => name === r.label)).map((r) => <li><a href={r.href}><b>{r.label} →</b><span>{r.line}</span></a></li>)}

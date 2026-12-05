@@ -1,0 +1,17 @@
+{
+  "title": "Employee onboarding, from contract to team | Agentivity Services",
+  "description": "How we study an onboarding process and run it with Agentivity: documents, pay, accounts, access, equipment, first weeks and trial period, in your apps.",
+  "type": "Solution",
+  "name": "Employee onboarding",
+  "kind": "Process",
+  "solution": "employee-onboarding",
+  "summary": "An onboarding process mapped with the teams of a 500-person company, from the signed contract to the end of the trial period: who decides, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your onboarding,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how a new employee really joins your company, with your teams: the documents, the pay, the account and access, the equipment, the first weeks and the trial period, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with an HR suite and Microsoft 365" },
+    { "label": "What you get", "value": "Your onboarding running in the Agentivity Desk, Workday and Microsoft 365 kept up to date" }
+  ]
+}

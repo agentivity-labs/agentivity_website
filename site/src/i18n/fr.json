@@ -129,6 +129,11 @@
           "title": "Ventes",
           "items": [
             {
+              "label": "Du devis à l’encaissement",
+              "href": "/fr/solutions/quote-to-cash",
+              "live": true
+            },
+            {
               "label": "Lead Researcher"
             },
             {
@@ -210,12 +215,14 @@
               "live": true
             },
             {
-              "label": "CV Screener",
-              "href": "/fr/solutions/cv-screener",
+              "label": "Intégration des salariés",
+              "href": "/fr/solutions/employee-onboarding",
               "live": true
             },
             {
-              "label": "Onboarding Coordinator"
+              "label": "CV Screener",
+              "href": "/fr/solutions/cv-screener",
+              "live": true
             },
             {
               "label": "Training Coordinator"
@@ -9520,6 +9527,14 @@
         "Creators": "Pour les personnes qui font des vidéos, des podcasts et des newsletters."
       },
       "cards": {
+        "employee-onboarding": {
+          "line": "Du contrat signé à l’équipe : vos équipes décident, Agentivity prépare tout entre les deux.",
+          "image": "/media/process/employee-onboarding-card.webp"
+        },
+        "quote-to-cash": {
+          "line": "Toute la chaîne, du devis à l’encaissement : vos équipes chiffrent, valident et décident, Agentivity fait le reste.",
+          "image": "/media/process/quote-to-cash-card.webp"
+        },
         "purchase-to-pay": {
           "line": "Toute la chaîne, de la demande au paiement : vos équipes valident et paient, Agentivity fait le reste.",
           "image": "/media/process/purchase-to-pay-card.webp"
@@ -9571,7 +9586,6 @@
         "Cash Flow Analyst": "Une prévision de trésorerie à partir de vos chiffres.",
         "Monthly Report": "Le rapport de gestion du mois.",
         "Invoice Processing": "Les factures fournisseurs, de la boîte de réception à la validation.",
-        "Onboarding Coordinator": "Les premières semaines d'un nouveau collègue, planifiées.",
         "Training Coordinator": "Un plan de formation pour chaque personne.",
         "Blog Writer Team": "L'article de la semaine, prêt à être relu.",
         "Social Media Manager": "Des publications planifiées et rédigées.",

@@ -1,0 +1,1125 @@
+{
+  "page": {
+    "meta": {
+      "title": "Quote to cash, from the request to the payment | Agentivity",
+      "description": "Your quote-to-cash process run with an AI team: your people price, approve and decide in the Desk, Agentivity does the work between."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "quote-to-cash",
+    "eyebrow": "Solutions · Sales",
+    "title": "Every deal, from the quote <em>to the cash.</em>",
+    "lead": "Agentivity runs the work between the decisions of your quote-to-cash process: it reads the requests, prepares the quotes, checks the credit, drafts the contracts, creates the orders and the invoices, chases late payments, and keeps Dynamics 365 up to date. Your people price, approve and decide, every time.",
+    "cta": {
+      "label": "Ask for a study of your sales process",
+      "href": "/contact/?topic=quote-to-cash",
+      "second": "Watch the process run"
+    },
+    "glance": {
+      "company": "Built for a 500-person company"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "What it is",
+        "Your quote-to-cash process, from the customer's request to the payment, run with an AI team in the Agentivity Desk"
+      ],
+      [
+        "For whom",
+        "Companies of 200 to 2,000 people, with a CRM, an ERP such as Dynamics 365, and Microsoft 365"
+      ],
+      [
+        "How you get it",
+        "Delivered with you as a service, adapted to your process, your pricing rules and your apps"
+      ]
+    ],
+    "gains": {
+      "title": "Selling that holds <em>as you grow</em>",
+      "lead": "At five people, the founder quotes, invoices and calls the late payers. As the company grows, sales hold only by adding coordinators, controllers and reminders, and the cash comes in later. With Agentivity, the work per deal stays flat and every price and term is approved by the right person.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employees",
+      "mark": 3,
+      "mark_label": "This process",
+      "note": "With Agentivity, more deals still means more work, but it stays under control. The gain starts when your people work on the Desk; we measure it with you, before and after.",
+      "dims": [
+        {
+          "name": "Time from quote to cash",
+          "top": "Slow",
+          "bottom": "Fast",
+          "invert": true,
+          "without": [
+            14,
+            26,
+            38,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "without_why": [
+            "Quotes wait for someone to build them",
+            "Contracts go back and forth by email",
+            "Invoices go out late, and late payments are noticed late"
+          ],
+          "with_why": [
+            "The quote is prepared the day the request arrives",
+            "Contracts start from Legal's template and go out for e-signature",
+            "The invoice follows the delivery, and reminders go out on time"
+          ],
+          "nodes": [
+            "draft",
+            "esign",
+            "inv",
+            "remind"
+          ]
+        },
+        {
+          "name": "Cost per deal",
+          "top": "High cost",
+          "bottom": "Low cost",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            13,
+            14
+          ],
+          "without_why": [
+            "Every quote, order and invoice is keyed by hand, sometimes twice",
+            "More deals means more sales coordinators and billing clerks",
+            "Collectors spend their days on reminders"
+          ],
+          "with_why": [
+            "Agentivity prepares the quotes, the orders and the invoices",
+            "Your people only check and decide",
+            "More deals, about the same team"
+          ],
+          "nodes": [
+            "lead",
+            "draft",
+            "order",
+            "inv",
+            "match"
+          ]
+        },
+        {
+          "name": "Prices and terms under control",
+          "without": [
+            88,
+            72,
+            56,
+            50,
+            52,
+            55
+          ],
+          "with": [
+            90,
+            89,
+            88,
+            88,
+            87,
+            87
+          ],
+          "without_why": [
+            "At five people, the founder sees every discount",
+            "Between 200 and 1,000, discounts and payment terms vary by seller",
+            "Large companies get control back, with more rules and more people"
+          ],
+          "with_why": [
+            "Every discount above your threshold is approved by the sales director",
+            "Credit limits and terms are set by finance, with the facts",
+            "Contracts follow Legal's template; other terms go to Legal"
+          ],
+          "nodes": [
+            "disc",
+            "marc",
+            "omar",
+            "cl"
+          ]
+        },
+        {
+          "name": "Customer experience",
+          "without": [
+            86,
+            76,
+            66,
+            61,
+            59,
+            58
+          ],
+          "with": [
+            89,
+            88,
+            88,
+            87,
+            87,
+            87
+          ],
+          "without_why": [
+            "Quotes take days",
+            "Invoices arrive with mistakes",
+            "Reminders go out without anyone knowing the account"
+          ],
+          "with_why": [
+            "A quote the same day",
+            "Invoices that match the order and the delivery",
+            "Reminders that are polite and right, and a person who decides when it gets sensitive"
+          ],
+          "nodes": [
+            "sendq",
+            "deliv",
+            "sendinv",
+            "frank2"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Quote requests wait in a shared mailbox.",
+        "Agentivity reads each request and prepares the quote from your price list the same day."
+      ],
+      [
+        "Every seller gives the discount they want.",
+        "Above your threshold, the sales director approves, in the Desk."
+      ],
+      [
+        "New customers are given credit nobody checked.",
+        "The customer's credit and history are in front of finance before any terms are set."
+      ],
+      [
+        "Contracts go back and forth by email for weeks.",
+        "Contracts start from Legal's template and go out for e-signature; only other terms go to Legal."
+      ],
+      [
+        "Invoices go out late, or with mistakes.",
+        "The invoice is prepared from the order and the delivery, and a person checks it."
+      ],
+      [
+        "Late payments are noticed at the end of the month.",
+        "A polite reminder goes out on the due date; a person decides what comes next."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "A large discount",
+        "node": "marc",
+        "text": "Nora offers more than 15%. Your rule sends it to Marc, the sales director, who decides."
+      },
+      {
+        "title": "Not enough credit",
+        "node": "dep",
+        "text": "Omar sets the terms; Agentivity asks the customer for a deposit before anything is delivered."
+      },
+      {
+        "title": "The customer wants other terms",
+        "node": "victor",
+        "text": "The contract leaves Legal's template. Victor reviews the changes before it goes out for signature."
+      },
+      {
+        "title": "The invoice is not paid",
+        "node": "remind",
+        "text": "Agentivity sends a polite reminder on the due date."
+      },
+      {
+        "title": "Still not paid",
+        "node": "frank2",
+        "text": "Frank decides what comes next: a call, a payment plan, or holding the next deliveries. Agentivity never threatens or blocks a customer on its own."
+      }
+    ],
+    "control": {
+      "title": "A person approves every price, every term and every escalation",
+      "never": [
+        "Gives a discount or sets payment terms",
+        "Changes a contract's terms",
+        "Escalates a late payment, or blocks a customer"
+      ],
+      "kept": [
+        "Every quote, approval and contract, with who did it and when",
+        "What Agentivity read and wrote in your CRM and in Dynamics 365",
+        "Every reminder sent, and every decision on a late payment"
+      ],
+      "note": "Agentivity prepares, sends and records. The decisions that commit the company stay with your people, in the Desk."
+    },
+    "team": {
+      "title": "The Agentivity team behind it",
+      "lead": "Five agents, each with one job, working in your apps. They follow rules you can read.",
+      "members": [
+        [
+          "Sales assistant",
+          "Reads the requests, opens the opportunities and prepares the quotes from your price list."
+        ],
+        [
+          "Credit analyst",
+          "Reads the customer's account and history, and prepares the facts finance decides on."
+        ],
+        [
+          "Contract writer",
+          "Drafts the contracts from Legal's template and sends them for signature."
+        ],
+        [
+          "Order desk",
+          "Creates the orders, records the deliveries and tells the customer."
+        ],
+        [
+          "Billing and collections",
+          "Prepares and sends the invoices, matches the payments and sends the reminders."
+        ]
+      ],
+      "rules": [
+        "Never gives a discount or sets terms",
+        "Never changes a contract's terms",
+        "Applies your discount and credit rules, every time",
+        "Invoices only what was delivered",
+        "Asks a person before any escalation"
+      ]
+    },
+    "limits": {
+      "title": "What it is not",
+      "items": [
+        "Not a new CRM or ERP: your apps stay the record",
+        "Not a debt collector: people decide on every late payment",
+        "Not a template to install alone: we deliver it with you"
+      ]
+    },
+    "apps_how": {
+      "crm": "Through its API",
+      "d365": "Through its API",
+      "docusign": "Through its API",
+      "outlook": "Through Microsoft Graph",
+      "sharepoint": "Through Microsoft Graph"
+    },
+    "decides": {
+      "nora": "Adjusts and owns every quote.",
+      "marc": "Approves the discounts above the threshold.",
+      "omar": "Sets the credit limits and the payment terms.",
+      "victor": "Reviews any contract terms outside the template.",
+      "theo": "Confirms the delivery date and delivers.",
+      "frank": "Checks the invoices, decides what to do with late payments.",
+      "julia": "Asks, signs, receives, pays. Always knows where her order stands."
+    },
+    "delivery": {
+      "title": "Turnkey, adapted to your company",
+      "lead": "This is a solution we deliver with you, not a template to install alone. It starts with a study of your process.",
+      "steps": [
+        [
+          "Study",
+          "A consulting mission: we study your sales process, your pricing and credit rules, your apps and your needs with your teams, and map your process with Agentivity in it."
+        ],
+        [
+          "Connect",
+          "We connect Agentivity to your CRM, Dynamics 365, your e-signature tool and Microsoft 365, or the apps you use instead."
+        ],
+        [
+          "Run alongside",
+          "Your people work in the Agentivity Desk on real deals, with us next to them, until it runs the way you want."
+        ],
+        [
+          "Grow",
+          "The same Desk, knowledge and connections serve the next process: purchase to pay, customer onboarding, renewals."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Purchase to pay",
+        "From a purchase request to the supplier paid."
+      ],
+      [
+        "Hiring",
+        "From the hire request to day one."
+      ],
+      [
+        "Renewals",
+        "Contracts that come up for renewal, prepared before anyone has to remember."
+      ]
+    ],
+    "contact": {
+      "title": "Let us study your sales process.",
+      "text": "A consulting mission, run with your teams: we study your process, your pricing and credit rules, your apps and your needs, then show you your own process running with Agentivity, and what it takes to put it in place."
+    },
+    "faq": [
+      [
+        "Do we have to use Dynamics 365?",
+        "No. It is the CRM and ERP of the company this process was mapped for. We connect Agentivity to the apps you use, through their APIs."
+      ],
+      [
+        "Does Agentivity chase our customers on its own?",
+        "It sends the polite reminder on the due date. Anything after that is decided by a person."
+      ],
+      [
+        "How long does it take?",
+        "It depends on your process and your apps. The study tells you, before you commit to anything else."
+      ],
+      [
+        "What does the study cover?",
+        "A consulting mission with your teams: your sales process as it really runs, your pricing and credit rules, your apps and how they connect, your exceptions, and what you need. You get the map of your process with Agentivity in it, and what it takes to run it."
+      ]
+    ],
+    "footnote": "Product names and logos identify the apps involved; they are not partners."
+  },
+  "process": {
+    "title": "Quote to cash",
+    "company": "A 500-person company",
+    "lanes": [
+      {
+        "id": "cust",
+        "label": "Customers",
+        "sub": "Outside the company",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "sales",
+        "label": "Sales",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "legal",
+        "label": "Legal",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "dlv",
+        "label": "Delivery",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Your systems",
+    "systemsSub": "Agentivity reads and writes through their APIs",
+    "people": [
+      {
+        "id": "nora",
+        "name": "Nora",
+        "role": "Account executive",
+        "color": "#FF7F50",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Sales director",
+        "color": "#2FBFB0",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "victor",
+        "name": "Victor",
+        "role": "Legal counsel",
+        "color": "#8B6BF2",
+        "photo": "faces/face23.jpg"
+      },
+      {
+        "id": "omar",
+        "name": "Omar",
+        "role": "Credit controller",
+        "color": "#E0A21B",
+        "photo": "faces/face08.jpg"
+      },
+      {
+        "id": "frank",
+        "name": "Frank",
+        "role": "Accounts receivable",
+        "color": "#C8465C",
+        "photo": "faces/face20.jpg"
+      },
+      {
+        "id": "theo",
+        "name": "Theo",
+        "role": "Delivery lead",
+        "color": "#22A06B",
+        "photo": "faces/face22.jpg"
+      },
+      {
+        "id": "julia",
+        "name": "Julia",
+        "role": "Customer",
+        "color": "#6B7790",
+        "photo": "faces/face11.jpg",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "crm",
+        "label": "Dynamics 365 Sales",
+        "sub": "Opportunities, price lists, quotes",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Customers, orders, invoices, payments",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "docusign",
+        "label": "DocuSign",
+        "sub": "Electronic signature",
+        "logo": "logos/docusign.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Microsoft 365 mail",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Contract templates",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Quote",
+        "from": 0,
+        "to": 6
+      },
+      {
+        "label": "Credit and contract",
+        "from": 7,
+        "to": 13
+      },
+      {
+        "label": "Order and delivery",
+        "from": 14,
+        "to": 16
+      },
+      {
+        "label": "Invoice",
+        "from": 17,
+        "to": 19
+      },
+      {
+        "label": "Payment",
+        "from": 20,
+        "to": 23
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ask",
+        "col": 0,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Asks for a quote",
+        "say": "Julia, at a customer, asks for a quote by email.",
+        "who": "julia",
+        "start": true
+      },
+      {
+        "id": "lead",
+        "col": 1,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads the request, opens the opportunity",
+        "say": "Agentivity reads the request in the sales mailbox, finds or creates the customer and opens the opportunity in Dynamics 365 Sales.",
+        "sys": [
+          [
+            "outlook",
+            "Reads the sales mailbox",
+            "read"
+          ],
+          [
+            "crm",
+            "Opens the opportunity",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "draft",
+        "col": 2,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prepares the quote from the price list",
+        "say": "It prepares the quote from your price list and the customer's past orders.",
+        "sys": [
+          [
+            "crm",
+            "Reads the price list",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "nora",
+        "col": 3,
+        "lane": "sales",
+        "row": 0,
+        "kind": "person",
+        "text": "Adjusts and checks the quote",
+        "say": "Nora, the account executive, adjusts the quote in her Desk: quantities, options, discount.",
+        "who": "nora"
+      },
+      {
+        "id": "disc",
+        "col": 4,
+        "lane": "sales",
+        "row": 0,
+        "kind": "gate",
+        "text": "Discount over 15%?",
+        "say": "Your rule: above 15%, the sales director approves. Agentivity applies it; it never decides."
+      },
+      {
+        "id": "marc",
+        "col": 4,
+        "lane": "sales",
+        "row": 1,
+        "kind": "person",
+        "text": "Approves the discount",
+        "say": "Marc, the sales director, approves the larger discounts, in his Desk.",
+        "who": "marc"
+      },
+      {
+        "id": "sendq",
+        "col": 5,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sends the quote",
+        "say": "Agentivity sends the quote to the customer and records it in Dynamics 365 Sales.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the quote",
+            "write"
+          ],
+          [
+            "crm",
+            "Records the quote",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "accept",
+        "col": 6,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Accepts the quote",
+        "say": "Julia accepts the quote.",
+        "who": "julia"
+      },
+      {
+        "id": "credit",
+        "col": 7,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Checks the credit and the payment history",
+        "say": "Agentivity reads the customer's account in Dynamics 365: credit limit, open invoices, how they paid before.",
+        "sys": [
+          [
+            "d365",
+            "Reads the customer account",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "omar",
+        "col": 8,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Sets the credit limit and the terms",
+        "say": "Omar, the credit controller, sets the credit limit and the payment terms, with the facts in front of him.",
+        "who": "omar"
+      },
+      {
+        "id": "cgate",
+        "col": 9,
+        "lane": "fin",
+        "row": 0,
+        "kind": "gate",
+        "text": "Credit OK?",
+        "say": "Is the credit good enough for these terms? Omar decides."
+      },
+      {
+        "id": "dep",
+        "col": 9,
+        "lane": "fin",
+        "row": 1,
+        "kind": "agent",
+        "text": "Asks for a deposit",
+        "say": "Not enough credit: Agentivity writes to the customer to ask for a deposit, on Omar's terms.",
+        "sys": [
+          [
+            "outlook",
+            "Asks for a deposit",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "contract",
+        "col": 10,
+        "lane": "legal",
+        "row": 0,
+        "kind": "agent",
+        "text": "Drafts the contract from the template",
+        "say": "Agentivity drafts the contract from Legal's standard template, with the agreed price and terms.",
+        "sys": [
+          [
+            "sharepoint",
+            "Uses the contract template",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "cl",
+        "col": 11,
+        "lane": "legal",
+        "row": 0,
+        "kind": "gate",
+        "text": "Standard terms?",
+        "say": "Do the terms stay within Legal's standard contract?"
+      },
+      {
+        "id": "victor",
+        "col": 11,
+        "lane": "legal",
+        "row": 1,
+        "kind": "person",
+        "text": "Reviews the changes",
+        "say": "The customer asked for other terms: Victor, in Legal, reviews them in his Desk.",
+        "who": "victor"
+      },
+      {
+        "id": "esign",
+        "col": 12,
+        "lane": "legal",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sends the contract for signature",
+        "say": "Agentivity sends the contract for electronic signature.",
+        "sys": [
+          [
+            "docusign",
+            "Sends for signature",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "signc",
+        "col": 13,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Signs the contract",
+        "say": "Julia signs.",
+        "who": "julia"
+      },
+      {
+        "id": "order",
+        "col": 14,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "agent",
+        "text": "Creates the order, plans the delivery",
+        "say": "Agentivity creates the sales order in Dynamics 365 and proposes a delivery date.",
+        "sys": [
+          [
+            "d365",
+            "Creates the sales order",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "theo",
+        "col": 15,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "person",
+        "text": "Delivers",
+        "say": "Theo, the delivery lead, confirms the date and delivers.",
+        "who": "theo"
+      },
+      {
+        "id": "deliv",
+        "col": 16,
+        "lane": "dlv",
+        "row": 0,
+        "kind": "agent",
+        "text": "Records the delivery, tells the customer",
+        "say": "Agentivity records the delivery and sends the delivery note.",
+        "sys": [
+          [
+            "d365",
+            "Posts the delivery",
+            "write"
+          ],
+          [
+            "outlook",
+            "Sends the delivery note",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "inv",
+        "col": 17,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prepares the invoice",
+        "say": "It prepares the invoice in Dynamics 365, from the order and what was delivered.",
+        "sys": [
+          [
+            "d365",
+            "Creates the invoice",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank",
+        "col": 18,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Checks the invoice",
+        "say": "Frank, in accounts receivable, checks the invoice in his Desk.",
+        "who": "frank"
+      },
+      {
+        "id": "sendinv",
+        "col": 19,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sends the invoice",
+        "say": "Agentivity sends the invoice to the customer.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the invoice",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "due",
+        "col": 20,
+        "lane": "fin",
+        "row": 0,
+        "kind": "gate",
+        "text": "Paid by the due date?",
+        "say": "Did the payment arrive on time?"
+      },
+      {
+        "id": "remind",
+        "col": 20,
+        "lane": "fin",
+        "row": 1,
+        "kind": "agent",
+        "text": "Sends a polite reminder",
+        "say": "Late: Agentivity sends a polite reminder with the invoice attached.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the reminder",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank2",
+        "col": 21,
+        "lane": "fin",
+        "row": 1,
+        "kind": "person",
+        "text": "Decides what comes next",
+        "say": "Still unpaid: Frank decides what comes next: a call, a payment plan, or holding the next deliveries.",
+        "who": "frank"
+      },
+      {
+        "id": "payc",
+        "col": 21,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Pays the invoice",
+        "say": "The customer pays.",
+        "who": "julia"
+      },
+      {
+        "id": "match",
+        "col": 22,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Matches the payment with the invoice",
+        "say": "Agentivity matches the payment with the invoice in Dynamics 365.",
+        "sys": [
+          [
+            "d365",
+            "Posts the payment",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "cash",
+        "col": 23,
+        "lane": "fin",
+        "row": 0,
+        "kind": "end",
+        "text": "Cash in",
+        "say": "The invoice is paid, and the customer's account is up to date.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "ask",
+        "lead",
+        "",
+        "message"
+      ],
+      [
+        "lead",
+        "draft"
+      ],
+      [
+        "draft",
+        "nora"
+      ],
+      [
+        "nora",
+        "disc"
+      ],
+      [
+        "disc",
+        "marc",
+        "yes"
+      ],
+      [
+        "disc",
+        "sendq",
+        "no"
+      ],
+      [
+        "marc",
+        "sendq"
+      ],
+      [
+        "sendq",
+        "accept",
+        "",
+        "message"
+      ],
+      [
+        "accept",
+        "credit",
+        "",
+        "message"
+      ],
+      [
+        "credit",
+        "omar"
+      ],
+      [
+        "omar",
+        "cgate"
+      ],
+      [
+        "cgate",
+        "dep",
+        "no"
+      ],
+      [
+        "cgate",
+        "contract",
+        "yes"
+      ],
+      [
+        "dep",
+        "contract"
+      ],
+      [
+        "contract",
+        "cl"
+      ],
+      [
+        "cl",
+        "victor",
+        "no"
+      ],
+      [
+        "cl",
+        "esign",
+        "yes"
+      ],
+      [
+        "victor",
+        "esign"
+      ],
+      [
+        "esign",
+        "signc",
+        "",
+        "message"
+      ],
+      [
+        "signc",
+        "order",
+        "",
+        "message"
+      ],
+      [
+        "order",
+        "theo"
+      ],
+      [
+        "theo",
+        "deliv"
+      ],
+      [
+        "deliv",
+        "inv"
+      ],
+      [
+        "inv",
+        "frank"
+      ],
+      [
+        "frank",
+        "sendinv"
+      ],
+      [
+        "sendinv",
+        "due",
+        "",
+        "wait"
+      ],
+      [
+        "due",
+        "remind",
+        "no"
+      ],
+      [
+        "remind",
+        "frank2"
+      ],
+      [
+        "frank2",
+        "match"
+      ],
+      [
+        "due",
+        "match",
+        "yes"
+      ],
+      [
+        "payc",
+        "match",
+        "",
+        "message"
+      ],
+      [
+        "match",
+        "cash"
+      ]
+    ],
+    "tour": [
+      "ask",
+      "lead",
+      "draft",
+      "nora",
+      "disc",
+      "marc",
+      "sendq",
+      "accept",
+      "credit",
+      "omar",
+      "cgate",
+      "dep",
+      "contract",
+      "cl",
+      "victor",
+      "esign",
+      "signc",
+      "order",
+      "theo",
+      "deliv",
+      "inv",
+      "frank",
+      "sendinv",
+      "due",
+      "remind",
+      "payc",
+      "frank2",
+      "match",
+      "cash"
+    ],
+    "run": [
+      "ask",
+      "lead",
+      "draft",
+      "nora",
+      "disc",
+      "sendq",
+      "accept",
+      "credit",
+      "omar",
+      "cgate",
+      "contract",
+      "cl",
+      "esign",
+      "signc",
+      "order",
+      "theo",
+      "deliv",
+      "inv",
+      "frank",
+      "sendinv",
+      "due",
+      "match",
+      "cash"
+    ]
+  }
+}

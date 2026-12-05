@@ -1,0 +1,17 @@
+{
+  "title": "Quote to cash, from the request to the payment | Agentivity Services",
+  "description": "How we study a quote-to-cash process and run it with Agentivity: quotes, discounts, credit, contracts, orders, invoices and payments, in your apps.",
+  "type": "Solution",
+  "name": "Quote to cash",
+  "kind": "Process",
+  "solution": "quote-to-cash",
+  "summary": "A quote-to-cash process mapped with the teams of a 500-person company, from the customer's request to the payment: who prices and approves, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your sales process,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how a deal really goes from the quote to the cash in your company, with your teams: the quotes, the discounts, the credit, the contracts, the orders, the invoices and the reminders, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with a CRM, an ERP such as Dynamics 365, and Microsoft 365" },
+    { "label": "What you get", "value": "Your quote-to-cash process running in the Agentivity Desk, your CRM and ERP kept up to date" }
+  ]
+}

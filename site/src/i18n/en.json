@@ -114,6 +114,11 @@
           "title": "Sales",
           "items": [
             {
+              "label": "Quote to cash",
+              "href": "/solutions/quote-to-cash",
+              "live": true
+            },
+            {
               "label": "Lead Researcher"
             },
             {
@@ -195,12 +200,14 @@
               "live": true
             },
             {
-              "label": "CV Screener",
-              "href": "/solutions/cv-screener",
+              "label": "Employee onboarding",
+              "href": "/solutions/employee-onboarding",
               "live": true
             },
             {
-              "label": "Onboarding Coordinator"
+              "label": "CV Screener",
+              "href": "/solutions/cv-screener",
+              "live": true
             },
             {
               "label": "Training Coordinator"
@@ -9419,6 +9426,14 @@
         "Creators": "For people who make videos, podcasts and newsletters."
       },
       "cards": {
+        "employee-onboarding": {
+          "line": "From the signed contract to the team: your people decide, Agentivity prepares everything between.",
+          "image": "/media/process/employee-onboarding-card.webp"
+        },
+        "quote-to-cash": {
+          "line": "The whole chain, from the quote to the cash: your people price, approve and decide, Agentivity does the rest.",
+          "image": "/media/process/quote-to-cash-card.webp"
+        },
         "purchase-to-pay": {
           "line": "The whole chain, from the request to the payment: your people approve and pay, Agentivity does the rest.",
           "image": "/media/process/purchase-to-pay-card.webp"
@@ -9470,7 +9485,6 @@
         "Cash Flow Analyst": "A cash forecast from your figures.",
         "Monthly Report": "The month's management report.",
         "Invoice Processing": "Supplier invoices from the inbox to approval.",
-        "Onboarding Coordinator": "A new colleague's first weeks, planned.",
         "Training Coordinator": "A training plan for each person.",
         "Blog Writer Team": "The week's article, ready for you to read.",
         "Social Media Manager": "Posts planned and drafted.",

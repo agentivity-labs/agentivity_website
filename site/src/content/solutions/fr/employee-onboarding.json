@@ -1,0 +1,1125 @@
+{
+  "page": {
+    "meta": {
+      "title": "L’intégration des salariés | Agentivity",
+      "description": "Votre intégration avec une équipe IA : vos équipes décident dans le Desk, Agentivity prépare les comptes, le matériel, la paie et les formations."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "employee-onboarding",
+    "eyebrow": "Solutions · Ressources humaines",
+    "title": "Chaque nouvel arrivant, du contrat <em>à l’équipe.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de votre intégration : il crée le salarié, réunit les documents, prépare la paie, le compte, les accès et le matériel, planifie la première semaine, suit les formations et la période d’essai, et tient Workday et Microsoft 365 à jour. Vos équipes décident, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de votre intégration",
+      "href": "/contact/?topic=employee-onboarding",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Votre intégration, du contrat signé à la fin de la période d’essai, menée avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec une suite RH et Microsoft 365"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre processus, à vos postes et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Une intégration qui tient <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le fondateur remet le portable lui-même. Quand l’entreprise grandit, l’intégration ne tient qu’en ajoutant des RH et des informaticiens, des listes de contrôle et des relances, et les nouveaux arrivants attendent encore leurs accès. Avec Agentivity, le travail par arrivée reste stable et chaque accès est approuvé par la bonne personne.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus d’arrivées veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Coût par nouvel arrivant",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            45,
+            51,
+            55
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            13,
+            14
+          ],
+          "without_why": [
+            "RH, IT, services généraux et paie saisissent chacun la même personne",
+            "Plus d’arrivées, c’est plus de coordinateurs",
+            "Les managers passent leurs premières semaines à courir après les accès"
+          ],
+          "with_why": [
+            "Agentivity crée le salarié, le compte, les accès et les tickets",
+            "Chaque équipe ne fait que vérifier et décider",
+            "Plus d’arrivées, à peu près la même équipe"
+          ],
+          "nodes": [
+            "create",
+            "payroll",
+            "access",
+            "fac"
+          ]
+        },
+        {
+          "name": "Prêt le premier jour",
+          "without": [
+            86,
+            72,
+            58,
+            52,
+            50,
+            49
+          ],
+          "with": [
+            90,
+            89,
+            89,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Le portable n’est pas là, ou le compte ne marche pas",
+            "Personne n’a préparé la première semaine",
+            "Le badge arrive le troisième jour"
+          ],
+          "with_why": [
+            "Compte, portable, bureau et badge sont prêts avant la date d’arrivée",
+            "La première semaine est planifiée et envoyée",
+            "Tout est vérifié le premier matin, et réparé le matin même"
+          ],
+          "nodes": [
+            "access",
+            "raj",
+            "fac",
+            "welcome",
+            "itcheck"
+          ]
+        },
+        {
+          "name": "Sécurité et conformité",
+          "without": [
+            84,
+            68,
+            54,
+            48,
+            50,
+            53
+          ],
+          "with": [
+            90,
+            89,
+            89,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Les accès sont copiés sur un collègue, avec trop de droits",
+            "Des documents manquent pendant des mois",
+            "Des fins de période d’essai sont oubliées"
+          ],
+          "with_why": [
+            "Les accès viennent du poste ; tout le reste est approuvé par le manager",
+            "Les documents sont vérifiés par les RH avant le premier jour",
+            "La fin de la période d’essai n’est jamais oubliée, et une personne décide"
+          ],
+          "nodes": [
+            "access",
+            "xgate",
+            "mapr",
+            "check",
+            "remind"
+          ]
+        },
+        {
+          "name": "Expérience du nouvel arrivant",
+          "without": [
+            86,
+            76,
+            66,
+            61,
+            59,
+            58
+          ],
+          "with": [
+            89,
+            89,
+            88,
+            88,
+            88,
+            87
+          ],
+          "without_why": [
+            "Le silence entre le contrat et le premier jour",
+            "Une première semaine à attendre ses accès",
+            "Personne ne demande comment ça va avant la fin de la période d’essai"
+          ],
+          "with_why": [
+            "Un accueil et un plan avant le premier jour",
+            "Un parrain, des outils qui marchent et les premières tâches dès le premier matin",
+            "Un point à 30 jours, préparé pour le manager"
+          ],
+          "nodes": [
+            "welcome",
+            "daniel",
+            "m30"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "RH, IT, services généraux et paie apprennent l’arrivée à des moments différents.",
+        "Un contrat signé lance tout : le salarié, la paie, le compte, le bureau."
+      ],
+      [
+        "Les accès sont copiés sur un collègue, avec trop de droits.",
+        "Les accès viennent du poste ; tout le reste est approuvé par le manager."
+      ],
+      [
+        "Le portable ou le compte n’est pas prêt le premier jour.",
+        "Tout est prêt avant la date d’arrivée, et vérifié le premier matin."
+      ],
+      [
+        "Les documents et les formulaires fiscaux manquent pendant des mois.",
+        "Ils sont demandés tout de suite, lus, et vérifiés par les RH avant le premier jour."
+      ],
+      [
+        "Personne ne se souvient de la fin de la période d’essai.",
+        "La date n’est jamais oubliée : les faits sont réunis et le manager et les RH décident."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Des accès au-delà du poste",
+        "node": "mapr",
+        "text": "Alex a besoin d’un outil que le poste ne donne pas. Rien n’est accordé avant que Maya l’approuve dans son Desk."
+      },
+      {
+        "title": "Quelque chose ne marche pas le premier jour",
+        "node": "fixit",
+        "text": "La première connexion échoue. Raj répare le matin même."
+      },
+      {
+        "title": "La période d’essai n’est pas confirmée",
+        "node": "off",
+        "text": "Inès et Maya décident ensemble. Si elles ne confirment pas, le départ commence, avec le même soin."
+      }
+    ],
+    "control": {
+      "title": "Une personne décide de chaque accès et de chaque décision d’emploi",
+      "never": [
+        "Accorder des accès au-delà du poste",
+        "Juger un nouvel arrivant, ou décider de la période d’essai",
+        "Changer la paie sans la vérification d’une personne"
+      ],
+      "kept": [
+        "Chaque accès accordé, avec qui l’a approuvé et quand",
+        "Ce qu’Agentivity a lu et écrit dans Workday et Microsoft 365",
+        "Chaque note de point et chaque décision sur la période d’essai"
+      ],
+      "note": "Les décisions d’emploi sont à haut risque au sens de l’AI Act européen. Agentivity prépare et rappelle ; vos équipes décident."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Assistant RH",
+          "Crée le salarié et le plan d’intégration, réunit et lit les documents."
+        ],
+        [
+          "Assistant paie",
+          "Prépare la paie à partir du contrat, pour validation par la paie."
+        ],
+        [
+          "Provisionnement IT",
+          "Crée le compte avec les accès du poste, ouvre le ticket du portable, vérifie la première connexion."
+        ],
+        [
+          "Assistant services généraux",
+          "Réserve le bureau et commande le badge."
+        ],
+        [
+          "Coordinateur de l’intégration",
+          "Envoie l’accueil et le plan, attribue les formations, prépare les points et rappelle la fin de la période d’essai."
+        ]
+      ],
+      "rules": [
+        "N’accorde jamais d’accès au-delà du poste sans le manager",
+        "Ne juge jamais un nouvel arrivant",
+        "N’oublie jamais une fin de période d’essai",
+        "Demande à une personne quand un document manque ou n’est pas clair"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas une nouvelle suite RH : Workday reste la référence",
+        "Pas un juge des personnes : les managers et les RH décident",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "workday": "Par son API",
+      "entra": "Par Microsoft Graph",
+      "jira": "Par son API",
+      "teams": "Par Microsoft Graph",
+      "outlook": "Par Microsoft Graph",
+      "sharepoint": "Par Microsoft Graph"
+    },
+    "decides": {
+      "alex": "Signe, envoie ses documents, arrive, apprend. N’attend jamais sans nouvelles.",
+      "maya": "Approuve les accès supplémentaires, choisit le parrain, fait les points, décide de la période d’essai avec les RH.",
+      "daniel": "Accueille Alex et lui présente la première semaine.",
+      "ines": "Vérifie les documents, décide de la période d’essai avec le manager.",
+      "raj": "Prépare le portable, répare ce qui ne marche pas.",
+      "paula": "Prépare le badge et le bureau.",
+      "tom": "Valide le paramétrage de la paie."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions votre intégration, vos postes et leurs accès, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à Workday, à Microsoft 365, à vos tickets IT et aux applications que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vraies arrivées, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : les départs, les changements de poste, le recrutement."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Recrutement",
+        "De la demande de recrutement au premier jour."
+      ],
+      [
+        "Départs",
+        "Les accès retirés le dernier jour, le matériel rendu, le solde de tout compte juste."
+      ],
+      [
+        "De l’achat au paiement",
+        "D’une demande d’achat au fournisseur payé."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions votre intégration.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre processus, vos postes et leurs accès, vos applications et vos besoins, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser Workday ?",
+        "Non. C’est la suite RH de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity aux applications que vous utilisez, par leurs API."
+      ],
+      [
+        "Agentivity décide-t-il de la période d’essai ?",
+        "Non. Il rappelle la date et réunit les faits ; le manager et les RH décident."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : votre intégration telle qu’elle se passe vraiment, vos postes et leurs accès, vos applications et leurs connexions, vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "L’intégration des salariés",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "new",
+        "label": "Nouveau salarié",
+        "sub": "Avant et après le premier jour",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "eng",
+        "label": "Ingénierie",
+        "sub": "L’équipe qu’il rejoint",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "hr",
+        "label": "RH",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "it",
+        "label": "IT",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fac",
+        "label": "Services généraux",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "alex",
+        "name": "Alex",
+        "role": "Nouveau salarié",
+        "color": "#6B7790",
+        "photo": "faces/face03.jpg",
+        "outside": true
+      },
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "Manager qui recrute",
+        "color": "#FF7F50",
+        "photo": "faces/face07.jpg"
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "Parrain, ingénieur senior",
+        "color": "#2FBFB0",
+        "photo": "faces/face13.jpg"
+      },
+      {
+        "id": "ines",
+        "name": "Inès",
+        "role": "RH business partner",
+        "color": "#8B6BF2",
+        "photo": "faces/face09.jpg"
+      },
+      {
+        "id": "raj",
+        "name": "Raj",
+        "role": "IT",
+        "color": "#22A06B",
+        "photo": "faces/face19.jpg"
+      },
+      {
+        "id": "paula",
+        "name": "Paula",
+        "role": "Services généraux",
+        "color": "#C8465C",
+        "photo": "faces/face04.jpg"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "Paie",
+        "color": "#E0A21B",
+        "photo": "faces/face12.jpg"
+      }
+    ],
+    "systems": [
+      {
+        "id": "workday",
+        "label": "Workday",
+        "sub": "Salariés, paie, formations, période d’essai",
+        "logo": "logos/workday.svg"
+      },
+      {
+        "id": "entra",
+        "label": "Entra ID",
+        "sub": "Comptes et accès Microsoft 365",
+        "logo": "logos/microsoft.svg"
+      },
+      {
+        "id": "jira",
+        "label": "Jira",
+        "sub": "Tickets IT",
+        "logo": "logos/jira.svg"
+      },
+      {
+        "id": "teams",
+        "label": "Teams",
+        "sub": "Canaux Microsoft 365",
+        "logo": "logos/teams.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Messagerie et agenda Microsoft 365",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Listes de contrôle et règles internes",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Contrat et formalités",
+        "from": 0,
+        "to": 6
+      },
+      {
+        "label": "Accès et matériel",
+        "from": 7,
+        "to": 13
+      },
+      {
+        "label": "Premier jour",
+        "from": 14,
+        "to": 17
+      },
+      {
+        "label": "Premières semaines",
+        "from": 18,
+        "to": 21
+      },
+      {
+        "label": "Période d’essai",
+        "from": 22,
+        "to": 26
+      }
+    ],
+    "nodes": [
+      {
+        "id": "sign",
+        "col": 0,
+        "lane": "new",
+        "row": 0,
+        "kind": "outside",
+        "text": "Signe le contrat",
+        "say": "Alex signe le contrat. Il arrive dans six semaines.",
+        "who": "alex",
+        "start": true
+      },
+      {
+        "id": "create",
+        "col": 1,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le salarié et le plan d’intégration",
+        "say": "Agentivity crée le salarié dans Workday et le plan d’intégration à partir de votre liste de contrôle pour ce poste.",
+        "sys": [
+          [
+            "workday",
+            "Crée le salarié",
+            "write"
+          ],
+          [
+            "sharepoint",
+            "Lit la liste de contrôle",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "docs",
+        "col": 2,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Demande les documents",
+        "say": "Il demande à Alex ses documents : pièce d’identité, coordonnées bancaires, documents fiscaux.",
+        "sys": [
+          [
+            "outlook",
+            "Demande les documents",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "sendd",
+        "col": 3,
+        "lane": "new",
+        "row": 0,
+        "kind": "outside",
+        "text": "Envoie les documents",
+        "say": "Alex les envoie.",
+        "who": "alex"
+      },
+      {
+        "id": "check",
+        "col": 4,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie les documents",
+        "say": "Inès vérifie les documents dans son Desk. Agentivity les a lus et liste ce qui manque ; c’est elle qui décide qu’ils sont complets.",
+        "who": "ines"
+      },
+      {
+        "id": "payroll",
+        "col": 5,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare la paie",
+        "say": "Agentivity prépare la paie dans Workday à partir du contrat.",
+        "sys": [
+          [
+            "workday",
+            "Prépare la paie",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "tom",
+        "col": 6,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le paramétrage de la paie",
+        "say": "Tom, à la paie, valide le premier paramétrage de la paie.",
+        "who": "tom"
+      },
+      {
+        "id": "access",
+        "col": 7,
+        "lane": "it",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le compte et les accès du poste",
+        "say": "Agentivity crée le compte Microsoft 365 avec les accès du poste, et ouvre le ticket pour le portable.",
+        "sys": [
+          [
+            "entra",
+            "Crée le compte et les groupes",
+            "write"
+          ],
+          [
+            "jira",
+            "Ouvre le ticket du portable",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "raj",
+        "col": 8,
+        "lane": "it",
+        "row": 0,
+        "kind": "person",
+        "text": "Prépare le portable",
+        "say": "Raj, à l’IT, prépare le portable.",
+        "who": "raj"
+      },
+      {
+        "id": "xgate",
+        "col": 9,
+        "lane": "it",
+        "row": 0,
+        "kind": "gate",
+        "text": "Des accès au-delà du poste ?",
+        "say": "Alex a-t-il besoin d’accès au-delà de l’ensemble standard du poste ?"
+      },
+      {
+        "id": "mapr",
+        "col": 9,
+        "lane": "eng",
+        "row": 1,
+        "kind": "person",
+        "text": "Approuve les accès supplémentaires",
+        "say": "Maya approuve tout accès au-delà du poste, dans son Desk. Rien de plus n’est accordé sans elle.",
+        "who": "maya"
+      },
+      {
+        "id": "fac",
+        "col": 10,
+        "lane": "fac",
+        "row": 0,
+        "kind": "agent",
+        "text": "Réserve un bureau, commande le badge",
+        "say": "Agentivity réserve un bureau et commande le badge pour la date d’arrivée.",
+        "sys": [
+          [
+            "outlook",
+            "Réserve le bureau",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "paula",
+        "col": 11,
+        "lane": "fac",
+        "row": 0,
+        "kind": "person",
+        "text": "Prépare le badge et le bureau",
+        "say": "Paula, aux services généraux, prépare le badge et le bureau.",
+        "who": "paula"
+      },
+      {
+        "id": "buddy",
+        "col": 12,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Choisit un parrain et les premières tâches",
+        "say": "Maya choisit un parrain pour Alex, ici Daniel, et les premières tâches.",
+        "who": "maya"
+      },
+      {
+        "id": "welcome",
+        "col": 13,
+        "lane": "eng",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie l’accueil et le plan de la première semaine",
+        "say": "Agentivity envoie à Alex l’e-mail d’accueil et le plan de la première semaine, réserve les premières réunions et ajoute Alex aux canaux de l’équipe.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie l’accueil, réserve les réunions",
+            "write"
+          ],
+          [
+            "teams",
+            "Ajoute aux canaux de l’équipe",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "arrive",
+        "col": 14,
+        "lane": "new",
+        "row": 0,
+        "kind": "outside",
+        "text": "Arrive le premier jour",
+        "say": "Premier jour. Alex arrive.",
+        "who": "alex"
+      },
+      {
+        "id": "daniel",
+        "col": 15,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Accueille Alex, présente la première semaine",
+        "say": "Daniel, le parrain, accueille Alex et lui présente la première semaine.",
+        "who": "daniel"
+      },
+      {
+        "id": "itcheck",
+        "col": 16,
+        "lane": "it",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie que le portable, le compte et le badge marchent",
+        "say": "Agentivity vérifie la première connexion et demande à Alex si tout marche.",
+        "sys": [
+          [
+            "entra",
+            "Vérifie la première connexion",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "work",
+        "col": 17,
+        "lane": "it",
+        "row": 0,
+        "kind": "gate",
+        "text": "Tout marche ?",
+        "say": "Est-ce que tout marche ?"
+      },
+      {
+        "id": "fixit",
+        "col": 17,
+        "lane": "it",
+        "row": 1,
+        "kind": "person",
+        "text": "Répare le matin même",
+        "say": "Quelque chose ne marche pas : Raj le répare le matin même.",
+        "who": "raj"
+      },
+      {
+        "id": "train",
+        "col": 18,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Attribue les formations et les suit",
+        "say": "Agentivity attribue les formations du poste dans Workday et les suit.",
+        "sys": [
+          [
+            "workday",
+            "Attribue les formations",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "dotrain",
+        "col": 19,
+        "lane": "new",
+        "row": 0,
+        "kind": "outside",
+        "text": "Suit les formations et fait les premières tâches",
+        "say": "Alex suit les formations et fait les premières tâches.",
+        "who": "alex"
+      },
+      {
+        "id": "prep30",
+        "col": 20,
+        "lane": "eng",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare le point à 30 jours",
+        "say": "Agentivity prépare le point à 30 jours pour Maya : les formations faites, les tâches, les notes du parrain. Il ne juge pas Alex.",
+        "sys": [
+          [
+            "workday",
+            "Lit la progression",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "m30",
+        "col": 21,
+        "lane": "eng",
+        "row": 0,
+        "kind": "person",
+        "text": "Fait le point à 30 jours",
+        "say": "Maya fait le point avec Alex et écrit ses notes dans le Desk.",
+        "who": "maya"
+      },
+      {
+        "id": "remind",
+        "col": 22,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rappelle la fin de la période d’essai, réunit les faits",
+        "say": "Avant la fin de la période d’essai, Agentivity le rappelle à Maya et Inès et réunit les faits : notes des points, formations.",
+        "sys": [
+          [
+            "workday",
+            "Lit la date de fin d’essai",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "decide",
+        "col": 23,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Décident ensemble de la période d’essai",
+        "say": "Inès et Maya décident ensemble. Une personne décide de chaque décision d’emploi.",
+        "who": [
+          "ines",
+          "maya"
+        ]
+      },
+      {
+        "id": "conf",
+        "col": 24,
+        "lane": "hr",
+        "row": 0,
+        "kind": "gate",
+        "text": "Confirmée ?",
+        "say": "La période d’essai est-elle confirmée ?"
+      },
+      {
+        "id": "off",
+        "col": 24,
+        "lane": "hr",
+        "row": 1,
+        "kind": "end",
+        "text": "Le départ commence",
+        "say": "Pas confirmée : le processus de départ commence, avec le même soin."
+      },
+      {
+        "id": "confirm",
+        "col": 25,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Confirme dans Workday, prévient Alex",
+        "say": "Agentivity enregistre la confirmation dans Workday et envoie la lettre à Alex.",
+        "sys": [
+          [
+            "workday",
+            "Confirme l’embauche",
+            "write"
+          ],
+          [
+            "outlook",
+            "Envoie la lettre",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "team",
+        "col": 26,
+        "lane": "hr",
+        "row": 0,
+        "kind": "end",
+        "text": "Membre de l’équipe",
+        "say": "Alex fait partie de l’équipe.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "sign",
+        "create",
+        "",
+        "message"
+      ],
+      [
+        "create",
+        "docs"
+      ],
+      [
+        "docs",
+        "sendd",
+        "",
+        "message"
+      ],
+      [
+        "sendd",
+        "check",
+        "",
+        "message"
+      ],
+      [
+        "check",
+        "payroll"
+      ],
+      [
+        "payroll",
+        "tom"
+      ],
+      [
+        "tom",
+        "access"
+      ],
+      [
+        "access",
+        "raj"
+      ],
+      [
+        "raj",
+        "xgate"
+      ],
+      [
+        "xgate",
+        "mapr",
+        "oui"
+      ],
+      [
+        "xgate",
+        "fac",
+        "non"
+      ],
+      [
+        "mapr",
+        "fac"
+      ],
+      [
+        "fac",
+        "paula"
+      ],
+      [
+        "paula",
+        "buddy"
+      ],
+      [
+        "buddy",
+        "welcome"
+      ],
+      [
+        "welcome",
+        "arrive",
+        "",
+        "wait"
+      ],
+      [
+        "arrive",
+        "daniel"
+      ],
+      [
+        "daniel",
+        "itcheck"
+      ],
+      [
+        "itcheck",
+        "work"
+      ],
+      [
+        "work",
+        "fixit",
+        "non"
+      ],
+      [
+        "work",
+        "train",
+        "oui"
+      ],
+      [
+        "fixit",
+        "train"
+      ],
+      [
+        "train",
+        "dotrain",
+        "",
+        "message"
+      ],
+      [
+        "dotrain",
+        "prep30",
+        "",
+        "wait"
+      ],
+      [
+        "prep30",
+        "m30"
+      ],
+      [
+        "m30",
+        "remind",
+        "",
+        "wait"
+      ],
+      [
+        "remind",
+        "decide"
+      ],
+      [
+        "decide",
+        "conf"
+      ],
+      [
+        "conf",
+        "off",
+        "non"
+      ],
+      [
+        "conf",
+        "confirm",
+        "oui"
+      ],
+      [
+        "confirm",
+        "team"
+      ]
+    ],
+    "tour": [
+      "sign",
+      "create",
+      "docs",
+      "sendd",
+      "check",
+      "payroll",
+      "tom",
+      "access",
+      "raj",
+      "xgate",
+      "mapr",
+      "fac",
+      "paula",
+      "buddy",
+      "welcome",
+      "arrive",
+      "daniel",
+      "itcheck",
+      "work",
+      "fixit",
+      "train",
+      "dotrain",
+      "prep30",
+      "m30",
+      "remind",
+      "decide",
+      "conf",
+      "confirm",
+      "team"
+    ],
+    "run": [
+      "sign",
+      "create",
+      "docs",
+      "sendd",
+      "check",
+      "payroll",
+      "tom",
+      "access",
+      "raj",
+      "xgate",
+      "fac",
+      "paula",
+      "buddy",
+      "welcome",
+      "arrive",
+      "daniel",
+      "itcheck",
+      "work",
+      "train",
+      "dotrain",
+      "prep30",
+      "m30",
+      "remind",
+      "decide",
+      "conf",
+      "confirm",
+      "team"
+    ]
+  }
+}
