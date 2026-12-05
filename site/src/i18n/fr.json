@@ -211,9 +211,6 @@
               "label": "Onboarding Coordinator"
             },
             {
-              "label": "Recruiter"
-            },
-            {
               "label": "Training Coordinator"
             }
           ]
@@ -425,7 +422,7 @@
           },
           {
             "label": "Contact",
-            "href": "mailto:hello@agentivity.io"
+            "href": "/fr/services/#contact"
           },
           {
             "label": "Confidentialité",
@@ -800,7 +797,7 @@
           "badge": "Marque blanche",
           "desc": "Marque blanche et support dédié.",
           "cta": "Nous contacter",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/fr/services/#contact"
         }
       ],
       "whitelabel": "Marque blanche disponible. Construisez sur Agentivity, livrez sous votre marque.",
@@ -1299,7 +1296,6 @@
         "Une réponse sous 48 heures",
         "Accord de confidentialité sur demande"
       ],
-      "email_line": "Ou contactez-nous directement :",
       "form": {
         "name": "Nom",
         "name_ph": "Votre nom",
@@ -1339,7 +1335,8 @@
         "note": "Vos informations restent confidentielles et ne sont jamais partagées.",
         "sending": "Envoi…",
         "sent": "Merci. Nous vous répondons sous 48 heures.",
-        "failed": "Votre message n'a pas pu être envoyé. Écrivez-nous à"
+        "failed": "Votre message n'a pas pu être envoyé.",
+        "failed_link": "L'envoyer depuis votre messagerie"
       }
     }
   },
@@ -1495,7 +1492,7 @@
           "for": "une organisation avec plusieurs équipes et services",
           "desc": "Au-delà de {studio_max} sièges Studio ou {desk_max} sièges Desk. Marque blanche et support dédié, sur votre infrastructure ou la nôtre.",
           "cta": "Nous contacter",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/fr/services/#contact"
         }
       ]
     },
@@ -1530,7 +1527,7 @@
       "where": "Vous ajoutez des sièges dans le Studio, sous Administration › Abonnement, une fois abonné.",
       "enterprise": "Plus de {studio_max} sièges Studio ou de {desk_max} sièges Desk ?",
       "enterprise_link": "Parlons d'Enterprise",
-      "enterprise_href": "mailto:hello@agentivity.io"
+      "enterprise_href": "/fr/services/#contact"
     },
     "packs": {
       "eyebrow": "Packs d'exécutions",
@@ -1644,7 +1641,7 @@
         },
         {
           "q": "Puis-je proposer Agentivity sous ma propre marque ?",
-          "a": "Oui, avec l'édition Enterprise. Écrivez à hello@agentivity.io et parlez-nous de votre projet."
+          "a": "Oui, avec l'édition Enterprise. Parlez-nous de votre projet avec le formulaire de contact de la page Services."
         },
         {
           "q": "Pouvez-vous nous aider à le déployer dans notre organisation ?",
@@ -9576,7 +9573,6 @@
         "Monthly Report": "Le rapport de gestion du mois.",
         "Invoice Processing": "Les factures fournisseurs, de la boîte de réception à la validation.",
         "Onboarding Coordinator": "Les premières semaines d'un nouveau collègue, planifiées.",
-        "Recruiter": "Une offre d'emploi et une liste restreinte de candidats.",
         "Training Coordinator": "Un plan de formation pour chaque personne.",
         "Blog Writer Team": "L'article de la semaine, prêt à être relu.",
         "Social Media Manager": "Des publications planifiées et rédigées.",
@@ -11265,8 +11261,8 @@
       "email_invalid": "Vérifiez votre adresse e-mail.",
       "plan_invalid": "Choisissez un plan.",
       "email_has_trial": "Un essai est déjà en cours pour cette adresse. Le lien pour l'ouvrir est dans votre boîte de réception.",
-      "trials_full": "Trop d'essais démarrent en ce moment. Réessayez dans quelques heures, ou écrivez à hello@agentivity.io.",
-      "signups_closed": "Les inscriptions sont suspendues pour un moment. Réessayez plus tard, ou écrivez à hello@agentivity.io.",
+      "trials_full": "Trop d'essais démarrent en ce moment. Réessayez dans quelques heures, ou écrivez-nous avec le formulaire de contact de la page Services.",
+      "signups_closed": "Les inscriptions sont suspendues pour un moment. Réessayez plus tard, ou écrivez-nous avec le formulaire de contact de la page Services.",
       "rate": "Trop d'essais. Attendez quelques minutes, puis réessayez.",
       "generic": "Un problème est survenu de notre côté. Réessayez dans un instant.",
       "consent": "Acceptez les conditions d'utilisation pour continuer.",
@@ -11288,13 +11284,13 @@
       ],
       "ready_title": "Votre espace est prêt.",
       "ready_body": "Nous avons envoyé le lien à {email}. Ouvrez-le pour choisir votre mot de passe et devenir le propriétaire. Il ne sert qu'une fois et vaut 7 jours.",
-      "ready_fine": "Rien dans votre boîte après quelques minutes ? Regardez dans les indésirables, ou écrivez à hello@agentivity.io.",
+      "ready_fine": "Rien dans votre boîte après quelques minutes ? Regardez dans les indésirables, ou écrivez-nous avec le formulaire de contact de la page Services.",
       "delayed_title": "Cela prend plus de temps que d'habitude.",
       "delayed_body": "Nous nous en occupons. Le lien arrivera à {email} dès que votre espace sera prêt."
     },
     "closed": {
       "title": "Les inscriptions sont suspendues pour un moment.",
-      "body": "Réessayez plus tard, ou écrivez à hello@agentivity.io.",
+      "body": "Réessayez plus tard, ou écrivez-nous avec le formulaire de contact de la page Services.",
       "link": "Voir les offres"
     }
   },
@@ -12027,7 +12023,7 @@
           "badge": "Marque blanche",
           "desc": "Marque blanche et support dédié.",
           "cta": "Nous contacter",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/fr/services/#contact"
         }
       ],
       "whitelabel": "La marque blanche complète est comprise dans Enterprise.",
@@ -12347,7 +12343,7 @@
         },
         {
           "q": "Où sont gardées nos données, et qui peut les voir ?",
-          "a": "Chaque entreprise a son propre espace, hébergé en Europe (Francfort), séparé de tous les autres clients. Vos conversations, vos fichiers et vos données restent dans cet espace. Chaque demande à un modèle d'IA part chez le fournisseur que vous avez connecté, sur votre propre compte. Pour toute autre question sur les données ou les accès, écrivez-nous : {email}."
+          "a": "Chaque entreprise a son propre espace, hébergé en Europe (Francfort), séparé de tous les autres clients. Vos conversations, vos fichiers et vos données restent dans cet espace. Chaque demande à un modèle d'IA part chez le fournisseur que vous avez connecté, sur votre propre compte. Pour toute autre question sur les données ou les accès, écrivez-nous avec {email}."
         },
         {
           "q": "Quels modèles d'IA utilise-t-il, et qui les paie ?",
@@ -12625,7 +12621,7 @@
         "sub": "Construisez une fois automatisations, agents IA et équipes d'agents IA, gardez chaque client dans son propre espace, et donnez à ses équipes une application ou un portail qu'elles peuvent utiliser.",
         "cta": "Démarrer l'essai",
         "secondary": "Parlez-nous de la marque blanche",
-        "secondary_href": "mailto:hello@agentivity.io?subject=White%20label"
+        "secondary_href": "/fr/services/#contact"
       },
       "sections": [
         {
@@ -12698,7 +12694,7 @@
           "points": [],
           "button": {
             "label": "Parlez-nous de la marque blanche",
-            "href": "mailto:hello@agentivity.io?subject=White%20label"
+            "href": "/fr/services/#contact"
           },
           "note": "La marque blanche fait partie de l'offre Enterprise.",
           "media": {

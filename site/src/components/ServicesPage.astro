@@ -197,7 +197,6 @@ const schema = {
         <ul class="sv-reassure">
           {p.contact.reassure.map((line) => <li>{line}</li>)}
         </ul>
-        <p class="sv-email">{p.contact.email_line} <a href="mailto:hello@agentivity.io">hello@agentivity.io</a></p>
       </div>
 
       <!-- Sent by the relay /api/contact (api/contact.js) as an e-mail to hello@agentivity.io; when the relay fails, the
@@ -230,7 +229,7 @@ const schema = {
         </div>
 
         <button type="submit" class="ed-btn ed-btn--navy sv-submit" data-sending={p.contact.form.sending}>{p.contact.form.submit}</button>
-        <p class="sv-form-failed" role="alert" hidden>{p.contact.form.failed} <a href="mailto:hello@agentivity.io" data-mailto>hello@agentivity.io</a></p>
+        <p class="sv-form-failed" role="alert" hidden>{p.contact.form.failed} <a href="#" data-mailto>{p.contact.form.failed_link}</a></p>
         <p class="sv-form-note">{p.contact.form.note}</p>
         <p class="sv-form-sent" role="status" hidden>{p.contact.form.sent}</p>
       </form>
@@ -325,8 +324,6 @@ const schema = {
 .sv-reassure { display: flex; flex-direction: column; }
 .sv-reassure li { padding-block: 12px; border-top: 1px solid var(--ed-line-2); font-weight: 600; }
 .sv-reassure li:last-child { border-bottom: 1px solid var(--ed-line-2); }
-.sv-email { color: var(--ed-ink-2); }
-.sv-email a { font-weight: 700; color: var(--ed-ink); border-bottom: 1.5px solid currentColor; }
 
 .sv-form { display: flex; flex-direction: column; gap: 18px; background: #fff; border-radius: 28px; padding: clamp(24px, 3.4vw, 44px); }
 .sv-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }

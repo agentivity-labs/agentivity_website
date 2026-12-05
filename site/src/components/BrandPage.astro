@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import type { Lang } from '../i18n/utils';
+import { getLocalePath, type Lang } from '../i18n/utils';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -65,7 +65,8 @@ const copy = {
         { title: 'Wordmark — White', note: 'SVG · For dark backgrounds', file: '/agentivity-wordmark-white.svg', dark: true },
       ],
       button: 'Download SVG',
-      contact: 'For press enquiries or partnership assets, contact',
+      contact: 'For press enquiries or partnership assets,',
+      contact_link: 'write to us with the contact form',
     },
   },
   fr: {
@@ -123,7 +124,8 @@ const copy = {
         { title: 'Wordmark — Blanc', note: 'SVG · Pour fonds sombres', file: '/agentivity-wordmark-white.svg', dark: true },
       ],
       button: 'Télécharger SVG',
-      contact: 'Pour les demandes presse ou assets partenariats, contactez',
+      contact: 'Pour les demandes presse ou assets partenariats,',
+      contact_link: 'écrivez-nous avec le formulaire de contact',
     },
   },
 };
@@ -252,7 +254,7 @@ const logoBacks = ['light', 'navy', 'yellow'];
         </li>
       ))}
     </ul>
-    <p class="bk-contact">{p.downloads.contact} <a href="mailto:hello@agentivity.io">hello@agentivity.io</a></p>
+    <p class="bk-contact">{p.downloads.contact} <a href={getLocalePath(lang, '/services') + '#contact'}>{p.downloads.contact_link}</a></p>
   </section>
 
 </main>

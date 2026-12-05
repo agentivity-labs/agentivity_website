@@ -196,9 +196,6 @@
               "label": "Onboarding Coordinator"
             },
             {
-              "label": "Recruiter"
-            },
-            {
               "label": "Training Coordinator"
             }
           ]
@@ -344,7 +341,7 @@
           { "label": "Blog",           "href": "/blog" },
           { "label": "Services",       "href": "/services" },
           { "label": "Climate", "href": "/climate" },
-          { "label": "Contact",        "href": "mailto:hello@agentivity.io" },
+          { "label": "Contact",        "href": "/services/#contact" },
           { "label": "Privacy Policy",  "href": "/legal/privacy" },
           { "label": "Terms of Use",   "href": "/legal/terms" },
           { "label": "Terms of Sale",  "href": "/legal/terms-of-sale" },
@@ -691,7 +688,7 @@
           "badge": "White-label",
           "desc": "White-label and dedicated support.",
           "cta": "Contact us",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/services/#contact"
         }
       ],
       "whitelabel": "White-label available. Build on Agentivity, deliver as your own.",
@@ -1196,7 +1193,6 @@
         "A response within 48 hours",
         "Non-disclosure agreement on request"
       ],
-      "email_line": "Or contact us directly:",
       "form": {
         "name": "Name",
         "name_ph": "Your name",
@@ -1236,7 +1232,8 @@
         "note": "Your information stays confidential and is never shared.",
         "sending": "Sending…",
         "sent": "Thank you. We will answer within 48 hours.",
-        "failed": "Your message could not be sent. Please write to us at"
+        "failed": "Your message could not be sent.",
+        "failed_link": "Send it from your e-mail"
       }
     }
   },
@@ -1392,7 +1389,7 @@
           "for": "an organisation with several teams and departments",
           "desc": "Beyond {studio_max} Studio or {desk_max} Desk seats. White-label and dedicated support, on your infrastructure or ours.",
           "cta": "Contact us",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/services/#contact"
         }
       ]
     },
@@ -1429,7 +1426,7 @@
       "where": "You add seats in the Studio, under Administration › Subscription, once you have subscribed.",
       "enterprise": "More than {studio_max} Studio or {desk_max} Desk seats?",
       "enterprise_link": "Talk to us about Enterprise",
-      "enterprise_href": "mailto:hello@agentivity.io"
+      "enterprise_href": "/services/#contact"
     },
     "packs": {
       "eyebrow": "Execution packs",
@@ -1543,7 +1540,7 @@
         },
         {
           "q": "Can I deliver Agentivity under my own brand?",
-          "a": "Yes, with the Enterprise edition. Write to hello@agentivity.io and tell us about your project."
+          "a": "Yes, with the Enterprise edition. Tell us about your project with the contact form of the Services page."
         },
         {
           "q": "Can you help us deploy it in our organisation?",
@@ -9475,7 +9472,6 @@
         "Monthly Report": "The month's management report.",
         "Invoice Processing": "Supplier invoices from the inbox to approval.",
         "Onboarding Coordinator": "A new colleague's first weeks, planned.",
-        "Recruiter": "A job post and a shortlist.",
         "Training Coordinator": "A training plan for each person.",
         "Blog Writer Team": "The week's article, ready for you to read.",
         "Social Media Manager": "Posts planned and drafted.",
@@ -11163,8 +11159,8 @@
       "email_invalid": "Check your email address.",
       "plan_invalid": "Choose a plan.",
       "email_has_trial": "A trial is already running for this email. The link to open it is in your inbox.",
-      "trials_full": "Too many trials are starting right now. Try again in a few hours, or write to hello@agentivity.io.",
-      "signups_closed": "Sign-ups are paused for a moment. Try again later, or write to hello@agentivity.io.",
+      "trials_full": "Too many trials are starting right now. Try again in a few hours, or write to us with the contact form of the Services page.",
+      "signups_closed": "Sign-ups are paused for a moment. Try again later, or write to us with the contact form of the Services page.",
       "rate": "Too many tries. Wait a few minutes, then try again.",
       "generic": "Something went wrong on our side. Try again in a moment.",
       "consent": "Accept the terms of use to continue.",
@@ -11186,13 +11182,13 @@
       ],
       "ready_title": "Your workspace is ready.",
       "ready_body": "We sent the link to {email}. Open it to choose your password and become the owner. It works once and for 7 days.",
-      "ready_fine": "Nothing in your inbox after a few minutes? Look in your spam, or write to hello@agentivity.io.",
+      "ready_fine": "Nothing in your inbox after a few minutes? Look in your spam, or write to us with the contact form of the Services page.",
       "delayed_title": "This is taking longer than usual.",
       "delayed_body": "We are on it. The link will reach {email} as soon as your workspace is ready."
     },
     "closed": {
       "title": "Sign-ups are paused for a moment.",
-      "body": "Try again later, or write to hello@agentivity.io.",
+      "body": "Try again later, or write to us with the contact form of the Services page.",
       "link": "See the plans"
     }
   },
@@ -11575,7 +11571,7 @@
         },
         {
           "q": "Where is our data kept, and who can see it?",
-          "a": "Each company has its own space, hosted in Europe (Frankfurt), apart from every other customer. Your conversations, files and data stay in that space. Each request to an AI model goes to the provider you connected, on your own account. For any other data or access question, talk to us: {email}."
+          "a": "Each company has its own space, hosted in Europe (Frankfurt), apart from every other customer. Your conversations, files and data stay in that space. Each request to an AI model goes to the provider you connected, on your own account. For any other data or access question, write to us with {email}."
         },
         {
           "q": "Which AI models does it use, and who pays for them?",
@@ -11853,7 +11849,7 @@
         "sub": "Build automations, AI agents and teams of AI agents once, keep each client in its own space, and hand their people an app or a portal they can use.",
         "cta": "Start your trial",
         "secondary": "Talk to us about white label",
-        "secondary_href": "mailto:hello@agentivity.io?subject=White%20label"
+        "secondary_href": "/services/#contact"
       },
       "sections": [
         {
@@ -11926,7 +11922,7 @@
           "points": [],
           "button": {
             "label": "Talk to us about white label",
-            "href": "mailto:hello@agentivity.io?subject=White%20label"
+            "href": "/services/#contact"
           },
           "note": "White label is part of the Enterprise plan.",
           "media": {
@@ -12780,7 +12776,7 @@
           "badge": "White-label",
           "desc": "White-label and dedicated support.",
           "cta": "Contact us",
-          "href": "mailto:hello@agentivity.io"
+          "href": "/services/#contact"
         }
       ],
       "whitelabel": "Full white label comes with Enterprise.",

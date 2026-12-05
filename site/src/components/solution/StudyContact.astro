@@ -1,7 +1,8 @@
 ---
 // "Ask for a study": the contact block of a Solution page or a Services case page. The study is a consulting mission
 // (founder, 2026-12-05). The enquiry goes through the same relay as the /services form (/api/contact), with the topic
-// "study" and the page it was sent from; if the relay fails, the visitor gets an e-mail link with the same message.
+// "study" and the page it was sent from. No e-mail address on the page (founder, 2026-12-05: we have forms); only if the
+// relay fails, a link opens the visitor's mail with the same message, the address not shown.
 import type { Lang } from '../../i18n/utils';
 import { useTranslations } from '../../i18n/utils';
 import { solutionStrings } from './strings';
@@ -16,7 +17,6 @@ const s = solutionStrings(lang).form;
     <div class="sc-text">
       <h2 class="ed-h2 ed-h2--md" set:html={title} />
       <p>{text}</p>
-      <p class="sc-mail"><a href="mailto:hello@agentivity.io">hello@agentivity.io</a></p>
     </div>
     <form class="sc-form" data-study data-lang={lang} data-page={page}>
       <input class="sc-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -26,7 +26,7 @@ const s = solutionStrings(lang).form;
       </div>
       <label>{s.message}<textarea name="message" placeholder={s.message_ph} rows="4"></textarea></label>
       <button type="submit" class="ed-btn ed-btn--yellow" data-sending={f.sending}>{s.submit}</button>
-      <p class="sc-failed" role="alert" hidden>{f.failed} <a href="mailto:hello@agentivity.io" data-mailto>hello@agentivity.io</a></p>
+      <p class="sc-failed" role="alert" hidden>{s.failed} <a href="#" data-mailto>{s.failed_link}</a></p>
       <p class="sc-note">{f.note}</p>
       <p class="sc-sent" role="status" hidden>{f.sent}</p>
     </form>
@@ -66,7 +66,6 @@ const s = solutionStrings(lang).form;
 .sc-text h2 { color: #fff; }
 .sc-text :global(em) { color: var(--ed-yellow); }
 .sc-text p { font-size: 18px; line-height: 1.55; color: var(--ed-on-navy); max-width: 32em; }
-.sc-mail a { color: #fff; font-weight: 700; border-bottom: 1.5px solid currentColor; }
 .sc-form { display: flex; flex-direction: column; gap: 14px; background: #fff; color: var(--ed-ink); border-radius: 24px; padding: clamp(20px, 3vw, 32px); }
 .sc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .sc-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }

@@ -16,16 +16,16 @@ const d = t.desk_page as any;
 const g = d.gains;
 const n2 = (i: number) => String(i).padStart(2, '0');
 
-// The FAQ links to the contact address and to the seats; the schema gets the same answers as plain text.
-const email = 'hello@agentivity.io';
+// The FAQ links to the contact form and to the seats; the schema gets the same answers as plain text.
+const form = { href: getLocalePath(lang, '/services') + '#contact', label: lang === 'fr' ? 'le formulaire de contact' : 'the contact form' };
 const fill = (text: string, values: Record<string, string>) =>
   Object.entries(values).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), text);
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const answerHtml = (text: string) => fill(escape(text), {
-  email: `<a href="mailto:${email}">${email}</a>`,
+  email: `<a href="${form.href}">${form.label}</a>`,
   seats_link: `<a href="${d.seats.href}">${escape(d.seats.link)} →</a>`,
 });
-const answerText = (text: string) => fill(text, { email, seats_link: d.seats.link + ': ' + new URL(d.seats.href, Astro.site).href });
+const answerText = (text: string) => fill(text, { email: form.label + ' (' + new URL(form.href, Astro.site).href + ')', seats_link: d.seats.link + ': ' + new URL(d.seats.href, Astro.site).href });
 
 const pageUrl = new URL(getLocalePath(lang, '/desk/'), Astro.site).href;
 const schema = [

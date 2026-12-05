@@ -39,7 +39,7 @@ const en = {
   case_link: 'See the whole solution →',
   case_back: '← All case files',
   // The rest of the form's words are those of the /services form (services_page.contact.form).
-  form: { message: 'Your process today', message_ph: 'How it runs today, the apps you use, what you want to change.', submit: 'Ask for the study' },
+  form: { message: 'Your process today', message_ph: 'How it runs today, the apps you use, what you want to change.', submit: 'Ask for the study', failed: 'Your message could not be sent.', failed_link: 'Send it from your e-mail' },
   canvas: {},
 };
 
@@ -80,7 +80,7 @@ const fr: Strings = {
   back: '← Toutes les solutions',
   case_link: 'Voir toute la solution →',
   case_back: '← Tous les cas',
-  form: { message: 'Votre processus aujourd’hui', message_ph: 'Comment il se passe aujourd’hui, vos applications, ce que vous voulez changer.', submit: 'Demander l’étude' },
+  form: { message: 'Votre processus aujourd’hui', message_ph: 'Comment il se passe aujourd’hui, vos applications, ce que vous voulez changer.', submit: 'Demander l’étude', failed: 'Votre message n’a pas pu partir.', failed_link: 'L’envoyer depuis votre messagerie' },
   canvas: {
     play: 'Lancer le processus', pause: 'Pause', resume: 'Reprendre', again: 'Relancer', whole: 'Tout le processus',
     hint: 'Glissez ou faites défiler de côté. Cliquez sur une étape.', left: 'Vers la gauche', right: 'Vers la droite', stage: 'Étape',

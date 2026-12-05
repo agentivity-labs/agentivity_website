@@ -10,7 +10,7 @@ import SiteFooter from './SiteFooter.astro';
 import StartFree from './StartFree.astro';
 import TrialNote from './TrialNote.astro';
 import AppHubLoop from './AppHubLoop.astro';
-import { useTranslations, type Lang } from '../i18n/utils';
+import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { connections, nameOf } from '../data/connections';
 import { brandLogos, brandFiles } from '../data/brand-logos';
 import { integrationHrefs } from '../lib/integrations';
@@ -94,7 +94,7 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
         <strong>{p.ask.h2}</strong>
         <span>{p.ask.body}</span>
       </div>
-      <a class="ed-btn ed-btn--sm ed-btn--line" href="mailto:hello@agentivity.io?subject=Connection">{p.ask.cta}</a>
+      <a class="ed-btn ed-btn--sm ed-btn--line" href={getLocalePath(lang, '/services') + '#contact'}>{p.ask.cta}</a>
     </div>
   </section>
 

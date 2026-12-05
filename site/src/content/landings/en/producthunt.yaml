@@ -48,7 +48,7 @@ sections:
         body: "The first 20: tell us what you want an AI team to do. Within 48 hours, we send you a ready-made team for it, as a Template you import in one click in the Community edition."
         action:
           label: Tell us your use case
-          href: "mailto:hello@agentivity.io?subject=Product%20Hunt%3A%20my%20first%20AI%20team&body=What%20I%20want%20an%20AI%20team%20to%20do%3A%20"
+          href: "/services/#contact"
     fine: Limited to the first 20 requests. One team per person. Write to us in English or French. The Template runs on the Community edition, with the AI model of your choice.
 
   - type: clips
