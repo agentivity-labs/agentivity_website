@@ -1,0 +1,925 @@
+{
+  "page": {
+    "meta": {
+      "title": "Les départs des salariés | Agentivity",
+      "description": "Vos départs avec une équipe IA : vos équipes décident dans le Desk, Agentivity liste, relance et retire chaque accès le dernier jour."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "employee-offboarding",
+    "eyebrow": "Solutions · Ressources humaines",
+    "title": "Chaque départ, de la démission <em>au dernier accès fermé.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de vos départs : il lit la démission, liste ce que la personne gère, suit la passation, planifie l’entretien de départ, récupère le matériel, retire chaque accès le dernier jour, prépare le solde de tout compte et archive les fichiers, dans Workday et Microsoft 365. Vos équipes décident, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de vos départs",
+      "href": "/contact/?topic=employee-offboarding",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Vos départs, de la démission au dernier accès fermé et au solde de tout compte, menés avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec une suite RH et Microsoft 365"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre processus, à vos postes et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Des départs qui tiennent <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, tout le monde sait ce que gérait la personne qui part. Quand l’entreprise grandit, les départs ne tiennent qu’en ajoutant des listes, des tickets et des relances, et des accès restent ouverts pendant des semaines. Avec Agentivity, chaque accès se ferme le dernier jour et rien de ce que la personne gérait n’est perdu.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus de départs veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Accès restés ouverts",
+          "top": "Beaucoup",
+          "bottom": "Aucun",
+          "invert": true,
+          "without": [
+            8,
+            20,
+            34,
+            44,
+            50,
+            55
+          ],
+          "with": [
+            6,
+            7,
+            7,
+            8,
+            8,
+            8
+          ],
+          "without_why": [
+            "Des comptes restent ouverts après le dernier jour",
+            "Des licences sont payées pour des personnes parties",
+            "Les mots de passe partagés ne sont jamais changés"
+          ],
+          "with_why": [
+            "Chaque accès est retiré à la fin du dernier jour",
+            "Les licences sont libérées le jour même",
+            "Les mots de passe partagés et admin sont changés par l’IT"
+          ],
+          "nodes": [
+            "access",
+            "adm",
+            "rot"
+          ]
+        },
+        {
+          "name": "Coût par départ",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            22,
+            34,
+            43,
+            49,
+            53
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            12,
+            13,
+            13
+          ],
+          "without_why": [
+            "RH, IT, services généraux et paie apprennent le départ tard",
+            "Le matériel est réclamé pendant des semaines",
+            "Le solde de tout compte est corrigé après coup"
+          ],
+          "with_why": [
+            "Une démission lance tout",
+            "La liste du matériel est prête le dernier jour",
+            "Le solde de tout compte est calculé, puis vérifié"
+          ],
+          "nodes": [
+            "read",
+            "equip",
+            "pay"
+          ]
+        },
+        {
+          "name": "Savoir conservé",
+          "without": [
+            86,
+            70,
+            56,
+            50,
+            48,
+            47
+          ],
+          "with": [
+            89,
+            88,
+            88,
+            87,
+            87,
+            87
+          ],
+          "without_why": [
+            "Les fichiers se perdent avec la boîte mail",
+            "Fournisseurs et clients ne savent plus qui appeler",
+            "Les tâches ouvertes se découvrent des semaines plus tard"
+          ],
+          "with_why": [
+            "Tout ce que la personne gère est listé, avec qui le reprend",
+            "La passation est suivie jusqu’au bout",
+            "Les fichiers vont aux bons collègues"
+          ],
+          "nodes": [
+            "list",
+            "lena",
+            "hg",
+            "arch"
+          ]
+        },
+        {
+          "name": "Expérience du départ",
+          "without": [
+            86,
+            76,
+            66,
+            61,
+            59,
+            58
+          ],
+          "with": [
+            89,
+            88,
+            88,
+            88,
+            87,
+            87
+          ],
+          "without_why": [
+            "Personne ne demande pourquoi elle part",
+            "Les documents arrivent en retard",
+            "Le solde de tout compte est faux"
+          ],
+          "with_why": [
+            "Un entretien de départ, à chaque fois",
+            "Les documents de fin de contrat à temps",
+            "Un solde de tout compte juste"
+          ],
+          "nodes": [
+            "ines2",
+            "docs",
+            "tom"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "L’IT apprend un départ après que la personne est partie.",
+        "La démission lance tout en même temps : RH, manager, IT, services généraux, paie."
+      ],
+      [
+        "Des comptes restent ouverts des semaines après le dernier jour.",
+        "Chaque accès est retiré à la fin du dernier jour, et les licences sont libérées."
+      ],
+      [
+        "Le savoir part avec la personne.",
+        "Tout ce qu’elle gère est listé, et la passation est suivie jusqu’au bout."
+      ],
+      [
+        "Portables et badges sont réclamés pendant des semaines.",
+        "La liste du matériel est prête, et tout est récupéré le dernier jour."
+      ],
+      [
+        "Le solde de tout compte est corrigé après coup.",
+        "Il est calculé depuis Workday et vérifié par la paie avant d’être payé."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "La passation n’est pas terminée",
+        "node": "remind",
+        "text": "Des éléments sont encore ouverts une semaine avant le dernier jour. Agentivity rappelle chacun à Lena et Claire."
+      },
+      {
+        "title": "Elle connaissait des mots de passe partagés",
+        "node": "rot",
+        "text": "Raj change chaque mot de passe partagé ou admin qu’elle connaissait, le jour même."
+      }
+    ],
+    "control": {
+      "title": "Une personne décide de chaque étape qui compte",
+      "never": [
+        "Décider d’un départ ou de ses conditions",
+        "Donner les fichiers ou la boîte d’une personne à quelqu’un sans la manager",
+        "Laisser un compte ouvert après le dernier jour"
+      ],
+      "kept": [
+        "Chaque accès retiré, et quand",
+        "Qui a repris quoi dans la passation",
+        "Le solde de tout compte, et qui l’a vérifié"
+      ],
+      "note": "Les décisions d’emploi sont à haut risque au sens de l’AI Act européen. Agentivity liste, rappelle et ferme ; vos équipes décident."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Assistant RH",
+          "Lit la démission, prépare le dossier de départ, enregistre le départ et envoie les documents."
+        ],
+        [
+          "Suivi de passation",
+          "Liste ce que la personne gère et suit la passation jusqu’au bout."
+        ],
+        [
+          "Assistant services généraux",
+          "Liste le matériel à rendre et planifie l’entretien de départ."
+        ],
+        [
+          "Retrait des accès IT",
+          "Retire chaque accès à la fin du dernier jour et libère les licences."
+        ],
+        [
+          "Assistant paie",
+          "Calcule le solde de tout compte, pour vérification par la paie."
+        ]
+      ],
+      "rules": [
+        "Retire chaque accès à la fin du dernier jour",
+        "Ne donne jamais des fichiers ou une boîte mail à quelqu’un sans la manager",
+        "Ne décide jamais d’un départ ni de ses conditions",
+        "Demande à une personne quand quelque chose ne peut pas être rendu ou repris"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas une nouvelle suite RH : Workday reste la référence",
+        "Pas un juge des personnes : les managers et les RH décident",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "workday": "Par son API",
+      "entra": "Par Microsoft Graph",
+      "jira": "Par son API",
+      "outlook": "Par Microsoft Graph",
+      "sharepoint": "Par Microsoft Graph"
+    },
+    "decides": {
+      "lena": "Démissionne, passe le relais, rend son matériel.",
+      "claire": "Décide qui reprend quoi.",
+      "ines": "Confirme le dernier jour et les conditions, mène l’entretien de départ.",
+      "raj": "Vérifie qu’il ne reste rien, change les mots de passe partagés.",
+      "paula": "Récupère le matériel.",
+      "tom": "Vérifie le solde de tout compte."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions vos départs, vos postes et leurs accès, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à Workday, à Microsoft 365, à vos tickets IT et aux applications que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vrais départs, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : l’intégration, les changements de poste, le recrutement."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Intégration des salariés",
+        "Du contrat signé à la fin de la période d’essai."
+      ],
+      [
+        "Recrutement",
+        "De la demande de recrutement au premier jour."
+      ],
+      [
+        "Changements de poste",
+        "Un passage dans une autre équipe, avec les accès qui vont avec."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions vos départs.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre processus, vos postes et leurs accès, vos applications et vos besoins, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser Workday ?",
+        "Non. C’est la suite RH de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity aux applications que vous utilisez, par leurs API."
+      ],
+      [
+        "Agentivity décide-t-il quoi que ce soit sur le départ ?",
+        "Non. Vos équipes décident du départ, de ses conditions et de la passation ; Agentivity liste, rappelle et ferme les accès."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : vos départs tels qu’ils se passent vraiment, vos postes et leurs accès, vos applications et leurs connexions, vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "Les départs des salariés",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "ops",
+        "label": "Opérations",
+        "sub": "L’équipe qu’elle quitte",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "hr",
+        "label": "RH",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "fac",
+        "label": "Services généraux",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "it",
+        "label": "IT",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "lena",
+        "name": "Lena",
+        "role": "Acheteuse, sur le départ",
+        "color": "#C8465C",
+        "photo": "faces/face15.jpg"
+      },
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Directrice des opérations",
+        "color": "#2FBFB0",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "ines",
+        "name": "Inès",
+        "role": "RH business partner",
+        "color": "#8B6BF2",
+        "photo": "faces/face09.jpg"
+      },
+      {
+        "id": "raj",
+        "name": "Raj",
+        "role": "IT",
+        "color": "#22A06B",
+        "photo": "faces/face19.jpg"
+      },
+      {
+        "id": "paula",
+        "name": "Paula",
+        "role": "Services généraux",
+        "color": "#FF7F50",
+        "photo": "faces/face04.jpg"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "Paie",
+        "color": "#E0A21B",
+        "photo": "faces/face12.jpg"
+      }
+    ],
+    "systems": [
+      {
+        "id": "workday",
+        "label": "Workday",
+        "sub": "Salariés, congés, paie",
+        "logo": "logos/workday.svg"
+      },
+      {
+        "id": "entra",
+        "label": "Entra ID",
+        "sub": "Comptes et accès Microsoft 365",
+        "logo": "logos/microsoft.svg"
+      },
+      {
+        "id": "jira",
+        "label": "Jira",
+        "sub": "Tickets IT et matériel",
+        "logo": "logos/jira.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Messagerie et agenda Microsoft 365",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Fichiers et passation",
+        "logo": "logos/sharepoint.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Démission",
+        "from": 0,
+        "to": 3
+      },
+      {
+        "label": "Passation",
+        "from": 4,
+        "to": 6
+      },
+      {
+        "label": "Dernier jour",
+        "from": 7,
+        "to": 13
+      },
+      {
+        "label": "Solde de tout compte",
+        "from": 14,
+        "to": 16
+      },
+      {
+        "label": "Après",
+        "from": 17,
+        "to": 18
+      }
+    ],
+    "nodes": [
+      {
+        "id": "resign",
+        "col": 0,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Démissionne, par e-mail ou dans le Desk",
+        "say": "Lena, acheteuse, démissionne. Elle écrit à sa manager et aux RH.",
+        "who": "lena",
+        "start": true
+      },
+      {
+        "id": "read",
+        "col": 1,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit la démission, prépare le dossier",
+        "say": "Agentivity lit la démission et prépare le dossier de départ depuis Workday : contrat, préavis, congés restants.",
+        "sys": [
+          [
+            "outlook",
+            "Lit la boîte des RH",
+            "read"
+          ],
+          [
+            "workday",
+            "Lit le contrat et le préavis",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "ines",
+        "col": 2,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Confirme le dernier jour et les conditions",
+        "say": "Inès confirme le dernier jour et les conditions dans son Desk.",
+        "who": "ines"
+      },
+      {
+        "id": "claire",
+        "col": 3,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Organise la passation",
+        "say": "Claire, la manager de Lena, décide qui reprend quoi.",
+        "who": "claire"
+      },
+      {
+        "id": "list",
+        "col": 4,
+        "lane": "ops",
+        "row": 0,
+        "kind": "agent",
+        "text": "Liste ce que Lena gère, et qui le reprend",
+        "say": "Agentivity liste tout ce que Lena gère : fichiers, tâches en cours, accès, fournisseurs suivis, et qui reprend chaque élément.",
+        "sys": [
+          [
+            "sharepoint",
+            "Lit ses fichiers",
+            "read"
+          ],
+          [
+            "entra",
+            "Lit ses accès et ses groupes",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "lena",
+        "col": 5,
+        "lane": "ops",
+        "row": 0,
+        "kind": "person",
+        "text": "Passe le relais à ses collègues",
+        "say": "Lena passe le relais, élément par élément, avec la liste dans son Desk.",
+        "who": "lena"
+      },
+      {
+        "id": "hg",
+        "col": 6,
+        "lane": "ops",
+        "row": 0,
+        "kind": "gate",
+        "text": "Passation terminée ?",
+        "say": "Chaque élément est-il repris avant la dernière semaine ?"
+      },
+      {
+        "id": "remind",
+        "col": 6,
+        "lane": "ops",
+        "row": 1,
+        "kind": "agent",
+        "text": "Relance avant la dernière semaine",
+        "say": "Il reste des éléments : Agentivity rappelle à Lena et Claire ce qui est encore ouvert.",
+        "sys": [
+          [
+            "outlook",
+            "Envoie la relance",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "exit",
+        "col": 7,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Planifie l’entretien de départ",
+        "say": "Agentivity planifie l’entretien de départ.",
+        "sys": [
+          [
+            "outlook",
+            "Réserve l’entretien",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "ines2",
+        "col": 8,
+        "lane": "hr",
+        "row": 0,
+        "kind": "person",
+        "text": "Mène l’entretien de départ",
+        "say": "Inès mène l’entretien de départ et écrit ses notes.",
+        "who": "ines"
+      },
+      {
+        "id": "equip",
+        "col": 9,
+        "lane": "fac",
+        "row": 0,
+        "kind": "agent",
+        "text": "Liste le matériel à rendre",
+        "say": "Il liste le matériel à rendre : portable, téléphone, badge, clés.",
+        "sys": [
+          [
+            "jira",
+            "Lit le matériel",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "paula",
+        "col": 10,
+        "lane": "fac",
+        "row": 0,
+        "kind": "person",
+        "text": "Récupère portable, badge et clés",
+        "say": "Paula récupère tout le dernier jour.",
+        "who": "paula"
+      },
+      {
+        "id": "access",
+        "col": 11,
+        "lane": "it",
+        "row": 0,
+        "kind": "agent",
+        "text": "Retire tous les accès le dernier jour",
+        "say": "À la fin du dernier jour, Agentivity désactive le compte, retire tous les accès et libère les licences.",
+        "sys": [
+          [
+            "entra",
+            "Désactive le compte",
+            "write"
+          ],
+          [
+            "jira",
+            "Libère les licences",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "raj",
+        "col": 12,
+        "lane": "it",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie qu’il ne reste rien, efface le portable",
+        "say": "Raj vérifie qu’il ne reste rien et efface le portable.",
+        "who": "raj"
+      },
+      {
+        "id": "adm",
+        "col": 13,
+        "lane": "it",
+        "row": 0,
+        "kind": "gate",
+        "text": "Comptes partagés ou admin ?",
+        "say": "Lena connaissait-elle des mots de passe partagés ou admin ?"
+      },
+      {
+        "id": "rot",
+        "col": 13,
+        "lane": "it",
+        "row": 1,
+        "kind": "person",
+        "text": "Change les mots de passe partagés",
+        "say": "Raj change chaque mot de passe partagé ou admin qu’elle connaissait.",
+        "who": "raj"
+      },
+      {
+        "id": "pay",
+        "col": 14,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Calcule le solde de tout compte",
+        "say": "Agentivity calcule le solde de tout compte depuis Workday : jours travaillés, congés restants, prime.",
+        "sys": [
+          [
+            "workday",
+            "Lit congés et paie",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "tom",
+        "col": 15,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie et valide le solde",
+        "say": "Tom vérifie et valide le solde de tout compte.",
+        "who": "tom"
+      },
+      {
+        "id": "docs",
+        "col": 16,
+        "lane": "hr",
+        "row": 0,
+        "kind": "agent",
+        "text": "Enregistre le départ, envoie les documents",
+        "say": "Agentivity enregistre le départ dans Workday et envoie à Lena ses documents de fin de contrat.",
+        "sys": [
+          [
+            "workday",
+            "Enregistre la fin de contrat",
+            "write"
+          ],
+          [
+            "outlook",
+            "Envoie les documents",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "arch",
+        "col": 17,
+        "lane": "ops",
+        "row": 0,
+        "kind": "agent",
+        "text": "Archive mails et fichiers, selon Claire",
+        "say": "Il archive la boîte de Lena et déplace ses fichiers vers les collègues choisis par Claire.",
+        "sys": [
+          [
+            "sharepoint",
+            "Déplace les fichiers",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "done",
+        "col": 18,
+        "lane": "ops",
+        "row": 0,
+        "kind": "end",
+        "text": "Parti en bon ordre",
+        "say": "Lena est partie en bon ordre, et rien de ce qu’elle gérait n’est perdu.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "resign",
+        "read"
+      ],
+      [
+        "read",
+        "ines"
+      ],
+      [
+        "ines",
+        "claire"
+      ],
+      [
+        "claire",
+        "list"
+      ],
+      [
+        "list",
+        "lena"
+      ],
+      [
+        "lena",
+        "hg"
+      ],
+      [
+        "hg",
+        "remind",
+        "non"
+      ],
+      [
+        "hg",
+        "exit",
+        "oui"
+      ],
+      [
+        "remind",
+        "exit"
+      ],
+      [
+        "exit",
+        "ines2"
+      ],
+      [
+        "ines2",
+        "equip"
+      ],
+      [
+        "equip",
+        "paula"
+      ],
+      [
+        "paula",
+        "access"
+      ],
+      [
+        "access",
+        "raj"
+      ],
+      [
+        "raj",
+        "adm"
+      ],
+      [
+        "adm",
+        "rot",
+        "oui"
+      ],
+      [
+        "adm",
+        "pay",
+        "non"
+      ],
+      [
+        "rot",
+        "pay"
+      ],
+      [
+        "pay",
+        "tom"
+      ],
+      [
+        "tom",
+        "docs"
+      ],
+      [
+        "docs",
+        "arch"
+      ],
+      [
+        "arch",
+        "done"
+      ]
+    ],
+    "tour": [
+      "resign",
+      "read",
+      "ines",
+      "claire",
+      "list",
+      "lena",
+      "hg",
+      "remind",
+      "exit",
+      "ines2",
+      "equip",
+      "paula",
+      "access",
+      "raj",
+      "adm",
+      "rot",
+      "pay",
+      "tom",
+      "docs",
+      "arch",
+      "done"
+    ],
+    "run": [
+      "resign",
+      "read",
+      "ines",
+      "claire",
+      "list",
+      "lena",
+      "hg",
+      "exit",
+      "ines2",
+      "equip",
+      "paula",
+      "access",
+      "raj",
+      "adm",
+      "pay",
+      "tom",
+      "docs",
+      "arch",
+      "done"
+    ]
+  }
+}

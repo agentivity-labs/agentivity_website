@@ -179,15 +179,17 @@
               "live": true
             },
             {
+              "label": "Clôture mensuelle",
+              "href": "/fr/solutions/month-end-close",
+              "live": true
+            },
+            {
               "label": "Invoice Clerk",
               "href": "/fr/solutions/invoice-clerk",
               "live": true
             },
             {
               "label": "Cash Flow Analyst"
-            },
-            {
-              "label": "Monthly Report"
             },
             {
               "label": "Contract Checker",
@@ -217,6 +219,11 @@
             {
               "label": "Intégration des salariés",
               "href": "/fr/solutions/employee-onboarding",
+              "live": true
+            },
+            {
+              "label": "Départs des salariés",
+              "href": "/fr/solutions/employee-offboarding",
               "live": true
             },
             {
@@ -330,11 +337,7 @@
             "body": "Votre meilleure façon de travailler, utilisée par tous",
             "href": "/fr/desk"
           }
-        ],
-        "company": {
-          "label": "Toute une entreprise IA",
-          "body": "Northmoor : des départements menés par des équipes IA"
-        }
+        ]
       }
     },
     "github": "Star on GitHub",
@@ -9527,6 +9530,14 @@
         "Creators": "Pour les personnes qui font des vidéos, des podcasts et des newsletters."
       },
       "cards": {
+        "employee-offboarding": {
+          "line": "De la démission au dernier accès fermé : vos équipes décident, Agentivity liste, relance et ferme.",
+          "image": "/media/process/employee-offboarding-card.webp"
+        },
+        "month-end-close": {
+          "line": "Du cut-off à des chiffres que l’on peut signer : vos équipes valident et expliquent, Agentivity rapproche et prépare.",
+          "image": "/media/process/month-end-close-card.webp"
+        },
         "employee-onboarding": {
           "line": "Du contrat signé à l’équipe : vos équipes décident, Agentivity prépare tout entre les deux.",
           "image": "/media/process/employee-onboarding-card.webp"
@@ -9584,7 +9595,6 @@
         "Order Support Agent": "Une réponse aux questions sur les commandes et les livraisons.",
         "Subscription Care": "Les changements et les renouvellements d'abonnement gérés.",
         "Cash Flow Analyst": "Une prévision de trésorerie à partir de vos chiffres.",
-        "Monthly Report": "Le rapport de gestion du mois.",
         "Invoice Processing": "Les factures fournisseurs, de la boîte de réception à la validation.",
         "Training Coordinator": "Un plan de formation pour chaque personne.",
         "Blog Writer Team": "L'article de la semaine, prêt à être relu.",

@@ -1,0 +1,1054 @@
+{
+  "page": {
+    "meta": {
+      "title": "Month-end close, from cut-off to signed figures | Agentivity",
+      "description": "Your month-end close run with an AI team: your people approve and explain in the Desk, Agentivity reconciles and prepares in Dynamics 365."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "month-end-close",
+    "eyebrow": "Solutions · Finance",
+    "title": "Every month-end, from cut-off <em>to figures you can sign.</em>",
+    "lead": "Agentivity runs the work between the decisions of your month-end close: it opens the close, calculates the accruals, prepares the reconciliations, the closing journals with their support and the variance report, and gathers what the auditors ask for, in Dynamics 365, BlackLine and Power BI. Your people approve, explain and sign, every time.",
+    "cta": {
+      "label": "Ask for a study of your month-end close",
+      "href": "/contact/?topic=month-end-close",
+      "second": "Watch the process run"
+    },
+    "glance": {
+      "company": "Built for a 500-person company"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "What it is",
+        "Your month-end close, from the cut-off to the signed figures and the audit, run with an AI team in the Agentivity Desk"
+      ],
+      [
+        "For whom",
+        "Companies of 200 to 2,000 people, with an ERP such as Dynamics 365, a reconciliation tool and Power BI"
+      ],
+      [
+        "How you get it",
+        "Delivered with you as a service, adapted to your close calendar, your rules and your apps"
+      ]
+    ],
+    "gains": {
+      "title": "A close that holds <em>as you grow</em>",
+      "lead": "At five people, the accountant closes the books in a day. As the company grows, the close holds only by adding accountants, checklists and late nights, and the figures come later. With Agentivity, the work per close stays flat and every journal is approved by a person.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employees",
+      "mark": 3,
+      "mark_label": "This process",
+      "note": "With Agentivity, a bigger company still means more work at month-end, but it stays under control. The gain starts when your people work on the Desk; we measure it with you, before and after.",
+      "dims": [
+        {
+          "name": "Days to close",
+          "top": "Slow",
+          "bottom": "Fast",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            44,
+            50,
+            54
+          ],
+          "with": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "without_why": [
+            "Accruals are chased by email, department by department",
+            "Reconciliations are prepared by hand, account by account",
+            "The reporting pack waits for the last figure"
+          ],
+          "with_why": [
+            "Every task has an owner and a date in Dynamics 365 from day one",
+            "Agentivity calculates the accruals and prepares the reconciliations as the data arrives",
+            "The pack is published as soon as the variances are explained"
+          ],
+          "nodes": [
+            "open",
+            "bank",
+            "subl",
+            "pack"
+          ]
+        },
+        {
+          "name": "Cost of the close",
+          "top": "High cost",
+          "bottom": "Low cost",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            45,
+            51,
+            55
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            13,
+            14
+          ],
+          "without_why": [
+            "More entities and more volume means more accountants",
+            "Overtime at every month-end",
+            "Auditors' requests cost days of searching"
+          ],
+          "with_why": [
+            "Agentivity does the matching, the files and the gathering",
+            "Your accountants review and decide",
+            "More volume, about the same team"
+          ],
+          "nodes": [
+            "bank",
+            "subl",
+            "je",
+            "pbc"
+          ]
+        },
+        {
+          "name": "Reliable figures",
+          "without": [
+            86,
+            72,
+            60,
+            54,
+            52,
+            51
+          ],
+          "with": [
+            90,
+            89,
+            89,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Accruals are guessed when departments do not answer",
+            "Unreconciled differences are carried from month to month",
+            "Journals are posted without support"
+          ],
+          "with_why": [
+            "Every department confirms its accruals",
+            "Every difference is explained or booked by a person",
+            "Every entry has its support and its approver"
+          ],
+          "nodes": [
+            "claire",
+            "sofiar",
+            "review",
+            "omara"
+          ]
+        },
+        {
+          "name": "Ready for the audit",
+          "without": [
+            84,
+            70,
+            56,
+            50,
+            49,
+            48
+          ],
+          "with": [
+            89,
+            89,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Support is spread across mailboxes and drives",
+            "Nobody remembers who approved an entry",
+            "Each audit request is a search"
+          ],
+          "with_why": [
+            "Every reconciliation and entry is filed with its support",
+            "Who prepared and who approved is kept",
+            "The audit folder is gathered in hours, not days"
+          ],
+          "nodes": [
+            "je",
+            "post",
+            "pbc"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "The close starts with an email and a list of tasks nobody owns.",
+        "Agentivity opens the close in Dynamics 365: every task, its owner, its date, in everyone's calendar."
+      ],
+      [
+        "Accruals are chased by email, department by department, until they are guessed.",
+        "Agentivity calculates them from orders and receipts in Dynamics 365; each budget holder confirms or adjusts in the Desk."
+      ],
+      [
+        "Reconciliations are prepared by hand, account by account.",
+        "Agentivity prepares them in BlackLine; your accountants review and sign off what matters."
+      ],
+      [
+        "Journals are posted with their support somewhere else, or nowhere.",
+        "Every journal is prepared with its support attached and approved in the workflow before it is posted."
+      ],
+      [
+        "Variances are explained the night before the board.",
+        "The variances worth a look are listed as soon as the figures are in; the controller explains them."
+      ],
+      [
+        "Auditors' requests take days of searching.",
+        "Reconciliations, entries and support are already filed together; the folder is shared in hours."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Unmatched bank lines",
+        "node": "sofiar",
+        "text": "Some bank lines match nothing in the ledger. Sofia explains them or books them; nothing is forced."
+      },
+      {
+        "title": "A large entry",
+        "node": "omara",
+        "text": "Your rule: above €50,000, Omar approves too. Agentivity applies the rule; it never approves."
+      },
+      {
+        "title": "The CFO does not approve",
+        "node": "appg",
+        "text": "Hugo sends the close back. The variances are looked at again, and the pack comes back to him."
+      },
+      {
+        "title": "The auditors ask for support",
+        "node": "pbc",
+        "text": "Agentivity gathers the reconciliations, the entries and their support in one shared folder. Omar answers the questions."
+      }
+    ],
+    "control": {
+      "title": "A person approves every entry and signs the close",
+      "never": [
+        "Posts a journal without a person's approval",
+        "Approves its own work, or explains a variance",
+        "Closes the period before the CFO approves"
+      ],
+      "kept": [
+        "Every journal, with its support, who prepared it and who approved it",
+        "Every reconciliation and every difference, and how it was settled",
+        "What Agentivity read and wrote in Dynamics 365"
+      ],
+      "note": "Agentivity prepares, matches and files. Approving, explaining and signing stay with your people, in the Desk."
+    },
+    "team": {
+      "title": "The Agentivity team behind it",
+      "lead": "Five agents, each with one job, working in your apps. They follow rules you can read.",
+      "members": [
+        [
+          "Close coordinator",
+          "Opens the close, gives every task an owner and a date, and follows them."
+        ],
+        [
+          "Accruals assistant",
+          "Calculates the accruals from orders, receipts and contracts, for the budget holders to confirm."
+        ],
+        [
+          "Reconciliation clerk",
+          "Matches the bank and prepares the account reconciliations in BlackLine."
+        ],
+        [
+          "Journals preparer",
+          "Prepares the closing journals with their support, and posts them once approved."
+        ],
+        [
+          "Reporting and audit assistant",
+          "Lists the variances, prepares the reporting pack and gathers what the auditors ask for."
+        ]
+      ],
+      "rules": [
+        "Never posts an entry without a person's approval",
+        "The one who prepares is never the one who approves",
+        "Applies your approval threshold, every time",
+        "Never closes a period before the CFO approves",
+        "Asks a person when a difference cannot be explained"
+      ]
+    },
+    "limits": {
+      "title": "What it is not",
+      "items": [
+        "Not a new ERP or consolidation tool: Dynamics 365 stays the record",
+        "Not an accountant who signs: your people approve and sign",
+        "Not a template to install alone: we deliver it with you"
+      ]
+    },
+    "apps_how": {
+      "d365": "Through its API",
+      "blackline": "Through its API",
+      "powerbi": "Through its API",
+      "sharepoint": "Through Microsoft Graph",
+      "outlook": "Through Microsoft Graph"
+    },
+    "decides": {
+      "claire": "Confirms or adjusts her department's accruals.",
+      "sofia": "Explains the unmatched lines, reviews every entry.",
+      "frank": "Signs off the reconciliations.",
+      "tom": "Confirms the payroll accruals.",
+      "omar": "Approves the large entries, explains the variances, answers the auditors.",
+      "hugo": "Approves the close.",
+      "rita": "Asks for the support behind the figures."
+    },
+    "delivery": {
+      "title": "Turnkey, adapted to your company",
+      "lead": "This is a solution we deliver with you, not a template to install alone. It starts with a study of your process.",
+      "steps": [
+        [
+          "Study",
+          "A consulting mission: we study your close, your calendar and checklist, your rules, your apps and your needs with your teams, and map your process with Agentivity in it."
+        ],
+        [
+          "Connect",
+          "We connect Agentivity to Dynamics 365, your reconciliation tool, Power BI and Microsoft 365, or the apps you use instead."
+        ],
+        [
+          "Run alongside",
+          "Your people work in the Agentivity Desk on real closes, with us next to them, until it runs the way you want."
+        ],
+        [
+          "Grow",
+          "The same Desk, knowledge and connections serve the next process: purchase to pay, quote to cash, budgeting."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Purchase to pay",
+        "From a purchase request to the supplier paid."
+      ],
+      [
+        "Quote to cash",
+        "From the quote to the cash in."
+      ],
+      [
+        "Budgeting",
+        "Each department's budget collected, checked and approved."
+      ]
+    ],
+    "contact": {
+      "title": "Let us study your month-end close.",
+      "text": "A consulting mission, run with your teams: we study your close, your rules, your apps and your needs, then show you your own close running with Agentivity, and what it takes to put it in place."
+    },
+    "faq": [
+      [
+        "Do we have to use Dynamics 365 and BlackLine?",
+        "No. They are the ERP and the reconciliation tool of the company this process was mapped for. We connect Agentivity to the apps you use, through their APIs."
+      ],
+      [
+        "Does Agentivity post journals on its own?",
+        "No. It prepares each journal with its support; a person approves it in the workflow before it is posted."
+      ],
+      [
+        "How long does it take?",
+        "It depends on your process and your apps. The study tells you, before you commit to anything else."
+      ],
+      [
+        "What does the study cover?",
+        "A consulting mission with your teams: your close as it really runs, your calendar and checklist, your rules, your apps and how they connect, your exceptions, and what you need. You get the map of your process with Agentivity in it, and what it takes to run it."
+      ]
+    ],
+    "footnote": "Product names and logos identify the apps involved; they are not partners."
+  },
+  "process": {
+    "title": "Month-end close",
+    "company": "A 500-person company",
+    "lanes": [
+      {
+        "id": "aud",
+        "label": "Auditors",
+        "sub": "Outside the company",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "dept",
+        "label": "Departments",
+        "sub": "The budget holders",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "acc",
+        "label": "Accounting",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "ctrl",
+        "label": "Controlling",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "lead",
+        "label": "Finance leadership",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Your systems",
+    "systemsSub": "Agentivity reads and writes through their APIs",
+    "people": [
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Head of operations",
+        "color": "#2FBFB0",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia",
+        "role": "Accountant",
+        "color": "#22A06B",
+        "photo": "faces/face21.jpg"
+      },
+      {
+        "id": "frank",
+        "name": "Frank",
+        "role": "Accountant",
+        "color": "#C8465C",
+        "photo": "faces/face20.jpg"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "Payroll",
+        "color": "#E0A21B",
+        "photo": "faces/face12.jpg"
+      },
+      {
+        "id": "omar",
+        "name": "Omar",
+        "role": "Financial controller",
+        "color": "#FF7F50",
+        "photo": "faces/face08.jpg"
+      },
+      {
+        "id": "hugo",
+        "name": "Hugo",
+        "role": "CFO",
+        "color": "#8B6BF2",
+        "photo": "faces/face16.jpg"
+      },
+      {
+        "id": "rita",
+        "name": "Rita",
+        "role": "External auditor",
+        "color": "#6B7790",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "General ledger, period close, bank, journals",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "blackline",
+        "label": "BlackLine",
+        "sub": "Account reconciliations",
+        "logo": "logos/blackline.svg"
+      },
+      {
+        "id": "powerbi",
+        "label": "Power BI",
+        "sub": "Variances and reporting",
+        "logo": "logos/powerbi.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Audit folder",
+        "logo": "logos/sharepoint.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Microsoft 365 calendar",
+        "logo": "logos/outlook.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Cut-off",
+        "from": 0,
+        "to": 3
+      },
+      {
+        "label": "Reconciliations",
+        "from": 4,
+        "to": 9
+      },
+      {
+        "label": "Closing entries",
+        "from": 10,
+        "to": 13
+      },
+      {
+        "label": "Review and reporting",
+        "from": 14,
+        "to": 19
+      },
+      {
+        "label": "Audit",
+        "from": 20,
+        "to": 23
+      }
+    ],
+    "nodes": [
+      {
+        "id": "open",
+        "col": 0,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Opens the close: tasks, owners, dates",
+        "say": "The month ends. Agentivity opens the close in the period close workspace of Dynamics 365: every task, its owner and its date, in everyone's calendar.",
+        "start": true,
+        "sys": [
+          [
+            "d365",
+            "Opens the period close",
+            "write"
+          ],
+          [
+            "outlook",
+            "Sends the close calendar",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "accr",
+        "col": 1,
+        "lane": "dept",
+        "row": 0,
+        "kind": "agent",
+        "text": "Calculates the accruals from orders",
+        "say": "Agentivity calculates each department's accruals from Dynamics 365: goods received not invoiced, open orders, running contracts.",
+        "sys": [
+          [
+            "d365",
+            "Reads orders, receipts, contracts",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "claire",
+        "col": 2,
+        "lane": "dept",
+        "row": 0,
+        "kind": "person",
+        "text": "Confirms or adjusts her accruals",
+        "say": "Claire sees her department's accruals in her Desk, with the detail behind each one. She confirms or adjusts. No email, no spreadsheet.",
+        "who": "claire"
+      },
+      {
+        "id": "cutoff",
+        "col": 3,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Checks the sales cut-off",
+        "say": "It checks the sales cut-off in Dynamics 365: deliveries not yet invoiced, invoices for next month.",
+        "sys": [
+          [
+            "d365",
+            "Reads deliveries and invoices",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "bank",
+        "col": 4,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reconciles the bank",
+        "say": "It matches the bank statements with the ledger, line by line.",
+        "sys": [
+          [
+            "d365",
+            "Matches the bank statements",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "recg",
+        "col": 5,
+        "lane": "acc",
+        "row": 0,
+        "kind": "gate",
+        "text": "Unmatched lines?",
+        "say": "Are some bank lines left unmatched?"
+      },
+      {
+        "id": "sofiar",
+        "col": 5,
+        "lane": "acc",
+        "row": 1,
+        "kind": "person",
+        "text": "Explains or books the unmatched lines",
+        "say": "Sofia sees the lines left, explains them or books them.",
+        "who": "sofia"
+      },
+      {
+        "id": "subl",
+        "col": 6,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prepares the account reconciliations",
+        "say": "Agentivity prepares the account reconciliations in BlackLine: payables, receivables, payroll and the balance sheet accounts, from the Dynamics 365 balances.",
+        "sys": [
+          [
+            "d365",
+            "Reads the balances",
+            "read"
+          ],
+          [
+            "blackline",
+            "Prepares the reconciliations",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank",
+        "col": 7,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Reviews and signs off the reconciliations",
+        "say": "Frank reviews each reconciliation and signs it off in BlackLine.",
+        "who": "frank"
+      },
+      {
+        "id": "interco",
+        "col": 8,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Matches the intercompany balances",
+        "say": "It matches the balances between the group's companies and lists the differences.",
+        "sys": [
+          [
+            "d365",
+            "Reads the intercompany accounts",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "tom",
+        "col": 9,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Confirms the payroll accruals",
+        "say": "Tom confirms the payroll accruals: bonuses, holidays, social charges.",
+        "who": "tom"
+      },
+      {
+        "id": "je",
+        "col": 10,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prepares the journals with support",
+        "say": "Agentivity prepares the closing journals in Dynamics 365, each with its calculation and its support attached, and sends them into the approval workflow.",
+        "sys": [
+          [
+            "d365",
+            "Prepares the journals",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "review",
+        "col": 11,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Reviews the entries",
+        "say": "Sofia reviews each entry. The one who prepares is never the one who approves.",
+        "who": "sofia"
+      },
+      {
+        "id": "big",
+        "col": 12,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "gate",
+        "text": "Over €50,000?",
+        "say": "Your rule: above €50,000, the financial controller approves too."
+      },
+      {
+        "id": "omara",
+        "col": 12,
+        "lane": "ctrl",
+        "row": 1,
+        "kind": "person",
+        "text": "Approves the large entries",
+        "say": "Omar approves the large entries, in his Desk.",
+        "who": "omar"
+      },
+      {
+        "id": "post",
+        "col": 13,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Posts the approved journals",
+        "say": "Agentivity posts the journals once approved in the Dynamics 365 workflow. Nothing is posted without a person's approval.",
+        "sys": [
+          [
+            "d365",
+            "Posts the journals",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "var",
+        "col": 14,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lists variances vs budget and last month",
+        "say": "It compares the figures with the budget and last month in Power BI, and lists the variances worth a look.",
+        "sys": [
+          [
+            "d365",
+            "Reads the trial balance",
+            "read"
+          ],
+          [
+            "powerbi",
+            "Refreshes the variance report",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "omar",
+        "col": 15,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "person",
+        "text": "Explains the variances",
+        "say": "Omar, the financial controller, explains the variances. Agentivity gives the facts; the explanation is his.",
+        "who": "omar"
+      },
+      {
+        "id": "pack",
+        "col": 16,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prepares the reporting pack",
+        "say": "Agentivity publishes the reporting pack in Power BI: the figures, the variances and Omar's comments.",
+        "sys": [
+          [
+            "powerbi",
+            "Publishes the reporting pack",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "hugo",
+        "col": 17,
+        "lane": "lead",
+        "row": 0,
+        "kind": "person",
+        "text": "Reviews the close",
+        "say": "Hugo, the CFO, reviews the close in his Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "appg",
+        "col": 18,
+        "lane": "lead",
+        "row": 0,
+        "kind": "gate",
+        "text": "Approved?",
+        "say": "Does Hugo approve the close?"
+      },
+      {
+        "id": "lock",
+        "col": 19,
+        "lane": "lead",
+        "row": 0,
+        "kind": "agent",
+        "text": "Closes the period",
+        "say": "Hugo approved: Agentivity closes the period in Dynamics 365, so nothing more is posted in it.",
+        "sys": [
+          [
+            "d365",
+            "Closes the period",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "audit",
+        "col": 20,
+        "lane": "aud",
+        "row": 0,
+        "kind": "outside",
+        "text": "Ask for the supporting documents",
+        "say": "At the quarter, the auditors ask for the documents behind the figures.",
+        "who": "rita"
+      },
+      {
+        "id": "pbc",
+        "col": 21,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Gathers the audit documents",
+        "say": "Agentivity gathers what they ask for: reconciliations from BlackLine, journals and their support from Dynamics 365, in one shared folder.",
+        "sys": [
+          [
+            "sharepoint",
+            "Shares the audit folder",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "omar2",
+        "col": 22,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers the auditors' questions",
+        "say": "Omar answers the auditors' questions.",
+        "who": "omar"
+      },
+      {
+        "id": "signed",
+        "col": 23,
+        "lane": "lead",
+        "row": 0,
+        "kind": "end",
+        "text": "Figures you can sign",
+        "say": "The figures are closed, explained and ready for the auditors.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "open",
+        "accr"
+      ],
+      [
+        "accr",
+        "claire"
+      ],
+      [
+        "claire",
+        "cutoff"
+      ],
+      [
+        "cutoff",
+        "bank"
+      ],
+      [
+        "bank",
+        "recg"
+      ],
+      [
+        "recg",
+        "sofiar",
+        "yes"
+      ],
+      [
+        "recg",
+        "subl",
+        "no"
+      ],
+      [
+        "sofiar",
+        "subl"
+      ],
+      [
+        "subl",
+        "frank"
+      ],
+      [
+        "frank",
+        "interco"
+      ],
+      [
+        "interco",
+        "tom"
+      ],
+      [
+        "tom",
+        "je"
+      ],
+      [
+        "je",
+        "review"
+      ],
+      [
+        "review",
+        "big"
+      ],
+      [
+        "big",
+        "omara",
+        "yes"
+      ],
+      [
+        "big",
+        "post",
+        "no"
+      ],
+      [
+        "omara",
+        "post"
+      ],
+      [
+        "post",
+        "var"
+      ],
+      [
+        "var",
+        "omar"
+      ],
+      [
+        "omar",
+        "pack"
+      ],
+      [
+        "pack",
+        "hugo"
+      ],
+      [
+        "hugo",
+        "appg"
+      ],
+      [
+        "appg",
+        "var",
+        "no",
+        "back"
+      ],
+      [
+        "appg",
+        "lock",
+        "yes"
+      ],
+      [
+        "lock",
+        "audit",
+        "",
+        "wait"
+      ],
+      [
+        "audit",
+        "pbc",
+        "",
+        "message"
+      ],
+      [
+        "pbc",
+        "omar2"
+      ],
+      [
+        "omar2",
+        "signed"
+      ]
+    ],
+    "tour": [
+      "open",
+      "accr",
+      "claire",
+      "cutoff",
+      "bank",
+      "recg",
+      "sofiar",
+      "subl",
+      "frank",
+      "interco",
+      "tom",
+      "je",
+      "review",
+      "big",
+      "omara",
+      "post",
+      "var",
+      "omar",
+      "pack",
+      "hugo",
+      "appg",
+      "lock",
+      "audit",
+      "pbc",
+      "omar2",
+      "signed"
+    ],
+    "run": [
+      "open",
+      "accr",
+      "claire",
+      "cutoff",
+      "bank",
+      "recg",
+      "subl",
+      "frank",
+      "interco",
+      "tom",
+      "je",
+      "review",
+      "big",
+      "post",
+      "var",
+      "omar",
+      "pack",
+      "hugo",
+      "appg",
+      "lock",
+      "audit",
+      "pbc",
+      "omar2",
+      "signed"
+    ]
+  }
+}

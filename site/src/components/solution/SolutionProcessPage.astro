@@ -178,7 +178,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
             </header>
             <ul class="sp-cast">
               {pr.people.map((p: any) => (
-                <li><img src={media(p.photo)} alt="" width="46" height="46" loading="lazy" /><div><small>{p.role}{p.outside ? '' : ` · ${s.in_desk}`}</small><b>{p.name}</b><p>{pg.decides[p.id] ?? ''}</p></div></li>
+                <li>{p.photo ? <img src={media(p.photo)} alt="" width="46" height="46" loading="lazy" /> : <span class="sp-letter" style={`--c:${p.color ?? '#6B7790'}`}>{p.name.slice(0, 1)}</span>}<div><small>{p.role}{p.outside ? '' : ` · ${s.in_desk}`}</small><b>{p.name}</b><p>{pg.decides[p.id] ?? ''}</p></div></li>
               ))}
             </ul>
           </div>
@@ -383,6 +383,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
 .sp-cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; }
 .sp-cast li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--ed-line-2); border-radius: 14px; padding: 12px; background: #fff; }
 .sp-cast img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
+.sp-letter { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--c); color: var(--c); font-weight: 700; font-size: 20px; }
 .sp-cast small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7A5000; }
 .sp-cast b { display: block; font-size: 15.5px; }
 .sp-cast p { margin-top: 3px; font-size: 14px; color: var(--ed-ink-2); }

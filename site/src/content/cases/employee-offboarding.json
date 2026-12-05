@@ -1,0 +1,17 @@
+{
+  "title": "Employee offboarding, from resignation to last day | Agentivity",
+  "description": "How we study an offboarding process and run it with Agentivity: handover, exit interview, equipment, every access removed, final pay, in your apps.",
+  "type": "Solution",
+  "name": "Employee offboarding",
+  "kind": "Process",
+  "solution": "employee-offboarding",
+  "summary": "An offboarding process mapped with the teams of a 500-person company, from the resignation to the last access closed: who decides, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your offboarding,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how a departure really runs in your company, with your teams: the handover, the exit interview, the equipment, the access, the final pay and the files, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with an HR suite and Microsoft 365" },
+    { "label": "What you get", "value": "Your offboarding running in the Agentivity Desk, every access closed on the last day" }
+  ]
+}

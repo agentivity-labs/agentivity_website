@@ -1,0 +1,17 @@
+{
+  "title": "Month-end close, from cut-off to signed figures | Agentivity Services",
+  "description": "How we study a month-end close and run it with Agentivity: accruals, reconciliations, entries with their support, variances, reporting and audit.",
+  "type": "Solution",
+  "name": "Month-end close",
+  "kind": "Process",
+  "solution": "month-end-close",
+  "summary": "A month-end close mapped with the finance team of a 500-person company, from the cut-off to the signed figures and the audit: who approves, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your month-end close,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how your close really runs, with your finance team: the accruals, the reconciliations, the closing entries, the variances, the reporting and the audit, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your close, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people, with an ERP such as Dynamics 365, Excel and Microsoft 365" },
+    { "label": "What you get", "value": "Your month-end close running in the Agentivity Desk, Dynamics 365 kept up to date" }
+  ]
+}

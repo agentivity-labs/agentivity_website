@@ -126,7 +126,6 @@ const icons: Record<string, string> = {
                 <span class="pm-txt"><b>{item.label}</b><span>{item.body}</span></span>
               </a>
             ))}
-            <p class="sm-company"><b>{solutions.built_for.company.label}</b><span>{solutions.built_for.company.body}</span><span class="sm-soon">{solutions.soon}</span></p>
           </div>
         </div>
       </div>
@@ -304,9 +303,6 @@ a.sm-sol:hover, a.sm-sol.is-current { border-color: var(--ed-ink-3); }
 .sm-built-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); color: #fff; }
 .sm-built .pm-txt b { color: #fff; }
 .sm-built .pm-txt span { color: var(--ed-on-navy); }
-.sm-company { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; padding: 12px 8px 4px; border-top: 1px solid var(--ed-navy-line); font-size: 14px; line-height: 1.4; }
-.sm-company b { font-size: 16px; color: #fff; }
-.sm-company .sm-soon { margin: 6px 0 0; background: rgba(255, 255, 255, .12); color: var(--ed-yellow); }
 .pm-grid { display: grid; grid-template-columns: 290px repeat(3, minmax(0, 1fr)); gap: 12px 32px; padding-block: 28px 24px; }
 .pm-intro { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 22px; border-radius: 18px; background: var(--ed-navy); color: var(--ed-on-navy); font-size: 15.5px; line-height: 1.5; }
 .pm-intro strong { font-family: var(--ed-serif); font-weight: 400; font-size: 32px; line-height: 1; color: #fff; }

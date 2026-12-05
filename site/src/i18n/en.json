@@ -164,15 +164,17 @@
               "live": true
             },
             {
+              "label": "Month-end close",
+              "href": "/solutions/month-end-close",
+              "live": true
+            },
+            {
               "label": "Invoice Clerk",
               "href": "/solutions/invoice-clerk",
               "live": true
             },
             {
               "label": "Cash Flow Analyst"
-            },
-            {
-              "label": "Monthly Report"
             },
             {
               "label": "Contract Checker",
@@ -202,6 +204,11 @@
             {
               "label": "Employee onboarding",
               "href": "/solutions/employee-onboarding",
+              "live": true
+            },
+            {
+              "label": "Employee offboarding",
+              "href": "/solutions/employee-offboarding",
               "live": true
             },
             {
@@ -315,11 +322,7 @@
             "body": "Your best way of doing the work, used by everyone",
             "href": "/desk"
           }
-        ],
-        "company": {
-          "label": "The whole AI company",
-          "body": "Northmoor: departments run by AI teams"
-        }
+        ]
       }
     },
     "github": "Star on GitHub",
@@ -9426,6 +9429,14 @@
         "Creators": "For people who make videos, podcasts and newsletters."
       },
       "cards": {
+        "employee-offboarding": {
+          "line": "From the resignation to the last access closed: your people decide, Agentivity lists, reminds and closes.",
+          "image": "/media/process/employee-offboarding-card.webp"
+        },
+        "month-end-close": {
+          "line": "From the cut-off to figures you can sign: your people approve and explain, Agentivity reconciles and prepares.",
+          "image": "/media/process/month-end-close-card.webp"
+        },
         "employee-onboarding": {
           "line": "From the signed contract to the team: your people decide, Agentivity prepares everything between.",
           "image": "/media/process/employee-onboarding-card.webp"
@@ -9483,7 +9494,6 @@
         "Order Support Agent": "Order and delivery questions answered.",
         "Subscription Care": "Subscription changes and renewals handled.",
         "Cash Flow Analyst": "A cash forecast from your figures.",
-        "Monthly Report": "The month's management report.",
         "Invoice Processing": "Supplier invoices from the inbox to approval.",
         "Training Coordinator": "A training plan for each person.",
         "Blog Writer Team": "The week's article, ready for you to read.",

@@ -1,0 +1,1054 @@
+{
+  "page": {
+    "meta": {
+      "title": "La clôture mensuelle | Agentivity",
+      "description": "Votre clôture mensuelle avec une équipe IA : vos équipes valident et expliquent dans le Desk, Agentivity rapproche et prépare dans Dynamics 365."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "month-end-close",
+    "eyebrow": "Solutions · Finance",
+    "title": "Chaque fin de mois, du cut-off <em>à des chiffres que l’on peut signer.</em>",
+    "lead": "Agentivity fait le travail entre les décisions de votre clôture mensuelle : il ouvre la clôture, calcule les provisions, prépare la justification des comptes, les journaux de clôture avec leurs justificatifs et le rapport des écarts, et réunit ce que demandent les auditeurs, dans Dynamics 365, BlackLine et Power BI. Vos équipes valident, expliquent et signent, à chaque fois.",
+    "cta": {
+      "label": "Demander une étude de votre clôture",
+      "href": "/contact/?topic=month-end-close",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Votre clôture mensuelle, du cut-off aux chiffres signés et à l’audit, menée avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises de 200 à 2 000 personnes, avec un ERP comme Dynamics 365, un outil de justification des comptes et Power BI"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté à votre calendrier de clôture, à vos règles et à vos applications"
+      ]
+    ],
+    "gains": {
+      "title": "Une clôture qui tient <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le comptable clôture en une journée. Quand l’entreprise grandit, la clôture ne tient qu’en ajoutant des comptables, des listes de tâches et des soirées tardives, et les chiffres arrivent plus tard. Avec Agentivity, le travail par clôture reste stable et chaque journal est validé par une personne.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, une entreprise plus grande veut toujours dire plus de travail en fin de mois, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Jours pour clôturer",
+          "top": "Lent",
+          "bottom": "Rapide",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            44,
+            50,
+            54
+          ],
+          "with": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "without_why": [
+            "Les provisions sont réclamées par e-mail, service par service",
+            "Les justifications sont préparées à la main, compte par compte",
+            "Le reporting attend le dernier chiffre"
+          ],
+          "with_why": [
+            "Chaque tâche a un responsable et une date dans Dynamics 365 dès le premier jour",
+            "Agentivity calcule les provisions et prépare les justifications au fil des données",
+            "Le reporting est publié dès que les écarts sont expliqués"
+          ],
+          "nodes": [
+            "open",
+            "bank",
+            "subl",
+            "pack"
+          ]
+        },
+        {
+          "name": "Coût de la clôture",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            24,
+            36,
+            45,
+            51,
+            55
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            13,
+            13,
+            14
+          ],
+          "without_why": [
+            "Plus d’entités et plus de volume, c’est plus de comptables",
+            "Des heures supplémentaires à chaque fin de mois",
+            "Les demandes des auditeurs coûtent des jours de recherche"
+          ],
+          "with_why": [
+            "Agentivity fait les rapprochements, les fichiers et la collecte",
+            "Vos comptables revoient et décident",
+            "Plus de volume, à peu près la même équipe"
+          ],
+          "nodes": [
+            "bank",
+            "subl",
+            "je",
+            "pbc"
+          ]
+        },
+        {
+          "name": "Des chiffres fiables",
+          "without": [
+            86,
+            72,
+            60,
+            54,
+            52,
+            51
+          ],
+          "with": [
+            90,
+            89,
+            89,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Les provisions sont devinées quand les services ne répondent pas",
+            "Des écarts non rapprochés sont reportés de mois en mois",
+            "Des journaux sont passés sans justificatif"
+          ],
+          "with_why": [
+            "Chaque service confirme ses provisions",
+            "Chaque écart est expliqué ou comptabilisé par une personne",
+            "Chaque écriture a son justificatif et son valideur"
+          ],
+          "nodes": [
+            "claire",
+            "sofiar",
+            "review",
+            "omara"
+          ]
+        },
+        {
+          "name": "Prêt pour l’audit",
+          "without": [
+            84,
+            70,
+            56,
+            50,
+            49,
+            48
+          ],
+          "with": [
+            89,
+            89,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Les justificatifs sont éparpillés entre boîtes mail et disques",
+            "Personne ne se souvient de qui a validé une écriture",
+            "Chaque demande d’audit est une recherche"
+          ],
+          "with_why": [
+            "Chaque rapprochement et chaque écriture est classé avec son justificatif",
+            "Qui a préparé et qui a validé est gardé",
+            "Le dossier d’audit est réuni en quelques heures, pas en jours"
+          ],
+          "nodes": [
+            "je",
+            "post",
+            "pbc"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "La clôture commence par un e-mail et une liste de tâches qui n’appartiennent à personne.",
+        "Agentivity ouvre la clôture dans Dynamics 365 : chaque tâche, son responsable, sa date, dans l’agenda de chacun."
+      ],
+      [
+        "Les provisions sont réclamées par e-mail, service par service, jusqu’à être devinées.",
+        "Agentivity les calcule à partir des commandes et des réceptions dans Dynamics 365 ; chaque responsable de budget confirme ou ajuste dans le Desk."
+      ],
+      [
+        "La justification des comptes se prépare à la main, compte par compte.",
+        "Agentivity la prépare dans BlackLine ; vos comptables revoient et valident ce qui compte."
+      ],
+      [
+        "Les journaux sont passés avec leur justificatif ailleurs, ou nulle part.",
+        "Chaque journal est préparé avec son justificatif joint et validé dans le circuit avant d’être passé."
+      ],
+      [
+        "Les écarts sont expliqués la veille du conseil.",
+        "Les écarts qui méritent un regard sont listés dès que les chiffres arrivent ; le contrôleur les explique."
+      ],
+      [
+        "Les demandes des auditeurs prennent des jours de recherche.",
+        "Rapprochements, écritures et justificatifs sont déjà classés ensemble ; le dossier est partagé en quelques heures."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Des lignes bancaires non rapprochées",
+        "node": "sofiar",
+        "text": "Des lignes bancaires ne correspondent à rien dans le grand livre. Sofia les explique ou les comptabilise ; rien n’est forcé."
+      },
+      {
+        "title": "Une grosse écriture",
+        "node": "omara",
+        "text": "Votre règle : au-dessus de 50 000 €, Omar valide aussi. Agentivity applique la règle ; il ne valide jamais."
+      },
+      {
+        "title": "Le directeur financier ne valide pas",
+        "node": "appg",
+        "text": "Hugo renvoie la clôture. Les écarts sont repris, et le reporting lui revient."
+      },
+      {
+        "title": "Les auditeurs demandent des justificatifs",
+        "node": "pbc",
+        "text": "Agentivity réunit les rapprochements, les écritures et leurs justificatifs dans un seul dossier partagé. Omar répond aux questions."
+      }
+    ],
+    "control": {
+      "title": "Une personne valide chaque écriture et signe la clôture",
+      "never": [
+        "Passer un journal sans la validation d’une personne",
+        "Valider son propre travail, ou expliquer un écart",
+        "Clôturer la période avant que le directeur financier valide"
+      ],
+      "kept": [
+        "Chaque journal, avec son justificatif, qui l’a préparé et qui l’a validé",
+        "Chaque rapprochement et chaque écart, et la façon dont il a été réglé",
+        "Ce qu’Agentivity a lu et écrit dans Dynamics 365"
+      ],
+      "note": "Agentivity prépare, rapproche et classe. Valider, expliquer et signer restent à vos équipes, dans le Desk."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Cinq agents, chacun avec un seul travail, dans vos applications. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Coordinateur de clôture",
+          "Ouvre la clôture, donne à chaque tâche un responsable et une date, et les suit."
+        ],
+        [
+          "Assistant provisions",
+          "Calcule les provisions à partir des commandes, des réceptions et des contrats, pour confirmation par les responsables de budget."
+        ],
+        [
+          "Justification des comptes",
+          "Rapproche la banque et prépare la justification des comptes dans BlackLine."
+        ],
+        [
+          "Préparateur de journaux",
+          "Prépare les journaux de clôture avec leurs justificatifs, et les passe une fois validés."
+        ],
+        [
+          "Reporting et audit",
+          "Liste les écarts, prépare le reporting et réunit ce que demandent les auditeurs."
+        ]
+      ],
+      "rules": [
+        "Ne passe jamais une écriture sans la validation d’une personne",
+        "Celui qui prépare n’est jamais celui qui valide",
+        "Applique votre seuil de validation, à chaque fois",
+        "Ne clôture jamais une période avant la validation du directeur financier",
+        "Demande à une personne quand un écart ne s’explique pas"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas un nouvel ERP ni un outil de consolidation : Dynamics 365 reste la référence",
+        "Pas un comptable qui signe : vos équipes valident et signent",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "d365": "Par son API",
+      "blackline": "Par son API",
+      "powerbi": "Par son API",
+      "sharepoint": "Par Microsoft Graph",
+      "outlook": "Par Microsoft Graph"
+    },
+    "decides": {
+      "claire": "Confirme ou ajuste les provisions de son service.",
+      "sofia": "Explique les lignes non rapprochées, revoit chaque écriture.",
+      "frank": "Valide les justifications des comptes.",
+      "tom": "Confirme les provisions de paie.",
+      "omar": "Valide les grosses écritures, explique les écarts, répond aux auditeurs.",
+      "hugo": "Valide la clôture.",
+      "rita": "Demande les justificatifs derrière les chiffres."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions votre clôture, votre calendrier et votre liste, vos règles, vos applications et vos besoins avec vos équipes, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous connectons Agentivity à Dynamics 365, à votre outil de justification des comptes, à Power BI et à Microsoft 365, ou aux applications que vous utilisez à la place."
+        ],
+        [
+          "En marche, ensemble",
+          "Vos équipes travaillent dans le Desk d’Agentivity sur de vraies clôtures, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, les mêmes connaissances et connexions servent au processus suivant : de l’achat au paiement, du devis à l’encaissement, le budget."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "De l’achat au paiement",
+        "D’une demande d’achat au fournisseur payé."
+      ],
+      [
+        "Du devis à l’encaissement",
+        "Du devis à l’argent encaissé."
+      ],
+      [
+        "Budget",
+        "Le budget de chaque service réuni, vérifié et validé."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions votre clôture.",
+      "text": "Une mission de conseil, menée avec vos équipes : nous étudions votre clôture, vos règles, vos applications et vos besoins, puis nous vous montrons votre propre clôture tournant avec Agentivity, et ce qu’il faut pour la mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser Dynamics 365 et BlackLine ?",
+        "Non. Ce sont l’ERP et l’outil de justification des comptes de l’entreprise pour laquelle ce processus a été dessiné. Nous connectons Agentivity aux applications que vous utilisez, par leurs API."
+      ],
+      [
+        "Agentivity passe-t-il des journaux tout seul ?",
+        "Non. Il prépare chaque journal avec son justificatif ; une personne le valide dans le circuit avant qu’il soit passé."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos applications. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec vos équipes : votre clôture telle qu’elle se passe vraiment, votre calendrier et votre liste, vos règles, vos applications et leurs connexions, vos exceptions, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "La clôture mensuelle",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "aud",
+        "label": "Auditeurs",
+        "sub": "Hors de l’entreprise",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "dept",
+        "label": "Services",
+        "sub": "Les responsables de budget",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "acc",
+        "label": "Comptabilité",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "ctrl",
+        "label": "Contrôle de gestion",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "lead",
+        "label": "Direction financière",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity lit et écrit par leurs API",
+    "people": [
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Directrice des opérations",
+        "color": "#2FBFB0",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia",
+        "role": "Comptable",
+        "color": "#22A06B",
+        "photo": "faces/face21.jpg"
+      },
+      {
+        "id": "frank",
+        "name": "Frank",
+        "role": "Comptable",
+        "color": "#C8465C",
+        "photo": "faces/face20.jpg"
+      },
+      {
+        "id": "tom",
+        "name": "Tom",
+        "role": "Paie",
+        "color": "#E0A21B",
+        "photo": "faces/face12.jpg"
+      },
+      {
+        "id": "omar",
+        "name": "Omar",
+        "role": "Contrôleur de gestion",
+        "color": "#FF7F50",
+        "photo": "faces/face08.jpg"
+      },
+      {
+        "id": "hugo",
+        "name": "Hugo",
+        "role": "Directeur financier",
+        "color": "#8B6BF2",
+        "photo": "faces/face16.jpg"
+      },
+      {
+        "id": "rita",
+        "name": "Rita",
+        "role": "Auditrice externe",
+        "color": "#6B7790",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Grand livre, clôture de période, banque, journaux",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "blackline",
+        "label": "BlackLine",
+        "sub": "Justification des comptes",
+        "logo": "logos/blackline.svg"
+      },
+      {
+        "id": "powerbi",
+        "label": "Power BI",
+        "sub": "Écarts et reporting",
+        "logo": "logos/powerbi.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Dossier d’audit",
+        "logo": "logos/sharepoint.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Agenda Microsoft 365",
+        "logo": "logos/outlook.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Cut-off",
+        "from": 0,
+        "to": 3
+      },
+      {
+        "label": "Rapprochements",
+        "from": 4,
+        "to": 9
+      },
+      {
+        "label": "Écritures de clôture",
+        "from": 10,
+        "to": 13
+      },
+      {
+        "label": "Revue et reporting",
+        "from": 14,
+        "to": 19
+      },
+      {
+        "label": "Audit",
+        "from": 20,
+        "to": 23
+      }
+    ],
+    "nodes": [
+      {
+        "id": "open",
+        "col": 0,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Ouvre la clôture : tâches, responsables, dates",
+        "say": "Le mois se termine. Agentivity ouvre la clôture dans l’espace de clôture de période de Dynamics 365 : chaque tâche, son responsable et sa date, dans l’agenda de chacun.",
+        "start": true,
+        "sys": [
+          [
+            "d365",
+            "Ouvre la clôture de période",
+            "write"
+          ],
+          [
+            "outlook",
+            "Envoie le calendrier de clôture",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "accr",
+        "col": 1,
+        "lane": "dept",
+        "row": 0,
+        "kind": "agent",
+        "text": "Calcule les provisions depuis les commandes",
+        "say": "Agentivity calcule les provisions de chaque service à partir de Dynamics 365 : marchandises reçues non facturées, commandes ouvertes, contrats en cours.",
+        "sys": [
+          [
+            "d365",
+            "Lit commandes, réceptions et contrats",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "claire",
+        "col": 2,
+        "lane": "dept",
+        "row": 0,
+        "kind": "person",
+        "text": "Confirme ou ajuste ses provisions",
+        "say": "Claire voit les provisions de son service dans son Desk, avec le détail derrière chacune. Elle confirme ou ajuste. Ni e-mail, ni tableur.",
+        "who": "claire"
+      },
+      {
+        "id": "cutoff",
+        "col": 3,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie le cut-off des ventes",
+        "say": "Il vérifie le cut-off des ventes dans Dynamics 365 : livraisons pas encore facturées, factures du mois suivant.",
+        "sys": [
+          [
+            "d365",
+            "Lit livraisons et factures",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "bank",
+        "col": 4,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rapproche la banque",
+        "say": "Il rapproche les relevés bancaires du grand livre, ligne par ligne.",
+        "sys": [
+          [
+            "d365",
+            "Rapproche les relevés bancaires",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "recg",
+        "col": 5,
+        "lane": "acc",
+        "row": 0,
+        "kind": "gate",
+        "text": "Lignes non rapprochées ?",
+        "say": "Reste-t-il des lignes bancaires non rapprochées ?"
+      },
+      {
+        "id": "sofiar",
+        "col": 5,
+        "lane": "acc",
+        "row": 1,
+        "kind": "person",
+        "text": "Explique ou comptabilise les lignes",
+        "say": "Sofia voit les lignes restantes, les explique ou les comptabilise.",
+        "who": "sofia"
+      },
+      {
+        "id": "subl",
+        "col": 6,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare la justification des comptes",
+        "say": "Agentivity prépare la justification des comptes dans BlackLine : fournisseurs, clients, paie et comptes de bilan, à partir des soldes de Dynamics 365.",
+        "sys": [
+          [
+            "d365",
+            "Lit les soldes",
+            "read"
+          ],
+          [
+            "blackline",
+            "Prépare les justifications",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank",
+        "col": 7,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Revoit et valide les justifications",
+        "say": "Frank revoit chaque justification et la valide dans BlackLine.",
+        "who": "frank"
+      },
+      {
+        "id": "interco",
+        "col": 8,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rapproche les soldes intragroupe",
+        "say": "Il rapproche les soldes entre les sociétés du groupe et liste les écarts.",
+        "sys": [
+          [
+            "d365",
+            "Lit les comptes intragroupe",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "tom",
+        "col": 9,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Confirme les provisions de paie",
+        "say": "Tom confirme les provisions de paie : primes, congés, charges sociales.",
+        "who": "tom"
+      },
+      {
+        "id": "je",
+        "col": 10,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare les journaux et leurs justificatifs",
+        "say": "Agentivity prépare les journaux de clôture dans Dynamics 365, chacun avec son calcul et son justificatif joints, et les envoie dans le circuit de validation.",
+        "sys": [
+          [
+            "d365",
+            "Prépare les journaux",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "review",
+        "col": 11,
+        "lane": "acc",
+        "row": 0,
+        "kind": "person",
+        "text": "Revoit les écritures",
+        "say": "Sofia revoit chaque écriture. Celui qui prépare n’est jamais celui qui valide.",
+        "who": "sofia"
+      },
+      {
+        "id": "big",
+        "col": 12,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "gate",
+        "text": "Plus de 50 000 € ?",
+        "say": "Votre règle : au-dessus de 50 000 €, le contrôleur de gestion valide aussi."
+      },
+      {
+        "id": "omara",
+        "col": 12,
+        "lane": "ctrl",
+        "row": 1,
+        "kind": "person",
+        "text": "Valide les grosses écritures",
+        "say": "Omar valide les grosses écritures, dans son Desk.",
+        "who": "omar"
+      },
+      {
+        "id": "post",
+        "col": 13,
+        "lane": "acc",
+        "row": 0,
+        "kind": "agent",
+        "text": "Passe les journaux validés",
+        "say": "Agentivity passe les journaux une fois validés dans le circuit de Dynamics 365. Rien n’est passé sans la validation d’une personne.",
+        "sys": [
+          [
+            "d365",
+            "Passe les journaux",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "var",
+        "col": 14,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Liste les écarts vs budget et mois dernier",
+        "say": "Il compare les chiffres au budget et au mois dernier dans Power BI, et liste les écarts qui méritent un regard.",
+        "sys": [
+          [
+            "d365",
+            "Lit la balance",
+            "read"
+          ],
+          [
+            "powerbi",
+            "Met à jour le rapport des écarts",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "omar",
+        "col": 15,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "person",
+        "text": "Explique les écarts",
+        "say": "Omar, le contrôleur de gestion, explique les écarts. Agentivity donne les faits ; l’explication est la sienne.",
+        "who": "omar"
+      },
+      {
+        "id": "pack",
+        "col": 16,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prépare le reporting",
+        "say": "Agentivity publie le reporting dans Power BI : les chiffres, les écarts et les commentaires d’Omar.",
+        "sys": [
+          [
+            "powerbi",
+            "Publie le reporting",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "hugo",
+        "col": 17,
+        "lane": "lead",
+        "row": 0,
+        "kind": "person",
+        "text": "Revoit la clôture",
+        "say": "Hugo, le directeur financier, revoit la clôture dans son Desk.",
+        "who": "hugo"
+      },
+      {
+        "id": "appg",
+        "col": 18,
+        "lane": "lead",
+        "row": 0,
+        "kind": "gate",
+        "text": "Validée ?",
+        "say": "Hugo valide-t-il la clôture ?"
+      },
+      {
+        "id": "lock",
+        "col": 19,
+        "lane": "lead",
+        "row": 0,
+        "kind": "agent",
+        "text": "Clôture la période",
+        "say": "Hugo a validé : Agentivity clôture la période dans Dynamics 365, plus rien n’y est passé.",
+        "sys": [
+          [
+            "d365",
+            "Clôture la période",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "audit",
+        "col": 20,
+        "lane": "aud",
+        "row": 0,
+        "kind": "outside",
+        "text": "Demandent les justificatifs",
+        "say": "Au trimestre, les auditeurs demandent les documents derrière les chiffres.",
+        "who": "rita"
+      },
+      {
+        "id": "pbc",
+        "col": 21,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "agent",
+        "text": "Réunit les documents d’audit",
+        "say": "Agentivity réunit ce qu’ils demandent : les justifications de BlackLine, les journaux et leurs justificatifs de Dynamics 365, dans un seul dossier partagé.",
+        "sys": [
+          [
+            "sharepoint",
+            "Partage le dossier d’audit",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "omar2",
+        "col": 22,
+        "lane": "ctrl",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond aux questions des auditeurs",
+        "say": "Omar répond aux questions des auditeurs.",
+        "who": "omar"
+      },
+      {
+        "id": "signed",
+        "col": 23,
+        "lane": "lead",
+        "row": 0,
+        "kind": "end",
+        "text": "Des chiffres que l’on peut signer",
+        "say": "Les chiffres sont clôturés, expliqués et prêts pour les auditeurs.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "open",
+        "accr"
+      ],
+      [
+        "accr",
+        "claire"
+      ],
+      [
+        "claire",
+        "cutoff"
+      ],
+      [
+        "cutoff",
+        "bank"
+      ],
+      [
+        "bank",
+        "recg"
+      ],
+      [
+        "recg",
+        "sofiar",
+        "oui"
+      ],
+      [
+        "recg",
+        "subl",
+        "non"
+      ],
+      [
+        "sofiar",
+        "subl"
+      ],
+      [
+        "subl",
+        "frank"
+      ],
+      [
+        "frank",
+        "interco"
+      ],
+      [
+        "interco",
+        "tom"
+      ],
+      [
+        "tom",
+        "je"
+      ],
+      [
+        "je",
+        "review"
+      ],
+      [
+        "review",
+        "big"
+      ],
+      [
+        "big",
+        "omara",
+        "oui"
+      ],
+      [
+        "big",
+        "post",
+        "non"
+      ],
+      [
+        "omara",
+        "post"
+      ],
+      [
+        "post",
+        "var"
+      ],
+      [
+        "var",
+        "omar"
+      ],
+      [
+        "omar",
+        "pack"
+      ],
+      [
+        "pack",
+        "hugo"
+      ],
+      [
+        "hugo",
+        "appg"
+      ],
+      [
+        "appg",
+        "var",
+        "non",
+        "back"
+      ],
+      [
+        "appg",
+        "lock",
+        "oui"
+      ],
+      [
+        "lock",
+        "audit",
+        "",
+        "wait"
+      ],
+      [
+        "audit",
+        "pbc",
+        "",
+        "message"
+      ],
+      [
+        "pbc",
+        "omar2"
+      ],
+      [
+        "omar2",
+        "signed"
+      ]
+    ],
+    "tour": [
+      "open",
+      "accr",
+      "claire",
+      "cutoff",
+      "bank",
+      "recg",
+      "sofiar",
+      "subl",
+      "frank",
+      "interco",
+      "tom",
+      "je",
+      "review",
+      "big",
+      "omara",
+      "post",
+      "var",
+      "omar",
+      "pack",
+      "hugo",
+      "appg",
+      "lock",
+      "audit",
+      "pbc",
+      "omar2",
+      "signed"
+    ],
+    "run": [
+      "open",
+      "accr",
+      "claire",
+      "cutoff",
+      "bank",
+      "recg",
+      "subl",
+      "frank",
+      "interco",
+      "tom",
+      "je",
+      "review",
+      "big",
+      "post",
+      "var",
+      "omar",
+      "pack",
+      "hugo",
+      "appg",
+      "lock",
+      "audit",
+      "pbc",
+      "omar2",
+      "signed"
+    ]
+  }
+}
