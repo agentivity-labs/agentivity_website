@@ -108,8 +108,8 @@ const icons: Record<string, string> = {
                     {group.items.map((item: any) => (
                       <li>
                         {item.href
-                          ? <a class:list={['sm-sol', { 'is-current': isHere(item.href) }]} href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}>{item.label} <span class={'sm-kind sm-kind--' + kind(item.href)}>{solutions[kind(item.href)]}</span></a>
-                          : <span class="sm-sol sm-sol--soon">{item.label} <span class="sm-soon">{solutions.soon}</span></span>}
+                          ? <a class:list={['sm-sol', 'sm-sol--' + kind(item.href), { 'is-current': isHere(item.href) }]} href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}><span class="sm-sol-name">{item.label}</span><span class="sm-kind">{solutions[kind(item.href)]}</span></a>
+                          : <span class="sm-sol sm-sol--soon"><span class="sm-sol-name">{item.label}</span><span class="sm-kind">{solutions.soon}</span></span>}
                       </li>
                     ))}
                   </ul>
@@ -277,16 +277,23 @@ const icons: Record<string, string> = {
 .pm-panel.is-open { opacity: 1; visibility: visible; transform: none; }
 /* Solutions menu: the groups by department, and the "Built for" column */
 .sm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px 36px; padding-block: 26px 24px; }
-.sm-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; padding: 0 12px; }
+.sm-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; padding: 0 12px; }
 .sm-group-title { font-size: 15px; font-weight: 700; color: var(--ed-ink); padding-bottom: 6px; border-bottom: 1px solid var(--ed-line); margin-bottom: 4px; }
-.sm-sol { display: block; padding: 5px 0; font-size: 14.5px; line-height: 1.35; color: var(--ed-ink-2); }
+/* Each solution is a pill: its name on the left, what it is on the right (Turnkey, Template, Soon). Only a turnkey one is
+   coloured: its border and its label share the yellow. */
+.sm-sol { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 5px 0; padding: 4px 4px 4px 12px; border: 1.5px solid var(--ed-line-2); border-radius: 999px; font-size: 14px; line-height: 1.3; color: var(--ed-ink-2); }
+.sm-sol-name { min-width: 0; }
 .sm-group ul { list-style: none; margin: 0; padding: 0; }
 a.sm-sol { font-weight: 600; color: var(--ed-ink); }
-a.sm-sol:hover, a.sm-sol.is-current { color: var(--ed-ink); text-decoration: underline; text-underline-offset: 3px; }
+a.sm-sol:hover, a.sm-sol.is-current { border-color: var(--ed-ink-3); }
+.sm-sol--turnkey, a.sm-sol--turnkey:hover, a.sm-sol--turnkey.is-current { border-color: var(--ed-yellow); }
 .sm-sol--soon { color: var(--ed-ink-3); }
-.sm-kind { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
-.sm-kind--turnkey { background: var(--ed-navy); color: #fff; }
-.sm-kind--template { background: transparent; box-shadow: inset 0 0 0 1px var(--ed-line-2); color: var(--ed-ink-2); }
+.sm-kind { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); }
+.sm-sol--turnkey .sm-kind, .sm-kind--turnkey { background: var(--ed-yellow); color: var(--ed-ink); }
+/* A Template has a quieter fill, a Soon none. */
+.sm-sol--template .sm-kind, .sm-kind--template { background: #DCEAFB; color: #1B4F99; }
+/* The phone menu keeps a line per solution, its label after the name. */
+.sh-menu-group .sm-kind { display: inline-block; margin-left: 6px; padding: 1px 7px; vertical-align: 1px; }
 .sm-soon { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--ed-mist); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); vertical-align: 1px; }
 .sm-all { display: inline-block; margin: 16px 12px 0; font-size: 15px; font-weight: 600; color: var(--ed-ink-2); }
 .sm-all:hover { color: var(--ed-ink); }
