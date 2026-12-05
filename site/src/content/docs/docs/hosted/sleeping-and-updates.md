@@ -35,7 +35,7 @@ Agentivity updates your workspace to the new versions of the product. You do not
 ## If the workspace does not come back
 
 - **This workspace is paused.** The workspace has no plan and was paused: see [A workspace without a plan](/docs/hosted/a-workspace-without-a-plan/).
-- **This workspace is unavailable.** It has been stopped. If it is yours, write to hello@agentivity.io.
+- **This workspace is unavailable.** It has been stopped. If it is yours, write to us with the [contact form](https://www.agentivity.io/services/#contact).
 - **No workspace at this address.** Check the address, or find it again at `www.agentivity.io/find`.
 
 ## Next step

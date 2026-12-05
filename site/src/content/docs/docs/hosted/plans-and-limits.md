@@ -58,7 +58,7 @@ The trial has the features of the plan you chose, for 14 days, and is limited to
 
 ## Backups
 
-The storage of your workspace is backed up every day, and the backups are kept for the number of days of your plan. To restore your workspace from a backup, write to security@agentivity.io.
+The storage of your workspace is backed up every day, and the backups are kept for the number of days of your plan. To restore your workspace from a backup, write to us with the [contact form](https://www.agentivity.io/services/#contact).
 
 ## How long the history is kept
 
