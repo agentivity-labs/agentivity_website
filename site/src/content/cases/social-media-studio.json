@@ -1,0 +1,26 @@
+{
+  "title": "Social Media Studio, studied and run with you | Agentivity Services",
+  "description": "How we study a marketing team's social networks and run them with Agentivity: one idea, then each network's own pipeline, owner and schedule.",
+  "type": "Solution",
+  "name": "Social Media Studio",
+  "kind": "Process",
+  "solution": "social-media-studio",
+  "summary": "A social media process mapped with a marketing team of about ten people: one shared idea, then each network's own owner, tone, schedule and results, with Agentivity doing the work in each pipeline.",
+  "h1": "Your social networks,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how your marketing team really makes and publishes content, with your team: the requests, the topics, the research, the pillar piece, then each channel with its own owner, tone and schedule, its comments and its results. Then we put Agentivity in each pipeline and run it alongside your team until it works the way you want.",
+  "facts": [
+    {
+      "label": "The mission",
+      "value": "A study of how your team works, then your content calendar, the connections and a period run alongside your team"
+    },
+    {
+      "label": "For whom",
+      "value": "Companies with a marketing team of about ten people, sometimes with an agency or freelancers"
+    },
+    {
+      "label": "What you get",
+      "value": "Your content running in the Agentivity Desk, each channel with its owner, approvals and schedule"
+    }
+  ]
+}

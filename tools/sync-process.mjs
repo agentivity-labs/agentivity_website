@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const SOURCE = process.env.AGENTIVITY_SOLUTIONS ?? 'C:/Agentivity/_solutions';
 // The folder of each solution in the source, by its slug on the site.
-const FOLDERS = { hiring: 'hiring-desk', 'purchase-to-pay': 'purchase-to-pay', 'quote-to-cash': 'quote-to-cash', 'employee-onboarding': 'employee-onboarding', 'month-end-close': 'month-end-close', 'employee-offboarding': 'employee-offboarding' };
+const FOLDERS = { hiring: 'hiring-desk', 'purchase-to-pay': 'purchase-to-pay', 'quote-to-cash': 'quote-to-cash', 'employee-onboarding': 'employee-onboarding', 'month-end-close': 'month-end-close', 'employee-offboarding': 'employee-offboarding', 'social-media-studio': 'social-media-manager' };
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const lib = join(SOURCE, '_lib', 'process-canvas');
@@ -29,11 +29,15 @@ for (const slug of process.argv.slice(2)) {
   const folder = FOLDERS[slug];
   if (!folder) { console.error(`Unknown solution "${slug}": add it to FOLDERS.`); process.exit(1); }
   const mockups = join(SOURCE, folder, 'mockups');
-  const page = JSON.parse(readFileSync(join(mockups, 'page.json'), 'utf8'));
+  // The page is served under the site's slug, which may differ from the Solutions team's folder.
+  const page = { ...JSON.parse(readFileSync(join(mockups, 'page.json'), 'utf8')), slug };
   const processData = JSON.parse(readFileSync(join(mockups, 'process.json'), 'utf8'));
   const out = join(site, 'src', 'content', 'solutions', 'en', `${slug}.json`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify({ page, process: processData }, null, 2) + '\n');
   copyDir(join(mockups, 'faces'), join(site, 'public', 'media', 'process', 'faces'), (n) => /\.(jpe?g|png|webp)$/.test(n));
+  // A solution may bring a logo the library does not have (the content calendar, for example); the library's win otherwise.
+  const logos = join(site, 'public', 'media', 'process', 'logos');
+  if (existsSync(join(mockups, 'logos'))) copyDir(join(mockups, 'logos'), logos, (n) => n.endsWith('.svg') && !existsSync(join(logos, n)));
   console.log(`${slug}: data and faces copied`);
 }

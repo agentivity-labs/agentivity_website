@@ -87,7 +87,9 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
     </div>
     <div class="sp-glance">
       <div><b>{pr.phases.length}</b>{s.stages}</div>
-      <div><span class="sp-faces">{people.map((p: any) => <img src={media(p.photo)} alt={p.name} title={`${p.name}, ${p.role}`} width="34" height="34" loading="lazy" />)}</span>{people.length} {s.people_decide}</div>
+      <div><span class="sp-faces">{people.map((p: any) => p.photo
+        ? <img src={media(p.photo)} alt={p.name} title={`${p.name}, ${p.role}`} width="34" height="34" loading="lazy" />
+        : <span class="sp-letter sp-letter--sm" style={`--c:${p.color ?? '#6B7790'}`} title={`${p.name}, ${p.role}`}>{p.name.slice(0, 1)}</span>)}</span>{people.length} {s.people_decide}</div>
       <div><span class="sp-logos">{pr.systems.map((x: any) => <img src={media(x.logo)} alt={x.label} title={x.label} width="28" height="28" />)}</span>{pr.systems.length} {s.apps}</div>
       <div><b>{agentSteps.length}</b>{s.agent_steps}</div>
     </div>
@@ -340,7 +342,8 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
 .sp-glance b { font-family: var(--ed-serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ed-ink); }
 .sp-faces { display: flex; }
 .sp-faces img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2.5px solid #fff; margin-left: -8px; box-shadow: 0 1px 4px rgba(21, 40, 68, .2); }
-.sp-faces img:first-child { margin-left: 0; }
+.sp-faces > :first-child { margin-left: 0; }
+.sp-faces .sp-letter--sm { width: 34px; height: 34px; font-size: 14px; margin-left: -8px; border: 2.5px solid #fff; box-sizing: content-box; }
 .sp-logos { display: flex; gap: 8px; }
 .sp-logos img { width: 28px; height: 28px; }
 .sp-facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border: 1px solid var(--ed-line-2); border-radius: 18px; overflow: hidden; }

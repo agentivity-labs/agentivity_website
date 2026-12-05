@@ -1,0 +1,2232 @@
+{
+  "page": {
+    "meta": {
+      "title": "Social Media Studio: each network, its own pipeline | Agentivity",
+      "description": "Your content run by your marketing team and an AI team: one shared idea, then each channel's own pipeline, owner and schedule, from the website to TikTok."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "social-media-studio",
+    "eyebrow": "Solutions · Marketing · Social Media Studio",
+    "title": "Content that runs itself, <em>with your marketing team in charge.</em>",
+    "lead": "For a marketing team of about ten people. The idea, the research and the pillar piece are shared. After that, each channel runs on its own: its own owner, sometimes another team or an agency, its own tone and format, its own visuals or video, its own day and time, its own comments and results. Agentivity does the work in each pipeline; the owner of each channel approves and decides.",
+    "cta": {
+      "label": "Ask for a study of your social media",
+      "href": "/contact/?topic=social-media",
+      "second": "Watch the process run"
+    },
+    "glance": {
+      "company": "Built for a 500-person company"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "What it is",
+        "Your content and social media, from the idea to every channel and back, run with an AI team in the Agentivity Desk"
+      ],
+      [
+        "For whom",
+        "Companies with a marketing team of about ten people: a head of marketing, content, social media, design, often a freelance video editor"
+      ],
+      [
+        "How you get it",
+        "Delivered with you as a service, adapted to your brand voice, your channels and your tools"
+      ]
+    ],
+    "gains": {
+      "title": "Content that holds <em>as you grow</em>",
+      "lead": "At five people, the founder posts when there is time. As the company grows, the marketing team has to feed more channels, in more formats, with the same ten people, and it falls back on agencies and freelancers. With Agentivity, the same team produces more, and decides more.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employees",
+      "mark": 3,
+      "mark_label": "This process",
+      "note": "With Agentivity, more content still means more work, but it stays under control. The gain starts when your people work on the Desk; we measure it with you, before and after.",
+      "dims": [
+        {
+          "name": "Cost per piece",
+          "top": "High cost",
+          "bottom": "Low cost",
+          "invert": true,
+          "without": [
+            12,
+            22,
+            34,
+            43,
+            49,
+            53
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            12,
+            13,
+            13
+          ],
+          "without_why": [
+            "Every version and every visual is made by hand",
+            "More channels means more freelancers and agencies",
+            "One pillar piece is published once, then forgotten"
+          ],
+          "with_why": [
+            "One pillar piece feeds every channel's own pipeline",
+            "Each owner approves instead of producing",
+            "More channels, the same team"
+          ],
+          "nodes": [
+            "split",
+            "li4",
+            "ig4",
+            "tt4",
+            "yt4"
+          ]
+        },
+        {
+          "name": "Time from idea to live",
+          "top": "Slow",
+          "bottom": "Fast",
+          "invert": true,
+          "without": [
+            10,
+            22,
+            36,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            9,
+            10,
+            11,
+            12,
+            12,
+            13
+          ],
+          "without_why": [
+            "Topics are debated in meetings",
+            "Research and drafts wait for someone's time",
+            "Each channel's schedule is kept by hand"
+          ],
+          "with_why": [
+            "A topic is proposed with its angle and audience",
+            "Research, outline and draft arrive ready to review",
+            "Each channel is scheduled on its own best day and time"
+          ],
+          "nodes": [
+            "topic",
+            "research",
+            "draft",
+            "li6",
+            "ig6"
+          ]
+        },
+        {
+          "name": "Quality at every checkpoint",
+          "without": [
+            86,
+            74,
+            62,
+            56,
+            53,
+            52
+          ],
+          "with": [
+            89,
+            89,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Reviews are rushed or skipped",
+            "Each network gets the same text",
+            "Visuals drift from the brand"
+          ],
+          "with_why": [
+            "Each channel's text is scored, then approved by its owner",
+            "Each channel gets its own tone and format",
+            "Each visual is approved by the person who owns it"
+          ],
+          "nodes": [
+            "mia1",
+            "noah1",
+            "mia2",
+            "li3",
+            "ig5"
+          ]
+        },
+        {
+          "name": "Content that keeps working",
+          "without": [
+            80,
+            66,
+            54,
+            48,
+            46,
+            45
+          ],
+          "with": [
+            88,
+            88,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Results are read when someone has time",
+            "A good post is published once",
+            "Old articles lose their ranking"
+          ],
+          "with_why": [
+            "Each channel's results are read on its own rhythm",
+            "Its owner decides: boost, repost, new format",
+            "Articles that lose ranking are refreshed"
+          ],
+          "nodes": [
+            "li10",
+            "web9",
+            "li11",
+            "web11"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Sales and product ask for content in hallway conversations.",
+        "Their requests arrive in the Desk and join the content calendar with everything else."
+      ],
+      [
+        "'We should post something' is not a plan.",
+        "A topic is proposed from your calendar, trends and audience questions, with its angle and audience, and approved."
+      ],
+      [
+        "Every piece starts from a blank page.",
+        "Research, outline and draft arrive ready for your team to review, in your voice."
+      ],
+      [
+        "The same text is pasted on every network.",
+        "Each channel gets its own version, in its own tone and format, scored before anyone reads it."
+      ],
+      [
+        "Every channel waits for the same person.",
+        "Each channel has its own owner, sometimes another team or an agency, and moves at its own pace."
+      ],
+      [
+        "Everything goes out at once, at the wrong time.",
+        "Each channel is scheduled on its own day and time: LinkedIn on a weekday morning, Instagram in the evening."
+      ],
+      [
+        "Comments pile up and leads get lost.",
+        "Each channel's comments are sorted, and its owner answers, passes leads to sales or escalates."
+      ],
+      [
+        "Nobody acts on the results.",
+        "Each channel's results are read on its own rhythm, and its owner decides: boost, repost, a new format, a refresh."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "A request from sales",
+        "node": "req",
+        "text": "Marc asks for a customer story. It joins the other ideas, and Mia decides when it fits."
+      },
+      {
+        "title": "The outline misses the strategy",
+        "node": "og",
+        "text": "Noah sends the outline back with notes. Agentivity reworks it before any draft is written."
+      },
+      {
+        "title": "Another round on the draft",
+        "node": "eg",
+        "text": "Mia asks for changes. The draft goes back for another round, often two or three."
+      },
+      {
+        "title": "A TikTok script with a slow start",
+        "node": "tt2",
+        "text": "The hook takes five seconds. The improver sends it back before the agency ever sees it."
+      },
+      {
+        "title": "A Reel that is not right yet",
+        "node": "ig5",
+        "text": "Zoe wants another cut and different music. Only the Instagram line waits; the others go on."
+      },
+      {
+        "title": "A LinkedIn post that works",
+        "node": "li11",
+        "text": "It does three times better than usual. Kai boosts it, within the budget Noah set."
+      },
+      {
+        "title": "An article losing ranking",
+        "node": "web11",
+        "text": "An article drops in search. Mia decides to refresh it with new figures and sections."
+      }
+    ],
+    "control": {
+      "title": "Each channel's owner approves, and decides",
+      "never": [
+        "Publishes anything its channel's owner has not approved",
+        "Answers a risky comment on its own",
+        "Spends budget on its own: it boosts only with the budget your head of marketing sets"
+      ],
+      "kept": [
+        "Every topic, outline, draft and channel version, with who approved it",
+        "Where every image, clip and sound comes from",
+        "Every comment, how it was sorted and who answered"
+      ],
+      "note": "Agentivity researches, writes, makes and schedules. Your team decides what the company says, and where the budget goes."
+    },
+    "team": {
+      "title": "The Agentivity team behind it",
+      "lead": "Six agents, each with one job, working in your tools. They follow rules you can read.",
+      "members": [
+        [
+          "Topic scout",
+          "Gathers ideas from your calendar, trends and audience questions, and proposes the next topic."
+        ],
+        [
+          "Researcher",
+          "Researches the keyword, the competitors and the sources, and builds the outline."
+        ],
+        [
+          "Writer and improver",
+          "Writes the pillar piece in your voice, then each channel's version in its tone, and scores it before a person reads it."
+        ],
+        [
+          "Designer and video maker",
+          "Makes the carousels, images, banner and short videos from your templates."
+        ],
+        [
+          "Publisher",
+          "Schedules each channel on its own day and time, the article first, and publishes."
+        ],
+        [
+          "Community and results",
+          "Sorts each channel's comments, and reads its results on its own rhythm."
+        ]
+      ],
+      "rules": [
+        "Stops at every checkpoint for a person's approval",
+        "Writes in your brand voice, adapted to each channel",
+        "Never spends budget or answers a risky comment on its own",
+        "Never uses an asset without its rights",
+        "Labels AI-generated images and video as each channel asks"
+      ]
+    },
+    "limits": {
+      "title": "What it is not",
+      "items": [
+        "Not a replacement for your marketing team: it gives them time to decide",
+        "Not an ads manager: your team decides where the budget goes",
+        "Not a template to install alone: we deliver it with you"
+      ]
+    },
+    "apps_how": {
+      "cal": "An Agentivity VibeApp, built for you",
+      "semrush": "Through its API",
+      "recraft": "Through its API",
+      "openart": "Through its API",
+      "suno": "Through its API",
+      "wordpress": "Through its API",
+      "linkedin": "Through LinkedIn's partner programme",
+      "meta": "Through Meta's API",
+      "tiktok": "Through its API",
+      "x": "Through its API",
+      "youtube": "Through its API"
+    },
+    "decides": {
+      "marc": "Asks marketing for the content his team needs.",
+      "noah": "Approves the strategy, and sets the budget for boosts.",
+      "mia": "Approves the topic and the draft; owns the website: approves articles, answers comments, decides on refreshes.",
+      "kai": "Owns LinkedIn and X: approves the posts, answers, decides what to boost or repost.",
+      "lea": "Approves the visuals for the website, LinkedIn and X.",
+      "zoe": "Owns Instagram and Facebook: approves the Reels, answers, decides.",
+      "theo": "Owns YouTube: finishes the edits, answers, decides.",
+      "nova": "Your agency runs TikTok in the same Desk: approves, answers, decides."
+    },
+    "delivery": {
+      "title": "Turnkey, adapted to your company",
+      "lead": "This is a solution we deliver with you, not a template to install alone. It starts with a study of your process.",
+      "steps": [
+        [
+          "Study",
+          "A consulting mission: we study how your marketing team works today, your voice, your channels and your tools, and map your process with Agentivity in it."
+        ],
+        [
+          "Connect",
+          "We build your content calendar as a VibeApp, and connect Agentivity to your website, your networks and the tools you choose."
+        ],
+        [
+          "Run alongside",
+          "Your team works in the Agentivity Desk on real pieces, with us next to them, until it runs the way you want."
+        ],
+        [
+          "Grow",
+          "The same Desk, voice and connections serve the next process: newsletters, events, webinars."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Hiring",
+        "From the hire request to day one."
+      ],
+      [
+        "Newsletters",
+        "Your newsletter planned, written and approved."
+      ],
+      [
+        "Webinars",
+        "From the topic to the replay and its cuts."
+      ]
+    ],
+    "contact": {
+      "title": "Let us study your content and social media.",
+      "text": "A consulting mission, run with your marketing team: we study how you work today, your voice, your channels and your tools, then show you your own process running with Agentivity, and what it takes to put it in place."
+    },
+    "faq": [
+      [
+        "Do we have to use these tools?",
+        "No. We connect Agentivity to the website, the networks and the tools you use, through their APIs. The calendar can be your own tool, or a VibeApp we build for you."
+      ],
+      [
+        "Does Agentivity publish on its own?",
+        "It publishes at each channel's scheduled time, only after that channel's owner approved it."
+      ],
+      [
+        "Can an agency run one of our channels?",
+        "Yes. An agency can own a channel in the same Desk, with its own approvals, while your team keeps the others."
+      ],
+      [
+        "How long does it take?",
+        "It depends on your process and your tools. The study tells you, before you commit to anything else."
+      ],
+      [
+        "What does the study cover?",
+        "A consulting mission with your team: how your content is made today, your checkpoints, your voice, your channels and tools, and what you need. You get the map of your process with Agentivity in it, and what it takes to run it."
+      ]
+    ],
+    "footnote": "Product names and logos identify the apps involved; they are not partners."
+  },
+  "process": {
+    "title": "Social Media Studio",
+    "company": "A 500-person company",
+    "lanes": [
+      {
+        "id": "teams",
+        "label": "Other teams",
+        "sub": "Sales, product, HR",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "lead",
+        "label": "Marketing lead",
+        "sub": "Strategy",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "content",
+        "label": "Content",
+        "sub": "Topics, research, drafts",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "web",
+        "label": "Website",
+        "sub": "Owned by content",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/wordpress.svg"
+      },
+      {
+        "id": "li",
+        "label": "LinkedIn",
+        "sub": "Owned by social media",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/linkedin.svg"
+      },
+      {
+        "id": "ig",
+        "label": "Instagram, Facebook",
+        "sub": "Owned by the content creator",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/meta.svg"
+      },
+      {
+        "id": "tt",
+        "label": "TikTok",
+        "sub": "Run by an agency",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/tiktok.svg"
+      },
+      {
+        "id": "yt",
+        "label": "YouTube",
+        "sub": "Run by the video editor",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/youtube.svg"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "sub": "Owned by social media",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/x.svg"
+      }
+    ],
+    "systemsLabel": "Your apps",
+    "systemsSub": "Agentivity uses them through their APIs",
+    "people": [
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Sales director",
+        "color": "#E0A21B",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "noah",
+        "name": "Noah",
+        "role": "Head of marketing",
+        "color": "#2FBFB0",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "mia",
+        "name": "Mia",
+        "role": "Content marketing manager",
+        "color": "#8B6BF2",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "kai",
+        "name": "Kai",
+        "role": "Social media manager",
+        "color": "#FF7F50",
+        "photo": "faces/face24.jpg"
+      },
+      {
+        "id": "lea",
+        "name": "Lea",
+        "role": "Designer",
+        "color": "#C8465C",
+        "photo": "faces/face11.jpg"
+      },
+      {
+        "id": "zoe",
+        "name": "Zoe",
+        "role": "Content creator",
+        "color": "#22A06B",
+        "photo": "faces/face04.jpg"
+      },
+      {
+        "id": "theo",
+        "name": "Theo",
+        "role": "Video editor",
+        "color": "#5B6B8C",
+        "photo": "faces/face22.jpg"
+      },
+      {
+        "id": "nova",
+        "name": "Nova",
+        "role": "Agency",
+        "color": "#6B7790",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "cal",
+        "label": "Content calendar",
+        "sub": "An Agentivity VibeApp",
+        "logo": "logos/calendar.svg"
+      },
+      {
+        "id": "semrush",
+        "label": "Semrush",
+        "sub": "Keywords and competitors",
+        "logo": "logos/semrush.svg"
+      },
+      {
+        "id": "recraft",
+        "label": "Recraft",
+        "sub": "Images, carousels, banners",
+        "logo": "logos/recraft.svg"
+      },
+      {
+        "id": "openart",
+        "label": "OpenArt",
+        "sub": "Video clips",
+        "logo": "logos/openart.svg"
+      },
+      {
+        "id": "suno",
+        "label": "Suno",
+        "sub": "Music",
+        "logo": "logos/suno.svg"
+      },
+      {
+        "id": "wordpress",
+        "label": "WordPress",
+        "sub": "Website and blog",
+        "logo": "logos/wordpress.svg"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "sub": "Company page",
+        "logo": "logos/linkedin.svg"
+      },
+      {
+        "id": "meta",
+        "label": "Meta",
+        "sub": "Instagram and Facebook",
+        "logo": "logos/meta.svg"
+      },
+      {
+        "id": "tiktok",
+        "label": "TikTok",
+        "sub": "Short videos",
+        "logo": "logos/tiktok.svg"
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "sub": "Videos and Shorts",
+        "logo": "logos/youtube.svg"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "sub": "Company account",
+        "logo": "logos/x.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Request and topic",
+        "from": 0,
+        "to": 3
+      },
+      {
+        "label": "Research and outline",
+        "from": 4,
+        "to": 7
+      },
+      {
+        "label": "Draft",
+        "from": 8,
+        "to": 11
+      },
+      {
+        "label": "Write and approve, per channel",
+        "from": 12,
+        "to": 19
+      },
+      {
+        "label": "Produce and publish",
+        "from": 20,
+        "to": 24
+      },
+      {
+        "label": "Engage and improve",
+        "from": 25,
+        "to": 28
+      }
+    ],
+    "nodes": [
+      {
+        "id": "req",
+        "col": 0,
+        "lane": "teams",
+        "row": 0,
+        "kind": "person",
+        "text": "Asks for a customer story",
+        "say": "Marc, the sales director, asks marketing for a customer story his team can share. Other teams ask the same way, in the Desk.",
+        "who": "marc",
+        "start": true,
+        "input": "A need from sales, product or HR",
+        "output": "A request in the content calendar"
+      },
+      {
+        "id": "trig",
+        "col": 1,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Gathers ideas: calendar, trends, questions",
+        "say": "Agentivity gathers what could be next: the other teams' requests, the content calendar, the topics trending in your market, the questions your audience and your sales team hear.",
+        "chips": [
+          "cal",
+          "semrush"
+        ],
+        "input": "Requests from other teams, content calendar, trending topics, audience questions",
+        "output": "A list of candidate topics"
+      },
+      {
+        "id": "topic",
+        "col": 2,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Proposes a topic, its angle and audience",
+        "say": "It proposes the next topic with its angle and its audience, and the pillar piece it could become: an article, a webinar, a guide.",
+        "input": "Candidate topics, past results",
+        "output": "A topic, an angle, a target audience"
+      },
+      {
+        "id": "mia1",
+        "col": 3,
+        "lane": "content",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the topic",
+        "say": "Mia, the content marketing manager, approves the topic, or picks another. Checkpoint 1.",
+        "who": "mia",
+        "input": "The proposed topic",
+        "output": "An approved topic"
+      },
+      {
+        "id": "research",
+        "col": 4,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Researches: keyword, competitors, sources",
+        "say": "Agentivity researches the topic: the keyword and what ranks for it, what competitors published, the sources and figures to quote.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "Approved topic, brand guidelines, competitor content",
+        "output": "Keyword, competitor review, sources"
+      },
+      {
+        "id": "outline",
+        "col": 5,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Builds the outline with key points",
+        "say": "It builds the outline: the key points, the structure, the sources for each part.",
+        "input": "Research",
+        "output": "A structured outline with sources"
+      },
+      {
+        "id": "noah1",
+        "col": 6,
+        "lane": "lead",
+        "row": 0,
+        "kind": "person",
+        "text": "Reviews the outline for strategy",
+        "say": "Noah, head of marketing, checks the outline serves the strategy. Checkpoint 2.",
+        "who": "noah",
+        "input": "The outline",
+        "output": "Approved, or notes"
+      },
+      {
+        "id": "og",
+        "col": 7,
+        "lane": "lead",
+        "row": 0,
+        "kind": "gate",
+        "text": "Aligned?",
+        "say": "Does the outline serve the strategy? If not, back to the outline with Noah's notes."
+      },
+      {
+        "id": "draft",
+        "col": 8,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the pillar draft in your voice",
+        "say": "Agentivity writes the pillar piece in your brand voice, from the outline, your voice guide and examples of your best posts.",
+        "input": "Approved outline, voice guide, example posts",
+        "output": "A complete draft"
+      },
+      {
+        "id": "mia2",
+        "col": 9,
+        "lane": "content",
+        "row": 0,
+        "kind": "person",
+        "text": "Edits for accuracy and tone",
+        "say": "Mia edits the draft for accuracy and tone. Checkpoint 3.",
+        "who": "mia",
+        "input": "The draft",
+        "output": "Edited draft, or changes"
+      },
+      {
+        "id": "eg",
+        "col": 10,
+        "lane": "content",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Another round, or ready? Usually two or three rounds."
+      },
+      {
+        "id": "split",
+        "col": 11,
+        "lane": "content",
+        "row": 0,
+        "kind": "gate",
+        "symbol": "+",
+        "text": "Each channel on its own",
+        "say": "The pillar piece goes to each channel. From here, each channel has its own pipeline, its own owner, its own day."
+      },
+      {
+        "id": "web0",
+        "col": 12,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the article page: SEO title, meta",
+        "say": "The article page: an SEO title, a meta description, headings, internal links.",
+        "input": "The final pillar text, the keyword",
+        "output": "The article page"
+      },
+      {
+        "id": "web1",
+        "col": 13,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores the SEO: keyword, headings, links",
+        "say": "The improver scores the SEO before anyone reads it.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "The article page",
+        "output": "A score and notes"
+      },
+      {
+        "id": "web2",
+        "col": 14,
+        "lane": "web",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "web3",
+        "col": 15,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the article",
+        "say": "Mia approves the article.",
+        "who": "mia"
+      },
+      {
+        "id": "web4",
+        "col": 16,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes the header image and the banner",
+        "say": "The article's header image and the home page banner, desktop and mobile.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Copy, brand templates",
+        "output": "Images in every size"
+      },
+      {
+        "id": "web5",
+        "col": 17,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the images",
+        "say": "Lea approves the images.",
+        "who": "lea"
+      },
+      {
+        "id": "web6",
+        "col": 18,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules: launch day, 8:00",
+        "say": "Agentivity schedules the article for the launch morning, before the posts that point to it.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "web7",
+        "col": 19,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes on the blog, swaps the banner",
+        "say": "It publishes the article and swaps the home page banner.",
+        "chips": [
+          "wordpress"
+        ]
+      },
+      {
+        "id": "web8",
+        "col": 20,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Moderates the blog comments",
+        "say": "It moderates the blog comments and drafts replies."
+      },
+      {
+        "id": "web9",
+        "col": 21,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers the comments",
+        "say": "Mia answers the comments that need it.",
+        "who": "mia"
+      },
+      {
+        "id": "web10",
+        "col": 22,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads traffic and ranking, monthly",
+        "say": "Each month, it reads the article's traffic and ranking.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "Traffic, ranking",
+        "output": "What is rising, what is dropping"
+      },
+      {
+        "id": "web11",
+        "col": 23,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: refresh, link, repurpose",
+        "say": "Mia decides: refresh the article, link it from new pages, turn it into another format.",
+        "who": "mia"
+      },
+      {
+        "id": "li0",
+        "col": 13,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the post in an expert tone",
+        "say": "A LinkedIn post: up to 3,000 characters, the hook in the first two lines, three to five hashtags.",
+        "input": "The final pillar text, LinkedIn's specs",
+        "output": "A post"
+      },
+      {
+        "id": "li1",
+        "col": 14,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores the hook in the first 2 lines",
+        "say": "The improver scores the hook, the length and the call to action.",
+        "input": "The post",
+        "output": "A score and notes"
+      },
+      {
+        "id": "li2",
+        "col": 15,
+        "lane": "li",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "li3",
+        "col": 16,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the post",
+        "say": "Kai approves the post.",
+        "who": "kai"
+      },
+      {
+        "id": "li4",
+        "col": 17,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes the carousel, 1080×1350 PDF",
+        "say": "A carousel of slides in your brand style.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "The post, brand templates",
+        "output": "A carousel PDF"
+      },
+      {
+        "id": "li5",
+        "col": 18,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the carousel",
+        "say": "Lea approves the carousel.",
+        "who": "lea"
+      },
+      {
+        "id": "li6",
+        "col": 19,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules: Tuesday, 9:00",
+        "say": "LinkedIn's audience reads in the morning on weekdays.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "li7",
+        "col": 20,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes on the company page",
+        "say": "It publishes on the company page, and suggests it to employees who want to share it.",
+        "chips": [
+          "linkedin"
+        ]
+      },
+      {
+        "id": "li8",
+        "col": 21,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sorts comments, drafts replies",
+        "say": "It sorts the comments: question, lead, risk, and drafts a reply for each.",
+        "chips": [
+          "linkedin"
+        ]
+      },
+      {
+        "id": "li9",
+        "col": 22,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers, or sends leads to sales",
+        "say": "Kai answers, sends leads to sales, escalates anything risky.",
+        "who": "kai"
+      },
+      {
+        "id": "li10",
+        "col": 23,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads results after 48 h",
+        "say": "48 hours later, it reads impressions, engagement, followers gained.",
+        "chips": [
+          "linkedin"
+        ],
+        "input": "LinkedIn analytics",
+        "output": "How it compares with past posts"
+      },
+      {
+        "id": "li11",
+        "col": 24,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: boost, repost, new format",
+        "say": "Kai decides: boost it (with the budget Noah set), repost it later, turn it into another format.",
+        "who": "kai"
+      },
+      {
+        "id": "ig0",
+        "col": 14,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the Reel script and the caption",
+        "say": "A Reel script, warm and visual, 15 to 30 seconds, and its caption with hashtags.",
+        "input": "The final pillar text, Instagram's specs",
+        "output": "A script and a caption"
+      },
+      {
+        "id": "ig1",
+        "col": 15,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores the first 3 seconds",
+        "say": "The improver scores the first three seconds and the caption.",
+        "input": "The script",
+        "output": "A score and notes"
+      },
+      {
+        "id": "ig2",
+        "col": 16,
+        "lane": "ig",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "ig3",
+        "col": 17,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the script",
+        "say": "Zoe, the content creator, approves the script.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig4",
+        "col": 18,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes the Reel, 9:16, with music",
+        "say": "The Reel in 9:16, with captions on screen and music made for it.",
+        "chips": [
+          "openart",
+          "suno"
+        ],
+        "input": "Script, brand style",
+        "output": "A Reel"
+      },
+      {
+        "id": "ig5",
+        "col": 19,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the Reel",
+        "say": "Zoe approves the Reel.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig6",
+        "col": 20,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules: Thursday, 19:00",
+        "say": "Instagram's audience scrolls in the evening.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "ig7",
+        "col": 21,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes on Instagram and Facebook",
+        "say": "It publishes the Reel on Instagram and Facebook.",
+        "chips": [
+          "meta"
+        ]
+      },
+      {
+        "id": "ig8",
+        "col": 22,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sorts comments and messages",
+        "say": "It sorts the comments and the direct messages, and drafts replies.",
+        "chips": [
+          "meta"
+        ]
+      },
+      {
+        "id": "ig9",
+        "col": 23,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers, or escalates",
+        "say": "Zoe answers, or escalates.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig10",
+        "col": 24,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads reach and saves after 48 h",
+        "say": "48 hours later, it reads reach, saves and shares.",
+        "chips": [
+          "meta"
+        ],
+        "input": "Instagram insights",
+        "output": "What worked"
+      },
+      {
+        "id": "ig11",
+        "col": 25,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: boost, story, new Reel",
+        "say": "Zoe decides: boost it, repost it as a story, make another Reel on the same idea.",
+        "who": "zoe"
+      },
+      {
+        "id": "tt0",
+        "col": 15,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the hook and a 30-second script",
+        "say": "A TikTok script: the hook in the first two seconds, 30 seconds, said the way people talk on TikTok.",
+        "input": "The final pillar text, TikTok's specs",
+        "output": "A script"
+      },
+      {
+        "id": "tt1",
+        "col": 16,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores the hook in 2 seconds",
+        "say": "The improver scores the hook and the pace.",
+        "input": "The script",
+        "output": "A score and notes"
+      },
+      {
+        "id": "tt2",
+        "col": 17,
+        "lane": "tt",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "tt3",
+        "col": 18,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the script",
+        "say": "The agency that runs your TikTok approves the script.",
+        "who": "nova"
+      },
+      {
+        "id": "tt4",
+        "col": 19,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes the video: cuts, captions, sound",
+        "say": "A 9:16 video: fast cuts, captions burned in, a sound made for it.",
+        "chips": [
+          "openart",
+          "suno"
+        ],
+        "input": "Script",
+        "output": "A video"
+      },
+      {
+        "id": "tt5",
+        "col": 20,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the cut",
+        "say": "The agency approves the cut.",
+        "who": "nova"
+      },
+      {
+        "id": "tt6",
+        "col": 21,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules: Friday, 18:00",
+        "say": "TikTok's audience is there at the end of the week.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "tt7",
+        "col": 22,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes on TikTok",
+        "say": "It publishes on TikTok.",
+        "chips": [
+          "tiktok"
+        ]
+      },
+      {
+        "id": "tt8",
+        "col": 23,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sorts the comments",
+        "say": "It sorts the comments and drafts replies.",
+        "chips": [
+          "tiktok"
+        ]
+      },
+      {
+        "id": "tt9",
+        "col": 24,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers, or escalates",
+        "say": "The agency answers, or escalates to you.",
+        "who": "nova"
+      },
+      {
+        "id": "tt10",
+        "col": 25,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads views and watch time",
+        "say": "It reads views, watch time and shares.",
+        "chips": [
+          "tiktok"
+        ],
+        "input": "TikTok analytics",
+        "output": "What held attention"
+      },
+      {
+        "id": "tt11",
+        "col": 26,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: new cut, new sound, stop",
+        "say": "The agency decides: a new cut, a new sound, or stop this idea.",
+        "who": "nova"
+      },
+      {
+        "id": "yt0",
+        "col": 16,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the script, title and chapters",
+        "say": "A YouTube script, a title under 100 characters, a description with chapters.",
+        "input": "The final pillar text, YouTube's specs",
+        "output": "Script, title, description"
+      },
+      {
+        "id": "yt1",
+        "col": 17,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores title and description for search",
+        "say": "The improver scores the title and the description for YouTube search.",
+        "input": "Title, description",
+        "output": "A score and notes"
+      },
+      {
+        "id": "yt2",
+        "col": 18,
+        "lane": "yt",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "yt3",
+        "col": 19,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the script",
+        "say": "Theo, the video editor, approves the script.",
+        "who": "theo"
+      },
+      {
+        "id": "yt4",
+        "col": 20,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes video, Short and thumbnail",
+        "say": "The 16:9 video, a 9:16 Short cut from it, and a 1280×720 thumbnail.",
+        "chips": [
+          "openart",
+          "suno",
+          "recraft"
+        ],
+        "input": "Script",
+        "output": "Video, Short, thumbnail"
+      },
+      {
+        "id": "yt5",
+        "col": 21,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the video",
+        "say": "Theo finishes the edit and approves it.",
+        "who": "theo"
+      },
+      {
+        "id": "yt6",
+        "col": 22,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules the premiere: Wednesday",
+        "say": "The premiere is scheduled for Wednesday.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "yt7",
+        "col": 23,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes the video and the Short",
+        "say": "It publishes the video, then the Short a few days later.",
+        "chips": [
+          "youtube"
+        ]
+      },
+      {
+        "id": "yt8",
+        "col": 24,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sorts comments, drafts replies",
+        "say": "It sorts the comments and drafts replies.",
+        "chips": [
+          "youtube"
+        ]
+      },
+      {
+        "id": "yt9",
+        "col": 25,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers the comments",
+        "say": "Theo answers the comments.",
+        "who": "theo"
+      },
+      {
+        "id": "yt10",
+        "col": 26,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads watch time, weekly",
+        "say": "Each week, it reads watch time, click-through on the thumbnail, subscribers gained.",
+        "chips": [
+          "youtube"
+        ],
+        "input": "YouTube analytics",
+        "output": "What to change"
+      },
+      {
+        "id": "yt11",
+        "col": 27,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: new thumbnail, new Short",
+        "say": "Theo decides: a new thumbnail, another Short from the same video.",
+        "who": "theo"
+      },
+      {
+        "id": "x0",
+        "col": 17,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Writes the thread, 280 characters a post",
+        "say": "An X thread: short and direct, the point in the first post.",
+        "input": "The final pillar text, X's specs",
+        "output": "A thread"
+      },
+      {
+        "id": "x1",
+        "col": 18,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Scores the first post",
+        "say": "The improver scores the first post and the length of each.",
+        "input": "The thread",
+        "output": "A score and notes"
+      },
+      {
+        "id": "x2",
+        "col": 19,
+        "lane": "x",
+        "row": 0,
+        "kind": "gate",
+        "text": "Ready?",
+        "say": "Good enough to show a person? If not, back to writing, with the improver's notes."
+      },
+      {
+        "id": "x3",
+        "col": 20,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the thread",
+        "say": "Kai approves the thread.",
+        "who": "kai"
+      },
+      {
+        "id": "x4",
+        "col": 21,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Makes the 16:9 image",
+        "say": "A 16:9 image for the first post.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Thread",
+        "output": "An image"
+      },
+      {
+        "id": "x5",
+        "col": 22,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the image",
+        "say": "Lea approves the image.",
+        "who": "lea"
+      },
+      {
+        "id": "x6",
+        "col": 23,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Schedules: Monday, 12:00",
+        "say": "The thread is scheduled for Monday at noon.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "x7",
+        "col": 24,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publishes on X",
+        "say": "It publishes the thread.",
+        "chips": [
+          "x"
+        ]
+      },
+      {
+        "id": "x8",
+        "col": 25,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Sorts replies and mentions",
+        "say": "It sorts replies and mentions and drafts answers.",
+        "chips": [
+          "x"
+        ]
+      },
+      {
+        "id": "x9",
+        "col": 26,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Answers, or escalates",
+        "say": "Kai answers, or escalates.",
+        "who": "kai"
+      },
+      {
+        "id": "x10",
+        "col": 27,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads impressions after 24 h",
+        "say": "24 hours later, it reads impressions and replies.",
+        "chips": [
+          "x"
+        ],
+        "input": "X analytics",
+        "output": "What worked"
+      },
+      {
+        "id": "x11",
+        "col": 28,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides: repost, reply thread",
+        "say": "Kai decides: repost it, or follow up with a reply thread.",
+        "who": "kai"
+      }
+    ],
+    "edges": [
+      [
+        "trig",
+        "topic"
+      ],
+      [
+        "topic",
+        "mia1"
+      ],
+      [
+        "mia1",
+        "research"
+      ],
+      [
+        "research",
+        "outline"
+      ],
+      [
+        "outline",
+        "noah1"
+      ],
+      [
+        "noah1",
+        "og"
+      ],
+      [
+        "og",
+        "outline",
+        "no",
+        "back"
+      ],
+      [
+        "og",
+        "draft",
+        "yes"
+      ],
+      [
+        "draft",
+        "mia2"
+      ],
+      [
+        "mia2",
+        "eg"
+      ],
+      [
+        "eg",
+        "draft",
+        "no",
+        "back"
+      ],
+      [
+        "req",
+        "trig"
+      ],
+      [
+        "eg",
+        "split",
+        "yes"
+      ],
+      [
+        "split",
+        "web0"
+      ],
+      [
+        "web0",
+        "web1"
+      ],
+      [
+        "web1",
+        "web2"
+      ],
+      [
+        "web2",
+        "web0",
+        "no",
+        "back"
+      ],
+      [
+        "web2",
+        "web3",
+        "yes"
+      ],
+      [
+        "web3",
+        "web4"
+      ],
+      [
+        "web4",
+        "web5"
+      ],
+      [
+        "web5",
+        "web6"
+      ],
+      [
+        "web6",
+        "web7",
+        "",
+        "wait"
+      ],
+      [
+        "web7",
+        "web8",
+        "",
+        "wait"
+      ],
+      [
+        "web8",
+        "web9"
+      ],
+      [
+        "web9",
+        "web10",
+        "",
+        "wait"
+      ],
+      [
+        "web10",
+        "web11"
+      ],
+      [
+        "split",
+        "li0"
+      ],
+      [
+        "li0",
+        "li1"
+      ],
+      [
+        "li1",
+        "li2"
+      ],
+      [
+        "li2",
+        "li0",
+        "no",
+        "back"
+      ],
+      [
+        "li2",
+        "li3",
+        "yes"
+      ],
+      [
+        "li3",
+        "li4"
+      ],
+      [
+        "li4",
+        "li5"
+      ],
+      [
+        "li5",
+        "li6"
+      ],
+      [
+        "li6",
+        "li7",
+        "",
+        "wait"
+      ],
+      [
+        "li7",
+        "li8",
+        "",
+        "wait"
+      ],
+      [
+        "li8",
+        "li9"
+      ],
+      [
+        "li9",
+        "li10",
+        "",
+        "wait"
+      ],
+      [
+        "li10",
+        "li11"
+      ],
+      [
+        "split",
+        "ig0"
+      ],
+      [
+        "ig0",
+        "ig1"
+      ],
+      [
+        "ig1",
+        "ig2"
+      ],
+      [
+        "ig2",
+        "ig0",
+        "no",
+        "back"
+      ],
+      [
+        "ig2",
+        "ig3",
+        "yes"
+      ],
+      [
+        "ig3",
+        "ig4"
+      ],
+      [
+        "ig4",
+        "ig5"
+      ],
+      [
+        "ig5",
+        "ig6"
+      ],
+      [
+        "ig6",
+        "ig7",
+        "",
+        "wait"
+      ],
+      [
+        "ig7",
+        "ig8",
+        "",
+        "wait"
+      ],
+      [
+        "ig8",
+        "ig9"
+      ],
+      [
+        "ig9",
+        "ig10",
+        "",
+        "wait"
+      ],
+      [
+        "ig10",
+        "ig11"
+      ],
+      [
+        "split",
+        "tt0"
+      ],
+      [
+        "tt0",
+        "tt1"
+      ],
+      [
+        "tt1",
+        "tt2"
+      ],
+      [
+        "tt2",
+        "tt0",
+        "no",
+        "back"
+      ],
+      [
+        "tt2",
+        "tt3",
+        "yes"
+      ],
+      [
+        "tt3",
+        "tt4"
+      ],
+      [
+        "tt4",
+        "tt5"
+      ],
+      [
+        "tt5",
+        "tt6"
+      ],
+      [
+        "tt6",
+        "tt7",
+        "",
+        "wait"
+      ],
+      [
+        "tt7",
+        "tt8",
+        "",
+        "wait"
+      ],
+      [
+        "tt8",
+        "tt9"
+      ],
+      [
+        "tt9",
+        "tt10",
+        "",
+        "wait"
+      ],
+      [
+        "tt10",
+        "tt11"
+      ],
+      [
+        "split",
+        "yt0"
+      ],
+      [
+        "yt0",
+        "yt1"
+      ],
+      [
+        "yt1",
+        "yt2"
+      ],
+      [
+        "yt2",
+        "yt0",
+        "no",
+        "back"
+      ],
+      [
+        "yt2",
+        "yt3",
+        "yes"
+      ],
+      [
+        "yt3",
+        "yt4"
+      ],
+      [
+        "yt4",
+        "yt5"
+      ],
+      [
+        "yt5",
+        "yt6"
+      ],
+      [
+        "yt6",
+        "yt7",
+        "",
+        "wait"
+      ],
+      [
+        "yt7",
+        "yt8",
+        "",
+        "wait"
+      ],
+      [
+        "yt8",
+        "yt9"
+      ],
+      [
+        "yt9",
+        "yt10",
+        "",
+        "wait"
+      ],
+      [
+        "yt10",
+        "yt11"
+      ],
+      [
+        "split",
+        "x0"
+      ],
+      [
+        "x0",
+        "x1"
+      ],
+      [
+        "x1",
+        "x2"
+      ],
+      [
+        "x2",
+        "x0",
+        "no",
+        "back"
+      ],
+      [
+        "x2",
+        "x3",
+        "yes"
+      ],
+      [
+        "x3",
+        "x4"
+      ],
+      [
+        "x4",
+        "x5"
+      ],
+      [
+        "x5",
+        "x6"
+      ],
+      [
+        "x6",
+        "x7",
+        "",
+        "wait"
+      ],
+      [
+        "x7",
+        "x8",
+        "",
+        "wait"
+      ],
+      [
+        "x8",
+        "x9"
+      ],
+      [
+        "x9",
+        "x10",
+        "",
+        "wait"
+      ],
+      [
+        "x10",
+        "x11"
+      ]
+    ],
+    "tour": [
+      "req",
+      "trig",
+      "topic",
+      "mia1",
+      "research",
+      "outline",
+      "noah1",
+      "og",
+      "draft",
+      "mia2",
+      "eg",
+      "split",
+      "web0",
+      "web1",
+      "li0",
+      "web2",
+      "li1",
+      "ig0",
+      "web3",
+      "li2",
+      "ig1",
+      "tt0",
+      "web4",
+      "li3",
+      "ig2",
+      "tt1",
+      "yt0",
+      "web5",
+      "li4",
+      "ig3",
+      "tt2",
+      "yt1",
+      "x0",
+      "web6",
+      "li5",
+      "ig4",
+      "tt3",
+      "yt2",
+      "x1",
+      "web7",
+      "li6",
+      "ig5",
+      "tt4",
+      "yt3",
+      "x2",
+      "web8",
+      "li7",
+      "ig6",
+      "tt5",
+      "yt4",
+      "x3",
+      "web9",
+      "li8",
+      "ig7",
+      "tt6",
+      "yt5",
+      "x4",
+      "web10",
+      "li9",
+      "ig8",
+      "tt7",
+      "yt6",
+      "x5",
+      "web11",
+      "li10",
+      "ig9",
+      "tt8",
+      "yt7",
+      "x6",
+      "li11",
+      "ig10",
+      "tt9",
+      "yt8",
+      "x7",
+      "ig11",
+      "tt10",
+      "yt9",
+      "x8",
+      "tt11",
+      "yt10",
+      "x9",
+      "yt11",
+      "x10",
+      "x11"
+    ],
+    "run": [
+      "req",
+      "trig",
+      "topic",
+      "mia1",
+      "research",
+      "outline",
+      "noah1",
+      "og",
+      "draft",
+      "mia2",
+      "eg",
+      "split",
+      [
+        "web0",
+        "li0",
+        "ig0",
+        "tt0",
+        "yt0",
+        "x0"
+      ],
+      [
+        "web1",
+        "li1",
+        "ig1",
+        "tt1",
+        "yt1",
+        "x1"
+      ],
+      [
+        "web2",
+        "li2",
+        "ig2",
+        "tt2",
+        "yt2",
+        "x2"
+      ],
+      [
+        "web3",
+        "li3",
+        "ig3",
+        "tt3",
+        "yt3",
+        "x3"
+      ],
+      [
+        "web4",
+        "li4",
+        "ig4",
+        "tt4",
+        "yt4",
+        "x4"
+      ],
+      [
+        "web5",
+        "li5",
+        "ig5",
+        "tt5",
+        "yt5",
+        "x5"
+      ],
+      [
+        "web6",
+        "li6",
+        "ig6",
+        "tt6",
+        "yt6",
+        "x6"
+      ],
+      [
+        "web7",
+        "li7",
+        "ig7",
+        "tt7",
+        "yt7",
+        "x7"
+      ],
+      [
+        "web8",
+        "li8",
+        "ig8",
+        "tt8",
+        "yt8",
+        "x8"
+      ],
+      [
+        "web9",
+        "li9",
+        "ig9",
+        "tt9",
+        "yt9",
+        "x9"
+      ],
+      [
+        "web10",
+        "li10",
+        "ig10",
+        "tt10",
+        "yt10",
+        "x10"
+      ],
+      [
+        "web11",
+        "li11",
+        "ig11",
+        "tt11",
+        "yt11",
+        "x11"
+      ]
+    ]
+  }
+}

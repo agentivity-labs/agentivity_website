@@ -240,15 +240,17 @@
           "title": "Marketing",
           "items": [
             {
+              "label": "Studio réseaux sociaux",
+              "href": "/fr/solutions/social-media-studio",
+              "live": true
+            },
+            {
               "label": "Image Creator",
               "href": "/fr/solutions/image-creator",
               "live": true
             },
             {
               "label": "Blog Writer Team"
-            },
-            {
-              "label": "Social Media Manager"
             },
             {
               "label": "Email Marketer"
@@ -9530,6 +9532,10 @@
         "Creators": "Pour les personnes qui font des vidéos, des podcasts et des newsletters."
       },
       "cards": {
+        "social-media-studio": {
+          "line": "Une idée, puis chaque canal à son rythme : son responsable, son ton, son jour. Agentivity écrit, crée et programme ; votre équipe décide.",
+          "image": "/media/process/social-media-studio-card.webp"
+        },
         "employee-offboarding": {
           "line": "De la démission au dernier accès fermé : vos équipes décident, Agentivity liste, relance et ferme.",
           "image": "/media/process/employee-offboarding-card.webp"
@@ -9598,7 +9604,6 @@
         "Invoice Processing": "Les factures fournisseurs, de la boîte de réception à la validation.",
         "Training Coordinator": "Un plan de formation pour chaque personne.",
         "Blog Writer Team": "L'article de la semaine, prêt à être relu.",
-        "Social Media Manager": "Des publications planifiées et rédigées.",
         "Email Marketer": "Un e-mail de campagne et sa relance.",
         "Stock Replenisher": "Les stocks bas repérés et la commande préparée.",
         "Production Planner": "Le plan de production de la semaine.",

@@ -35,7 +35,7 @@
     decision: 'A decision', outcome: 'Outcome', step: 'Step', of: 'of', steps: 'steps', prev: 'Previous step',
     next: 'Next step', close: 'Close', start: 'Starts with a message', wait: 'Time passes', message: 'A message',
     systems: 'Your systems', systemsSub: 'Where Agentivity reads and writes', dockHint: 'Click one to see where it is used.',
-    reads: 'reads', writes: 'writes', sameTime: 'At the same time:',
+    reads: 'reads', writes: 'writes', input: 'In', output: 'Out', sameTime: 'At the same time:',
     empty: 'Press <b>Play the process</b> to watch it run, or click any step to read what happens, who does it and in which system.',
     legendPerson: 'A person decides, in the Agentivity Desk', legendAgent: 'Agentivity does the work between',
     legendOutside: 'Someone outside the company', legendDecision: 'A decision', legendApps: 'Agentivity reads or writes in your system'
@@ -106,7 +106,8 @@ background:var(--white);font:600 14px var(--sans);color:var(--ink);cursor:pointe
 .apc-more{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:-8px;border-radius:50%;background:var(--mist);border:2.5px solid #fff;font:700 11px var(--sans);color:var(--ink-2)}.apc-lab .apc-faces .apc-ph{--s:30px;margin-left:-8px}
 .apc-lab b{font-size:15px;line-height:1.15}.apc-lab small{font-size:12px;line-height:1.25;color:var(--ink-3)}
 .apc-lab.apc-sys{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;border:0}
-.apc-lab .apc-logos{display:grid;grid-template-columns:repeat(3,24px);gap:6px}.apc-lab .apc-logos img{width:24px;height:24px}
+.apc-lab .apc-logos{display:grid;grid-template-columns:repeat(4,22px);gap:5px}.apc-lab .apc-logos img{width:22px;height:22px}
+.apc-lab.apc-sys{flex-wrap:nowrap}
 .apc-scroll{position:relative;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;background:var(--white);overscroll-behavior-x:contain}
 .apc-scroll.is-drag{cursor:grabbing;user-select:none}
 .apc-sizer{position:relative}
@@ -134,6 +135,9 @@ background:var(--white);font:600 14px var(--sans);color:var(--ink);cursor:pointe
 .apc-node.apc-person{background:#fff;border:1.5px solid var(--line-2);border-left:5px solid var(--yellow);box-shadow:0 5px 14px rgba(21,40,68,.08)}
 .apc-node.apc-person .apc-desk{position:absolute;right:6px;bottom:-9px;display:inline-flex;align-items:center;gap:3px;font:700 10px var(--sans);
 color:#7A5000;background:var(--yellow-soft);border:1px solid #F3DC9A;padding:1px 6px;border-radius:999px}
+.apc-chips{position:absolute;right:8px;bottom:-11px;display:flex;gap:3px}
+.apc-chips img{width:22px;height:22px;padding:2px;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(21,40,68,.25)}
+.apc-lanelogo{width:30px;height:30px;flex:none;order:-2}
 .apc-node.apc-agent{background:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(21,40,68,.22)}
 .apc-node.apc-outside{background:#fff;border:1.5px dashed var(--ink-3)}
 .apc-node.apc-gate{display:grid;place-items:center;cursor:pointer}
@@ -208,6 +212,8 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
 .apc-body{flex:1;min-width:0}
 .apc-meta{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
 .apc-cap p{margin:0;font-size:16.5px;line-height:1.45;color:var(--ink)}
+.apc-io{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+.apc-io span{display:inline-flex;gap:6px;align-items:baseline}.apc-io b{font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--navy);padding:1px 6px;border-radius:4px}
 .apc-tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .apc-tiles span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 9px 3px 4px;border:1px solid var(--line-2);border-radius:999px}
 .apc-tiles img{width:18px;height:18px}
@@ -259,7 +265,7 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
     const colX = []; let x = G.PAD; for (const w of colW) { colX.push(x); x += w; }
     const W = x + 40;
     const maxT = Math.max(1, ...data.nodes.map((n) => (n.sys || []).length));
-    const sysH = (data.systems || []).length ? G.SYS_PAD * 2 + maxT * G.TILE_H + (maxT - 1) * G.TILE_GAP : 0;
+    const sysH = (data.systems || []).length && data.nodes.some((n) => (n.sys || []).length) ? G.SYS_PAD * 2 + maxT * G.TILE_H + (maxT - 1) * G.TILE_GAP : 0;
     const H = sysTop + sysH;
     const pos = {};
     for (const n of data.nodes) {
@@ -279,6 +285,9 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
   }
 
   function route(a, b, mode) {
+    if (mode === 'back' && Math.abs(a.cy - b.cy) < 1) { // loop back on the same row: over the top of the steps
+      const yy = Math.min(a.t, b.t) - 14; return [[a.cx, a.t], [a.cx, yy], [b.cx + 30, yy], [b.cx + 30, b.t]];
+    }
     if (mode === 'back') { // loop back, beside the target
       if (b.cy > a.cy) { const yy = b.t - 16; return [[a.cx, a.b], [a.cx, yy], [b.cx + 40, yy], [b.cx + 40, b.t]]; }
       const yy = b.b + 16; return [[a.cx, a.t], [a.cx, yy], [b.cx + 40, yy], [b.cx + 40, b.b]];
@@ -425,7 +434,8 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
       else {
         const whoTxt = n.kind === 'agent' ? esc(T.agentivity) : esc(whoLine(n, false));
         d = el('div', 'apc-node apc-task apc-' + n.kind + (whoList(n).length > 1 ? ' apc-two' : ''), `${tag(n.who, n.kind)}<span class="apc-who">${whoTxt}</span><span class="apc-t">${esc(n.text)}</span>` +
-          (n.kind === 'person' ? `<span class="apc-desk">${icon('desk')}${esc(T.desk)}</span>` : ''));
+          (n.kind === 'person' ? `<span class="apc-desk">${icon('desk')}${esc(T.desk)}</span>` : '') +
+          ((n.chips || []).length ? `<span class="apc-chips">${n.chips.map((c) => systems[c] ? logo(systems[c]) : '').join('')}</span>` : ''));
         
       }
       if (stepNo[n.id]) d.appendChild(el('span', 'apc-num', String(stepNo[n.id])));
@@ -448,7 +458,8 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
       const shown = whos.slice(0, 2), more = whos.length - shown.length;
       const faces = shown.map((w) => tag(w)).join('') + (more > 0 ? `<span class="apc-more">+${more}</span>` : '') + (inLane.some((n) => n.kind === 'agent') ? tag(null, 'agent') : '');
       const names = whos.map((w) => people[w] ? people[w].name : '').join(', ');
-      const inner = `<span class="apc-tx"><b>${esc(lane.label)}</b><small>${esc(lane.sub || names)}</small></span><span class="apc-faces">${faces}</span>`;
+      const laneLogo = lane.logo ? `<img class="apc-lanelogo" src="${esc(base + lane.logo)}" alt="">` : '';
+      const inner = `${laneLogo}<span class="apc-tx"><b>${esc(lane.label)}</b><small>${esc(lane.sub || names)}</small></span><span class="apc-faces">${faces}</span>`;
       const d = el('div', 'apc-lab apc-' + lane.kind, inner);
       gutter.appendChild(d); labs.push([d, lane.top, lane.h]);
     }
@@ -485,7 +496,7 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
       cap.className = 'apc-cap';
       cap.innerHTML = `${n.kind === 'gate' || n.kind === 'end' ? '' : tag(n.who, n.kind)}<div class="apc-body">
         <div class="apc-meta">${stepNo[id] ? `${esc(T.step)} ${stepNo[id]} ${esc(T.of)} ${counted.length} · ` : ''}${stage >= 0 ? esc(L.phases[stage].label) + ' · ' : ''}${esc(who)}</div>
-        <p>${esc(n.say || n.text)}</p>${tiles ? `<div class="apc-tiles">${tiles}</div>` : ''}</div>` +
+        <p>${esc(n.say || n.text)}</p>${(n.input || n.output) ? `<div class="apc-io">${n.input ? `<span><b>${esc(T.input)}</b>${esc(n.input)}</span>` : ''}${n.output ? `<span><b>${esc(T.output)}</b>${esc(n.output)}</span>` : ''}</div>` : ''}${tiles ? `<div class="apc-tiles">${tiles}</div>` : ''}</div>` +
         (nav && k >= 0 ? `<div class="apc-nav"><button type="button" class="apc-btn apc-icon" data-k="-1" aria-label="${esc(T.prev)}"${k === 0 ? ' disabled' : ''}>${icon('left')}</button><button type="button" class="apc-btn apc-icon" data-k="1" aria-label="${esc(T.next)}"${k === tour.length - 1 ? ' disabled' : ''}>${icon('right')}</button><button type="button" class="apc-btn apc-icon" data-k="0" aria-label="${esc(T.close)}">${icon('close')}</button></div>` : '');
       cap.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
         const step = +b.dataset.k; if (!step) return show(null);
@@ -496,7 +507,7 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
     // view
     let z = 1, over = false;
     const size = () => {
-      const fitH = Math.max(0.62, Math.min(1, (innerHeight - 150) / L.H));
+      const fitH = Math.max(0.8, Math.min(1, (innerHeight - 150) / L.H));
       z = over ? Math.min(1, (scroller.clientWidth - 8) / L.W) : (innerWidth < 760 ? Math.min(0.8, fitH) : fitH);
       world.style.transform = `scale(${z})`;
       sizer.style.width = L.W * z + 'px'; sizer.style.height = L.H * z + 'px';
@@ -626,6 +637,7 @@ box-shadow:0 0 0 2px var(--navy),0 0 16px 6px rgba(255,200,61,.6);z-index:5;poin
       caption(here[0], false);
       if (here.length > 1) { const c = cap.querySelector('p'); if (c) c.textContent = here.map((id) => P[id].say || P[id].text).join(` ${T.sameTime} `); }
       Object.values(dockEls).forEach((b) => b.classList.remove('apc-now'));
+      here.forEach((id) => (P[id].chips || []).forEach((c) => { const b = dockEls[c]; if (b) { b.classList.add('apc-now'); b.querySelector('.apc-say').textContent = P[id].text; } }));
       const dur = dw + (here.length > 1 ? 900 : 0) + ex.length * SYS_GAP + (ex.length ? 500 : 0);
       R = { i, phase: 'dwell', t0: performance.now(), dur, ex, n: P[here[0]] };
     }

@@ -1,0 +1,2232 @@
+{
+  "page": {
+    "meta": {
+      "title": "Studio réseaux sociaux : chaque réseau, sa chaîne | Agentivity",
+      "description": "Vos contenus menés par votre équipe marketing et une équipe IA : une idée commune, puis la chaîne, le responsable et le calendrier propres à chaque canal."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-05, wording to review with marketing-content",
+    "slug": "social-media-studio",
+    "eyebrow": "Solutions · Marketing · Studio réseaux sociaux",
+    "title": "Des contenus qui tournent, <em>avec votre équipe marketing aux commandes.</em>",
+    "lead": "Pour une équipe marketing d’une dizaine de personnes. L’idée, la recherche et le contenu pilier sont communs. Ensuite, chaque canal avance à son rythme : son propre responsable, parfois une autre équipe ou une agence, son ton et son format, ses visuels ou sa vidéo, son jour et son heure, ses commentaires et ses résultats. Agentivity fait le travail dans chaque chaîne ; le responsable de chaque canal valide et décide.",
+    "cta": {
+      "label": "Demander une étude de vos réseaux sociaux",
+      "href": "/contact/?topic=social-media",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour une entreprise de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Ce que c’est",
+        "Vos contenus et vos réseaux sociaux, de l’idée à chaque canal et retour, menés avec une équipe IA dans le Desk d’Agentivity"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises avec une équipe marketing d’une dizaine de personnes : une direction marketing, le contenu, les réseaux sociaux, le design, souvent un monteur vidéo freelance"
+      ],
+      [
+        "Comment l’obtenir",
+        "Livré avec vous, en service, adapté au ton de votre marque, à vos canaux et à vos outils"
+      ]
+    ],
+    "gains": {
+      "title": "Des contenus qui tiennent <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le fondateur publie quand il a le temps. Quand l’entreprise grandit, l’équipe marketing doit alimenter plus de canaux, dans plus de formats, avec les mêmes dix personnes, et se rabat sur des agences et des freelances. Avec Agentivity, la même équipe produit plus, et décide plus.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1 000",
+        "2 000"
+      ],
+      "axis": "Salariés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Avec Agentivity, plus de contenus veut toujours dire plus de travail, mais il reste sous contrôle. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Coût par contenu",
+          "top": "Coût élevé",
+          "bottom": "Coût bas",
+          "invert": true,
+          "without": [
+            12,
+            22,
+            34,
+            43,
+            49,
+            53
+          ],
+          "with": [
+            10,
+            11,
+            12,
+            12,
+            13,
+            13
+          ],
+          "without_why": [
+            "Chaque version et chaque visuel sont faits à la main",
+            "Plus de canaux, c’est plus de freelances et d’agences",
+            "Un contenu pilier est publié une fois, puis oublié"
+          ],
+          "with_why": [
+            "Un contenu pilier alimente la chaîne propre à chaque canal",
+            "Chaque responsable valide au lieu de produire",
+            "Plus de canaux, la même équipe"
+          ],
+          "nodes": [
+            "split",
+            "li4",
+            "ig4",
+            "tt4",
+            "yt4"
+          ]
+        },
+        {
+          "name": "Délai de l’idée à la publication",
+          "top": "Lent",
+          "bottom": "Rapide",
+          "invert": true,
+          "without": [
+            10,
+            22,
+            36,
+            46,
+            52,
+            56
+          ],
+          "with": [
+            9,
+            10,
+            11,
+            12,
+            12,
+            13
+          ],
+          "without_why": [
+            "Les sujets se discutent en réunion",
+            "Recherche et brouillons attendent que quelqu’un ait du temps",
+            "Le calendrier de chaque canal est tenu à la main"
+          ],
+          "with_why": [
+            "Un sujet est proposé avec son angle et son public",
+            "Recherche, plan et brouillon arrivent prêts à relire",
+            "Chaque canal est programmé à son meilleur jour et à sa meilleure heure"
+          ],
+          "nodes": [
+            "topic",
+            "research",
+            "draft",
+            "li6",
+            "ig6"
+          ]
+        },
+        {
+          "name": "Qualité à chaque point de contrôle",
+          "without": [
+            86,
+            74,
+            62,
+            56,
+            53,
+            52
+          ],
+          "with": [
+            89,
+            89,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Les relectures sont bâclées ou sautées",
+            "Chaque réseau reçoit le même texte",
+            "Les visuels s’éloignent de la marque"
+          ],
+          "with_why": [
+            "Le texte de chaque canal est noté, puis validé par son responsable",
+            "Chaque canal a son ton et son format",
+            "Chaque visuel est validé par la personne qui en a la charge"
+          ],
+          "nodes": [
+            "mia1",
+            "noah1",
+            "mia2",
+            "li3",
+            "ig5"
+          ]
+        },
+        {
+          "name": "Des contenus qui continuent de servir",
+          "without": [
+            80,
+            66,
+            54,
+            48,
+            46,
+            45
+          ],
+          "with": [
+            88,
+            88,
+            88,
+            88,
+            88,
+            88
+          ],
+          "without_why": [
+            "Les résultats sont lus quand quelqu’un a le temps",
+            "Un bon post est publié une fois",
+            "Les anciens articles perdent leur classement"
+          ],
+          "with_why": [
+            "Les résultats de chaque canal sont lus à son rythme",
+            "Son responsable décide : sponsoriser, republier, autre format",
+            "Les articles qui perdent leur classement sont actualisés"
+          ],
+          "nodes": [
+            "li10",
+            "web9",
+            "li11",
+            "web11"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Les ventes et le produit demandent des contenus dans les couloirs.",
+        "Leurs demandes arrivent dans le Desk et rejoignent le calendrier de contenu avec tout le reste."
+      ],
+      [
+        "« Il faudrait publier quelque chose » n’est pas un plan.",
+        "Un sujet est proposé à partir de votre calendrier, des tendances et des questions de l’audience, avec son angle et son public, puis validé."
+      ],
+      [
+        "Chaque contenu part d’une page blanche.",
+        "Recherche, plan et brouillon arrivent prêts à être relus par votre équipe, dans votre ton."
+      ],
+      [
+        "Le même texte est collé sur chaque réseau.",
+        "Chaque canal a sa version, dans son ton et son format, notée avant que quiconque la lise."
+      ],
+      [
+        "Chaque canal attend la même personne.",
+        "Chaque canal a son responsable, parfois une autre équipe ou une agence, et avance à son rythme."
+      ],
+      [
+        "Tout part en même temps, au mauvais moment.",
+        "Chaque canal est programmé à son jour et à son heure : LinkedIn un matin de semaine, Instagram le soir."
+      ],
+      [
+        "Les commentaires s’accumulent et les pistes se perdent.",
+        "Les commentaires de chaque canal sont triés, et son responsable répond, passe les pistes aux ventes ou fait remonter."
+      ],
+      [
+        "Personne n’agit sur les résultats.",
+        "Les résultats de chaque canal sont lus à son rythme, et son responsable décide : sponsoriser, republier, un autre format, une actualisation."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Une demande des ventes",
+        "node": "req",
+        "text": "Marc demande un témoignage client. Il rejoint les autres idées, et Mia décide quand il trouve sa place."
+      },
+      {
+        "title": "Le plan rate la stratégie",
+        "node": "og",
+        "text": "Noah renvoie le plan avec des remarques. Agentivity le retravaille avant d’écrire le moindre brouillon."
+      },
+      {
+        "title": "Un autre tour sur le brouillon",
+        "node": "eg",
+        "text": "Mia demande des changements. Le brouillon repart pour un autre tour, souvent deux ou trois."
+      },
+      {
+        "title": "Un script TikTok qui démarre lentement",
+        "node": "tt2",
+        "text": "L’accroche prend cinq secondes. L’améliorateur le renvoie avant même que l’agence le voie."
+      },
+      {
+        "title": "Un Reel pas encore au point",
+        "node": "ig5",
+        "text": "Zoe veut un autre montage et une autre musique. Seule la chaîne Instagram attend ; les autres continuent."
+      },
+      {
+        "title": "Un post LinkedIn qui marche",
+        "node": "li11",
+        "text": "Il fait trois fois mieux que d’habitude. Kai le sponsorise, dans le budget fixé par Noah."
+      },
+      {
+        "title": "Un article qui perd son classement",
+        "node": "web11",
+        "text": "Un article baisse dans la recherche. Mia décide de l’actualiser avec de nouveaux chiffres et de nouvelles parties."
+      }
+    ],
+    "control": {
+      "title": "Le responsable de chaque canal valide, et décide",
+      "never": [
+        "Publier ce que le responsable du canal n’a pas validé",
+        "Répondre seul à un commentaire risqué",
+        "Dépenser du budget seul : il ne sponsorise qu’avec le budget fixé par votre direction marketing"
+      ],
+      "kept": [
+        "Chaque sujet, plan, brouillon et version par canal, avec qui l’a validé",
+        "D’où vient chaque image, chaque clip et chaque son",
+        "Chaque commentaire, comment il a été trié et qui a répondu"
+      ],
+      "note": "Agentivity cherche, écrit, crée et programme. Votre équipe décide de ce que dit l’entreprise, et d’où va le budget."
+    },
+    "team": {
+      "title": "L’équipe Agentivity derrière",
+      "lead": "Six agents, chacun avec un seul travail, dans vos outils. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Éclaireur de sujets",
+          "Réunit les idées de votre calendrier, des tendances et des questions de l’audience, et propose le prochain sujet."
+        ],
+        [
+          "Chercheur",
+          "Étudie le mot-clé, les concurrents et les sources, et construit le plan."
+        ],
+        [
+          "Rédacteur et améliorateur",
+          "Écrit le contenu pilier dans votre ton, puis la version de chaque canal dans son ton, et la note avant qu’une personne la lise."
+        ],
+        [
+          "Designer et vidéaste",
+          "Crée les carrousels, les images, la bannière et les vidéos courtes à partir de vos modèles."
+        ],
+        [
+          "Éditeur",
+          "Programme chaque canal à son jour et à son heure, l’article d’abord, et publie."
+        ],
+        [
+          "Communauté et résultats",
+          "Trie les commentaires de chaque canal, et lit ses résultats à son rythme."
+        ]
+      ],
+      "rules": [
+        "S’arrête à chaque point de contrôle pour la validation d’une personne",
+        "Écrit dans le ton de votre marque, adapté à chaque canal",
+        "Ne dépense jamais de budget et ne répond jamais seul à un commentaire risqué",
+        "N’utilise jamais un visuel sans ses droits",
+        "Signale les images et vidéos générées par IA comme chaque canal le demande"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n’est pas",
+      "items": [
+        "Pas un remplaçant de votre équipe marketing : il lui donne du temps pour décider",
+        "Pas un gestionnaire de publicités : votre équipe décide d’où va le budget",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "cal": "Une VibeApp Agentivity, faite pour vous",
+      "semrush": "Par son API",
+      "recraft": "Par son API",
+      "openart": "Par son API",
+      "suno": "Par son API",
+      "wordpress": "Par son API",
+      "linkedin": "Par le programme partenaires de LinkedIn",
+      "meta": "Par l’API de Meta",
+      "tiktok": "Par son API",
+      "x": "Par son API",
+      "youtube": "Par son API"
+    },
+    "decides": {
+      "marc": "Demande au marketing les contenus dont son équipe a besoin.",
+      "noah": "Valide la stratégie, et fixe le budget de sponsorisation.",
+      "mia": "Valide le sujet et le brouillon ; gère le site : valide les articles, répond aux commentaires, décide des actualisations.",
+      "kai": "Gère LinkedIn et X : valide les posts, répond, décide quoi sponsoriser ou republier.",
+      "lea": "Valide les visuels du site, de LinkedIn et de X.",
+      "zoe": "Gère Instagram et Facebook : valide les Reels, répond, décide.",
+      "theo": "Gère YouTube : termine les montages, répond, décide.",
+      "nova": "Votre agence gère TikTok dans le même Desk : valide, répond, décide."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C’est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre processus.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions comment votre équipe marketing travaille aujourd’hui, votre ton, vos canaux et vos outils, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous construisons votre calendrier de contenu en VibeApp, et connectons Agentivity à votre site, à vos réseaux et aux outils que vous choisissez."
+        ],
+        [
+          "En marche, ensemble",
+          "Votre équipe travaille dans le Desk d’Agentivity sur de vrais contenus, avec nous à côté, jusqu’à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Étendre",
+          "Le même Desk, le même ton et les mêmes connexions servent au processus suivant : les newsletters, les événements, les webinaires."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Recrutement",
+        "De la demande de recrutement au premier jour."
+      ],
+      [
+        "Newsletters",
+        "Votre newsletter planifiée, écrite et validée."
+      ],
+      [
+        "Webinaires",
+        "Du sujet à la rediffusion et ses extraits."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions vos contenus et vos réseaux sociaux.",
+      "text": "Une mission de conseil, menée avec votre équipe marketing : nous étudions comment vous travaillez aujourd’hui, votre ton, vos canaux et vos outils, puis nous vous montrons votre propre processus tournant avec Agentivity, et ce qu’il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Faut-il utiliser ces outils ?",
+        "Non. Nous connectons Agentivity au site, aux réseaux et aux outils que vous utilisez, par leurs API. Le calendrier peut être votre propre outil, ou une VibeApp que nous construisons pour vous."
+      ],
+      [
+        "Agentivity publie-t-il tout seul ?",
+        "Il publie à l’heure prévue pour chaque canal, seulement après la validation du responsable de ce canal."
+      ],
+      [
+        "Une agence peut-elle gérer l’un de nos canaux ?",
+        "Oui. Une agence peut gérer un canal dans le même Desk, avec ses propres validations, pendant que votre équipe garde les autres."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos outils. L’étude vous le dit, avant tout autre engagement."
+      ],
+      [
+        "Que couvre l’étude ?",
+        "Une mission de conseil avec votre équipe : comment vos contenus sont faits aujourd’hui, vos points de contrôle, votre ton, vos canaux et vos outils, et vos besoins. Vous recevez la carte de votre processus avec Agentivity dedans, et ce qu’il faut pour le faire tourner."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits désignent les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "Studio réseaux sociaux",
+    "company": "Une entreprise de 500 personnes",
+    "lanes": [
+      {
+        "id": "teams",
+        "label": "Autres équipes",
+        "sub": "Ventes, produit, RH",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "lead",
+        "label": "Direction marketing",
+        "sub": "Stratégie",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "content",
+        "label": "Contenu",
+        "sub": "Sujets, recherche, brouillons",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "web",
+        "label": "Site web",
+        "sub": "Géré par le contenu",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/wordpress.svg"
+      },
+      {
+        "id": "li",
+        "label": "LinkedIn",
+        "sub": "Géré par les réseaux sociaux",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/linkedin.svg"
+      },
+      {
+        "id": "ig",
+        "label": "Instagram, Facebook",
+        "sub": "Géré par la créatrice de contenu",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/meta.svg"
+      },
+      {
+        "id": "tt",
+        "label": "TikTok",
+        "sub": "Géré par une agence",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/tiktok.svg"
+      },
+      {
+        "id": "yt",
+        "label": "YouTube",
+        "sub": "Géré par le monteur vidéo",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/youtube.svg"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "sub": "Géré par les réseaux sociaux",
+        "kind": "dept",
+        "rows": 1,
+        "logo": "logos/x.svg"
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity les utilise par leurs API",
+    "people": [
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Directeur commercial",
+        "color": "#E0A21B",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "noah",
+        "name": "Noah",
+        "role": "Directeur marketing",
+        "color": "#2FBFB0",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "mia",
+        "name": "Mia",
+        "role": "Responsable du marketing de contenu",
+        "color": "#8B6BF2",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "kai",
+        "name": "Kai",
+        "role": "Responsable des réseaux sociaux",
+        "color": "#FF7F50",
+        "photo": "faces/face24.jpg"
+      },
+      {
+        "id": "lea",
+        "name": "Lea",
+        "role": "Designer",
+        "color": "#C8465C",
+        "photo": "faces/face11.jpg"
+      },
+      {
+        "id": "zoe",
+        "name": "Zoe",
+        "role": "Créatrice de contenu",
+        "color": "#22A06B",
+        "photo": "faces/face04.jpg"
+      },
+      {
+        "id": "theo",
+        "name": "Theo",
+        "role": "Monteur vidéo",
+        "color": "#5B6B8C",
+        "photo": "faces/face22.jpg"
+      },
+      {
+        "id": "nova",
+        "name": "Nova",
+        "role": "Agence",
+        "color": "#6B7790",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "cal",
+        "label": "Content calendar",
+        "sub": "Une VibeApp Agentivity",
+        "logo": "logos/calendar.svg"
+      },
+      {
+        "id": "semrush",
+        "label": "Semrush",
+        "sub": "Mots-clés et concurrents",
+        "logo": "logos/semrush.svg"
+      },
+      {
+        "id": "recraft",
+        "label": "Recraft",
+        "sub": "Images, carrousels, bannières",
+        "logo": "logos/recraft.svg"
+      },
+      {
+        "id": "openart",
+        "label": "OpenArt",
+        "sub": "Clips vidéo",
+        "logo": "logos/openart.svg"
+      },
+      {
+        "id": "suno",
+        "label": "Suno",
+        "sub": "Musique",
+        "logo": "logos/suno.svg"
+      },
+      {
+        "id": "wordpress",
+        "label": "WordPress",
+        "sub": "Site et blog",
+        "logo": "logos/wordpress.svg"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "sub": "Page entreprise",
+        "logo": "logos/linkedin.svg"
+      },
+      {
+        "id": "meta",
+        "label": "Meta",
+        "sub": "Instagram et Facebook",
+        "logo": "logos/meta.svg"
+      },
+      {
+        "id": "tiktok",
+        "label": "TikTok",
+        "sub": "Vidéos courtes",
+        "logo": "logos/tiktok.svg"
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "sub": "Vidéos et Shorts",
+        "logo": "logos/youtube.svg"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "sub": "Compte de l’entreprise",
+        "logo": "logos/x.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Demande et sujet",
+        "from": 0,
+        "to": 3
+      },
+      {
+        "label": "Recherche et plan",
+        "from": 4,
+        "to": 7
+      },
+      {
+        "label": "Brouillon",
+        "from": 8,
+        "to": 11
+      },
+      {
+        "label": "Écrire et valider, par canal",
+        "from": 12,
+        "to": 19
+      },
+      {
+        "label": "Produire et publier",
+        "from": 20,
+        "to": 24
+      },
+      {
+        "label": "Échanger et améliorer",
+        "from": 25,
+        "to": 28
+      }
+    ],
+    "nodes": [
+      {
+        "id": "req",
+        "col": 0,
+        "lane": "teams",
+        "row": 0,
+        "kind": "person",
+        "text": "Demande un témoignage client",
+        "say": "Marc, le directeur commercial, demande au marketing un témoignage client que son équipe pourra partager. Les autres équipes demandent de la même façon, dans le Desk.",
+        "who": "marc",
+        "start": true,
+        "input": "Un besoin des ventes, du produit ou des RH",
+        "output": "Une demande dans le calendrier de contenu"
+      },
+      {
+        "id": "trig",
+        "col": 1,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Réunit les idées : calendrier, tendances, questions",
+        "say": "Agentivity réunit ce qui pourrait venir ensuite : les demandes des autres équipes, le calendrier de contenu, les sujets en vogue sur votre marché, les questions qu’entendent votre audience et vos commerciaux.",
+        "chips": [
+          "cal",
+          "semrush"
+        ],
+        "input": "Demandes des autres équipes, calendrier de contenu, sujets en vogue, questions de l’audience",
+        "output": "Une liste de sujets possibles"
+      },
+      {
+        "id": "topic",
+        "col": 2,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Propose un sujet, son angle et son public",
+        "say": "Il propose le prochain sujet avec son angle et son public, et le contenu pilier qu’il pourrait devenir : un article, un webinaire, un guide.",
+        "input": "Sujets possibles, résultats passés",
+        "output": "Un sujet, un angle, un public visé"
+      },
+      {
+        "id": "mia1",
+        "col": 3,
+        "lane": "content",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le sujet",
+        "say": "Mia, responsable du marketing de contenu, valide le sujet, ou en choisit un autre. Point de contrôle 1.",
+        "who": "mia",
+        "input": "Le sujet proposé",
+        "output": "Un sujet validé"
+      },
+      {
+        "id": "research",
+        "col": 4,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Recherche : mot-clé, concurrents, sources",
+        "say": "Agentivity étudie le sujet : le mot-clé et ce qui se classe dessus, ce que les concurrents ont publié, les sources et les chiffres à citer.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "Sujet validé, charte de marque, contenus des concurrents",
+        "output": "Mot-clé, revue des concurrents, sources"
+      },
+      {
+        "id": "outline",
+        "col": 5,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Construit le plan et les points clés",
+        "say": "Il construit le plan : les points clés, la structure, les sources de chaque partie.",
+        "input": "La recherche",
+        "output": "Un plan structuré, avec ses sources"
+      },
+      {
+        "id": "noah1",
+        "col": 6,
+        "lane": "lead",
+        "row": 0,
+        "kind": "person",
+        "text": "Vérifie que le plan sert la stratégie",
+        "say": "Noah, directeur marketing, vérifie que le plan sert la stratégie. Point de contrôle 2.",
+        "who": "noah",
+        "input": "Le plan",
+        "output": "Validé, ou des remarques"
+      },
+      {
+        "id": "og",
+        "col": 7,
+        "lane": "lead",
+        "row": 0,
+        "kind": "gate",
+        "text": "Aligné ?",
+        "say": "Le plan sert-il la stratégie ? Sinon, retour au plan avec les remarques de Noah."
+      },
+      {
+        "id": "draft",
+        "col": 8,
+        "lane": "content",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le contenu pilier, dans votre ton",
+        "say": "Agentivity écrit le contenu pilier dans le ton de votre marque, à partir du plan, de votre guide de ton et d’exemples de vos meilleurs posts.",
+        "input": "Plan validé, guide de ton, exemples de posts",
+        "output": "Un brouillon complet"
+      },
+      {
+        "id": "mia2",
+        "col": 9,
+        "lane": "content",
+        "row": 0,
+        "kind": "person",
+        "text": "Relit le fond et le ton",
+        "say": "Mia relit le brouillon pour le fond et le ton. Point de contrôle 3.",
+        "who": "mia",
+        "input": "Le brouillon",
+        "output": "Brouillon relu, ou des changements"
+      },
+      {
+        "id": "eg",
+        "col": 10,
+        "lane": "content",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Un autre tour, ou prêt ? En général deux ou trois tours."
+      },
+      {
+        "id": "split",
+        "col": 11,
+        "lane": "content",
+        "row": 0,
+        "kind": "gate",
+        "symbol": "+",
+        "text": "Chaque canal à son rythme",
+        "say": "Le contenu pilier part vers chaque canal. À partir d’ici, chaque canal a sa propre chaîne, son propre responsable, son propre jour."
+      },
+      {
+        "id": "web0",
+        "col": 12,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit l’article : titre SEO, méta",
+        "say": "La page de l’article : un titre SEO, une méta-description, des intertitres, des liens internes.",
+        "input": "Le texte pilier final, le mot-clé",
+        "output": "La page de l’article"
+      },
+      {
+        "id": "web1",
+        "col": 13,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note le SEO : mot-clé, intertitres, liens",
+        "say": "L’améliorateur note le SEO avant que quiconque le lise.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "La page de l’article",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "web2",
+        "col": 14,
+        "lane": "web",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "web3",
+        "col": 15,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide l’article",
+        "say": "Mia valide l’article.",
+        "who": "mia"
+      },
+      {
+        "id": "web4",
+        "col": 16,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée l’image d’en-tête et la bannière",
+        "say": "L’image d’en-tête de l’article et la bannière de la page d’accueil, sur ordinateur et sur mobile.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Texte, modèles de la marque",
+        "output": "Des images dans tous les formats"
+      },
+      {
+        "id": "web5",
+        "col": 17,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide les images",
+        "say": "Lea valide les images.",
+        "who": "lea"
+      },
+      {
+        "id": "web6",
+        "col": 18,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme : jour du lancement, 8 h",
+        "say": "Agentivity programme l’article au matin du lancement, avant les posts qui pointent vers lui.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "web7",
+        "col": 19,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie sur le blog, change la bannière",
+        "say": "Il publie l’article et change la bannière de la page d’accueil.",
+        "chips": [
+          "wordpress"
+        ]
+      },
+      {
+        "id": "web8",
+        "col": 20,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Modère les commentaires du blog",
+        "say": "Il modère les commentaires du blog et prépare des réponses."
+      },
+      {
+        "id": "web9",
+        "col": 21,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond aux commentaires",
+        "say": "Mia répond aux commentaires qui le demandent.",
+        "who": "mia"
+      },
+      {
+        "id": "web10",
+        "col": 22,
+        "lane": "web",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit trafic et classement, chaque mois",
+        "say": "Chaque mois, il lit le trafic et le classement de l’article.",
+        "chips": [
+          "semrush"
+        ],
+        "input": "Trafic, classement",
+        "output": "Ce qui monte, ce qui baisse"
+      },
+      {
+        "id": "web11",
+        "col": 23,
+        "lane": "web",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : actualiser, lier, réutiliser",
+        "say": "Mia décide : actualiser l’article, le lier depuis de nouvelles pages, le transformer en un autre format.",
+        "who": "mia"
+      },
+      {
+        "id": "li0",
+        "col": 13,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le post, ton expert",
+        "say": "Un post LinkedIn : jusqu’à 3 000 caractères, l’accroche dans les deux premières lignes, trois à cinq hashtags.",
+        "input": "Le texte pilier final, les règles de LinkedIn",
+        "output": "Un post"
+      },
+      {
+        "id": "li1",
+        "col": 14,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note l’accroche des 2 premières lignes",
+        "say": "L’améliorateur note l’accroche, la longueur et l’appel à l’action.",
+        "input": "Le post",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "li2",
+        "col": 15,
+        "lane": "li",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "li3",
+        "col": 16,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le post",
+        "say": "Kai valide le post.",
+        "who": "kai"
+      },
+      {
+        "id": "li4",
+        "col": 17,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le carrousel, PDF 1080×1350",
+        "say": "Un carrousel de visuels dans le style de votre marque.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Le post, les modèles de la marque",
+        "output": "Un carrousel en PDF"
+      },
+      {
+        "id": "li5",
+        "col": 18,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le carrousel",
+        "say": "Lea valide le carrousel.",
+        "who": "lea"
+      },
+      {
+        "id": "li6",
+        "col": 19,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme : mardi, 9 h",
+        "say": "L’audience de LinkedIn lit le matin, en semaine.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "li7",
+        "col": 20,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie sur la page entreprise",
+        "say": "Il publie sur la page entreprise, et le propose aux salariés qui veulent le partager.",
+        "chips": [
+          "linkedin"
+        ]
+      },
+      {
+        "id": "li8",
+        "col": 21,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Trie les commentaires, prépare les réponses",
+        "say": "Il trie les commentaires : question, piste commerciale, risque, et prépare une réponse pour chacun.",
+        "chips": [
+          "linkedin"
+        ]
+      },
+      {
+        "id": "li9",
+        "col": 22,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond, ou passe les pistes aux ventes",
+        "say": "Kai répond, passe les pistes aux ventes, fait remonter ce qui est risqué.",
+        "who": "kai"
+      },
+      {
+        "id": "li10",
+        "col": 23,
+        "lane": "li",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit les résultats après 48 h",
+        "say": "48 heures plus tard, il lit les impressions, l’engagement, les abonnés gagnés.",
+        "chips": [
+          "linkedin"
+        ],
+        "input": "Statistiques LinkedIn",
+        "output": "La comparaison avec les posts passés"
+      },
+      {
+        "id": "li11",
+        "col": 24,
+        "lane": "li",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : sponsoriser, republier, autre format",
+        "say": "Kai décide : le sponsoriser (avec le budget fixé par Noah), le republier plus tard, le transformer en un autre format.",
+        "who": "kai"
+      },
+      {
+        "id": "ig0",
+        "col": 14,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le script du Reel et la légende",
+        "say": "Un script de Reel, chaleureux et visuel, de 15 à 30 secondes, et sa légende avec hashtags.",
+        "input": "Le texte pilier final, les règles d’Instagram",
+        "output": "Un script et une légende"
+      },
+      {
+        "id": "ig1",
+        "col": 15,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note les 3 premières secondes",
+        "say": "L’améliorateur note les trois premières secondes et la légende.",
+        "input": "Le script",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "ig2",
+        "col": 16,
+        "lane": "ig",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "ig3",
+        "col": 17,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le script",
+        "say": "Zoe, la créatrice de contenu, valide le script.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig4",
+        "col": 18,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée le Reel, 9:16, avec musique",
+        "say": "Le Reel en 9:16, avec sous-titres à l’écran et une musique faite pour lui.",
+        "chips": [
+          "openart",
+          "suno"
+        ],
+        "input": "Script, style de la marque",
+        "output": "Un Reel"
+      },
+      {
+        "id": "ig5",
+        "col": 19,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le Reel",
+        "say": "Zoe valide le Reel.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig6",
+        "col": 20,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme : jeudi, 19 h",
+        "say": "L’audience d’Instagram fait défiler le soir.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "ig7",
+        "col": 21,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie sur Instagram et Facebook",
+        "say": "Il publie le Reel sur Instagram et Facebook.",
+        "chips": [
+          "meta"
+        ]
+      },
+      {
+        "id": "ig8",
+        "col": 22,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Trie commentaires et messages",
+        "say": "Il trie les commentaires et les messages privés, et prépare des réponses.",
+        "chips": [
+          "meta"
+        ]
+      },
+      {
+        "id": "ig9",
+        "col": 23,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond, ou fait remonter",
+        "say": "Zoe répond, ou fait remonter.",
+        "who": "zoe"
+      },
+      {
+        "id": "ig10",
+        "col": 24,
+        "lane": "ig",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit portée et enregistrements après 48 h",
+        "say": "48 heures plus tard, il lit la portée, les enregistrements et les partages.",
+        "chips": [
+          "meta"
+        ],
+        "input": "Statistiques Instagram",
+        "output": "Ce qui a marché"
+      },
+      {
+        "id": "ig11",
+        "col": 25,
+        "lane": "ig",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : sponsoriser, story, nouveau Reel",
+        "say": "Zoe décide : le sponsoriser, le republier en story, faire un autre Reel sur la même idée.",
+        "who": "zoe"
+      },
+      {
+        "id": "tt0",
+        "col": 15,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit l’accroche et un script de 30 s",
+        "say": "Un script TikTok : l’accroche dans les deux premières secondes, 30 secondes, dit comme on parle sur TikTok.",
+        "input": "Le texte pilier final, les règles de TikTok",
+        "output": "Un script"
+      },
+      {
+        "id": "tt1",
+        "col": 16,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note l’accroche en 2 secondes",
+        "say": "L’améliorateur note l’accroche et le rythme.",
+        "input": "Le script",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "tt2",
+        "col": 17,
+        "lane": "tt",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "tt3",
+        "col": 18,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le script",
+        "say": "L’agence qui gère votre TikTok valide le script.",
+        "who": "nova"
+      },
+      {
+        "id": "tt4",
+        "col": 19,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée la vidéo : coupes, sous-titres, son",
+        "say": "Une vidéo 9:16 : coupes rapides, sous-titres incrustés, un son fait pour elle.",
+        "chips": [
+          "openart",
+          "suno"
+        ],
+        "input": "Script",
+        "output": "Une vidéo"
+      },
+      {
+        "id": "tt5",
+        "col": 20,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le montage",
+        "say": "L’agence valide le montage.",
+        "who": "nova"
+      },
+      {
+        "id": "tt6",
+        "col": 21,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme : vendredi, 18 h",
+        "say": "L’audience de TikTok est là en fin de semaine.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "tt7",
+        "col": 22,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie sur TikTok",
+        "say": "Il publie sur TikTok.",
+        "chips": [
+          "tiktok"
+        ]
+      },
+      {
+        "id": "tt8",
+        "col": 23,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Trie les commentaires",
+        "say": "Il trie les commentaires et prépare des réponses.",
+        "chips": [
+          "tiktok"
+        ]
+      },
+      {
+        "id": "tt9",
+        "col": 24,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond, ou fait remonter",
+        "say": "L’agence répond, ou vous fait remonter.",
+        "who": "nova"
+      },
+      {
+        "id": "tt10",
+        "col": 25,
+        "lane": "tt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit vues et temps de visionnage",
+        "say": "Il lit les vues, le temps de visionnage et les partages.",
+        "chips": [
+          "tiktok"
+        ],
+        "input": "Statistiques TikTok",
+        "output": "Ce qui a retenu l’attention"
+      },
+      {
+        "id": "tt11",
+        "col": 26,
+        "lane": "tt",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : nouveau montage, nouveau son, arrêt",
+        "say": "L’agence décide : un nouveau montage, un nouveau son, ou arrêter cette idée.",
+        "who": "nova"
+      },
+      {
+        "id": "yt0",
+        "col": 16,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le script, le titre et les chapitres",
+        "say": "Un script YouTube, un titre de moins de 100 caractères, une description avec chapitres.",
+        "input": "Le texte pilier final, les règles de YouTube",
+        "output": "Script, titre, description"
+      },
+      {
+        "id": "yt1",
+        "col": 17,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note titre et description pour la recherche",
+        "say": "L’améliorateur note le titre et la description pour la recherche YouTube.",
+        "input": "Titre, description",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "yt2",
+        "col": 18,
+        "lane": "yt",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "yt3",
+        "col": 19,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le script",
+        "say": "Theo, le monteur vidéo, valide le script.",
+        "who": "theo"
+      },
+      {
+        "id": "yt4",
+        "col": 20,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée la vidéo, le Short et la miniature",
+        "say": "La vidéo 16:9, un Short 9:16 tiré d’elle, et une miniature 1280×720.",
+        "chips": [
+          "openart",
+          "suno",
+          "recraft"
+        ],
+        "input": "Script",
+        "output": "Vidéo, Short, miniature"
+      },
+      {
+        "id": "yt5",
+        "col": 21,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide la vidéo",
+        "say": "Theo termine le montage et le valide.",
+        "who": "theo"
+      },
+      {
+        "id": "yt6",
+        "col": 22,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme la première : mercredi",
+        "say": "La première est programmée le mercredi.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "yt7",
+        "col": 23,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie la vidéo et le Short",
+        "say": "Il publie la vidéo, puis le Short quelques jours plus tard.",
+        "chips": [
+          "youtube"
+        ]
+      },
+      {
+        "id": "yt8",
+        "col": 24,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Trie les commentaires, prépare les réponses",
+        "say": "Il trie les commentaires et prépare des réponses.",
+        "chips": [
+          "youtube"
+        ]
+      },
+      {
+        "id": "yt9",
+        "col": 25,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond aux commentaires",
+        "say": "Theo répond aux commentaires.",
+        "who": "theo"
+      },
+      {
+        "id": "yt10",
+        "col": 26,
+        "lane": "yt",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit le temps de visionnage, chaque semaine",
+        "say": "Chaque semaine, il lit le temps de visionnage, le taux de clic sur la miniature, les abonnés gagnés.",
+        "chips": [
+          "youtube"
+        ],
+        "input": "Statistiques YouTube",
+        "output": "Ce qu’il faut changer"
+      },
+      {
+        "id": "yt11",
+        "col": 27,
+        "lane": "yt",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : nouvelle miniature, nouveau Short",
+        "say": "Theo décide : une nouvelle miniature, un autre Short tiré de la même vidéo.",
+        "who": "theo"
+      },
+      {
+        "id": "x0",
+        "col": 17,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le fil, 280 caractères par post",
+        "say": "Un fil X : court et direct, l’essentiel dans le premier post.",
+        "input": "Le texte pilier final, les règles de X",
+        "output": "Un fil"
+      },
+      {
+        "id": "x1",
+        "col": 18,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note le premier post",
+        "say": "L’améliorateur note le premier post et la longueur de chacun.",
+        "input": "Le fil",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "x2",
+        "col": 19,
+        "lane": "x",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour être montré à une personne ? Sinon, retour à l’écriture, avec les remarques de l’améliorateur."
+      },
+      {
+        "id": "x3",
+        "col": 20,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide le fil",
+        "say": "Kai valide le fil.",
+        "who": "kai"
+      },
+      {
+        "id": "x4",
+        "col": 21,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Crée l’image 16:9",
+        "say": "Une image 16:9 pour le premier post.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Le fil",
+        "output": "Une image"
+      },
+      {
+        "id": "x5",
+        "col": 22,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Valide l’image",
+        "say": "Lea valide l’image.",
+        "who": "lea"
+      },
+      {
+        "id": "x6",
+        "col": 23,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Programme : lundi, 12 h",
+        "say": "Le fil est programmé le lundi à midi.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "x7",
+        "col": 24,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie sur X",
+        "say": "Il publie le fil.",
+        "chips": [
+          "x"
+        ]
+      },
+      {
+        "id": "x8",
+        "col": 25,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Trie réponses et mentions",
+        "say": "Il trie les réponses et les mentions et prépare des réponses.",
+        "chips": [
+          "x"
+        ]
+      },
+      {
+        "id": "x9",
+        "col": 26,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Répond, ou fait remonter",
+        "say": "Kai répond, ou fait remonter.",
+        "who": "kai"
+      },
+      {
+        "id": "x10",
+        "col": 27,
+        "lane": "x",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lit les impressions après 24 h",
+        "say": "24 heures plus tard, il lit les impressions et les réponses.",
+        "chips": [
+          "x"
+        ],
+        "input": "Statistiques X",
+        "output": "Ce qui a marché"
+      },
+      {
+        "id": "x11",
+        "col": 28,
+        "lane": "x",
+        "row": 0,
+        "kind": "person",
+        "text": "Décide : republier, fil de réponse",
+        "say": "Kai décide : le republier, ou poursuivre avec un fil de réponse.",
+        "who": "kai"
+      }
+    ],
+    "edges": [
+      [
+        "trig",
+        "topic"
+      ],
+      [
+        "topic",
+        "mia1"
+      ],
+      [
+        "mia1",
+        "research"
+      ],
+      [
+        "research",
+        "outline"
+      ],
+      [
+        "outline",
+        "noah1"
+      ],
+      [
+        "noah1",
+        "og"
+      ],
+      [
+        "og",
+        "outline",
+        "non",
+        "back"
+      ],
+      [
+        "og",
+        "draft",
+        "oui"
+      ],
+      [
+        "draft",
+        "mia2"
+      ],
+      [
+        "mia2",
+        "eg"
+      ],
+      [
+        "eg",
+        "draft",
+        "non",
+        "back"
+      ],
+      [
+        "req",
+        "trig"
+      ],
+      [
+        "eg",
+        "split",
+        "oui"
+      ],
+      [
+        "split",
+        "web0"
+      ],
+      [
+        "web0",
+        "web1"
+      ],
+      [
+        "web1",
+        "web2"
+      ],
+      [
+        "web2",
+        "web0",
+        "non",
+        "back"
+      ],
+      [
+        "web2",
+        "web3",
+        "oui"
+      ],
+      [
+        "web3",
+        "web4"
+      ],
+      [
+        "web4",
+        "web5"
+      ],
+      [
+        "web5",
+        "web6"
+      ],
+      [
+        "web6",
+        "web7",
+        "",
+        "wait"
+      ],
+      [
+        "web7",
+        "web8",
+        "",
+        "wait"
+      ],
+      [
+        "web8",
+        "web9"
+      ],
+      [
+        "web9",
+        "web10",
+        "",
+        "wait"
+      ],
+      [
+        "web10",
+        "web11"
+      ],
+      [
+        "split",
+        "li0"
+      ],
+      [
+        "li0",
+        "li1"
+      ],
+      [
+        "li1",
+        "li2"
+      ],
+      [
+        "li2",
+        "li0",
+        "non",
+        "back"
+      ],
+      [
+        "li2",
+        "li3",
+        "oui"
+      ],
+      [
+        "li3",
+        "li4"
+      ],
+      [
+        "li4",
+        "li5"
+      ],
+      [
+        "li5",
+        "li6"
+      ],
+      [
+        "li6",
+        "li7",
+        "",
+        "wait"
+      ],
+      [
+        "li7",
+        "li8",
+        "",
+        "wait"
+      ],
+      [
+        "li8",
+        "li9"
+      ],
+      [
+        "li9",
+        "li10",
+        "",
+        "wait"
+      ],
+      [
+        "li10",
+        "li11"
+      ],
+      [
+        "split",
+        "ig0"
+      ],
+      [
+        "ig0",
+        "ig1"
+      ],
+      [
+        "ig1",
+        "ig2"
+      ],
+      [
+        "ig2",
+        "ig0",
+        "non",
+        "back"
+      ],
+      [
+        "ig2",
+        "ig3",
+        "oui"
+      ],
+      [
+        "ig3",
+        "ig4"
+      ],
+      [
+        "ig4",
+        "ig5"
+      ],
+      [
+        "ig5",
+        "ig6"
+      ],
+      [
+        "ig6",
+        "ig7",
+        "",
+        "wait"
+      ],
+      [
+        "ig7",
+        "ig8",
+        "",
+        "wait"
+      ],
+      [
+        "ig8",
+        "ig9"
+      ],
+      [
+        "ig9",
+        "ig10",
+        "",
+        "wait"
+      ],
+      [
+        "ig10",
+        "ig11"
+      ],
+      [
+        "split",
+        "tt0"
+      ],
+      [
+        "tt0",
+        "tt1"
+      ],
+      [
+        "tt1",
+        "tt2"
+      ],
+      [
+        "tt2",
+        "tt0",
+        "non",
+        "back"
+      ],
+      [
+        "tt2",
+        "tt3",
+        "oui"
+      ],
+      [
+        "tt3",
+        "tt4"
+      ],
+      [
+        "tt4",
+        "tt5"
+      ],
+      [
+        "tt5",
+        "tt6"
+      ],
+      [
+        "tt6",
+        "tt7",
+        "",
+        "wait"
+      ],
+      [
+        "tt7",
+        "tt8",
+        "",
+        "wait"
+      ],
+      [
+        "tt8",
+        "tt9"
+      ],
+      [
+        "tt9",
+        "tt10",
+        "",
+        "wait"
+      ],
+      [
+        "tt10",
+        "tt11"
+      ],
+      [
+        "split",
+        "yt0"
+      ],
+      [
+        "yt0",
+        "yt1"
+      ],
+      [
+        "yt1",
+        "yt2"
+      ],
+      [
+        "yt2",
+        "yt0",
+        "non",
+        "back"
+      ],
+      [
+        "yt2",
+        "yt3",
+        "oui"
+      ],
+      [
+        "yt3",
+        "yt4"
+      ],
+      [
+        "yt4",
+        "yt5"
+      ],
+      [
+        "yt5",
+        "yt6"
+      ],
+      [
+        "yt6",
+        "yt7",
+        "",
+        "wait"
+      ],
+      [
+        "yt7",
+        "yt8",
+        "",
+        "wait"
+      ],
+      [
+        "yt8",
+        "yt9"
+      ],
+      [
+        "yt9",
+        "yt10",
+        "",
+        "wait"
+      ],
+      [
+        "yt10",
+        "yt11"
+      ],
+      [
+        "split",
+        "x0"
+      ],
+      [
+        "x0",
+        "x1"
+      ],
+      [
+        "x1",
+        "x2"
+      ],
+      [
+        "x2",
+        "x0",
+        "non",
+        "back"
+      ],
+      [
+        "x2",
+        "x3",
+        "oui"
+      ],
+      [
+        "x3",
+        "x4"
+      ],
+      [
+        "x4",
+        "x5"
+      ],
+      [
+        "x5",
+        "x6"
+      ],
+      [
+        "x6",
+        "x7",
+        "",
+        "wait"
+      ],
+      [
+        "x7",
+        "x8",
+        "",
+        "wait"
+      ],
+      [
+        "x8",
+        "x9"
+      ],
+      [
+        "x9",
+        "x10",
+        "",
+        "wait"
+      ],
+      [
+        "x10",
+        "x11"
+      ]
+    ],
+    "tour": [
+      "req",
+      "trig",
+      "topic",
+      "mia1",
+      "research",
+      "outline",
+      "noah1",
+      "og",
+      "draft",
+      "mia2",
+      "eg",
+      "split",
+      "web0",
+      "web1",
+      "li0",
+      "web2",
+      "li1",
+      "ig0",
+      "web3",
+      "li2",
+      "ig1",
+      "tt0",
+      "web4",
+      "li3",
+      "ig2",
+      "tt1",
+      "yt0",
+      "web5",
+      "li4",
+      "ig3",
+      "tt2",
+      "yt1",
+      "x0",
+      "web6",
+      "li5",
+      "ig4",
+      "tt3",
+      "yt2",
+      "x1",
+      "web7",
+      "li6",
+      "ig5",
+      "tt4",
+      "yt3",
+      "x2",
+      "web8",
+      "li7",
+      "ig6",
+      "tt5",
+      "yt4",
+      "x3",
+      "web9",
+      "li8",
+      "ig7",
+      "tt6",
+      "yt5",
+      "x4",
+      "web10",
+      "li9",
+      "ig8",
+      "tt7",
+      "yt6",
+      "x5",
+      "web11",
+      "li10",
+      "ig9",
+      "tt8",
+      "yt7",
+      "x6",
+      "li11",
+      "ig10",
+      "tt9",
+      "yt8",
+      "x7",
+      "ig11",
+      "tt10",
+      "yt9",
+      "x8",
+      "tt11",
+      "yt10",
+      "x9",
+      "yt11",
+      "x10",
+      "x11"
+    ],
+    "run": [
+      "req",
+      "trig",
+      "topic",
+      "mia1",
+      "research",
+      "outline",
+      "noah1",
+      "og",
+      "draft",
+      "mia2",
+      "eg",
+      "split",
+      [
+        "web0",
+        "li0",
+        "ig0",
+        "tt0",
+        "yt0",
+        "x0"
+      ],
+      [
+        "web1",
+        "li1",
+        "ig1",
+        "tt1",
+        "yt1",
+        "x1"
+      ],
+      [
+        "web2",
+        "li2",
+        "ig2",
+        "tt2",
+        "yt2",
+        "x2"
+      ],
+      [
+        "web3",
+        "li3",
+        "ig3",
+        "tt3",
+        "yt3",
+        "x3"
+      ],
+      [
+        "web4",
+        "li4",
+        "ig4",
+        "tt4",
+        "yt4",
+        "x4"
+      ],
+      [
+        "web5",
+        "li5",
+        "ig5",
+        "tt5",
+        "yt5",
+        "x5"
+      ],
+      [
+        "web6",
+        "li6",
+        "ig6",
+        "tt6",
+        "yt6",
+        "x6"
+      ],
+      [
+        "web7",
+        "li7",
+        "ig7",
+        "tt7",
+        "yt7",
+        "x7"
+      ],
+      [
+        "web8",
+        "li8",
+        "ig8",
+        "tt8",
+        "yt8",
+        "x8"
+      ],
+      [
+        "web9",
+        "li9",
+        "ig9",
+        "tt9",
+        "yt9",
+        "x9"
+      ],
+      [
+        "web10",
+        "li10",
+        "ig10",
+        "tt10",
+        "yt10",
+        "x10"
+      ],
+      [
+        "web11",
+        "li11",
+        "ig11",
+        "tt11",
+        "yt11",
+        "x11"
+      ]
+    ]
+  }
+}
