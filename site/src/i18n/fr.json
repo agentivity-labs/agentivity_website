@@ -505,6 +505,8 @@
     "linkedin_label": "Agentivity sur LinkedIn",
     "youtube_href": "https://www.youtube.com/@agentivity",
     "youtube_label": "Agentivity sur YouTube",
+    "x_href": "https://x.com/agentivity_io",
+    "x_label": "Agentivity sur X",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
     "install": "Installer Community",
     "install_href": "/fr/community",
