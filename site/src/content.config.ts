@@ -23,6 +23,16 @@ const blog = defineCollection({
     lang:        z.enum(['en', 'fr']).default('en'),
     draft:       z.boolean().default(false),
     faq:         z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    // The video the article goes with: given to search engines as a VideoObject with its chapters (key moments), once its
+    // YouTube address is known. Without `url`, nothing is given.
+    video: z.object({
+      url: z.string().url().optional(),
+      name: z.string(),
+      // ISO 8601, e.g. PT8M.
+      duration: z.string(),
+      uploadDate: z.coerce.date().optional(),
+      chapters: z.array(z.object({ at: z.number(), name: z.string() })).default([]),
+    }).optional(),
   }),
 });
 

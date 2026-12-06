@@ -47,11 +47,35 @@ const posting = {
   url: 'https://www.agentivity.io' + blogRoot + '/' + blogSlug(post.id),
 };
 const faq = post.data.faq;
-const schema = faq.length === 0 ? posting : [posting, {
+// The video, with each chapter as a key moment (a Clip that starts at its time and ends at the next one).
+const video = post.data.video;
+const at = (url: string, seconds: number) => url + (url.includes('?') ? '&' : '?') + 't=' + seconds;
+const videoObject = video?.url ? {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: video.name,
+  description: post.data.description,
+  thumbnailUrl: new URL(post.data.image ?? post.data.thumb ?? '/og-default.png', 'https://www.agentivity.io').href,
+  duration: video.duration,
+  ...(video.uploadDate ? { uploadDate: video.uploadDate.toISOString() } : {}),
+  contentUrl: video.url,
+  embedUrl: video.url,
+  inLanguage: 'en',
+  hasPart: video.chapters.map((chapter, i, list) => ({
+    '@type': 'Clip',
+    name: chapter.name,
+    startOffset: chapter.at,
+    ...(list[i + 1] ? { endOffset: list[i + 1].at } : {}),
+    url: at(video.url!, chapter.at),
+  })),
+} : undefined;
+const faqPage = faq.length === 0 ? undefined : {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
-}];
+};
+const extra = [videoObject, faqPage].filter(Boolean);
+const schema = extra.length === 0 ? posting : [posting, ...extra];
 ---
 <Base title={post.data.title + ' | Agentivity'} description={post.data.description} ogImage={post.data.image ?? post.data.thumb} schema={schema} lang={lang} alternates={hasOther} look="editorial">
 
