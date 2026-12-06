@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const SOURCE = process.env.AGENTIVITY_SOLUTIONS ?? 'C:/Agentivity/_solutions';
 // The folder of each solution in the source, by its slug on the site.
-const FOLDERS = { hiring: 'hiring-desk', 'purchase-to-pay': 'purchase-to-pay', 'quote-to-cash': 'quote-to-cash', 'employee-onboarding': 'employee-onboarding', 'month-end-close': 'month-end-close', 'employee-offboarding': 'employee-offboarding', 'social-media-studio': 'social-media-manager' };
+const FOLDERS = { hiring: 'hiring-desk', 'purchase-to-pay': 'purchase-to-pay', 'quote-to-cash': 'quote-to-cash', 'employee-onboarding': 'employee-onboarding', 'month-end-close': 'month-end-close', 'employee-offboarding': 'employee-offboarding', 'social-media-studio': 'social-media-manager', 'complaint-handling': 'complaint-handling' };
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const lib = join(SOURCE, '_lib', 'process-canvas');

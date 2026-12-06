@@ -1,0 +1,1450 @@
+{
+  "page": {
+    "meta": {
+      "title": "Complaint handling, from first email to cause fixed | Agentivity",
+      "description": "Customer complaints handled with an AI team: case opened, lot blocked, part returned, cause found, remedy agreed, credit or replacement, defect fixed."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-06, wording to review with marketing-content",
+    "slug": "complaint-handling",
+    "eyebrow": "Solutions · Support",
+    "title": "Every complaint answered, <em>and its cause removed.</em>",
+    "lead": "Agentivity runs the work between your people's decisions: it opens the case, finds the order and the lot, acknowledges within a day, gathers what quality needs, blocks the lot, creates the return, proposes the remedy, prepares the replacement or the credit note, answers the customer, and opens a corrective action when a defect comes back. Customer service, quality, sales, logistics and finance decide, each at their step.",
+    "cta": {
+      "label": "Ask for a study of your complaint handling",
+      "href": "/contact/?topic=complaints",
+      "second": "Watch the process run"
+    },
+    "glance": {
+      "company": "Built for a 500-person company"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "What it is",
+        "Your customer complaints, from the first email to the remedy and the cause removed, run with an AI team in the Agentivity Desk"
+      ],
+      [
+        "For whom",
+        "Companies of 200 to 2,000 people that make or sell products, with an ERP such as Dynamics 365 and a quality team"
+      ],
+      [
+        "How you get it",
+        "Delivered with you as a service, adapted to your rules, your thresholds and your apps"
+      ]
+    ],
+    "gains": {
+      "title": "Complaints that stay under control <em>as you grow</em>",
+      "lead": "At five people, the founder answers every complaint himself. As the company grows, complaints pass from service to quality to the warehouse to finance, and get lost between them. With Agentivity, every complaint follows the same path, and the causes get fixed.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employees",
+      "mark": 3,
+      "mark_label": "This process",
+      "note": "With Agentivity, more customers still means more complaints, but each one is handled the same way. The gain starts when your people work on the Desk; we measure it with you, before and after.",
+      "dims": [
+        {
+          "name": "Time to resolve",
+          "top": "Slow",
+          "bottom": "Fast",
+          "invert": true,
+          "without": [
+            10,
+            20,
+            32,
+            40,
+            45,
+            48
+          ],
+          "with": [
+            9,
+            10,
+            11,
+            12,
+            12,
+            13
+          ],
+          "without_why": [
+            "The complaint waits in a mailbox",
+            "Each team waits for the one before",
+            "Nobody owns the whole case"
+          ],
+          "with_why": [
+            "Acknowledged within a day, with a case number",
+            "Quality gets the lot history before asking",
+            "Each step has one owner, and the case moves on"
+          ],
+          "nodes": [
+            "open",
+            "ack",
+            "hist",
+            "remedy"
+          ]
+        },
+        {
+          "name": "Cost of complaints",
+          "top": "High cost",
+          "bottom": "Low cost",
+          "invert": true,
+          "without": [
+            12,
+            20,
+            30,
+            38,
+            43,
+            46
+          ],
+          "with": [
+            11,
+            12,
+            13,
+            14,
+            14,
+            15
+          ],
+          "without_why": [
+            "The same defect ships again",
+            "Goodwill is given without a rule",
+            "Carrier claims are never filed"
+          ],
+          "with_why": [
+            "The lot is blocked as soon as quality decides",
+            "Goodwill over €5,000 is approved by the sales director",
+            "Transport damage goes to the carrier"
+          ],
+          "nodes": [
+            "block",
+            "amt",
+            "marc",
+            "carrier"
+          ]
+        },
+        {
+          "name": "Defects that come back",
+          "top": "Often",
+          "bottom": "Rarely",
+          "invert": true,
+          "without": [
+            14,
+            24,
+            34,
+            42,
+            47,
+            50
+          ],
+          "with": [
+            12,
+            13,
+            13,
+            14,
+            14,
+            14
+          ],
+          "without_why": [
+            "Complaints are closed, causes are not",
+            "Production hears about it months later",
+            "Nobody checks the fix worked"
+          ],
+          "with_why": [
+            "Repeated or serious defects open a corrective action",
+            "Production gets the 8D with the root cause",
+            "Quality checks 30 days later"
+          ],
+          "nodes": [
+            "rep",
+            "capa",
+            "leo",
+            "verify"
+          ]
+        },
+        {
+          "name": "Customers kept",
+          "without": [
+            90,
+            80,
+            70,
+            64,
+            60,
+            58
+          ],
+          "with": [
+            92,
+            91,
+            90,
+            90,
+            89,
+            89
+          ],
+          "without_why": [
+            "Customers chase for an answer",
+            "The answer comes without a reason",
+            "Their account manager learns it last"
+          ],
+          "with_why": [
+            "Every customer gets an answer, with the reason",
+            "The account manager agrees the remedy",
+            "Each customer is asked how it was handled"
+          ],
+          "nodes": [
+            "close",
+            "nora",
+            "survey"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Complaints arrive in personal mailboxes and get lost.",
+        "Each complaint opens a case, acknowledged within a day."
+      ],
+      [
+        "Quality starts by asking for the order and the lot number.",
+        "Agentivity gathers the order, the lot, its production records and similar cases first."
+      ],
+      [
+        "The same defective lot keeps shipping.",
+        "The lot is blocked in stock as soon as quality decides."
+      ],
+      [
+        "Returns are improvised.",
+        "A return order and a label are created in Dynamics 365, linked to the case."
+      ],
+      [
+        "Goodwill depends on who picks up the phone.",
+        "A remedy is proposed with its cost; over €5,000, the sales director approves."
+      ],
+      [
+        "Credit notes and replacements wait for days.",
+        "They are prepared from the return order, for finance or the warehouse to approve."
+      ],
+      [
+        "The case is closed, the cause is not.",
+        "Repeated or serious defects open a corrective action, checked 30 days later."
+      ],
+      [
+        "Nobody sees the trends.",
+        "Each month, complaints by product, cause and cost, reviewed with production."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Details missing",
+        "node": "compl",
+        "text": "No lot number, blurry photos. Agentivity asks the customer, then picks the case up where it was."
+      },
+      {
+        "title": "Damaged in transport",
+        "node": "kind",
+        "text": "The boxes arrived crushed. The claim goes to the carrier; quality is not involved."
+      },
+      {
+        "title": "An invoice error",
+        "node": "bill",
+        "text": "The price is wrong. Finance checks it against the order; a credit note follows."
+      },
+      {
+        "title": "No need for the part",
+        "node": "ret",
+        "text": "The photos are enough. Daniel finds the cause without a return."
+      },
+      {
+        "title": "Not our fault",
+        "node": "fault",
+        "text": "The parts were used beyond their rating. The customer gets the test report, and no credit."
+      },
+      {
+        "title": "A large goodwill",
+        "node": "amt",
+        "text": "The remedy costs €12,000. Marc approves it before Nora calls the customer."
+      },
+      {
+        "title": "A defect that comes back",
+        "node": "rep",
+        "text": "Third complaint on the same part this quarter. A corrective action goes to production."
+      }
+    ],
+    "control": {
+      "title": "Your people decide at every step",
+      "never": [
+        "Promises a remedy before your people agree it",
+        "Gives goodwill over your threshold without the sales director",
+        "Posts a credit note without finance"
+      ],
+      "kept": [
+        "Every complaint, with its case, its documents and its answers",
+        "Who decided what, and when",
+        "Every corrective action, and whether it worked"
+      ],
+      "note": "Agentivity reads, gathers, prepares and follows up. Your people decide what is wrong, what is fair, and what to fix."
+    },
+    "team": {
+      "title": "The Agentivity team behind it",
+      "lead": "Five agents, each with one job, working in your apps. They follow rules you can read.",
+      "members": [
+        [
+          "Intake",
+          "Reads each complaint, opens the case, finds the order, the lot and the warranty, and acknowledges it."
+        ],
+        [
+          "Investigator",
+          "Gathers the lot's records and similar cases for quality, blocks the lot, creates the return."
+        ],
+        [
+          "Resolver",
+          "Proposes the remedy and its cost, prepares the replacement order or the credit note."
+        ],
+        [
+          "Customer voice",
+          "Answers the customer with the reason, and asks how it was handled."
+        ],
+        [
+          "Improver",
+          "Opens corrective actions, follows them up, and reports trends each month."
+        ]
+      ],
+      "rules": [
+        "Acknowledges every complaint within a day",
+        "Never promises a remedy on its own",
+        "Follows your goodwill thresholds",
+        "Keeps every document with the case",
+        "Opens a corrective action for any repeated or serious defect"
+      ]
+    },
+    "limits": {
+      "title": "What it is not",
+      "items": [
+        "Not a replacement for your quality engineers: it gives them the facts first",
+        "Not a call centre: your people speak to the customer",
+        "Not a template to install alone: we deliver it with you"
+      ]
+    },
+    "apps_how": {
+      "case": "Through its API",
+      "d365": "Through its API",
+      "outlook": "Through Microsoft 365",
+      "sharepoint": "Through Microsoft 365",
+      "teams": "Through Microsoft 365",
+      "powerbi": "Through its API"
+    },
+    "decides": {
+      "julia": "Reports the problem, sends the parts back, gets the answer.",
+      "sam": "Qualifies each complaint and approves the answers.",
+      "daniel": "Decides on the return and the lot, finds the cause, checks the fix.",
+      "nora": "Agrees the remedy with the customer.",
+      "marc": "Approves goodwill over €5,000.",
+      "ben": "Receives and inspects the returned parts, ships the replacement.",
+      "frank": "Approves and posts the credit notes.",
+      "leo": "Fixes the cause on the line.",
+      "claire": "Reviews the trends each month and decides what to fix next."
+    },
+    "delivery": {
+      "title": "Turnkey, adapted to your company",
+      "lead": "This is a solution we deliver with you, not a template to install alone. It starts with a study of your process.",
+      "steps": [
+        [
+          "Study",
+          "A consulting mission: we study how complaints are handled today, your rules, thresholds and apps, and map your process with Agentivity in it."
+        ],
+        [
+          "Connect",
+          "We connect Agentivity to your ERP, your case tool, your mailbox and your documents."
+        ],
+        [
+          "Run alongside",
+          "Your teams work in the Agentivity Desk on real complaints, with us next to them, until it runs the way you want."
+        ],
+        [
+          "Grow",
+          "The same Desk and connections serve the next process: returns, warranty claims, supplier complaints."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Quote to cash",
+        "From the request for a quote to the cash in."
+      ],
+      [
+        "Purchase to pay",
+        "From the purchase request to the supplier paid."
+      ],
+      [
+        "Month-end close",
+        "From cut-off to figures you can sign."
+      ]
+    ],
+    "contact": {
+      "title": "Let us study your complaint handling.",
+      "text": "A consulting mission, run with your teams: we study how complaints are handled today, your rules and your apps, then show you your own process running with Agentivity, and what it takes to put it in place."
+    },
+    "faq": [
+      [
+        "Do we have to use these apps?",
+        "No. We connect Agentivity to the ERP, case tool and mailbox you use, through their APIs."
+      ],
+      [
+        "Does Agentivity answer customers on its own?",
+        "It sends the acknowledgement. Every other answer is approved by your people."
+      ],
+      [
+        "Can it handle supplier complaints too?",
+        "Yes, the same way, in the other direction. The study tells you what to start with."
+      ],
+      [
+        "How long does it take?",
+        "It depends on your process and your apps. The study tells you, before you commit to anything else."
+      ],
+      [
+        "What does the study cover?",
+        "A consulting mission with your teams: how complaints are handled today, your checkpoints, your rules and apps, and what you need. You get the map of your process with Agentivity in it, and what it takes to run it."
+      ]
+    ],
+    "footnote": "Product names and logos identify the apps involved; they are not partners."
+  },
+  "process": {
+    "title": "Complaint handling",
+    "company": "A 500-person company",
+    "lanes": [
+      {
+        "id": "cust",
+        "label": "Customers",
+        "sub": "Outside the company",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "cs",
+        "label": "Customer service",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "sales",
+        "label": "Sales",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "q",
+        "label": "Quality",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "prod",
+        "label": "Production",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "log",
+        "label": "Logistics",
+        "sub": "Warehouse and transport",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "fin",
+        "label": "Finance",
+        "kind": "dept",
+        "rows": 2
+      }
+    ],
+    "systemsLabel": "Your systems",
+    "systemsSub": "Agentivity reads and writes through their APIs",
+    "people": [
+      {
+        "id": "julia",
+        "name": "Julia",
+        "role": "Customer",
+        "color": "#6B7790",
+        "photo": "faces/face11.jpg",
+        "outside": true
+      },
+      {
+        "id": "sam",
+        "name": "Sam",
+        "role": "Customer service",
+        "color": "#FF7F50",
+        "photo": "faces/face18.jpg"
+      },
+      {
+        "id": "nora",
+        "name": "Nora",
+        "role": "Account executive",
+        "color": "#8B6BF2",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Sales director",
+        "color": "#E0A21B",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "daniel",
+        "name": "Daniel",
+        "role": "Quality engineer",
+        "color": "#2FBFB0",
+        "photo": "faces/face13.jpg"
+      },
+      {
+        "id": "claire",
+        "name": "Claire",
+        "role": "Head of operations",
+        "color": "#C8465C",
+        "photo": "faces/face14.jpg"
+      },
+      {
+        "id": "leo",
+        "name": "Leo",
+        "role": "Production manager",
+        "color": "#5B6B8C",
+        "photo": "faces/face06.jpg"
+      },
+      {
+        "id": "ben",
+        "name": "Ben",
+        "role": "Warehouse",
+        "color": "#22A06B",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "frank",
+        "name": "Frank",
+        "role": "Accounts receivable",
+        "color": "#3D7BD9",
+        "photo": "faces/face20.jpg"
+      }
+    ],
+    "systems": [
+      {
+        "id": "case",
+        "label": "Dynamics 365 Customer Service",
+        "sub": "Cases and their history",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "d365",
+        "label": "Dynamics 365 F&O",
+        "sub": "Orders, lots, returns, credit notes",
+        "logo": "logos/dynamics365.svg"
+      },
+      {
+        "id": "outlook",
+        "label": "Outlook",
+        "sub": "Microsoft 365 mail",
+        "logo": "logos/outlook.svg"
+      },
+      {
+        "id": "sharepoint",
+        "label": "SharePoint",
+        "sub": "Photos, test reports, 8D",
+        "logo": "logos/sharepoint.svg"
+      },
+      {
+        "id": "teams",
+        "label": "Teams",
+        "sub": "Alerts to the teams",
+        "logo": "logos/teams.svg"
+      },
+      {
+        "id": "powerbi",
+        "label": "Power BI",
+        "sub": "Complaint trends",
+        "logo": "logos/powerbi.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Receive",
+        "from": 0,
+        "to": 4
+      },
+      {
+        "label": "Qualify",
+        "from": 5,
+        "to": 7
+      },
+      {
+        "label": "Investigate",
+        "from": 8,
+        "to": 15
+      },
+      {
+        "label": "Remedy",
+        "from": 16,
+        "to": 21
+      },
+      {
+        "label": "Close and improve",
+        "from": 22,
+        "to": 25
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ask",
+        "col": 0,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Reports a defect, with photos",
+        "say": "Julia, a customer, writes that 40 parts from her last delivery are cracked. She attaches photos.",
+        "who": "julia",
+        "start": true
+      },
+      {
+        "id": "open",
+        "col": 1,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Reads the complaint, opens a case",
+        "say": "Agentivity reads the email and opens a case: customer, product, what is wrong.",
+        "sys": [
+          [
+            "outlook",
+            "Reads the service mailbox",
+            "read"
+          ],
+          [
+            "case",
+            "Opens the case",
+            "write"
+          ]
+        ],
+        "input": "The customer's email and photos",
+        "output": "A case"
+      },
+      {
+        "id": "find",
+        "col": 2,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Finds the order, the lot and the warranty",
+        "say": "It finds the order, the delivery, the lot number and whether the parts are under warranty.",
+        "sys": [
+          [
+            "d365",
+            "Reads the order, delivery and lot",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "ack",
+        "col": 3,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Acknowledges within 24 hours",
+        "say": "It acknowledges the complaint with a case number and what happens next.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the acknowledgement",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "compl",
+        "col": 4,
+        "lane": "cs",
+        "row": 0,
+        "kind": "gate",
+        "text": "All we need?",
+        "say": "Lot number, quantities, photos: is everything there to investigate?"
+      },
+      {
+        "id": "more",
+        "col": 4,
+        "lane": "cs",
+        "row": 1,
+        "kind": "agent",
+        "text": "Asks for the lot number, more photos",
+        "say": "It asks the customer for what is missing, then goes back to the case.",
+        "sys": [
+          [
+            "outlook",
+            "Asks the customer",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "sam",
+        "col": 5,
+        "lane": "cs",
+        "row": 0,
+        "kind": "person",
+        "text": "Qualifies the complaint",
+        "say": "Sam, in customer service, reads the case and confirms what kind of problem it is.",
+        "who": "sam"
+      },
+      {
+        "id": "kind",
+        "col": 6,
+        "lane": "cs",
+        "row": 0,
+        "kind": "gate",
+        "text": "What went wrong?",
+        "say": "A product defect, damage in transport, or an invoice error: each goes its own way."
+      },
+      {
+        "id": "carrier",
+        "col": 7,
+        "lane": "log",
+        "row": 1,
+        "kind": "agent",
+        "text": "Transport damage: claims from the carrier",
+        "say": "Damaged in transport: it opens a claim with the carrier, with the photos and the delivery note.",
+        "sys": [
+          [
+            "d365",
+            "Reads the delivery note",
+            "read"
+          ],
+          [
+            "outlook",
+            "Sends the claim",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "bill",
+        "col": 7,
+        "lane": "fin",
+        "row": 1,
+        "kind": "agent",
+        "text": "Invoice error: checks it against the order",
+        "say": "An invoice error: it compares the invoice with the order, the price list and the delivery.",
+        "sys": [
+          [
+            "d365",
+            "Reads invoice, order, prices",
+            "read"
+          ]
+        ]
+      },
+      {
+        "id": "hist",
+        "col": 7,
+        "lane": "q",
+        "row": 0,
+        "kind": "agent",
+        "text": "Defect: gathers lot history, similar cases",
+        "say": "A product defect: it gathers the lot's production and test records, and other complaints on the same product.",
+        "sys": [
+          [
+            "d365",
+            "Reads the lot's production records",
+            "read"
+          ],
+          [
+            "case",
+            "Finds similar cases",
+            "read"
+          ],
+          [
+            "teams",
+            "Alerts quality",
+            "write"
+          ]
+        ],
+        "output": "A file for the quality engineer"
+      },
+      {
+        "id": "daniel",
+        "col": 8,
+        "lane": "q",
+        "row": 0,
+        "kind": "person",
+        "text": "Decides what to contain and test",
+        "say": "Daniel, the quality engineer, decides to block the lot, and whether he needs the parts back.",
+        "who": "daniel"
+      },
+      {
+        "id": "ret",
+        "col": 10,
+        "lane": "q",
+        "row": 0,
+        "kind": "gate",
+        "text": "Part needed back?",
+        "say": "Can he find the cause from the photos and the records, without the parts?"
+      },
+      {
+        "id": "block",
+        "col": 9,
+        "lane": "q",
+        "row": 0,
+        "kind": "agent",
+        "text": "Blocks the same lot in stock",
+        "say": "Containment first: it blocks the rest of the lot in stock, so no other customer gets it.",
+        "sys": [
+          [
+            "d365",
+            "Blocks the lot",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "rma",
+        "col": 11,
+        "lane": "log",
+        "row": 0,
+        "kind": "agent",
+        "text": "Creates the return order, sends the label",
+        "say": "It creates the return order in Dynamics 365 and sends the customer the return label.",
+        "sys": [
+          [
+            "d365",
+            "Creates the return order (RMA)",
+            "write"
+          ],
+          [
+            "outlook",
+            "Sends the label",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "ship",
+        "col": 12,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Sends the parts back",
+        "say": "Julia sends the cracked parts back with the return number.",
+        "who": "julia"
+      },
+      {
+        "id": "ben",
+        "col": 13,
+        "lane": "log",
+        "row": 0,
+        "kind": "person",
+        "text": "Receives and inspects the parts",
+        "say": "Ben, in the warehouse, receives the parts and records what he sees.",
+        "who": "ben"
+      },
+      {
+        "id": "cause",
+        "col": 14,
+        "lane": "q",
+        "row": 0,
+        "kind": "person",
+        "text": "Finds the root cause",
+        "say": "Daniel tests the parts and finds the cause, with the history Agentivity gathered.",
+        "who": "daniel"
+      },
+      {
+        "id": "fault",
+        "col": 15,
+        "lane": "q",
+        "row": 0,
+        "kind": "gate",
+        "text": "Our fault?",
+        "say": "Is the defect ours, or did it come from how the parts were used?"
+      },
+      {
+        "id": "expl",
+        "col": 17,
+        "lane": "cs",
+        "row": 1,
+        "kind": "agent",
+        "text": "Explains the result, with the report",
+        "say": "Not our fault: it writes to the customer with the test report, for Sam to approve.",
+        "sys": [
+          [
+            "sharepoint",
+            "Attaches the test report",
+            "read"
+          ],
+          [
+            "outlook",
+            "Sends the answer",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "noc",
+        "col": 18,
+        "lane": "cs",
+        "row": 1,
+        "kind": "end",
+        "text": "Closed, no credit",
+        "say": "The case is closed with the report attached.",
+        "done": true
+      },
+      {
+        "id": "remedy",
+        "col": 16,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Proposes the remedy: replace or credit",
+        "say": "Our fault, or the carrier's, or an invoice error: it proposes the remedy and its cost.",
+        "sys": [
+          [
+            "d365",
+            "Reads prices and stock",
+            "read"
+          ],
+          [
+            "case",
+            "Records the proposal",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "amt",
+        "col": 17,
+        "lane": "sales",
+        "row": 0,
+        "kind": "gate",
+        "text": "Over €5,000?",
+        "say": "Goodwill over €5,000 needs the sales director."
+      },
+      {
+        "id": "marc",
+        "col": 17,
+        "lane": "sales",
+        "row": 1,
+        "kind": "person",
+        "text": "Approves the goodwill",
+        "say": "Marc approves the amount.",
+        "who": "marc"
+      },
+      {
+        "id": "nora",
+        "col": 18,
+        "lane": "sales",
+        "row": 0,
+        "kind": "person",
+        "text": "Agrees the remedy with the customer",
+        "say": "Nora, the account executive, calls Julia and agrees the remedy.",
+        "who": "nora"
+      },
+      {
+        "id": "rem",
+        "col": 19,
+        "lane": "sales",
+        "row": 0,
+        "kind": "gate",
+        "text": "Replace or credit?",
+        "say": "Julia wants new parts, or a credit."
+      },
+      {
+        "id": "repl",
+        "col": 20,
+        "lane": "log",
+        "row": 0,
+        "kind": "agent",
+        "text": "Replace: creates the replacement order",
+        "say": "It creates the replacement order, linked to the return.",
+        "sys": [
+          [
+            "d365",
+            "Creates the replacement order",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "ben2",
+        "col": 21,
+        "lane": "log",
+        "row": 0,
+        "kind": "person",
+        "text": "Ships the replacement",
+        "say": "Ben ships the new parts.",
+        "who": "ben"
+      },
+      {
+        "id": "cn",
+        "col": 20,
+        "lane": "fin",
+        "row": 0,
+        "kind": "agent",
+        "text": "Credit: prepares the credit note",
+        "say": "It prepares the credit note from the return order.",
+        "sys": [
+          [
+            "d365",
+            "Prepares the credit note",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "frank",
+        "col": 21,
+        "lane": "fin",
+        "row": 0,
+        "kind": "person",
+        "text": "Approves the credit note",
+        "say": "Frank, in accounts receivable, approves and posts the credit note.",
+        "who": "frank"
+      },
+      {
+        "id": "close",
+        "col": 22,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Answers the customer, closes the case",
+        "say": "It tells Julia what was done, with the tracking or the credit note, and closes the case.",
+        "sys": [
+          [
+            "outlook",
+            "Sends the answer",
+            "write"
+          ],
+          [
+            "case",
+            "Closes the case",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "reply",
+        "col": 23,
+        "lane": "cust",
+        "row": 0,
+        "kind": "outside",
+        "text": "Gets the answer and the remedy",
+        "say": "Julia gets new parts, or her credit, with the reason.",
+        "who": "julia"
+      },
+      {
+        "id": "survey",
+        "col": 24,
+        "lane": "cs",
+        "row": 0,
+        "kind": "agent",
+        "text": "Asks how it was handled",
+        "say": "A few days later, it asks Julia how the complaint was handled.",
+        "sys": [
+          [
+            "outlook",
+            "Sends a short survey",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "done",
+        "col": 25,
+        "lane": "cs",
+        "row": 0,
+        "kind": "end",
+        "text": "Case closed",
+        "say": "The case is closed, with every step and every document kept.",
+        "done": true
+      },
+      {
+        "id": "rep",
+        "col": 16,
+        "lane": "q",
+        "row": 1,
+        "kind": "gate",
+        "text": "Repeated, or serious?",
+        "say": "Has the same defect come back, or could it hurt someone?"
+      },
+      {
+        "id": "logd",
+        "col": 17,
+        "lane": "q",
+        "row": 1,
+        "kind": "end",
+        "text": "Logged",
+        "say": "A one-off: it stays in the history for the monthly review.",
+        "done": true
+      },
+      {
+        "id": "capa",
+        "col": 17,
+        "lane": "prod",
+        "row": 0,
+        "kind": "agent",
+        "text": "Opens a corrective action (8D)",
+        "say": "It opens a corrective action with the root cause, the containment and the parts involved.",
+        "sys": [
+          [
+            "sharepoint",
+            "Opens the 8D report",
+            "write"
+          ],
+          [
+            "teams",
+            "Tells production",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "leo",
+        "col": 18,
+        "lane": "prod",
+        "row": 0,
+        "kind": "person",
+        "text": "Fixes the cause on the line",
+        "say": "Leo, the production manager, changes the process and records what he changed.",
+        "who": "leo"
+      },
+      {
+        "id": "verify",
+        "col": 19,
+        "lane": "q",
+        "row": 1,
+        "kind": "person",
+        "text": "Checks it worked, 30 days later",
+        "say": "Thirty days later, Daniel checks the defect has not come back, and closes the 8D.",
+        "who": "daniel"
+      },
+      {
+        "id": "trend",
+        "col": 20,
+        "lane": "q",
+        "row": 1,
+        "kind": "agent",
+        "text": "Reports complaints by product and cause",
+        "say": "Each month, it reports complaints by product, cause, cost and time to close.",
+        "sys": [
+          [
+            "powerbi",
+            "Updates the report",
+            "write"
+          ]
+        ]
+      },
+      {
+        "id": "claire",
+        "col": 21,
+        "lane": "q",
+        "row": 1,
+        "kind": "person",
+        "text": "Reviews the trends with production",
+        "say": "Claire, head of operations, reviews the trends and decides what to fix next.",
+        "who": "claire"
+      }
+    ],
+    "edges": [
+      [
+        "ask",
+        "open",
+        "",
+        "message"
+      ],
+      [
+        "open",
+        "find"
+      ],
+      [
+        "find",
+        "ack"
+      ],
+      [
+        "ack",
+        "compl"
+      ],
+      [
+        "compl",
+        "sam",
+        "yes"
+      ],
+      [
+        "compl",
+        "more",
+        "no"
+      ],
+      [
+        "more",
+        "find",
+        "",
+        "back"
+      ],
+      [
+        "sam",
+        "kind"
+      ],
+      [
+        "kind",
+        "hist"
+      ],
+      [
+        "kind",
+        "carrier"
+      ],
+      [
+        "kind",
+        "bill"
+      ],
+      [
+        "hist",
+        "daniel"
+      ],
+      [
+        "ret",
+        "rma",
+        "yes"
+      ],
+      [
+        "ret",
+        "cause",
+        "no"
+      ],
+      [
+        "rma",
+        "ship",
+        "",
+        "message"
+      ],
+      [
+        "ship",
+        "ben",
+        "",
+        "message"
+      ],
+      [
+        "ben",
+        "cause"
+      ],
+      [
+        "cause",
+        "fault"
+      ],
+      [
+        "fault",
+        "expl",
+        "no"
+      ],
+      [
+        "expl",
+        "noc"
+      ],
+      [
+        "fault",
+        "remedy",
+        "yes"
+      ],
+      [
+        "fault",
+        "rep",
+        "in parallel"
+      ],
+      [
+        "carrier",
+        "remedy"
+      ],
+      [
+        "bill",
+        "remedy"
+      ],
+      [
+        "remedy",
+        "amt"
+      ],
+      [
+        "amt",
+        "marc",
+        "yes"
+      ],
+      [
+        "amt",
+        "nora",
+        "no"
+      ],
+      [
+        "marc",
+        "nora"
+      ],
+      [
+        "nora",
+        "rem"
+      ],
+      [
+        "rem",
+        "repl"
+      ],
+      [
+        "rem",
+        "cn"
+      ],
+      [
+        "repl",
+        "ben2"
+      ],
+      [
+        "cn",
+        "frank"
+      ],
+      [
+        "ben2",
+        "close"
+      ],
+      [
+        "frank",
+        "close"
+      ],
+      [
+        "close",
+        "reply",
+        "",
+        "message"
+      ],
+      [
+        "reply",
+        "survey",
+        "",
+        "wait"
+      ],
+      [
+        "survey",
+        "done"
+      ],
+      [
+        "rep",
+        "capa",
+        "yes"
+      ],
+      [
+        "rep",
+        "logd",
+        "no"
+      ],
+      [
+        "capa",
+        "leo"
+      ],
+      [
+        "leo",
+        "verify",
+        "",
+        "wait"
+      ],
+      [
+        "verify",
+        "trend"
+      ],
+      [
+        "trend",
+        "claire"
+      ],
+      [
+        "daniel",
+        "block"
+      ],
+      [
+        "block",
+        "ret"
+      ]
+    ],
+    "tour": [
+      "ask",
+      "open",
+      "find",
+      "ack",
+      "compl",
+      "more",
+      "sam",
+      "kind",
+      "hist",
+      "carrier",
+      "bill",
+      "daniel",
+      "block",
+      "ret",
+      "rma",
+      "ship",
+      "ben",
+      "cause",
+      "fault",
+      "remedy",
+      "rep",
+      "expl",
+      "amt",
+      "marc",
+      "logd",
+      "capa",
+      "noc",
+      "nora",
+      "leo",
+      "rem",
+      "verify",
+      "trend",
+      "repl",
+      "cn",
+      "claire",
+      "ben2",
+      "frank",
+      "close",
+      "reply",
+      "survey",
+      "done"
+    ],
+    "run": [
+      "ask",
+      "open",
+      "find",
+      "ack",
+      "compl",
+      "sam",
+      "kind",
+      "hist",
+      "daniel",
+      "block",
+      "ret",
+      "rma",
+      "ship",
+      "ben",
+      "cause",
+      "fault",
+      [
+        "remedy",
+        "rep"
+      ],
+      [
+        "amt",
+        "capa"
+      ],
+      [
+        "nora",
+        "leo"
+      ],
+      [
+        "rem",
+        "verify"
+      ],
+      [
+        "repl",
+        "trend"
+      ],
+      [
+        "ben2",
+        "claire"
+      ],
+      "close",
+      "reply",
+      "survey",
+      "done"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Complaint handling, studied and run with you | Agentivity Services",
+  "description": "How we study a complaint process and run it with Agentivity: case, lot, return, root cause, remedy, credit or replacement, corrective action.",
+  "type": "Solution",
+  "name": "Complaint handling",
+  "kind": "Process",
+  "solution": "complaint-handling",
+  "summary": "A complaint process mapped with the teams of a 500-person company, from the customer's first email to the remedy and the cause fixed: who decides, what Agentivity does between, and what it reads and writes in each app.",
+  "h1": "Your complaint handling,",
+  "h1_accent": "studied and run with you.",
+  "lead": "We study how complaints really travel in your company, with your teams: customer service, quality, sales, logistics, finance and production, in your apps. Then we put Agentivity between the decisions and run it alongside your people until it works the way you want.",
+  "facts": [
+    { "label": "The mission", "value": "A study of your process, then the connection to your apps and a period run alongside your teams" },
+    { "label": "For whom", "value": "Companies of 200 to 2,000 people that make or sell products, with an ERP and a quality team" },
+    { "label": "What you get", "value": "Every complaint handled in the Agentivity Desk, and its cause fixed" }
+  ]
+}

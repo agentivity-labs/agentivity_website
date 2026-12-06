@@ -140,12 +140,14 @@
           "title": "Support",
           "items": [
             {
-              "label": "Service Desk",
-              "href": "/solutions/service-desk",
+              "label": "Complaint handling",
+              "href": "/solutions/complaint-handling",
               "live": true
             },
             {
-              "label": "Complaint Handler"
+              "label": "Service Desk",
+              "href": "/solutions/service-desk",
+              "live": true
             },
             {
               "label": "Order Support Agent"
@@ -9431,6 +9433,10 @@
         "Creators": "For people who make videos, podcasts and newsletters."
       },
       "cards": {
+        "complaint-handling": {
+          "line": "From the first email to the cause fixed: your people decide, Agentivity opens, gathers, prepares and follows up.",
+          "image": "/media/process/complaint-handling-card.webp"
+        },
         "social-media-studio": {
           "line": "One idea, then each channel on its own: its owner, its tone, its day. Agentivity writes, makes and schedules; your team decides.",
           "image": "/media/process/social-media-studio-card.webp"
@@ -9496,7 +9502,6 @@
       "soon": {
         "Lead Researcher": "A company profile and a fit score.",
         "Account Manager": "Your key accounts followed, the next step prepared.",
-        "Complaint Handler": "A complaint taken to a proposed answer.",
         "Order Support Agent": "Order and delivery questions answered.",
         "Subscription Care": "Subscription changes and renewals handled.",
         "Cash Flow Analyst": "A cash forecast from your figures.",
