@@ -76,7 +76,7 @@ const config = {
               <span class="st-label">{s.form.slug_label}</span>
               <span class="st-slug">
                 <input type="text" name="slug" placeholder={s.form.slug_placeholder} maxlength="30" autocomplete="off"
-                       autocapitalize="none" spellcheck="false" pattern="[a-z0-9-]{3,30}" required />
+                       autocapitalize="none" spellcheck="false" pattern="[a-z0-9\-]{3,30}" required />
                 <span class="st-slug-domain">.agentivity.app</span>
               </span>
               <span class="st-hint" data-slug-status aria-live="polite">{s.form.slug_address}: <strong data-slug-preview>…</strong></span>
