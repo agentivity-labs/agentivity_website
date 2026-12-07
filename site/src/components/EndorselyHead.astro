@@ -1,0 +1,8 @@
+---
+// The script of Endorsely (affiliate links), in the head of every page of the site and of the documentation.
+// Loaded at once, or only after the visitor accepts cookies (ConsentBanner): see ENDORSELY_LOAD.
+import { ENDORSELY_ID, ENDORSELY_LOAD } from '../lib/endorsely';
+---
+{ENDORSELY_LOAD === 'always'
+  ? <script is:inline async src="https://assets.endorsely.com/endorsely.js" data-endorsely={ENDORSELY_ID}></script>
+  : <Fragment set:html={`<script>window.__endorselyId = '${ENDORSELY_ID}';</script>`} />}

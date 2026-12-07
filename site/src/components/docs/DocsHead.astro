@@ -3,6 +3,7 @@
 // Nothing is requested from Google here: the loading happens only after the visitor accepts (see ConsentBanner).
 import { getCollection } from 'astro:content';
 import Default from '@astrojs/starlight/components/Head.astro';
+import EndorselyHead from '../EndorselyHead.astro';
 
 // A French page that has no translation yet shows the English text (a Starlight fallback). Such a page is a copy of the
 // English one, so it names the English page as canonical, and the sitemap leaves it out (astro.config.mjs); neither
@@ -32,6 +33,7 @@ const fontsHref = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href={fontsHref} />
+<EndorselyHead />
 {GTM_ID && (
   <Fragment set:html={`<script>
 window.dataLayer = window.dataLayer || [];

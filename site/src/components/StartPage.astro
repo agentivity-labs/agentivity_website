@@ -154,6 +154,17 @@ const config = {
       return Object.fromEntries(Object.entries(said).filter(([, v]) => v));
     };
 
+    // The affiliate (Endorsely), read at submit: `referral` is the referral id Endorsely gave its script (in the page, or
+    // in its cookie when the script is not there yet); `referralCode` is the affiliate's code of the address (?via=),
+    // sent only without a referral id, for matching by hand. The service cleans both.
+    const affiliate = () => {
+      const cookie = document.cookie.split('; ').find((c) => c.startsWith('endorsely_referral='))?.slice('endorsely_referral='.length);
+      let referral = (window as any).endorsely_referral || (cookie ? decodeURIComponent(cookie) : '');
+      if (typeof referral !== 'string' || referral === 'null') referral = '';
+      const referralCode = referral ? '' : new URLSearchParams(location.search).get('via') ?? '';
+      return Object.fromEntries(Object.entries({ referral, referralCode }).filter(([, v]) => v));
+    };
+
     // The plan from the address (?plan=business), when it is one of the plans offered.
     const wanted = new URLSearchParams(location.search).get('plan');
     form.querySelector<HTMLInputElement>(`input[name="plan"][value="${CSS.escape(wanted ?? '')}"]`)?.click();
@@ -231,7 +242,7 @@ const config = {
         const answer = await fetch(`${config.api}/api/v1/signup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, slug, plan: data.get('plan'), language: config.lang, turnstileToken: token, ...origin() }),
+          body: JSON.stringify({ email, slug, plan: data.get('plan'), language: config.lang, turnstileToken: token, ...origin(), ...affiliate() }),
         });
         const said = await answer.json().catch(() => ({}));
         if (!answer.ok) {

@@ -70,13 +70,27 @@ const cookieCopy = pageLang === 'fr'
       document.head.appendChild(s);
     }
 
-    // Removes the cookies set by Google Analytics (_ga, _ga_<id>), whichever domain they were set on.
+    // Endorsely (affiliate links), when it waits for consent (ENDORSELY_LOAD = 'consent'): EndorselyHead only leaves its
+    // id. Its script finds the id in its own tag. Called only after the visitor has accepted, and at most once per page.
+    function loadEndorsely() {
+      const w = window as any;
+      if (!w.__endorselyId || w.__endorselyLoaded) return;
+      w.__endorselyLoaded = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://assets.endorsely.com/endorsely.js';
+      s.setAttribute('data-endorsely', w.__endorselyId);
+      document.head.appendChild(s);
+    }
+
+    // Removes the cookies set by Google Analytics (_ga, _ga_<id>), whichever domain they were set on, and the one of
+    // Endorsely when it waits for consent.
     function deleteAnalyticsCookies() {
       const host = location.hostname;
       const labels = host.split('.');
       const domains = ['', host, '.' + host];
       if (labels.length > 2) domains.push('.' + labels.slice(-2).join('.'));
-      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((name) => name === '_ga' || name.startsWith('_ga_')).forEach((name) => {
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((name) => name === '_ga' || name.startsWith('_ga_') || (name === 'endorsely_referral' && (window as any).__endorselyId)).forEach((name) => {
         domains.forEach((domain) => {
           document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;' + (domain ? ' domain=' + domain + ';' : '');
         });
@@ -96,7 +110,7 @@ const cookieCopy = pageLang === 'fr'
       const hide = () => { banner?.setAttribute('hidden', ''); };
 
       const stored = readChoice();
-      if (stored === 'accepted') loadGTM();
+      if (stored === 'accepted') { loadGTM(); loadEndorsely(); }
       else if (stored !== 'declined') {
         // No choice yet: keep where the visit came from, and ask at once, so that most visitors choose on the page they landed on.
         rememberLanding();
@@ -108,14 +122,15 @@ const cookieCopy = pageLang === 'fr'
         hide();
         pushLanding();
         loadGTM();
+        loadEndorsely();
       });
       document.getElementById('cookie-decline')?.addEventListener('click', () => {
         saveChoice('declined');
         hide();
         forgetLanding();
         deleteAnalyticsCookies();
-        // Tag Manager was already running on this page: reload so that it stops.
-        if ((window as any).__gtmLoaded) location.reload();
+        // Tag Manager or Endorsely was already running on this page: reload so that it stops.
+        if ((window as any).__gtmLoaded || (window as any).__endorselyLoaded) location.reload();
       });
 
       // "Cookie settings" in the footer: ask again, whatever was chosen before.

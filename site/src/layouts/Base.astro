@@ -3,6 +3,7 @@ import '../styles/main.css';
 import '../styles/editorial.css';
 import '../styles/legacy-pages.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import EndorselyHead from '../components/EndorselyHead.astro';
 
 export interface Props {
   title: string;
@@ -108,6 +109,9 @@ const INDEXNOW_KEY = import.meta.env.PUBLIC_INDEXNOW_KEY ?? '';
   <!-- Schema.org -->
   {schemaJson && <Fragment set:html={"<script type='application/ld+json'>" + schemaJson + "</script>"} />}
 
+  <!-- Endorsely (affiliate links) -->
+  <EndorselyHead />
+
   <!-- Google Tag Manager — loads only after cookie consent -->
   {GTM_ID && (
     <Fragment set:html={`<script>
@@ -126,11 +130,11 @@ window.__gtmId = '${GTM_ID}';
   <ConsentBanner lang={pageLang} />
 
   <script>
-    // The links to the trial carry where the visitor came from (utm_*, and on a landing page its slug and campaign), so that
-    // /start can keep it with the sign-up. Only in the address: nothing is stored in the browser.
+    // The links to the trial carry where the visitor came from (utm_*, the affiliate's ?via=, and on a landing page its slug
+    // and campaign), so that /start can keep it with the sign-up. Only in the address: nothing is stored in the browser.
     const here = new URLSearchParams(location.search);
     const carried = new URLSearchParams();
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { const v = here.get(k); if (v) carried.set(k, v); });
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'via'].forEach((k) => { const v = here.get(k); if (v) carried.set(k, v); });
     const landing = location.pathname.match(/^\/(?:fr\/)?lp\/([^/]+)\/?$/)?.[1];
     if (landing) {
       carried.set('landing', landing);
