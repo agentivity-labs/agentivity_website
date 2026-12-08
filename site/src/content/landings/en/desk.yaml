@@ -1,0 +1,193 @@
+# Landing page for visitors sent by an affiliate (Endorsely link ?via=…): https://www.agentivity.io/lp/desk
+# A sales page for companies: the CIO and the head of operations, who answer for what AI does in the company. Persona
+# pages, not business domains (founder, 2026-12-08); the Desk is the companies' entry point to their agents and processes.
+# Copy by Content & CRO, v1 of 2026-12-08 (_agents_tmp/partners/lp-desk-copy-2026-12-08.md), in the look of /lp/ai-teams.
+# Visuals: the first screen shows the concept with real screens (founder, 2026-12-08: each person has their own Desk,
+# Agentivity and its agents in the centre, not a slide): the real AI company graph of the Studio in the centre, and
+# around it the Desk of four departments, drawn in the Desk's own look (founder: a drawn Desk rather than screenshots;
+# plain dark background), each beside its department; a request goes from each Desk to its department and the answer
+# of its agent comes back in that Desk. On phones, its own portrait loop: two Desks above and two below the company,
+# the one whose turn it is in front. Then real Desk captures of a company (Lumen Labs, agl,
+# 2026-11-18): in section 3 a loop of the hub, the Service Desk and the Quotes page.
+# The buttons open the trial on Pro, the first plan with the Desk.
+# Still to come: the quote of a real CIO or head of operations (section 5b): the page does not go live before it.
+title: Your People Already Use AI. Your Company Does Not | Agentivity
+description: One place where everyone hands work to your company's AI agents, while IT keeps control of who uses what, who approves and what happened.
+noindex: true
+trialNote: false
+github: false
+plan: pro
+header:
+  label: Start with one process
+  href: /start?plan=pro
+
+sections:
+  - type: sales-hero
+    title: Your people already use AI.
+    accent: Your company does not.
+    sub: Give everyone one place to hand work to your company's AI agents. IT keeps control of who uses what, who approves, and what happened.
+    cta: Start with one process
+    note: Set up once. Used by everyone.
+    shot:
+      src: /media/lp/desk/concept.jpg
+      video: /media/lp/desk/concept.mp4
+      width: 1500
+      height: 900
+      alt: "Your company's AI agents in the centre, organised in departments, and around them the Desk of each department: Customer Care, Finance, People and Marketing. A request written in each Desk goes to its department, and the answer of its agent comes back in that Desk"
+    mobile:
+      src: /media/lp/desk/concept-phone.jpg
+      video: /media/lp/desk/concept-phone.mp4
+      width: 1080
+      height: 2092
+
+  - type: sales-statement
+    title: Right now,
+    accent: your company's AI lives in personal accounts.
+    lines:
+      - Each person writes their own prompts.
+      - The same task gets a different answer from each of them.
+      - Client files go into accounts you cannot see.
+      - Nobody can say who approved what.
+      - When someone leaves, their method leaves with them.
+
+  - type: sales-band
+    title: One place to ask.
+    accent: Your AI agents do the work.
+    sub: This is the Desk. Your people open it, say what they need in plain words, and get the work back, done your company's way. Nothing to build. No prompt to write.
+    cta: Start with one process
+    shot:
+      src: /media/lp/desk/desk-home.jpg
+      video: /media/lp/desk/desk-home.mp4
+      width: 1500
+      height: 900
+      alt: "A company's Desk: its hub, then the Service Desk and the Quotes pages, each with its own AI agents, opened from one menu"
+
+  - type: sales-before-after
+    eyebrow: Your process, followed every time
+    title: Every sensitive step
+    accent: waits for a person.
+    sub: A request moves along your process. An AI agent prepares, the right person approves, and the next step starts. Nobody sends emails to find out where a file is.
+    sentence: Check this supplier contract before we sign.
+    shot:
+      src: /media/lp/desk/decision.webp
+      width: 852
+      height: 671
+      alt: "The contract checked against the company's playbook, a flagged clause with the change to ask for, and the decision left to a person: approve as is, ask for changes or do not sign"
+
+  - type: sales-carousel
+    title: Start with a process
+    accent: you already run.
+    sub: Processes already run by AI agents, each one set to your company's rules.
+    cta: Start with one process
+    items:
+      - title: Service Desk
+        delivers: Answers your employees and solves their tickets. Your experts get only the hard cases.
+        meta: IT
+        shot:
+          src: /media/lp/ai-teams/card-service-desk.webp
+          width: 800
+          height: 600
+          alt: "Where the Service Desk stands: urgent and open tickets, and the tickets opened week by week"
+      - title: Purchase to pay
+        delivers: Every purchase, from the request to the payment. A person approves every purchase and every payment.
+        meta: Finance
+        shot:
+          src: /media/lp/desk/card-purchase-to-pay.webp
+          width: 800
+          height: 600
+          alt: The purchase-to-pay process in five stages, the steps of the agents between the people who approve
+      - title: Complaint handling
+        delivers: Every complaint answered, and its cause fixed. Your people decide at every step.
+        meta: Customer care
+        shot:
+          src: /media/lp/desk/card-complaint-handling.webp
+          width: 800
+          height: 600
+          alt: The complaint handling process in five stages, from the customer's email to the cause fixed
+      - title: Hiring
+        delivers: Every hire, from the request to day one. A person decides on every candidate.
+        meta: People
+        shot:
+          src: /media/lp/desk/card-hiring.webp
+          width: 800
+          height: 600
+          alt: The hiring process in five stages, from the request and its budget to the first day
+      - title: Contract review
+        delivers: Checks each supplier contract against your own playbook and flags what does not follow it. Legal decides.
+        meta: Legal
+        shot:
+          src: /media/lp/desk/card-contract.webp
+          width: 800
+          height: 600
+          alt: A clause flagged as a red line, and the decision on the contract left to legal
+
+  # 5b, required before launch: a CIO's or a head of operations' words, with their agreement (none yet). Fill in and uncomment:
+  # - type: sales-quote
+  #   quote: …
+  #   name: …
+  #   role: …
+  #   photo: /media/lp/desk/<photo>.webp
+
+  - type: sales-band
+    title: Every AI action
+    accent: has a name on it.
+    sub: You choose which AI agents your people can use, and who sees what. Every request keeps who started it, which agents did the work and who approved. When someone leaves, their access ends at once and the work stays.
+    shot:
+      src: /media/lp/desk/control.webp
+      width: 1600
+      height: 1038
+      alt: "The Desk settings in the administration: the company's brand, and only the AI teams you choose published to the Desk; beside them, people, groups, roles, monitoring and the audit journal"
+
+  - type: sales-grow
+    title: Start with one process.
+    accent: Give every department its page.
+    items:
+      - title: One process.
+        body: One task that several people do differently today. Set up once, given to all of them.
+        shot:
+          src: /media/lp/desk/step-process.webp
+          width: 780
+          height: 780
+          alt: The Service Desk page, where every employee asks the same way
+      - title: Every department.
+        body: "Finance, Sales, Support: each has its own page, with its AI agents and what waits for each person."
+        shot:
+          src: /media/lp/desk/step-departments.webp
+          width: 780
+          height: 780
+          alt: The pages of three departments, Marketing, the Service Desk and Quotes
+      - title: The whole company.
+        body: You see, team by team, where AI already helps and where a team needs support.
+        shot:
+          src: /media/lp/ai-teams/step-organization.webp
+          width: 780
+          height: 780
+          alt: The whole organization in the Studio, every team and every agent
+
+  - type: sales-close
+    title: Give your company
+    accent: one Desk.
+    sub: Your people will not stop using AI. Decide where they use it.
+    cta: Start with one process
+    note: Set up once. Used by everyone.
+    link:
+      label: Talk to us first →
+      href: /services
+
+  - type: faq
+    title: Questions
+    items:
+      - q: We already pay for an AI assistant for everyone. Is that not enough?
+        a: It shares the tool, not the way of working. Each person still writes their own prompts. A shared AI agent holds your process, so everyone works the same way.
+      - q: Should we ban personal AI?
+        a: "A ban rarely holds: people use AI because it saves them real effort. Give them something more useful, AI that already knows how your company works."
+      - q: Is it a way to watch each employee?
+        a: No. You see where AI helps team by team, never person by person.
+      - q: Who builds the AI agents?
+        a: Someone on your team, or a partner. They describe the task in plain words. No code.
+      - q: Where is our data?
+        a: In your company's own space, hosted in Europe (Frankfurt), apart from every other customer.
+      - q: Which AI models does it use, and who pays for them?
+        a: You connect your own AI model account. Your provider bills you for what is used.
+      - q: What does it cost?
+        a: See the plans.

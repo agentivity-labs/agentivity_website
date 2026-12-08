@@ -1,0 +1,164 @@
+# Landing page for visitors sent by an affiliate (Endorsely link ?via=…): https://www.agentivity.io/lp/agencies
+# A sales page for agencies and consultants whose clients ask for AI, with few or no developers. "Apps" in the selling
+# words (VibeApp at most once, as the name of the thing); no "Studio", "Solution", "workflow" or "Desk" in the copy.
+# Copy by Content & CRO, v1 of 2026-12-08 (_agents_tmp/partners/lp-agencies-copy-2026-12-08.md), in the look of /lp/ai-teams.
+# Visuals: the first screen is a loop made of real captures: the Training Coach app on its phone, then the Momentum
+# Coaches team behind it in the Studio (filming instance), its Head Coach then each group of coaches lit, back to
+# the app. Section 4: the same team captured without its Safety Coach (taken out for the capture, then put back),
+# then as it is, the Safety Coach lit.
+# Still to come: the quote of a real agency owner or consultant (section 5b): the page does not go live before it.
+title: Your Clients Want AI. Deliver It Without a Dev Team | Agentivity
+description: Build AI teams, automations and apps for your clients in plain words, and deliver them under your brand. No code.
+noindex: true
+trialNote: false
+github: false
+header:
+  label: Build my first client project
+  href: /start
+
+sections:
+  - type: sales-hero
+    title: Your clients want AI.
+    accent: Deliver it without a dev team.
+    sub: Build AI teams, automations and apps for your clients, in plain words. Deliver them under your brand.
+    cta: Build my first client project
+    note: No code. Your first AI team in minutes.
+    shot:
+      src: /media/lp/agencies/team-app.jpg
+      video: /media/lp/agencies/team-app.mp4
+      width: 1600
+      height: 1000
+      alt: "A coaching app: a large Deadlift card and the phone where the Head Coach answers, then the AI team behind it: the Head Coach, then the training, food and safety coaches"
+
+  - type: sales-statement
+    title: Right now,
+    accent: every AI project starts from zero.
+    lines:
+      - The client asks for AI.
+      - You look for a developer.
+      - You write a quote you are not sure of.
+      - The build takes longer than you sold.
+      - For the next client, you start again.
+
+  - type: sales-band
+    title: Three things to sell.
+    accent: One place to build them.
+    sub: AI teams that do a whole job. Automations that run a process from start to finish. Apps that your client's own customers use. You build all three in plain words.
+    cta: Build my first client project
+    shot:
+      src: /media/lp/ai-teams/team-studio.jpg
+      video: /media/lp/ai-teams/team-studio.mp4
+      width: 1440
+      height: 900
+      alt: "A product launch team at work: its manager in the centre hands the work to four groups, research, content, channels and launch day, and each result comes back to it"
+
+  - type: sales-before-after
+    eyebrow: After delivery
+    title: The client changes their mind.
+    accent: You change one sentence.
+    sub: The AI team behind the app is changed in plain words. The app stays the same. No new build, no new release.
+    sentence: Add a coach who checks every plan for injuries and allergies before the client gets it.
+    shot:
+      src: /media/lp/agencies/reviewer-added.jpg
+      video: /media/lp/agencies/reviewer-added.mp4
+      width: 1000
+      height: 660
+      alt: "The coaching team before, a head coach with training and food coaches, then the same team with its new Safety Coach"
+
+  - type: sales-carousel
+    title: Show a client
+    accent: what they can have.
+    sub: Real apps, each with an AI team behind it. Open one in a meeting, then build theirs.
+    cta: Build my first client project
+    items:
+      - title: Training Coach
+        delivers: Five AI coaches in one app. They plan the training and the meals, and check the plan is safe.
+        meta: For a coach or a gym
+        shot:
+          src: /media/lp/agencies/card-training-coach.webp
+          width: 800
+          height: 600
+          alt: The Deadlift card the Head Coach shows in the app
+      - title: Product Compare
+        delivers: Reads the stores' own pages, compares the products and picks the best one.
+        meta: For a shop
+        shot:
+          src: /media/lp/ai-teams/card-product-compare.webp
+          width: 800
+          height: 600
+          alt: The team's best pick, a pair of headphones marked Best overall
+      - title: Image Creator
+        delivers: Makes the pictures for posts and the site.
+        meta: For a brand
+        shot:
+          src: /media/image-creator-hero.webp
+          width: 2048
+          height: 1536
+          alt: A picture made by Image Creator, shown in its viewer
+      - title: Invoice Clerk
+        delivers: Reads each supplier invoice and checks every figure. When a total is wrong, it tells you.
+        meta: For a finance team
+        shot:
+          src: /media/invoice-clerk.jpg
+          width: 1024
+          height: 768
+          alt: Invoice Clerk finds that an invoice's total does not add up
+
+  # 5b, required before launch: an agency owner's or a consultant's words, with their agreement (none yet). Fill in and uncomment:
+  # - type: sales-quote
+  #   quote: …
+  #   name: …
+  #   role: …
+  #   photo: /media/lp/agencies/<photo>.webp
+
+  - type: sales-grow
+    title: Start with one client.
+    accent: Build a practice.
+    items:
+      - title: One project.
+        body: One AI team for one client, delivered.
+        shot:
+          src: /media/lp/ai-teams/step-team.webp
+          width: 780
+          height: 780
+          alt: One team in the Studio, its lead and four agents
+      - title: More to sell them.
+        body: An automation, then an app, for the same client.
+        shot:
+          src: /media/lp/automations/step-automation.webp
+          width: 780
+          height: 780
+          alt: An invoice approval running, its steps done one after the other
+      - title: A whole organization.
+        body: Their own AI company, built by you.
+        shot:
+          src: /media/lp/ai-teams/step-organization.webp
+          width: 780
+          height: 780
+          alt: The whole organization in the Studio, every team and every agent
+
+  - type: sales-close
+    title: Be the agency
+    accent: that delivers AI.
+    sub: Your clients will buy it from someone this year.
+    cta: Build my first client project
+    note: No code. Your first AI team in minutes.
+    link:
+      label: See the plans →
+      href: /pricing
+
+  - type: faq
+    title: Questions
+    items:
+      - q: Do I need developers?
+        a: Not for AI teams and automations, you build them in plain words. The ready-made portal is installed once. Only an app of your own design needs a developer.
+      - q: Can I deliver under my brand?
+        a: Yes. The apps you build appear in a portal under your brand.
+      - q: What happens when a client asks for a change?
+        a: You change the AI team in plain words. The app stays the same.
+      - q: Who pays for the AI?
+        a: You connect an AI model account, yours or your client's. The provider bills for what is used.
+      - q: Does the AI act without a person?
+        a: Only where you allow it. It stops and asks where a decision belongs to a person.
+      - q: What does it cost?
+        a: See the plans.

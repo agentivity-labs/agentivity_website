@@ -181,7 +181,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
       case 'sales-quote':
       case 'sales-grow':
       case 'sales-close':
-        return <LandingSales s={s} lang={lang} note={page.trialNote} />;
+        return <LandingSales s={s} lang={lang} note={page.trialNote} plan={page.plan} />;
 
       case 'faq':
         return (

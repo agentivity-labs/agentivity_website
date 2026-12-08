@@ -7,9 +7,9 @@ import StartFree from './StartFree.astro';
 import type { Lang } from '../i18n/utils';
 
 type Section = CollectionEntry<'landings'>['data']['sections'][number];
-interface Props { s: Section; lang: Lang; note: boolean; }
-const { s, lang, note } = Astro.props;
-const start = lang === 'fr' ? '/fr/start' : '/start';
+interface Props { s: Section; lang: Lang; note: boolean; plan?: string; }
+const { s, lang, note, plan } = Astro.props;
+const start = (lang === 'fr' ? '/fr/start' : '/start') + (plan ? '?plan=' + plan : '');
 ---
 {s.type === 'sales-hero' && (
   <section class="ls-hero-band">
@@ -20,7 +20,7 @@ const start = lang === 'fr' ? '/fr/start' : '/start';
         <p class="ls-hero-sub">{s.sub}</p>
       </div>
       <div class="ls-hero-act">
-        <StartFree lang={lang} label={s.cta} align="start" note={note} tone="yellow" />
+        <StartFree lang={lang} label={s.cta} plan={plan} align="start" note={note} tone="yellow" />
         {s.note && <p class="ls-note">{s.note}</p>}
       </div>
     </div>
@@ -28,7 +28,12 @@ const start = lang === 'fr' ? '/fr/start' : '/start';
       {s.presenter && <img class="ls-presenter" src={s.presenter.src} alt={s.presenter.alt} width={s.presenter.width} height={s.presenter.height} fetchpriority="high" />}
       <figure class="ls-hero-shot">
         <div class="ed-shot-frame ed-shot-frame--lift">
-          {s.shot.video
+          {s.mobile
+            ? <Fragment>
+                <video class="ls-wide" muted loop playsinline preload="metadata" poster={s.shot.src} width={s.shot.width} height={s.shot.height} aria-label={s.shot.alt} data-autoplay><source src={s.shot.video} type="video/mp4" /></video>
+                <video class="ls-narrow" muted loop playsinline preload="metadata" poster={s.mobile.src} width={s.mobile.width} height={s.mobile.height} aria-label={s.shot.alt} data-autoplay><source src={s.mobile.video} type="video/mp4" /></video>
+              </Fragment>
+            : s.shot.video
             ? <video muted loop playsinline preload="auto" poster={s.shot.src} width={s.shot.width} height={s.shot.height} aria-label={s.shot.alt} data-autoplay><source src={s.shot.video} type="video/mp4" /></video>
             : <img src={s.shot.src} alt={s.shot.alt} width={s.shot.width} height={s.shot.height} fetchpriority="high" />}
         </div>
@@ -62,7 +67,7 @@ const start = lang === 'fr' ? '/fr/start' : '/start';
         {s.mark && <span class="ls-mark" style={`left:${s.mark.x}%;top:${s.mark.y}%`}>{s.mark.label}</span>}
       </div>
     </figure>
-    {s.cta && <div class="ls-after"><StartFree lang={lang} label={s.cta} note={note} /></div>}
+    {s.cta && <div class="ls-after"><StartFree lang={lang} label={s.cta} plan={plan} note={note} /></div>}
   </section>
 )}
 
@@ -113,7 +118,7 @@ const start = lang === 'fr' ? '/fr/start' : '/start';
           </li>
         ))}
       </ul>
-      {s.cta && <div class="ls-after ed-wrap ls-after--start"><StartFree lang={lang} label={s.cta} align="start" note={note} /></div>}
+      {s.cta && <div class="ls-after ed-wrap ls-after--start"><StartFree lang={lang} label={s.cta} plan={plan} align="start" note={note} /></div>}
     </div>
   </section>
 )}
@@ -212,6 +217,12 @@ const start = lang === 'fr' ? '/fr/start' : '/start';
 .ls-hero-shot { position: relative; z-index: 1; margin: 0; }
 .ls-hero-shot .ed-shot-frame { background: #0E1116; border-color: rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
 .ls-hero-shot .ed-shot-frame img, .ls-hero-shot .ed-shot-frame video { display: block; width: 100%; height: var(--stage-h); object-fit: contain; }
+/* A hero with a loop of its own for phones: one of the two videos is shown (the hidden one never plays, so never loads). */
+.ls-hero-shot .ed-shot-frame video.ls-narrow { display: none; }
+@media (max-width: 600px) {
+  .ls-hero-shot .ed-shot-frame video.ls-wide { display: none; }
+  .ls-hero-shot .ed-shot-frame video.ls-narrow { display: block; }
+}
 /* His sleeve's straight edge goes behind the frame; the cut at his waist fades into the band. */
 .ls-presenter { display: block; height: calc(var(--stage-h) * .82); width: auto; max-width: none; margin-right: -6px; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent); }

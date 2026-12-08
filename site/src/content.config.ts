@@ -101,6 +101,8 @@ const section = z.discriminatedUnion('type', [
   // accent, set in italics on its own line. Every visual is a real view of the product: a capture, or a loop with its poster.
   z.object({ type: z.literal('sales-hero'), title: z.string(), accent: z.string().optional(), sub: z.string(), cta: z.string(),
     note: z.string().optional(), shot,
+    // A loop of its own for phones (portrait), shown instead of the shot below 600 px wide; same alt as the shot.
+    mobile: z.object({ src: z.string(), video: z.string(), width: z.number().int(), height: z.number().int() }).optional(),
     // The presenter beside the capture: a cut-out (transparent background), standing at its lower-left, presenting it.
     presenter: shot.omit({ video: true }).optional() }),
   // A big title on a dark band, then short lines that arrive one after another. No image.
@@ -149,6 +151,8 @@ const landings = defineCollection({
     trialNote: z.boolean().default(true),
     // false: no GitHub link in the header (a sales page keeps one action).
     github: z.boolean().default(true),
+    // The plan the page's buttons open the trial on (/start?plan=…): pro for a page that sells the Desk.
+    plan: z.string().optional(),
     sections: z.array(section).min(1),
   }),
 });

@@ -1,0 +1,182 @@
+# Landing page for visitors sent by an affiliate (Endorsely link ?via=…): https://www.agentivity.io/lp/solo
+# A sales page for the solo entrepreneur or the freelancer, not technical, who carries sales, content and admin alone.
+# Copy by Content & CRO, v1 of 2026-12-08 (_agents_tmp/partners/lp-solo-copy-2026-12-08.md), in the look of /lp/ai-teams.
+# AI teams and automations both (founder, 2026-12-08: the solo reader must see there are automations too).
+# Visuals: the first screen is the Product Launch Team loop of /lp/ai-teams with Winston beside it; then a small real team
+# (the Content team of the filming instance: an editor-in-chief, a researcher, a reviewer, a writer and an SEO
+# specialist) at work in the Studio, the blog team Winston builds from one sentence, the invoice approval of
+# /lp/automations running by itself, and the teams' own results.
+# Still to come: the quote of a real solo owner or freelancer (section 5b): the page does not go live before it.
+title: You Work Alone. Your Business Does Not Have To | Agentivity
+description: Give your sales, your content and your admin to AI teams and automations. They do the work, you make the decisions. No code. Your first team in minutes.
+noindex: true
+trialNote: false
+github: false
+header:
+  label: Build my first AI team
+  href: /start
+
+sections:
+  - type: sales-hero
+    title: You work alone.
+    accent: Your business does not have to.
+    sub: Give your sales, your content and your admin to AI teams and automations. They do the work. You make the decisions.
+    cta: Build my first AI team
+    note: No code. Your first team in minutes.
+    presenter:
+      src: /media/lp/ai-teams/winston.webp
+      width: 838
+      height: 1100
+      alt: Winston, the Agentivity assistant, presenting the team
+    shot:
+      src: /media/lp/ai-teams/team-studio.jpg
+      video: /media/lp/ai-teams/team-studio.mp4
+      width: 1440
+      height: 900
+      alt: "A product launch team in the Studio: its manager in the centre hands the work to four groups, research, content, channels and launch day, and each result comes back to it"
+
+  - type: sales-statement
+    title: Right now,
+    accent: you are every department.
+    lines:
+      - You find the clients.
+      - You write the posts.
+      - You send the quotes.
+      - You remind the clients who have not paid.
+      - The work you are paid for waits until the evening.
+
+  - type: sales-band
+    title: One AI agent for each job.
+    accent: A manager that runs them.
+    sub: You give the work to the manager. It gives each part to the right agent and checks the result. You only decide.
+    cta: Build my first AI team
+    shot:
+      src: /media/lp/solo/content-team.jpg
+      video: /media/lp/solo/content-team.mp4
+      width: 1440
+      height: 900
+      alt: "A content team of five in the Studio: the editor-in-chief hands the research to a researcher and a reviewer, the writing to a writer and an SEO specialist, and each result comes back"
+
+  - type: sales-before-after
+    eyebrow: Your content, for example
+    title: A blog article every week.
+    accent: You only approve it.
+    sub: One agent looks for the subject. One writes. One checks. The article comes to you ready, and you decide where it goes.
+    sentence: A team led by a manager that prepares a blog article every week.
+    shot:
+      src: /media/lp/solo/blog-team-built.webp
+      width: 982
+      height: 820
+      alt: "The team built from that sentence: a blog manager, a researcher and an SEO specialist to prepare, a writer and a reviewer to write"
+
+  - type: sales-band
+    title: The jobs that repeat
+    accent: run by themselves.
+    sub: Some jobs are the same steps every time. An automation runs them for you. It starts at the time you choose, or when something happens in your tools, like a new order. An AI agent does the reading and the writing, and it stops for your OK where the decision is yours.
+    cta: Build my first AI team
+    shot:
+      src: /media/lp/automations/invoice-run.jpg
+      video: /media/lp/automations/invoice-run.mp4
+      width: 1600
+      height: 904
+      alt: "An automation that runs by itself: an invoice comes in, an AI agent reads it, it is over the set amount, it waits for an OK, then the requester is told"
+
+  - type: sales-carousel
+    title: Pick a team.
+    accent: It already knows the job.
+    sub: Ready-made AI teams. Take one today, then change it as you want.
+    cta: Build my first AI team
+    items:
+      - title: Blog team
+        delivers: Finds the subject, writes the article, checks it and prepares it for search.
+        meta: Content
+        shot:
+          src: /media/lp/solo/card-blog-team.webp
+          width: 800
+          height: 600
+          alt: The content team, an editor-in-chief and four agents
+      - title: Image Creator
+        delivers: Makes the pictures for your posts and your site.
+        meta: Content
+        shot:
+          src: /media/image-creator-hero.webp
+          width: 2048
+          height: 1536
+          alt: A picture made by Image Creator, shown in its viewer
+      - title: Product Launch Team
+        delivers: "Research, content, channels and launch day: twelve agents and one manager."
+        meta: Sales
+        shot:
+          src: /media/lp/ai-teams/team-studio.jpg
+          width: 1440
+          height: 900
+          alt: The product launch team in the Studio
+      - title: Invoice Clerk
+        delivers: Reads each invoice you receive and checks every figure. When the total is wrong, it tells you.
+        meta: Admin
+        shot:
+          src: /media/invoice-clerk.jpg
+          width: 1024
+          height: 768
+          alt: Invoice Clerk finds that an invoice's total does not add up
+
+  # 5b, required before launch: a solo owner's or a freelancer's words, with their agreement (none yet). Fill in and uncomment:
+  # - type: sales-quote
+  #   quote: …
+  #   name: …
+  #   role: …
+  #   photo: /media/lp/solo/<photo>.webp
+
+  - type: sales-grow
+    title: Start with one job.
+    accent: Hand over the next one when you are ready.
+    items:
+      - title: One job.
+        body: The one you delay every week.
+        shot:
+          src: /media/lp/ai-teams/step-team.webp
+          width: 780
+          height: 780
+          alt: One team in the Studio, its lead and four agents
+      - title: One team for each part.
+        body: "Sales, content, admin: each has its team, and the jobs that repeat run as automations."
+        shot:
+          src: /media/lp/ai-teams/step-department.webp
+          width: 780
+          height: 780
+          alt: A department with its own teams in the Studio
+      - title: Your whole business.
+        body: Teams that pass work to each other. Your own AI company, and you run it.
+        shot:
+          src: /media/lp/ai-teams/step-organization.webp
+          width: 780
+          height: 780
+          alt: The whole organization in the Studio, every team and every agent
+
+  - type: sales-close
+    title: Stop doing
+    accent: everything yourself.
+    sub: Hand over one job today. Keep the work you love.
+    cta: Build my first AI team
+    note: No code. Your first team in minutes.
+    link:
+      label: See the plans →
+      href: /pricing
+
+  - type: faq
+    title: Questions
+    items:
+      - q: Do I need to code?
+        a: No. You describe the job in your own words.
+      - q: I am not technical. Can I do it?
+        a: Yes. You say what you need, and the team is built in front of you. You can also start from a ready-made team.
+      - q: I already use an AI chat.
+        a: Keep it. A chat gives you an answer. An AI team does a whole job, with several AI agents that work together.
+      - q: Can a job run without me starting it?
+        a: Yes. An automation starts at the time you choose, or when something happens in your tools, like a new order.
+      - q: Can I check before it sends anything?
+        a: Yes. Your team stops and asks you where you want it to.
+      - q: What do I need to start?
+        a: An account with an AI model provider. You connect it once, and your provider bills you for what your team uses.
+      - q: What does it cost?
+        a: See the plans.

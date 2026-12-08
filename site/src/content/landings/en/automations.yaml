@@ -1,0 +1,177 @@
+# Landing page for visitors sent by an affiliate (Endorsely link ?via=…): https://www.agentivity.io/lp/automations
+# A sales page for the person who automates in a small or mid-size company. "Automation" in the selling words, never
+# "workflow" (founder, 2026-12-08); the product and its captures keep "workflow".
+# Copy by Content & CRO, v1 of 2026-12-08 (_agents_tmp/partners/lp-automations-copy-2026-12-08.md), in the look of /lp/ai-teams.
+# Visuals: the first screen is a loop made on the real run of the "Invoice approval" workflow (product/workflow-run.jpg):
+# the steps done light up, Finance waits, the invoice is approved and submitted, the last steps turn green. Then the
+# short flow drawn for /workflows, the Invoice Clerk clip, the showcases' own images, the app marks of the site over a
+# real Data Table of the Studio (purchase invoices).
+# Still to come: the quote of a real person who automates (section 5b): the page does not go live before it.
+title: Automate the Whole Process, Not Only the Easy Steps | Agentivity
+description: Automations with AI agents inside and a person at the right step. They start on a schedule or when another tool calls them. No code.
+noindex: true
+trialNote: false
+github: false
+header:
+  label: Build my first automation
+  href: /start
+
+sections:
+  - type: sales-hero
+    title: Automate the whole process.
+    accent: Not only the easy steps.
+    sub: AI agents work inside your automation. They read the document, handle the simple cases, and ask a person where the decision is theirs. No code.
+    cta: Build my first automation
+    note: No code. It starts on a schedule, or when another tool calls it.
+    shot:
+      src: /media/lp/automations/invoice-run.jpg
+      video: /media/lp/automations/invoice-run.mp4
+      width: 1600
+      height: 904
+      alt: "An invoice approval running in the Studio: the invoice is received and read by an AI agent, it is over the set amount, Finance approves it, and the requester is told"
+
+  - type: sales-statement
+    title: Right now,
+    accent: you are the step between your tools.
+    lines:
+      - You export the file.
+      - You copy the rows.
+      - You paste them into the next tool.
+      - You tell the team.
+      - Tomorrow, you do it again.
+
+  - type: sales-band
+    title: AI inside the flow.
+    accent: A person at the right step.
+    sub: You draw the steps once. Rules give the same result every time. An AI agent does the part that needs reading and writing. Where a decision is yours, the automation waits for you.
+    cta: Build my first automation
+    shot:
+      src: /media/studio-workflow-approval.webp
+      width: 1640
+      height: 549
+      alt: "An invoice comes in, an AI agent reads it, a rule asks if it is over a set amount: if yes, Finance approves, then the requester is told"
+
+  - type: sales-before-after
+    eyebrow: One process, from start to finish
+    title: The AI reads the invoice.
+    accent: You decide when the total is wrong.
+    sub: Nobody types the amounts again. Every figure is checked, and the invoice is filed once. When the total is wrong, it is flagged, never corrected without telling you.
+    sentence: A supplier invoice arrives.
+    shot:
+      src: /media/lp/automations/invoice-clerk.jpg
+      video: /media/lp/automations/invoice-clerk.mp4
+      width: 1024
+      height: 768
+      alt: Invoice Clerk reads a supplier invoice, finds that its total does not add up and says by how much
+
+  - type: sales-carousel
+    title: Start from one
+    accent: that already works.
+    sub: Ready-made automations. Take one today, then change the steps and the rules to yours.
+    cta: Build my first automation
+    items:
+      - title: Invoice Clerk
+        delivers: Reads each supplier invoice and checks every figure. When a total is wrong, it tells you.
+        meta: Finance
+        shot:
+          src: /media/invoice-clerk-2-mismatch.jpg
+          width: 1024
+          height: 768
+          alt: Invoice Clerk flags an invoice whose lines do not add up to its total
+      - title: Contract Checker
+        delivers: Reads each supplier contract against your own rules and quotes every clause that does not follow them. Legal decides.
+        meta: Legal
+        shot:
+          src: /media/contract-checker-2-changes.jpg
+          width: 2048
+          height: 1536
+          alt: Contract Checker lists the clauses to change in a supplier contract
+      - title: Expense Checker
+        delivers: Checks each expense report against your policy. The manager decides only the lines outside it.
+        meta: Finance
+        shot:
+          src: /media/expense-checker-hero.webp
+          width: 2048
+          height: 1536
+          alt: Expense Checker reads an expense report line by line against the policy
+      - title: Purchase Request
+        delivers: Compares the supplier quotes and checks the budget left. Outside your rules, the manager decides, then finance.
+        meta: Purchasing
+        shot:
+          src: /media/purchase-request-desk-hero.webp
+          width: 2048
+          height: 1536
+          alt: Purchase Request Desk compares supplier quotes and recommends one
+
+  # 5b, required before launch: the words of a real person who automates, with their agreement (none yet). Fill in and uncomment:
+  # - type: sales-quote
+  #   quote: …
+  #   name: …
+  #   role: …
+  #   photo: /media/lp/automations/<photo>.webp
+
+  - type: sales-band
+    title: It works in the tools
+    accent: you already use.
+    sub: "Slack, HubSpot, Notion, Google Sheets and more: connect each one once. Your own tables keep the data between the steps."
+    shot:
+      src: /media/lp/automations/tools.webp
+      width: 1600
+      height: 880
+      alt: "Slack, HubSpot, Notion, Google Sheets, Airtable, Stripe, Shopify and Google Calendar, over one of your own tables: the purchase invoices, with their supplier, number and dates"
+
+  - type: sales-grow
+    title: Start with one automation.
+    accent: Grow a whole AI company.
+    items:
+      - title: One automation.
+        body: One process that runs without your hands.
+        shot:
+          src: /media/lp/automations/step-automation.webp
+          width: 780
+          height: 780
+          alt: The invoice approval in the Studio, its steps done one after the other
+      - title: An AI team inside it.
+        body: One step hands the hard part to a whole team of agents.
+        shot:
+          src: /media/lp/ai-teams/step-team.webp
+          width: 780
+          height: 780
+          alt: One team in the Studio, its lead and four agents
+      - title: A whole organization.
+        body: Automations and teams that pass work to each other, like the departments of a company. Your own AI company, and you run it.
+        shot:
+          src: /media/lp/ai-teams/step-organization.webp
+          width: 780
+          height: 780
+          alt: The whole organization in the Studio, every team and every agent
+
+  - type: sales-close
+    title: Automate your first
+    accent: process today.
+    sub: Pick the task you copy and paste every week. Next week, it can run without you.
+    cta: Build my first automation
+    note: No code. It starts on a schedule, or when another tool calls it.
+    link:
+      label: See the plans →
+      href: /pricing
+
+  - type: faq
+    title: Questions
+    items:
+      - q: Do I need to code?
+        a: No. You drag the steps onto the page, link them and fill in their fields.
+      - q: I already use an automation tool.
+        a: Keep it for the simple links between two tools. Use this where a step must read, write or decide, or where a person must approve.
+      - q: Can it start by itself?
+        a: Yes. On a schedule you choose, or when another tool calls it.
+      - q: Which tools does it work with?
+        a: Slack, HubSpot, Notion, Google Sheets, Airtable, Stripe, Shopify and more.
+      - q: Can a person approve before it acts?
+        a: Yes. You choose the steps where it stops and waits for an answer.
+      - q: What if a step fails?
+        a: Every step is kept with its log. You see where it stopped and why.
+      - q: Which AI model does it use?
+        a: You connect your own AI model account. Your provider bills you for what is used.
+      - q: What does it cost?
+        a: See the plans.
