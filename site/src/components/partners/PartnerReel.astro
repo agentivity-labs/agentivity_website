@@ -1,0 +1,32 @@
+---
+// The first-screen loop of the partner pages: short real clips of the product, one after the other (founder,
+// 2026-12-08: "tu ne montres que les teams"). Made from the clips of the site by _agents_tmp/partners/reel/make.mjs:
+// each part lasts STEP seconds, in the order of LABELS; the chip names the part on screen.
+const STEP = 2.4;
+const LABELS = ['Assistant', 'Automations', 'Teams', 'Desk', 'Monitoring', 'VibeApps'];
+---
+<figure class="pr" data-step={STEP} data-labels={LABELS.join('|')}>
+  <video muted loop playsinline preload="auto" poster="/media/partners/product-reel.jpg" width="1440" height="900"
+    aria-label="The product, one part after the other: the Assistant builds from a sentence, an automation runs, a team works, the Desk, the monitoring, an app built on a team" data-autoplay>
+    <source src="/media/partners/product-reel.mp4" type="video/mp4" />
+  </video>
+  <figcaption aria-hidden="true">{LABELS[0]}</figcaption>
+</figure>
+
+<script is:inline>
+document.querySelectorAll('figure.pr').forEach((fig) => {
+  const v = fig.querySelector('video'), cap = fig.querySelector('figcaption');
+  const step = Number(fig.dataset.step), labels = fig.dataset.labels.split('|');
+  let last = 0;
+  v.addEventListener('timeupdate', () => {
+    const i = Math.min(labels.length - 1, Math.floor((v.currentTime + 0.2) / step));
+    if (i !== last) { last = i; cap.textContent = labels[i]; }
+  });
+});
+</script>
+
+<style>
+.pr { position: relative; margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); background: #F4F6FA; }
+.pr video { display: block; width: 100%; height: auto; }
+.pr figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(16, 26, 46, .9); color: #fff; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+</style>

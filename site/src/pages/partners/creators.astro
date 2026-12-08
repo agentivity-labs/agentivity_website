@@ -1,0 +1,385 @@
+---
+// /partners/creators: the page whose address goes in the email to a content creator (founder, 2026-12-08: "utilise
+// /partners/creators"). It asks for content, proposes ideas grouped by format (#video, #article, #newsletter, #short),
+// says what the creator gets and how the program works. EN only, not indexed and out of the sitemap during the pilot,
+// no link in the footer: the address is given by email.
+// Copy by Content & CRO, v2 of 2026-12-08 (_agents_tmp/partners/creators-page-copy-2026-12-08.md), defaults by
+// marketing-operator, answers from Dev (the ?via= form, the 90 days, building in the demo space). In the look of the
+// sales pages (/lp/…): dark first screen, serif titles with an accent in italics, the film of the whole organisation.
+// The contact is the form of /services, as everywhere on the site: no address written on the page.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import VideoAutoplay from '../../components/VideoAutoplay.astro';
+import PartnerProductMap from '../../components/partners/PartnerProductMap.astro';
+import PartnerReel from '../../components/partners/PartnerReel.astro';
+
+// The program's join link on Endorsely (founder's dashboard, Affiliates > Affiliate sign-up link), opened in a new tab.
+const JOIN_LINK = 'https://agentivity-6349.endorsely.com';
+const join = JOIN_LINK;
+const contact = '/services#contact';
+const terms = '/legal/affiliate-terms';
+
+const ideas = [
+  { id: 'video', tab: 'A long video', items: [
+    { title: 'I built an AI company from one sentence', show: 'You type one sentence, a team is built in front of you, then you grow it into departments.', page: '/lp/ai-teams' },
+    { title: 'Who really does the work in an AI company?', show: 'You open the whole organisation, send one request, then show which agents worked, what it cost and where it was slow.', page: '/lp/ai-teams' },
+    { title: 'I gave my week to an AI team', show: 'The jobs you do alone, handed over one by one. What worked, and what did not.', page: '/lp/solo' },
+    { title: 'I automated the task I hate most', show: 'You build the automation, and you show the step where it stops and asks you.', page: '/lp/automations' },
+  ] },
+  { id: 'article', tab: 'An article or a blog post', items: [
+    { title: 'How to build an AI team that writes a blog article every week', show: 'A step-by-step guide, with your own screens.', page: '/lp/solo' },
+    { title: 'How to check invoices with an automation that asks before it acts', show: 'A guide to one process, from the invoice to the approval.', page: '/lp/automations' },
+    { title: "Your company's AI lives in personal accounts. Here is another way", show: 'An opinion piece for leaders, with one example.', page: '/lp/desk' },
+    { title: 'Agentivity after one week: what works and what does not', show: 'An honest review.', page: '' },
+  ] },
+  { id: 'newsletter', tab: 'A newsletter', items: [
+    { title: 'The tool of the week', show: 'One picture of the organisation and three lines.', page: '/lp/ai-teams' },
+    { title: 'The job I no longer do', show: 'A short story: one task, before and after.', page: '/lp/solo' },
+  ] },
+  { id: 'short', tab: 'A short video or a post', items: [
+    { title: 'One sentence in, a whole team out', show: 'Thirty seconds of screen: the sentence, then the team.', page: '/lp/ai-teams' },
+    { title: 'Watch an AI team work', show: 'A team that lights up on one real request, with the result.', page: '/lp/ai-teams' },
+    { title: 'What I can now deliver to clients without developers', show: 'A post for agencies and consultants.', page: '/lp/agencies' },
+  ] },
+];
+
+const audiences = [
+  ['People curious about AI who want to build something', '/lp/ai-teams'],
+  ['Freelancers and people who work alone', '/lp/solo'],
+  ['People who automate tasks at work', '/lp/automations'],
+  ['Agencies and consultants', '/lp/agencies'],
+  ['Company leaders and IT', '/lp/desk'],
+];
+
+const faq = [
+  ['Do you pay for the video or the article?', 'No. You earn 20% of the subscriptions you bring, for 12 months.'],
+  ['Do you check my content before I publish?', 'No. It is yours. We only ask that what you say about the product is true.'],
+  ['Can I say what I do not like?', 'Yes. An honest review is worth more to your audience, and to us.'],
+  ['Do I need a big audience?', 'No. You need people who want their work to run by itself.'],
+  ['Do I need to be a customer?', 'No. Try the product first, so that you show it as it is.'],
+  ['What if someone subscribes weeks later?', 'A trial started within 90 days of the click is credited when it becomes a paid plan.'],
+  ['When am I paid?', 'Once a month, when your balance is at least $50. Each commission waits 30 days first.'],
+];
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base title="For Creators: Make Content About Agentivity, the AI Factory"
+  description="Ideas for your next video, article or post about Agentivity. No script, no review. You earn 20% of every subscription you bring, for 12 months."
+  lang="en" noindex={true} alternates={false} look="editorial">
+
+<SiteHeader lang="en" minimal dark github={false} ctaHref={join} ctaExternal ctaLabel="Get my creator link" />
+
+<main class="cr ed-page">
+  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('cr-anim');</script>
+
+  <!-- 1. First screen -->
+  <section class="cr-hero-band">
+    <div class="ed-wrap cr-hero">
+      <div class="cr-hero-words">
+        <h1>Give your audience something new to watch. <em>Agentivity, the AI factory.</em></h1>
+        <p class="cr-hero-sub">Agentivity is an AI factory in the cloud. Describe what you need: it builds the automations, the AI agents and the teams, connects them to your tools and your data, and runs them for you, up to a whole AI company. Make the video, the article or the post you want about it. You earn 20% of every subscription you bring, for 12 months.</p>
+        <div class="cr-actions">
+          <a class="ed-btn ed-btn--yellow" href={join} target="_blank" rel="noopener">Get my creator link</a>
+          <a class="cr-link cr-link--light" href="#ideas">See the ideas <Fragment set:html={arrow} /></a>
+        </div>
+        <p class="cr-note">No script. No review. Your voice.</p>
+      </div>
+      <PartnerReel />
+    </div>
+  </section>
+
+  <!-- 2. Why it makes good content -->
+  <section class="ed-wrap ed-sec cr-why">
+    <header class="ed-sec-head cr-center">
+      <h2 class="ed-h2 ed-h2--md">A company of AI agents, <em>on one screen.</em></h2>
+    </header>
+    <figure class="cr-thumb cr-org" data-reveal>
+      <video muted loop playsinline preload="metadata" poster="/media/lp/ai-teams/organization.jpg" width="1200" height="900" aria-label="The whole organisation of an AI company in the Studio, every department open around the chief executive: the light runs from the chief executive to the departments, then to one team and one agent" data-autoplay>
+        <source src="/media/lp/ai-teams/organization.mp4" type="video/mp4" />
+      </video>
+      <figcaption>The whole organisation, live.</figcaption>
+    </figure>
+    <ul class="cr-boxes cr-boxes--3" data-reveal>
+      <li style="--i:0"><strong>You can film it.</strong><span>A company of AI agents that lights up while it works. It moves, and it reads at a glance.</span></li>
+      <li style="--i:1"><strong>They have not seen it.</strong><span>Teams of agents, with a manager, that pass work to each other, grouped in departments.</span></li>
+      <li style="--i:2"><strong>They can do it too.</strong><span>No code. Your viewers can build their own.</span></li>
+    </ul>
+    <h3 class="cr-more">And far more than teams: Agentivity is an AI factory.</h3>
+    <PartnerProductMap />
+  </section>
+
+  <!-- 3. The ideas -->
+  <section class="ed-band--mist cr-ideas-band" id="ideas">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">Pick an idea. <em>Or bring your own.</em></h2>
+        <p class="ed-sec-sub">Starting points, not briefs. Change the title, the angle and the tone. Say what you really think, including what you do not like.</p>
+      </header>
+      <div class="cr-tabs" role="tablist" aria-label="Ideas by format">
+        {ideas.map((g, i) => <a role="tab" href={'#' + g.id} data-tab={g.id} aria-selected={i === 0 ? 'true' : 'false'}>{g.tab}</a>)}
+      </div>
+      {ideas.map((g) => (
+        <section class="cr-group" id={g.id} data-group={g.id} role="tabpanel">
+          <h3 class="cr-group-title">{g.tab}</h3>
+          <ul class="cr-cards">
+            {g.items.map((it) => (
+              <li>
+                <p class="cr-card-eyebrow">Working title</p>
+                <strong>{it.title}</strong>
+                <span>{it.show}</span>
+                <p class="cr-card-link">{it.page ? <Fragment>Link to <a href={it.page}>agentivity.io{it.page}</a></Fragment> : 'Link to the page that fits your readers'}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. What we give you -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">What we give you <em>to make it.</em></h2>
+    </header>
+    <ul class="cr-boxes cr-boxes--4">
+      <li><strong>A demo space.</strong><span>A space ready for you, with a whole AI company already built inside. Open it, try it, film it. <a href={contact}>Ask Krys for yours.</a></span></li>
+      <li><strong>Room to build your own.</strong><span>Build your own team from one sentence, on camera if you want.</span></li>
+      <li><strong>Films and images.</strong><span>Our logo and pictures: see the <a href="/brand">brand page</a>.</span></li>
+      <li><strong>A person who answers.</strong><span>Krys, the founder, answers your questions himself. <a href={contact}>Write to Krys.</a></span></li>
+    </ul>
+  </section>
+
+  <!-- 5. What you earn -->
+  <section class="ed-band--navy cr-earn-band">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">We do not pay for content. <em>You earn when your audience subscribes.</em></h2>
+      </header>
+      <ul class="cr-numbers" data-reveal>
+        <li><b data-count="20" data-suffix="%">20%</b><span>of every subscription payment</span></li>
+        <li><b data-count="12" data-suffix=" months">12 months</b><span>for each customer you bring</span></li>
+        <li><b data-count="90" data-suffix=" days">90 days</b><span>cookie after the click</span></li>
+      </ul>
+      <table class="cr-small">
+        <tr><th>Payouts</th><td>Every month, from $50</td></tr>
+        <tr><th>Who can join</th><td>Everyone</td></tr>
+      </table>
+      <p class="cr-fine">Commission is paid on subscriptions only. Each commission waits 30 days before it is paid, in case of a refund. <a href={terms}>Full terms <Fragment set:html={arrow} /></a></p>
+    </div>
+  </section>
+
+  <!-- 6. How it works -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">Four steps, <em>then you publish.</em></h2>
+    </header>
+    <ol class="cr-steps" data-reveal>
+      <li style="--i:0"><b>1</b><div><strong>Get your link.</strong> Create your account on Endorsely, the platform that runs our program.</div></li>
+      <li style="--i:1"><b>2</b><div><strong>Pick an idea,</strong> or bring your own.</div></li>
+      <li style="--i:2"><b>3</b><div><strong>Choose the page for your audience</strong> (below) and add your code at the end of its address, like this: <code>https://www.agentivity.io/lp/ai-teams?via=yourcode</code></div></li>
+      <li style="--i:3"><b>4</b><div><strong>Publish,</strong> and say it is an affiliate link.</div></li>
+    </ol>
+    <table class="cr-table">
+      <thead><tr><th>Your audience</th><th>Send them to</th></tr></thead>
+      <tbody>{audiences.map(([who, page]) => <tr><td>{who}</td><td><a href={page}>agentivity.io{page}</a></td></tr>)}</tbody>
+    </table>
+    <p class="cr-fine cr-fine--ink">Your link can point to any page of agentivity.io. These five are made for a first visit.</p>
+  </section>
+
+  <!-- 7. The rules -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec cr-rules">
+      <h2 class="ed-h2 ed-h2--md">Play fair.</h2>
+      <div>
+        <ul>
+          <li>Say it is an affiliate link, every time: in the content and in the description. Use your platform's paid-promotion setting when it has one.</li>
+          <li>Only true claims. Show what the product really does.</li>
+          <li>No ads on the name "Agentivity", and no ads that look like ours.</li>
+          <li>No spam: no unwanted emails or messages, no comment spam.</li>
+          <li>No commission on your own account.</li>
+        </ul>
+        <p><a class="cr-link" href={terms}>Full terms <Fragment set:html={arrow} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Questions -->
+  <section class="ed-wrap ed-sec cr-faq">
+    <h2 class="ed-h2 ed-h2--md">Questions</h2>
+    <div>
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <details><summary>Who do I ask?</summary><p>Krys, the founder. <a href={contact}>Write to Krys.</a></p></details>
+    </div>
+  </section>
+
+  <!-- 9. Close -->
+  <section class="cr-close-band">
+    <div class="ed-wrap cr-close">
+      <h2>Show your audience <em>what they can build.</em></h2>
+      <div class="cr-actions">
+        <a class="ed-btn ed-btn--yellow" href={join} target="_blank" rel="noopener">Get my creator link</a>
+        <a class="cr-link cr-link--light" href="#ideas">See the ideas <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<SiteFooter lang="en" />
+<VideoAutoplay />
+
+<script is:inline>
+(function () {
+  // The ideas: one format at a time on a wide screen, the one of the address (#video…) first; all of them on a phone.
+  const tabs = [...document.querySelectorAll('.cr-tabs [data-tab]')];
+  const groups = [...document.querySelectorAll('.cr-group')];
+  const ids = groups.map((g) => g.id);
+  const show = (id) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+    groups.forEach((g) => g.classList.toggle('is-on', g.id === id));
+  };
+  document.documentElement.classList.add('cr-tabbed');
+  const fromHash = () => { const id = location.hash.slice(1); if (ids.includes(id)) { show(id); document.getElementById('ideas').scrollIntoView(); return true; } return false; };
+  if (!fromHash()) show(ids[0]);
+  addEventListener('hashchange', fromHash);
+  tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab); }));
+
+  // Reveal and count up, once, when in view (only with html.cr-anim: without it, all is there).
+  if (!document.documentElement.classList.contains('cr-anim')) return;
+  const count = (el) => {
+    const n = Number(el.dataset.count), suffix = el.dataset.suffix || '', t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(n * e) + suffix; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-in');
+    entry.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(entry.target);
+  }), { threshold: 0.3 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+})();
+</script>
+</Base>
+
+<style>
+.cr-center { margin-inline: auto; text-align: center; align-items: center; }
+.cr-hero-band { background: #0E1116; color: #fff; }
+.cr-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 5vw, 72px) clamp(56px, 6vw, 96px); }
+.cr-hero h1 { font-family: var(--ed-serif); font-size: clamp(42px, 4.6vw, 70px); line-height: 1.02; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.cr-hero h1 em { display: block; color: var(--ed-yellow); }
+.cr-hero-sub { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--ed-on-navy); max-width: 32em; }
+.cr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+.cr-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ed-ink); text-decoration: none; }
+.cr-link:hover { text-decoration: underline; }
+.cr-link--light { color: #fff; }
+.cr-note { margin-top: 16px; font-size: 15px; color: var(--ed-on-navy-2); }
+
+figure.cr-thumb { position: relative; max-width: 860px; margin: 0 auto clamp(28px, 4vw, 48px); }
+.cr-org video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0E1116; box-shadow: 0 30px 50px -30px rgba(16, 26, 46, .5); }
+.cr-thumb figcaption { position: absolute; right: 14px; bottom: 14px; background: rgba(16, 26, 46, .88); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 9px; border-radius: 6px; }
+.cr-more { margin: clamp(40px, 5vw, 64px) 0 18px; font-family: var(--ed-serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; text-align: center; }
+.cr-boxes { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.cr-boxes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cr-boxes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cr-boxes li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; }
+.cr-boxes strong { font-size: 19px; }
+.cr-boxes span { font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.cr-boxes a { color: var(--ed-ink); font-weight: 700; }
+
+.cr-tabs { display: none; }
+.cr-group + .cr-group { margin-top: 40px; }
+.cr-group-title { font-family: var(--ed-serif); font-weight: 400; font-size: 30px; margin-bottom: 16px; }
+.cr-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cr-cards li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 16px; background: #fff; border: 1px solid var(--ed-line-2); }
+.cr-card-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ed-ink-3, #6B7487); }
+.cr-cards strong { font-family: var(--ed-serif); font-weight: 400; font-size: 26px; line-height: 1.12; }
+.cr-cards span { font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.cr-card-link { margin-top: auto; padding-top: 8px; font-size: 15px; color: var(--ed-ink-2); }
+.cr-card-link a { color: var(--ed-ink); font-weight: 700; }
+/* with JavaScript on a wide screen: one format at a time, behind its tab */
+@media (min-width: 761px) {
+  :global(html.cr-tabbed) .cr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  :global(html.cr-tabbed) .cr-tabs a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--ed-line-2); background: #fff; color: var(--ed-ink); font-weight: 700; text-decoration: none; font-size: 15.5px; }
+  :global(html.cr-tabbed) .cr-tabs a[aria-selected='true'] { background: var(--ed-ink); border-color: var(--ed-ink); color: #fff; }
+  :global(html.cr-tabbed) .cr-group { display: none; margin-top: 0; }
+  :global(html.cr-tabbed) .cr-group.is-on { display: block; animation: cr-in .35s ease; }
+  :global(html.cr-tabbed) .cr-group-title { display: none; }
+}
+@keyframes cr-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.cr-earn-band .ed-h2 em { color: var(--ed-yellow); }
+.cr-numbers { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cr-numbers li { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 16px; border: 1px solid var(--ed-navy-line); background: var(--ed-navy-2); }
+.cr-numbers b { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(44px, 5vw, 68px); line-height: 1; color: var(--ed-yellow); }
+.cr-numbers span { font-size: 17px; color: var(--ed-on-navy); }
+.cr-small { border-collapse: collapse; font-size: 17px; }
+.cr-small th { text-align: left; font-weight: 700; padding: 8px 28px 8px 0; color: #fff; }
+.cr-small td { padding: 8px 0; color: var(--ed-on-navy); }
+.cr-fine { margin-top: 20px; font-size: 15.5px; line-height: 1.5; color: var(--ed-on-navy); max-width: 46em; }
+.cr-fine a { color: #fff; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.cr-fine--ink { color: var(--ed-ink-2); }
+
+.cr-steps { list-style: none; padding: 0; margin: 0 0 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; }
+.cr-steps::before { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 3px; background: var(--ed-line-2); }
+.cr-steps::after { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 3px; background: var(--ed-yellow); transform-origin: 0 50%; transform: scaleX(1); }
+.cr-steps li { position: relative; display: flex; flex-direction: column; gap: 14px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.cr-steps b { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ed-ink); color: #fff; font-size: 18px; }
+.cr-steps strong { color: var(--ed-ink); }
+.cr-steps code { display: inline-block; margin-top: 6px; font-size: 14px; background: var(--ed-mist); border-radius: 6px; padding: 3px 7px; word-break: break-all; color: var(--ed-ink); }
+.cr-table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.cr-table th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ed-ink-2); padding: 0 0 10px; border-bottom: 2px solid var(--ed-ink); }
+.cr-table td { padding: 14px 0; border-bottom: 1px solid var(--ed-line-2); }
+.cr-table td:last-child { text-align: right; }
+.cr-table a { color: var(--ed-ink); font-weight: 700; }
+
+.cr-rules { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
+.cr-rules ul { margin: 0 0 18px; padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; font-size: 17.5px; line-height: 1.5; }
+.cr-faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
+.cr-faq details { border-bottom: 1px solid var(--ed-line-2); padding: 18px 0; }
+.cr-faq summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.cr-faq summary::after { content: '+'; font-size: 22px; line-height: 1; }
+.cr-faq details[open] summary::after { content: '–'; }
+.cr-faq details p { margin-top: 10px; font-size: 17px; line-height: 1.5; color: var(--ed-ink-2); }
+.cr-faq a { color: var(--ed-ink); font-weight: 700; }
+
+.cr-close-band { background: #0E1116; color: #fff; }
+.cr-close { padding-block: clamp(72px, 9vw, 120px); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cr-close h2 { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -.02em; }
+.cr-close h2 em { display: block; color: var(--ed-yellow); }
+.cr-close .cr-actions { justify-content: center; }
+
+/* the effects, only with html.cr-anim */
+:global(html.cr-anim) .cr-boxes[data-reveal] li { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 180ms); }
+:global(html.cr-anim) .cr-boxes[data-reveal].is-in li { opacity: 1; transform: none; }
+:global(html.cr-anim) .cr-thumb[data-reveal] { opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .7s ease, transform .7s ease; }
+:global(html.cr-anim) .cr-thumb[data-reveal].is-in { opacity: 1; transform: none; }
+:global(html.cr-anim) .cr-steps[data-reveal]::after { transform: scaleX(0); transition: transform 1.6s ease .2s; }
+:global(html.cr-anim) .cr-steps[data-reveal].is-in::after { transform: scaleX(1); }
+:global(html.cr-anim) .cr-steps[data-reveal] b { background: var(--ed-line-2); color: var(--ed-ink); transition: background .3s ease, color .3s ease; transition-delay: calc(.2s + var(--i, 0) * 450ms); }
+:global(html.cr-anim) .cr-steps[data-reveal].is-in li b { background: var(--ed-ink); color: #fff; }
+
+@media (max-width: 1000px) {
+  .cr-boxes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cr-hero { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .cr-hero-sub { margin-inline: auto; }
+  .cr-actions { justify-content: center; }
+  .cr-rules, .cr-faq { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 760px) {
+  .cr-boxes--3, .cr-boxes--4, .cr-cards, .cr-numbers { grid-template-columns: minmax(0, 1fr); }
+  .cr-steps { grid-template-columns: minmax(0, 1fr); }
+  .cr-steps::before, .cr-steps::after { left: 22px; right: auto; top: 22px; bottom: 22px; width: 3px; height: auto; }
+  :global(html.cr-anim) .cr-steps[data-reveal]::after { transform-origin: 50% 0; transform: scaleY(0); }
+  :global(html.cr-anim) .cr-steps[data-reveal].is-in::after { transform: scaleY(1); }
+  .cr-steps li { flex-direction: row; align-items: flex-start; }
+  .cr-steps b { flex: none; }
+  .cr-table, .cr-table tbody, .cr-table tr, .cr-table td { display: block; }
+  .cr-table thead { display: none; }
+  .cr-table tr { padding: 12px 0; border-bottom: 1px solid var(--ed-line-2); }
+  .cr-table td { border: 0; padding: 2px 0; }
+  .cr-table td:last-child { text-align: left; }
+}
+</style>

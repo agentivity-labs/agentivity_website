@@ -11,6 +11,8 @@ interface Props {
   ctaHref?: string;
   /** Replaces the label of that button, for a page whose main action is not the trial. */
   ctaLabel?: string;
+  /** The button goes to another site (the sign-up of the affiliate program): it opens in a new tab. */
+  ctaExternal?: boolean;
   /** Where the language switch goes, for a page whose two versions are not at / and /fr/ (the documentation). */
   hrefEn?: string;
   hrefFr?: string;
@@ -21,7 +23,8 @@ interface Props {
   /** On a page that opens on a dark band (a sales landing page): the header in the same dark, the button in yellow. */
   dark?: boolean;
 }
-const { lang, ctaHref, ctaLabel, hrefEn = '/', hrefFr = '/fr/', minimal = false, github = true, dark = false } = Astro.props;
+const { lang, ctaHref, ctaLabel, hrefEn = '/', hrefFr = '/fr/', minimal = false, github = true, dark = false, ctaExternal = false } = Astro.props;
+const ctaTarget = ctaExternal ? { target: '_blank', rel: 'noopener' } : {};
 const t = useTranslations(lang);
 const home = lang === 'fr' ? '/fr/' : '/';
 const cta = ctaHref ?? (lang === 'fr' ? '/fr/start' : '/start');
@@ -85,7 +88,7 @@ const icons: Record<string, string> = {
     <div class="sh-actions">
       <slot />
       {github && <a class="sh-github" href={t.site.github_href} target="_blank" rel="noopener noreferrer"><GitHubIcon size={17} /><span class="sh-github-text">{t.site.github}</span></a>}
-      <a class:list={['ed-btn ed-btn--sm', dark ? 'ed-btn--yellow' : 'ed-btn--navy']} href={cta}>{ctaText}</a>
+      <a class:list={['ed-btn ed-btn--sm', dark ? 'ed-btn--yellow' : 'ed-btn--navy']} href={cta} {...ctaTarget}>{ctaText}</a>
       {!minimal && (
         <div class="sh-lang" role="group" aria-label="Language">
           <a href={hrefEn} class:list={[{ active: lang === 'en' }]} aria-label="English" hreflang="en">EN</a>
@@ -200,7 +203,7 @@ const icons: Record<string, string> = {
       <a href={t.site.install_href}>{t.site.install}</a>
       <a href={t.site.github_href} target="_blank" rel="noopener noreferrer">{t.site.github}</a>
     </nav>
-    <a class="ed-btn ed-btn--navy sh-menu-cta" href={cta}>{ctaText}</a>
+    <a class="ed-btn ed-btn--navy sh-menu-cta" href={cta} {...ctaTarget}>{ctaText}</a>
     <div class="sh-lang" role="group" aria-label="Language">
       <a href={hrefEn} class:list={[{ active: lang === 'en' }]} aria-label="English" hreflang="en">EN</a>
       <a href={hrefFr} class:list={[{ active: lang === 'fr' }]} aria-label="Français" hreflang="fr">FR</a>

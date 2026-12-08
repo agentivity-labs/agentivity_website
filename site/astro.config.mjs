@@ -54,6 +54,8 @@ const solutionRedirects = {
   '/fr/use-cases/trip-planner': '/fr/solutions/trip-planner',
   '/solutions/makers': '/solutions/your-own-projects',
   '/solutions/builders-and-agencies': '/solutions/freelancers-and-agencies',
+  // No page of its own: /partners leads to the affiliate program (2026-12-08).
+  '/partners': '/partners/affiliates',
   '/solutions/support-desk-team': '/solutions/service-desk',
 };
 
@@ -85,13 +87,13 @@ export default defineConfig({
       },
     }),
     sitemap({
-      // Landing pages under /lp/ are campaign pages, the pages shown after a sign-up are thank-you pages, and "find my
+      // Landing pages under /lp/ are campaign pages, the creators page (/partners/creators) is given by email during its pilot (the affiliate page, /partners/affiliates, is indexed), the pages shown after a sign-up are thank-you pages, and "find my
       // workspace" (/find), the badges of /featured and the press kit of /brand are not for search (noindex): they stay
       // out of the sitemap too.
       // The trial sign-up (/start) is indexed on purpose: it is the main door, and people search for the trial.
       filter: (page) => {
         const { pathname } = new URL(page);
-        return !/^\/(lp\/|thank-you\/|fr\/merci\/|find\/|fr\/find\/|featured\/|fr\/featured\/|brand\/|fr\/brand\/)/.test(pathname) && !isFrenchFallbackDoc(pathname);
+        return !/^\/(lp\/|partners\/creators|thank-you\/|fr\/merci\/|find\/|fr\/find\/|featured\/|fr\/featured\/|brand\/|fr\/brand\/)/.test(pathname) && !isFrenchFallbackDoc(pathname);
       },
       i18n: {
         defaultLocale: 'en',

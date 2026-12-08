@@ -1,0 +1,48 @@
+---
+// What Agentivity is made of, for the partner pages (/partners/affiliates, /partners/creators): far more than AI teams
+// (founder, 2026-12-08: "c est pas qu'une AI company... on est presque un cloud orienté AI"). The three groups and their
+// lines are those of the Product menu of the site (en.json, nav), each linked to its page, with a picture of the product.
+const groups = [
+  { title: 'Build', pic: ['/media/product/workflow-run.jpg', 1600, 904, 'An automation in the Studio: its steps lit one after the other, and the step that waits for a person'], items: [
+    ['Teams', 'AI specialists that work together', '/teams'],
+    ['Agents', 'One specialist, one role, its own tools', '/agents'],
+    ['Automations', 'Fixed steps, with a person who approves', '/workflows'],
+    ['Connections', 'The apps and AI models it works with', '/connections'],
+  ] },
+  { title: 'Make it better', pic: ['/media/monitoring/mo-dashboard-poster.webp', 1600, 868, 'The monitoring: model usage, tokens by model and the models compared'], items: [
+    ['Prompt Studio', 'Test and improve what your agents are told', '/prompt-studio'],
+    ['Knowledge Bases & Data Tables', 'Your documents and tables, for your agents', '/knowledge-and-data'],
+    ['Monitoring', 'Tokens, traces and errors of all your work', '/monitoring'],
+  ] },
+  { title: 'Use it', pic: ['/media/desk/desk-cockpits.webp', 1600, 1100, 'The Desk: the cockpits of the departments, with their figures and their requests'], items: [
+    ['Assistant', 'Build by describing what you need', '/assistant'],
+    ['Desk', 'Where your whole team uses your AI teams', '/desk'],
+    ['VibeApps', 'Apps your users simply talk to', '/vibeapps'],
+  ] },
+];
+---
+<div class="pm">
+  {groups.map((g) => (
+    <section class="pm-col">
+      <img src={g.pic[0]} width={g.pic[1]} height={g.pic[2]} alt={g.pic[3]} loading="lazy" />
+      <h3>{g.title}</h3>
+      <ul>
+        {g.items.map(([label, body, href]) => <li><a href={href}>{label}</a><span>{body}</span></li>)}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+.pm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pm-col { padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; }
+.pm-col img { display: block; width: calc(100% + 48px); max-width: none; margin: -24px -24px 20px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid var(--ed-line-2); }
+.pm-col { overflow: hidden; }
+.pm-col h3 { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ed-ink-3, #6B7487); margin-bottom: 14px; }
+.pm-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.pm-col li { display: flex; flex-direction: column; gap: 2px; }
+.pm-col a { font-weight: 700; font-size: 17px; color: var(--ed-ink); text-decoration: none; }
+.pm-col a:hover { text-decoration: underline; }
+.pm-col span { font-size: 15.5px; line-height: 1.45; color: var(--ed-ink-2); }
+@media (max-width: 760px) { .pm { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -126,6 +126,11 @@
       "permanent": true
     },
     {
+      "source": "/partners{/}?",
+      "destination": "/partners/affiliates",
+      "permanent": false
+    },
+    {
       "source": "/solutions/support-desk-team{/}?",
       "destination": "/solutions/service-desk",
       "permanent": true
