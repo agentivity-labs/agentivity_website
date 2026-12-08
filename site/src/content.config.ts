@@ -52,6 +52,8 @@ const clip = z.object({
   width: z.number().default(1280),
   height: z.number().default(640),
 });
+// A view of the product: an image, or a loop (video) with the image as its poster.
+const shot = z.object({ src: z.string(), video: z.string().optional(), alt: z.string(), width: z.number().int(), height: z.number().int() });
 const section = z.discriminatedUnion('type', [
   z.object({ type: z.literal('banner'), text: z.string(), detail: z.string().optional() }),
   z.object({
@@ -95,6 +97,33 @@ const section = z.discriminatedUnion('type', [
     items: z.array(z.object({ title: z.string(), body: z.string(), command: z.string().optional() })).min(1),
     link: action.optional(),
   }),
+  // The sections of a sales page, in the look of the home page, drawn by LandingSales.astro. A title can end with an
+  // accent, set in italics on its own line. Every visual is a real view of the product: a capture, or a loop with its poster.
+  z.object({ type: z.literal('sales-hero'), title: z.string(), accent: z.string().optional(), sub: z.string(), cta: z.string(),
+    note: z.string().optional(), shot,
+    // The presenter beside the capture: a cut-out (transparent background), standing at its lower-left, presenting it.
+    presenter: shot.omit({ video: true }).optional() }),
+  // A big title on a dark band, then short lines that arrive one after another. No image.
+  z.object({ type: z.literal('sales-statement'), title: z.string(), accent: z.string().optional(), lines: z.array(z.string()).min(1) }),
+  // A title over one large view, opened by a mask as the section arrives.
+  z.object({ type: z.literal('sales-band'), eyebrow: z.string().optional(), title: z.string(), accent: z.string().optional(), sub: z.string(),
+    cta: z.string().optional(), shot,
+    // A label set on the view, at x / y in percent of its width and height (the boss of a team).
+    mark: z.object({ label: z.string(), x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).optional() }),
+  // One sentence on one side, what the product makes of it on the other.
+  z.object({ type: z.literal('sales-before-after'), eyebrow: z.string().optional(), title: z.string(), accent: z.string().optional(),
+    sub: z.string(), sentence: z.string(), shot }),
+  // Cards that scroll sideways.
+  z.object({ type: z.literal('sales-carousel'), eyebrow: z.string().optional(), title: z.string(), accent: z.string().optional(), sub: z.string(),
+    cta: z.string().optional(), items: z.array(z.object({ title: z.string(), delivers: z.string(), meta: z.string().optional(), shot })).min(2) }),
+  // A real user's words, large, with their name, role and photo. Only with a real person's agreement.
+  z.object({ type: z.literal('sales-quote'), quote: z.string(), name: z.string(), role: z.string(), photo: z.string().optional() }),
+  // Three steps on a rail that fills as the reader scrolls; the third one wider.
+  z.object({ type: z.literal('sales-grow'), eyebrow: z.string().optional(), title: z.string(), accent: z.string().optional(),
+    items: z.array(z.object({ title: z.string(), body: z.string(), shot })).length(3) }),
+  // The closing band, as at the end of the home page.
+  z.object({ type: z.literal('sales-close'), title: z.string(), accent: z.string().optional(), sub: z.string().optional(), cta: z.string(),
+    note: z.string().optional(), link: action.optional() }),
   z.object({ type: z.literal('faq'), eyebrow: z.string().optional(), title: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })).min(1) }),
   z.object({
     type: z.literal('cta'),
@@ -116,6 +145,10 @@ const landings = defineCollection({
     noindex: z.boolean().default(true),
     ogImage: z.string().optional(),
     header: z.object({ label: z.string(), href: z.string() }),
+    // false: no line about the trial under the buttons (a first-contact page that does not talk about the trial).
+    trialNote: z.boolean().default(true),
+    // false: no GitHub link in the header (a sales page keeps one action).
+    github: z.boolean().default(true),
     sections: z.array(section).min(1),
   }),
 });

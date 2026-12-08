@@ -8,20 +8,23 @@ import SiteFooter from './SiteFooter.astro';
 import StartFree from './StartFree.astro';
 import VideoAutoplay from './VideoAutoplay.astro';
 import LandingAction from './LandingAction.astro';
+import LandingSales from './LandingSales.astro';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 
 interface Props { entry: CollectionEntry<'landings'>; lang: Lang; slug: string; }
 const { entry, lang, slug } = Astro.props;
 const page = entry.data;
+const sales = page.sections.some((s) => s.type.startsWith('sales-'));
 const h = useTranslations(lang).home;
 const external = (href: string) => /^https?:\/\//.test(href);
 ---
 <Base title={page.title} description={page.description} lang={lang} ogImage={page.ogImage} noindex={page.noindex} alternates={false} look="editorial">
 
-<SiteHeader lang={lang} minimal ctaHref={page.header.href} ctaLabel={page.header.label} />
+<SiteHeader lang={lang} minimal dark={sales} github={page.github} ctaHref={page.header.href} ctaLabel={page.header.label} />
 
 <main class="lp ed-page">
+  {sales && <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('lp-anim');</script>}
   {page.sections.map((s) => {
     switch (s.type) {
       case 'banner':
@@ -43,7 +46,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
               <p class="lp-hero-sub">{s.sub}</p>
               {s.form && (
                 <div class="lp-hero-form" id="get-access">
-                  <StartFree lang={lang} label={s.form.submit} align="start" />
+                  <StartFree lang={lang} label={s.form.submit} align="start" note={page.trialNote} />
                   {s.form.fine && <p class="lp-hero-fine">{s.form.fine}</p>}
                 </div>
               )}
@@ -170,6 +173,16 @@ const external = (href: string) => /^https?:\/\//.test(href);
           </section>
         );
 
+      case 'sales-hero':
+      case 'sales-statement':
+      case 'sales-band':
+      case 'sales-before-after':
+      case 'sales-carousel':
+      case 'sales-quote':
+      case 'sales-grow':
+      case 'sales-close':
+        return <LandingSales s={s} lang={lang} note={page.trialNote} />;
+
       case 'faq':
         return (
           <section class="ed-wrap ed-sec lp-faq-sec">
@@ -194,7 +207,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
             <div class="ed-wrap ed-final">
               <h2>{s.title} {s.accent && <em>{s.accent}</em>}</h2>
               {s.sub && <p class="ed-final-sub">{s.sub}</p>}
-              <StartFree lang={lang} label={s.submit} />
+              <StartFree lang={lang} label={s.submit} note={page.trialNote} />
               {s.fine && <p class="ed-final-fine">{s.fine}</p>}
               {s.secondary && <a class="ed-link" href={s.secondary.href} {...(external(s.secondary.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{s.secondary.label}</a>}
             </div>

@@ -1,0 +1,160 @@
+# Landing page for visitors sent by an affiliate (Endorsely link ?via=…): https://www.agentivity.io/lp/ai-teams
+# A sales page for people interested in AI who want to build with it. Copy by Content & CRO, v12 of 2026-12-08
+# (_agents_tmp/partners/lp-ai-teams-copy-2026-12-07.md), in the look of the home page (founder, 2026-12-08).
+# Visuals: real captures of the product already on the site, cut to their graph (Northmoor's organisation, a department,
+# the whole Organization view), Winston building a team, the ready-made solutions, and one film of a small team (the
+# marketing team of Northmoor, filmed with <agentivity-graph>). Lines of v13 from Content & CRO, 2026-12-08.
+# No trip team (founder, 2026-12-08).
+# Winston beside the first capture: the HeyGen Winston of the videos, as a still (YouTube Producer, 2026-12-08).
+# Still to come: the quote of a real user (section 5b of the copy): the page does not go live before it.
+title: Your Next Hire Is an AI Team | Agentivity
+description: Make your AI agents work as a team. Then as a whole organization. No code. Your first team in minutes.
+noindex: true
+trialNote: false
+github: false
+header:
+  label: Build my first AI team
+  href: /start
+
+sections:
+  - type: sales-hero
+    title: Your next hire
+    accent: is an AI team.
+    sub: Make your AI agents work as a team. Then as a whole organization.
+    cta: Build my first AI team
+    note: No code. Your first team in minutes.
+    presenter:
+      src: /media/lp/ai-teams/winston.webp
+      width: 838
+      height: 1100
+      alt: Winston, the Agentivity assistant, presenting the organization
+    shot:
+      src: /media/lp/ai-teams/organization.jpg
+      video: /media/lp/ai-teams/organization.mp4
+      width: 1200
+      height: 900
+      alt: "A whole AI organization in the Studio: a chief executive, six departments and their teams"
+
+  - type: sales-statement
+    title: Right now,
+    accent: you work for your AI.
+    lines:
+      - You write the prompt.
+      - You wait.
+      - You check.
+      - You copy the answer to the next place.
+      - It never starts anything alone.
+
+  - type: sales-band
+    title: Every AI agent has one job.
+    accent: One of them is the boss.
+    sub: The boss receives the work, gives each part to the right agent and checks the result. You only decide.
+    cta: Build my first AI team
+    shot:
+      src: /media/lp/ai-teams/team-studio.jpg
+      video: /media/lp/ai-teams/team-studio.mp4
+      width: 1440
+      height: 900
+      alt: "A product launch team in the Studio: its manager in the centre hands the work to four groups, research, content, channels and launch day, and each result comes back to it"
+
+  - type: sales-before-after
+    eyebrow: Built with you, step by step
+    title: One sentence in.
+    accent: A whole team out.
+    sub: "Say what you need. Your team is built in front of you: the boss, the agents, their tools. No code."
+    sentence: A team led by a manager that prepares a blog article every week.
+    shot:
+      src: /media/home/assistant-dark.webp
+      width: 2128
+      height: 1396
+      alt: Winston builds a team of five that writes a blog article every week, its graph drawn beside the conversation
+
+  - type: sales-carousel
+    title: Pick a team.
+    accent: It already knows the job.
+    sub: Ready-made AI teams. Hire one today, then change it as you want.
+    cta: Build my first AI team
+    items:
+      - title: Service Desk
+        delivers: Answers your employees and solves their tickets. Your experts get only the hard cases.
+        meta: Support · two teams
+        shot:
+          src: /media/lp/ai-teams/card-service-desk.webp
+          width: 800
+          height: 600
+          alt: "Where the Service Desk stands: urgent and open tickets, and the tickets opened week by week"
+      - title: Product Compare Team
+        delivers: Reads the stores' own pages, compares the products and picks the best one.
+        meta: A team of nine
+        shot:
+          src: /media/lp/ai-teams/card-product-compare.webp
+          width: 800
+          height: 600
+          alt: The team's best pick, a pair of headphones marked Best overall
+      - title: Training Coach
+        delivers: Five AI coaches in one app. They plan the training, the meals and the progress.
+        meta: A team of five
+        shot:
+          src: /media/blog/momentum/loop.jpg
+          width: 780
+          height: 1688
+          alt: The coaching app run by a team of five coaches
+
+  # 5b, required before launch: a real user's words, with their agreement (none yet). Fill in and uncomment:
+  # - type: sales-quote
+  #   quote: …
+  #   name: …
+  #   role: …
+  #   photo: /media/lp/ai-teams/<photo>.webp
+
+  - type: sales-grow
+    title: Start with one team.
+    accent: Grow a whole organization.
+    items:
+      - title: One team.
+        body: One job, done from start to finish.
+        shot:
+          src: /media/lp/ai-teams/step-team.webp
+          width: 780
+          height: 780
+          alt: One team in the Studio, its lead and four agents
+      - title: More teams.
+        body: Add a team for each kind of work.
+        shot:
+          src: /media/lp/ai-teams/step-department.webp
+          width: 780
+          height: 780
+          alt: A department with its own teams in the Studio
+      - title: A whole organization.
+        body: Teams that pass work to each other, like the departments of a company. Your own AI company, and you run it.
+        shot:
+          src: /media/lp/ai-teams/step-organization.webp
+          width: 780
+          height: 780
+          alt: The whole organization in the Studio, every team and every agent
+
+  - type: sales-close
+    title: Hire your first
+    accent: AI team today.
+    sub: The people who start now will run AI companies next year.
+    cta: Build my first AI team
+    note: No code. Your first team in minutes.
+    link:
+      label: See the plans →
+      href: /pricing
+
+  - type: faq
+    title: Questions
+    items:
+      - q: Do I need to code?
+        a: No. You describe the job in your own words.
+      - q: Is it one more AI chat?
+        a: No. A chat gives you an answer. An AI team does a whole job, with several AI agents that work together.
+      - q: I already pay for an AI assistant.
+        a: Keep it. An AI team does the jobs that one chat cannot finish alone.
+      - q: What can a team do?
+        a: "Jobs with several steps: answer your employees, compare products, coach your clients."
+      - q: Can I check before it acts?
+        a: Yes. Your team stops and asks you where you want it to.
+      - q: What does it cost?
+        a: See the plans.

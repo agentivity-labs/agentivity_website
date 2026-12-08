@@ -13,14 +13,18 @@ interface Props {
   align?: 'center' | 'start';
   /** The plan the trial opens on (start?plan=…); none by default. */
   plan?: string;
+  /** false: the button alone, without the terms of the trial. */
+  note?: boolean;
+  /** 'yellow' on a dark band, where the navy button would not show; navy by default. */
+  tone?: 'navy' | 'yellow';
 }
-const { lang, label, align = 'center', plan } = Astro.props;
+const { lang, label, align = 'center', plan, note = true, tone = 'navy' } = Astro.props;
 const t = useTranslations(lang);
 const href = (lang === 'fr' ? '/fr/start' : '/start') + (plan ? '?plan=' + plan : '');
 ---
 <div class:list={['start-free', { 'start-free--start': align === 'start' }]}>
-  <a class="ed-btn ed-btn--navy" href={href}>{label ?? t.start_cta.label}</a>
-  <TrialNote lang={lang} />
+  <a class:list={['ed-btn', 'ed-btn--' + tone]} href={href}>{label ?? t.start_cta.label}</a>
+  {note && <TrialNote lang={lang} />}
 </div>
 
 <style>

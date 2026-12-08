@@ -16,8 +16,12 @@ interface Props {
   hrefFr?: string;
   /** A landing page: the logo, GitHub and the button only, so that the page keeps the visitor on its own action. */
   minimal?: boolean;
+  /** false: no GitHub link (a sales page that keeps one action). */
+  github?: boolean;
+  /** On a page that opens on a dark band (a sales landing page): the header in the same dark, the button in yellow. */
+  dark?: boolean;
 }
-const { lang, ctaHref, ctaLabel, hrefEn = '/', hrefFr = '/fr/', minimal = false } = Astro.props;
+const { lang, ctaHref, ctaLabel, hrefEn = '/', hrefFr = '/fr/', minimal = false, github = true, dark = false } = Astro.props;
 const t = useTranslations(lang);
 const home = lang === 'fr' ? '/fr/' : '/';
 const cta = ctaHref ?? (lang === 'fr' ? '/fr/start' : '/start');
@@ -56,10 +60,10 @@ const icons: Record<string, string> = {
 };
 ---
 
-<header class:list={['sh', { 'sh--long': lang === 'fr', 'sh--minimal': minimal }]}>
+<header class:list={['sh', { 'sh--long': lang === 'fr', 'sh--minimal': minimal, 'sh--dark': dark }]}>
   <div class="ed-wrap sh-inner">
     <a class="sh-brand" href={home} aria-label="Agentivity">
-      <img src="/agentivity-wordmark-navy.svg" alt="Agentivity" width="108" height="30" />
+      <img src={dark ? '/agentivity-wordmark-white.svg' : '/agentivity-wordmark-navy.svg'} alt="Agentivity" width="108" height="30" />
     </a>
 
     {!minimal && (
@@ -80,8 +84,8 @@ const icons: Record<string, string> = {
 
     <div class="sh-actions">
       <slot />
-      <a class="sh-github" href={t.site.github_href} target="_blank" rel="noopener noreferrer"><GitHubIcon size={17} /><span class="sh-github-text">{t.site.github}</span></a>
-      <a class="ed-btn ed-btn--sm ed-btn--navy" href={cta}>{ctaText}</a>
+      {github && <a class="sh-github" href={t.site.github_href} target="_blank" rel="noopener noreferrer"><GitHubIcon size={17} /><span class="sh-github-text">{t.site.github}</span></a>}
+      <a class:list={['ed-btn ed-btn--sm', dark ? 'ed-btn--yellow' : 'ed-btn--navy']} href={cta}>{ctaText}</a>
       {!minimal && (
         <div class="sh-lang" role="group" aria-label="Language">
           <a href={hrefEn} class:list={[{ active: lang === 'en' }]} aria-label="English" hreflang="en">EN</a>
@@ -255,6 +259,8 @@ const icons: Record<string, string> = {
   background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ed-line);
 }
+.sh--dark { background: #0E1116; border-bottom-color: rgba(255, 255, 255, .08); }
+.sh--dark .sh-github { color: var(--ed-on-navy); }
 .sh-inner { display: flex; align-items: center; gap: 28px; min-height: 78px; }
 .sh-brand { display: flex; align-items: center; flex: none; }
 .sh-brand img { height: 30px; width: auto; display: block; }
