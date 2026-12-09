@@ -1,0 +1,23 @@
+---
+// Four short loops of the real product, filmed in the agl workspace (src/data/partner-clips.ts), in a grid of two.
+// Each plays only while on screen (the page includes VideoAutoplay).
+import { partnerClips, clipSrc } from '../../data/partner-clips';
+---
+<ul class="pc">
+  {partnerClips.map((c) => (
+    <li>
+      <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1440" height="900" aria-label={c.alt} data-autoplay>
+        <source src={clipSrc(c, 'mp4')} type="video/mp4" />
+      </video>
+      <span>{c.title}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+.pc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.pc li { display: flex; flex-direction: column; gap: 10px; }
+.pc video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0E1116; box-shadow: 0 30px 50px -30px rgba(16, 26, 46, .5); }
+.pc span { font-weight: 700; font-size: 15px; }
+@media (max-width: 720px) { .pc { grid-template-columns: 1fr; } }
+</style>
