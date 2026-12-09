@@ -1,0 +1,97 @@
+---
+// /partners: the door to the partner program (founder, 2026-12-09: "fais une page partners générale qui pointe vers les
+// deux autres"). One program, two pages: /partners/affiliates (anyone who shares a link) and /partners/creators (ideas
+// for a video, an article or a post). Indexed, in the sitemap, linked from the footer. EN only, like the two pages.
+// Every fact is taken from those two pages (20% for 12 months, the same join link, the demo space, Krys who answers).
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import VideoAutoplay from '../../components/VideoAutoplay.astro';
+import PartnerReel from '../../components/partners/PartnerReel.astro';
+import PartnerClips from '../../components/partners/PartnerClips.astro';
+
+const JOIN_LINK = 'https://agentivity-6349.endorsely.com';
+const terms = '/legal/affiliate-terms';
+const ways = [
+  { href: '/partners/affiliates', eyebrow: 'Affiliates', title: 'Share your link.',
+    text: 'For anyone who recommends tools: a newsletter, a blog, a community, your clients. When they subscribe, you earn 20% of their payments for 12 months.',
+    cta: 'See the affiliate program' },
+  { href: '/partners/creators', eyebrow: 'Creators', title: 'Make a video, an article or a post.',
+    text: 'Ideas by format, a demo space with a whole AI company inside, and Krys, the founder, who answers. No script, no review. Same 20% for 12 months.',
+    cta: 'See the ideas for creators' },
+];
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base title="Agentivity Partners: Affiliates and Creators"
+  description="Share Agentivity, the AI factory, or make content about it. One partner program: 20% of every subscription payment you bring, for 12 months."
+  lang="en" alternates={false} look="editorial">
+
+<SiteHeader lang="en" minimal dark github={false} ctaHref={JOIN_LINK} ctaExternal ctaLabel="Join the program" />
+
+<main class="pa ed-page">
+  <!-- 1. First screen -->
+  <section class="pa-hero-band">
+    <div class="ed-wrap pa-hero">
+      <div>
+        <h1>Partner with Agentivity. <em>Earn 20% for a year.</em></h1>
+        <p class="pa-sub">Agentivity is an AI factory in the cloud: it builds the automations, the AI agents and the teams that do the work, up to a whole AI company. Show it to your audience. When they subscribe, you earn 20% of their payments for 12 months.</p>
+        <p class="pa-note">One program, open to everyone. Read the <a href={terms}>program terms</a>.</p>
+      </div>
+      <PartnerReel />
+    </div>
+  </section>
+
+  <!-- 2. Two ways in -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head pa-center">
+      <h2 class="ed-h2 ed-h2--md">Two ways <em>in.</em></h2>
+    </header>
+    <ul class="pa-ways">
+      {ways.map((w) => (
+        <li>
+          <a href={w.href}>
+            <span class="pa-eyebrow">{w.eyebrow}</span>
+            <strong>{w.title}</strong>
+            <span class="pa-text">{w.text}</span>
+            <span class="pa-cta">{w.cta} <Fragment set:html={arrow} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 3. The product moving -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head pa-center">
+        <h2 class="ed-h2 ed-h2--md">What you <em>show.</em></h2>
+      </header>
+      <PartnerClips />
+    </div>
+  </section>
+</main>
+
+<SiteFooter lang="en" />
+<VideoAutoplay />
+</Base>
+
+<style>
+.pa-center { margin-inline: auto; text-align: center; align-items: center; }
+.pa-hero-band { background: #0E1116; color: #fff; }
+.pa-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 5vw, 72px) clamp(56px, 6vw, 96px); }
+.pa-hero h1 { font-family: var(--ed-serif); font-size: clamp(42px, 4.6vw, 70px); line-height: 1.02; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.pa-hero h1 em { display: block; color: var(--ed-yellow); }
+.pa-sub { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--ed-on-navy); max-width: 32em; }
+.pa-note { margin-top: 16px; font-size: 15px; color: var(--ed-on-navy-2); }
+.pa-note a { color: #fff; font-weight: 700; }
+.pa-ways { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pa-ways a { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; color: var(--ed-ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.pa-ways a:hover { border-color: var(--ed-ink); transform: translateY(-2px); }
+.pa-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-2); }
+.pa-ways strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; }
+.pa-text { font-size: 17px; line-height: 1.5; color: var(--ed-ink-2); }
+.pa-cta { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+@media (max-width: 900px) {
+  .pa-hero, .pa-ways { grid-template-columns: 1fr; }
+}
+</style>

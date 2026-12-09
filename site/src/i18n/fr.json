@@ -470,6 +470,10 @@
             "href": "/fr/featured"
           },
           {
+            "label": "Partenaires",
+            "href": "/partners"
+          },
+          {
             "label": "Affiliation",
             "href": "/partners/affiliates"
           }

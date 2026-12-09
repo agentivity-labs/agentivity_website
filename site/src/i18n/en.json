@@ -369,6 +369,7 @@
           { "label": "Disclaimer",     "href": "/legal/disclaimer" },
           { "label": "Brand Kit",      "href": "/brand" },
           { "label": "Featured on",    "href": "/featured" },
+          { "label": "Partners",       "href": "/partners" },
           { "label": "Affiliates",     "href": "/partners/affiliates" }
         ]
       },
