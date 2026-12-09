@@ -10254,6 +10254,19 @@
               },
               "title": "Follow each step",
               "body": "While it runs, the active step lights up, and every step is kept with its logs."
+            },
+            {
+              "wide": true,
+              "media": {
+                "kind": "video",
+                "src": "/media/partners/clips/c5-automations.mp4",
+                "poster": "/media/partners/clips/c5-automations.jpg",
+                "width": 1440,
+                "height": 900,
+                "alt": "A workflow in the Studio editor: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there; then the catalog of applications open beside it"
+              },
+              "title": "Connected to your apps",
+              "body": "A real workflow built in the Studio: an AI agent scores each new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there."
             }
           ]
         },
@@ -11839,6 +11852,7 @@
     "sub": "New apps arrive every week.",
     "more": "And many more…"
   },
+  "clip": { "h2": "Your apps, in one workflow.", "sub": "A real workflow built in the Studio: an AI agent scores each new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there.", "alt": "A workflow in the Studio editor: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there; then the catalog of applications open beside it" },
   "ask": {
     "h2": "Need another app?",
     "body": "Tell us which one, and what you want your agents to do with it.",

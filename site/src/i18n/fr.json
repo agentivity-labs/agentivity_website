@@ -10362,6 +10362,19 @@
               },
               "title": "Suivez chaque étape",
               "body": "Pendant l'exécution, l'étape active s'allume, et chaque étape est gardée avec ses journaux."
+            },
+            {
+              "wide": true,
+              "media": {
+                "kind": "video",
+                "src": "/media/partners/clips/c5-automations.mp4",
+                "poster": "/media/partners/clips/c5-automations.jpg",
+                "width": 1440,
+                "height": 900,
+                "alt": "Un workflow dans l’éditeur du Studio : un agent IA note un nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite ; ensuite le catalogue des applications ouvert à côté"
+              },
+              "title": "Relié à vos applications",
+              "body": "Un vrai workflow construit dans le Studio : un agent IA note chaque nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite."
             }
           ]
         },
@@ -12617,6 +12630,7 @@
       "sub": "De nouvelles applications arrivent chaque semaine.",
       "more": "Et bien d’autres…"
     },
+    "clip": { "h2": "Vos applications, dans un seul workflow.", "sub": "Un vrai workflow construit dans le Studio : un agent IA note chaque nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite.", "alt": "Un workflow dans l’éditeur du Studio : un agent IA note un nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite ; ensuite le catalogue des applications ouvert à côté" },
     "ask": {
       "h2": "Besoin d'une autre application ?",
       "body": "Dites-nous laquelle, et ce que vous voulez que vos agents en fassent.",

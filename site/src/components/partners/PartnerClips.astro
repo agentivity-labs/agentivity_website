@@ -17,6 +17,7 @@ import { partnerClips, clipSrc } from '../../data/partner-clips';
 <style>
 .pc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .pc li { display: flex; flex-direction: column; gap: 10px; }
+.pc li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd last clip (the team at work) takes the whole row */
 .pc video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0E1116; box-shadow: 0 30px 50px -30px rgba(16, 26, 46, .5); }
 .pc span { font-weight: 700; font-size: 15px; }
 @media (max-width: 720px) { .pc { grid-template-columns: 1fr; } }

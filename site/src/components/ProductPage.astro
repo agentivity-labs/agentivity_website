@@ -16,7 +16,7 @@ type Link = { label: string; href: string };
 type Block =
   | { type: 'steps'; id: string; tone?: string; eyebrow: string; h2: string; h2_accent: string; lead?: string; link?: Link; steps: string[]; media?: Media }
   | { type: 'cards'; id: string; tone?: string; eyebrow: string; h2: string; h2_accent: string; sub?: string; note?: string; items: { tag?: string; title: string; body: string; link?: Link }[] }
-  | { type: 'shots'; id: string; tone?: string; eyebrow?: string; h2?: string; h2_accent?: string; items: { media: Media; title: string; body: string }[] }
+  | { type: 'shots'; id: string; tone?: string; eyebrow?: string; h2?: string; h2_accent?: string; items: { media: Media; title: string; body: string; wide?: boolean }[] }
   | { type: 'band'; id: string; tone?: string; eyebrow: string; h2: string; h2_accent: string; points: { title: string; body: string }[] };
 
 interface Props { lang: Lang; page: 'agents' | 'workflows' | 'prompt_studio' | 'knowledge' | 'vibeapps'; }
@@ -134,7 +134,7 @@ const schema = {
           )}
           <div class="pp-shots">
             {block.items.map((item) => (
-              <figure class="pp-shot">
+              <figure class:list={["pp-shot", { "pp-shot--wide": item.wide }]}>
                 <div class="pp-shot-media">
                   {item.media.kind === 'video' ? (
                     <video muted loop playsinline preload="none" poster={item.media.poster} width={item.media.width} height={item.media.height} aria-label={item.media.alt} style={`aspect-ratio: ${item.media.width} / ${item.media.height}`} data-autoplay>
@@ -252,6 +252,10 @@ const schema = {
 .pp-shot-media { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--ed-line); background: #F4F4F4; }
 /* Screens of different shapes share one frame, so the two captions line up; each one is shown whole. */
 .pp-shot-media video, .pp-shot-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* A shot marked wide takes the whole row, at its own proportions (the automations clip, 2026-12-09) */
+.pp-shot--wide { grid-column: 1 / -1; }
+.pp-shot--wide .pp-shot-media { aspect-ratio: auto; background: #0B0E13; }
+.pp-shot--wide .pp-shot-media video { height: auto; }
 .pp-shot figcaption { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; color: var(--ed-ink-2); }
 .pp-shot figcaption strong { font-size: 21px; font-weight: 700; color: var(--ed-ink); }
 

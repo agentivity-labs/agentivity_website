@@ -3,6 +3,8 @@
 // deux autres"). One program, two pages: /partners/affiliates (anyone who shares a link) and /partners/creators (ideas
 // for a video, an article or a post). Indexed, in the sitemap, linked from the footer. EN only, like the two pages.
 // Every fact is taken from those two pages (20% for 12 months, the same join link, the demo space, Krys who answers).
+// The other kinds of partners (founder, 2026-12-09: links, agencies and freelancers, technology partners, Template makers;
+// "juste leur dire de nous contacter"): no program written for them, so no terms on the page, only the contact form.
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -20,10 +22,18 @@ const ways = [
     text: 'Ideas by format, a demo space with a whole AI company inside, and Krys, the founder, who answers. No script, no review. Same 20% for 12 months.',
     cta: 'See the ideas for creators' },
 ];
+const contact = '/services#contact';
+const others = [
+  { title: 'Links', text: 'A website, a blog or a directory: link to Agentivity, list it, or swap links with us.' },
+  { title: 'Agencies and freelancers', text: 'You build automations and AI agents for your clients. Build them on Agentivity, and let us talk about working together.' },
+  { title: 'Technology partners', text: 'Your app as a connection in Agentivity, or Agentivity in your product. Tell us what you have in mind.' },
+  { title: 'Template makers', text: 'You built a Template or a Solution that others could use. Tell us about it.' },
+  { title: 'Media', text: 'Writing about AI at work? Our logos and pictures are on the brand page. For an interview or a question, write to us.', link: ['/brand', 'Brand page'] },
+];
 const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base title="Agentivity Partners: Affiliates and Creators"
-  description="Share Agentivity, the AI factory, or make content about it. One partner program: 20% of every subscription payment you bring, for 12 months."
+<Base title="Agentivity Partners: Affiliates, Creators, Agencies and More"
+  description="Share Agentivity, the AI factory, make content about it, link to it or build on it. Affiliates and creators earn 20% of every subscription payment they bring, for 12 months."
   lang="en" alternates={false} look="editorial">
 
 <SiteHeader lang="en" minimal dark github={false} ctaHref={JOIN_LINK} ctaExternal ctaLabel="Join the program" />
@@ -44,7 +54,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
   <!-- 2. Two ways in -->
   <section class="ed-wrap ed-sec">
     <header class="ed-sec-head pa-center">
-      <h2 class="ed-h2 ed-h2--md">Two ways <em>in.</em></h2>
+      <h2 class="ed-h2 ed-h2--md">The partner <em>program.</em></h2>
     </header>
     <ul class="pa-ways">
       {ways.map((w) => (
@@ -60,7 +70,26 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
     </ul>
   </section>
 
-  <!-- 3. The product moving -->
+  <!-- 3. The other partners: no terms, the contact form -->
+  <section class="ed-wrap ed-sec pa-others-sec">
+    <header class="ed-sec-head pa-center">
+      <h2 class="ed-h2 ed-h2--md">More ways to <em>work with us.</em></h2>
+    </header>
+    <ul class="pa-others">
+      {others.map((o) => (
+        <li>
+          <strong>{o.title}</strong>
+          <span>{o.text}</span>
+          <span class="pa-links">
+            {o.link && <a href={o.link[0]}>{o.link[1]} <Fragment set:html={arrow} /></a>}
+            <a href={contact}>Contact us <Fragment set:html={arrow} /></a>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 4. The product moving -->
   <section class="ed-band--mist">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head pa-center">
@@ -90,8 +119,16 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
 .pa-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-2); }
 .pa-ways strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; }
 .pa-text { font-size: 17px; line-height: 1.5; color: var(--ed-ink-2); }
+.pa-others-sec { padding-top: 0; }
+.pa-others { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pa-others li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; }
+.pa-others strong { font-size: 19px; }
+.pa-others span { font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.pa-others .pa-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pa-others a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ed-ink); text-decoration: none; }
+.pa-others a:hover { text-decoration: underline; }
 .pa-cta { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 @media (max-width: 900px) {
-  .pa-hero, .pa-ways { grid-template-columns: 1fr; }
+  .pa-hero, .pa-ways, .pa-others { grid-template-columns: 1fr; }
 }
 </style>
