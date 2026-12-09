@@ -368,6 +368,7 @@
           { "label": "Terms of Sale",  "href": "/legal/terms-of-sale" },
           { "label": "Disclaimer",     "href": "/legal/disclaimer" },
           { "label": "Brand Kit",      "href": "/brand" },
+          { "label": "Press",          "href": "/press" },
           { "label": "Featured on",    "href": "/featured" },
           { "label": "Partners",       "href": "/partners" },
           { "label": "Affiliates",     "href": "/partners/affiliates" }

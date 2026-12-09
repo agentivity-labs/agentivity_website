@@ -1,0 +1,272 @@
+---
+// /press: the page a journalist opens to check who we are and cite us (request of Marketing Team for the founder,
+// 2026-12-09: "demandes a web site de faire la page press"). EN only. Published on 2026-12-09 on the founder's yes (indexed, in the sitemap,
+// "Press" in the footer); the founder block names Krys (founder's decision of 2026-12-09, KB-0378: no real name, no photo).
+// Positioning: the AI factory in the cloud, message order of KB-0360 (one automation first, up to a whole AI company;
+// automations, agents and teams; the Desk; the control center; Winston last). Facts from the site only: plans.json, the
+// legal pages, the published articles and films. Screenshots captured in agl on 2026-12-09, account name cropped out.
+// The contact is the form of /services, as everywhere on the site: no address written on the page.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import VideoAutoplay from '../components/VideoAutoplay.astro';
+import plansData from '../data/plans.json';
+import { partnerClips, clipSrc } from '../data/partner-clips';
+
+const contact = '/services#contact';
+const eur = (n: number) => `€${n}`;
+const plans = plansData.plans.map((p) => `${p.name} ${eur(p.monthly)}`).join(', ');
+const trial = plansData.trial;
+
+const oneLine = 'Agentivity is an AI factory in the cloud: describe what you need, and it builds the automations, the AI agents and the teams that do the work, up to a whole AI company.';
+
+const facts: [string, string][] = [
+  ['Company', 'SMART PIXEL BV, Wasseiges, Belgium. Company number BE 0731.739.690.'],
+  ['Product', 'Agentivity, an AI factory in the cloud. Live at agentivity.io, used in the browser: nothing to install.'],
+  ['What you build', 'Automations, AI agents and teams of agents, up to a whole AI company with departments, managers and specialists.'],
+  ['Where', 'The Studio, where you build. The Desk, where your people use the company\'s AI teams. Monitoring, the control center: every agent, every token, every error. Winston, the assistant that builds from plain words.'],
+  ['Connections', 'Google Workspace, Slack, HubSpot, Notion, Stripe, Airtable and more, inside automations and as tools for agents.'],
+  ['AI models', 'The customer connects the AI model of their choice with their own account. AI usage is billed by the provider.'],
+  ['Plans', `${plans} a month, excluding VAT.`],
+  ['Trial', `${trial.days} days, no card, ${trial.executions} executions.`],
+  ['Films', 'YouTube channel @agentivity.'],
+];
+
+const angles = [
+  {
+    h: 'A whole company of AI agents, on one screen',
+    p: 'Northmoor Coffee Roasters, a demonstration company built in Agentivity, has a chief executive, six departments, their managers and their specialists. One screen shows all of it at work, down to the agent that uses the tokens.',
+    link: ['/blog/ai-company-observation/', 'Read: Observation in the Studio'],
+  },
+  {
+    h: 'A bakery\'s worst day, handled by six AI agents',
+    p: 'A sick night baker, a short flour delivery, a butter price increase and a last-minute order. A team of six AI agents prepares every answer from the bakery\'s own records, and nothing goes out without the owner\'s yes.',
+    link: ['/blog/ai-agents-small-business-bakery/', 'Read: a bakery\'s worst day, handled'],
+  },
+  {
+    h: 'Start with one automation, grow to an AI company',
+    p: 'A business does not need an AI company on day one. It starts with one task, such as supplier invoices read and checked, then adds agents and teams in the same workspace as the work grows.',
+    link: ['/blog/ai-invoice-processing-one-agent/', 'Read: invoice processing with one agent'],
+  },
+  {
+    h: 'The AI that builds the AI',
+    p: 'Winston, the assistant built into Agentivity, turns a description in plain words into a draft agent, team or workflow. A person checks it, changes it and saves it. The bakery\'s team was built this way, from a one-page brief.',
+    link: ['/assistant/', 'See the Assistant'],
+  },
+];
+
+const shots = [
+  ['agentivity-ai-company-live.jpg', 'An AI company, live', 'Northmoor Coffee Roasters in the Studio\'s Observation view: the chief executive, six departments, their managers and specialists.'],
+  ['agentivity-organization.jpg', 'The whole organisation', 'Every agent, team and workflow of a workspace in the Organization view of the monitoring, with the links between them.'],
+  ['agentivity-org-chart-studio.jpg', 'Its org chart in the Studio', 'The same company in the editor: the chief executive and the six departments.'],
+  ['agentivity-monitoring-map.jpg', 'The monitoring map', 'Every agent, team and workflow of a workspace, grouped by space and by folder.'],
+  ['agentivity-desk.jpg', 'The Desk', 'Where people use the company\'s AI teams: cockpits, requests and the work to start.'],
+];
+
+const logos = [
+  ['Wordmark, navy', 'SVG, for light backgrounds', '/agentivity-wordmark-navy.svg', false],
+  ['Wordmark, white', 'SVG, for dark backgrounds', '/agentivity-wordmark-white.svg', true],
+] as const;
+
+const films = [
+  ['https://youtu.be/VCm9BvroE5M', 'When One AI Agent Isn\'t Enough: How AI Agent Teams Work', '8 min', '/media/blog/ai-agent-team/cover.jpg'],
+  ['https://youtu.be/AXhi4Km_CDs', 'A bakery with no paperwork?', '4 min', '/media/blog/bakery/video-cover.jpg'],
+];
+
+// Quotes in the press: empty until the first one; the section shows only when there is an item.
+const inThePress: { outlet: string; title: string; href: string; date: string }[] = [];
+---
+<Base title="Press: Agentivity, the AI Factory in the Cloud"
+  description="Everything a journalist needs to cite Agentivity: who we are, the facts, story angles, the founder, logos, screenshots and films, and the press contact."
+  lang="en" alternates={false} look="editorial">
+
+<SiteHeader lang="en" />
+
+<main class="pr-page ed-page">
+
+  <section class="ed-wrap pr-hero">
+    <p class="ed-eyebrow">Press</p>
+    <h1>Agentivity, <em class="ed-mark">the AI factory in the cloud.</em></h1>
+    <p class="pr-lead">{oneLine}</p>
+    <div class="pr-cta">
+      <a class="ed-btn ed-btn--navy" href="#assets">Logos, screenshots and films</a>
+      <a class="ed-btn ed-btn--line" href="#contact">Press contact</a>
+    </div>
+  </section>
+
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec pr-two">
+      <div>
+        <h2 class="ed-h2 ed-h2--md">About <em>Agentivity.</em></h2>
+      </div>
+      <div class="pr-about">
+        <p><strong>In one sentence.</strong> {oneLine}</p>
+        <p><strong>In one paragraph.</strong> Most businesses start with one automation: supplier invoices read and checked, a weekly report, customer requests sorted. Agentivity grows from there in the same workspace, to AI agents with their own knowledge and tools, to teams of agents led by a manager, and up to a whole AI company with departments, managers and specialists. It connects to the tools a business already uses, such as Google Workspace, Slack, HubSpot and Notion. In the Desk, everyone in the company uses the same AI teams, set to its processes and rules. The control center shows every agent, every token and every error. Winston, the assistant built into Agentivity, builds the first draft from a description in plain words.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">Fact <em>sheet.</em></h2>
+    </header>
+    <dl class="pr-facts">
+      {facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">Story <em>angles.</em></h2>
+        <p class="ed-sec-sub">Each one is shown in the product or in an article we published.</p>
+      </header>
+      <ul class="pr-angles">
+        {angles.map((a) => (
+          <li>
+            <h3>{a.h}</h3>
+            <p>{a.p}</p>
+            <a class="ed-link" href={a.link[0]}>{a.link[1]} &rarr;</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ed-wrap ed-sec pr-two">
+    <div>
+      <h2 class="ed-h2 ed-h2--md">The <em>founder.</em></h2>
+    </div>
+    <div class="pr-founder">
+            <div>
+        <p class="pr-founder-name">Krys, Founder of Agentivity</p>
+        <p>Krys founded Agentivity, the AI factory in the cloud, so that any business can build its automations, AI agents and teams from plain words. Press questions are answered by Krys directly.</p>
+      </div>
+    </div>
+  </section>
+
+  {inThePress.length > 0 && (
+    <section class="ed-band--mist">
+      <div class="ed-wrap ed-sec">
+        <h2 class="ed-h2 ed-h2--md">In the <em>press.</em></h2>
+        <ul class="pr-press">
+          {inThePress.map((q) => (<li><a class="ed-link" href={q.href} target="_blank" rel="noopener">{q.outlet}: {q.title}</a> <span>{q.date}</span></li>))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="ed-band--mist" id="assets">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">Press <em>assets.</em></h2>
+        <p class="ed-sec-sub">Free to use in articles about Agentivity. Screenshots are of the real product. For the logo rules and colours, see the <a class="ed-link" href="/brand/">brand page</a>.</p>
+      </header>
+
+      <h3 class="pr-h3">Logos</h3>
+      <ul class="pr-logos">
+        {logos.map(([t, n, f, dark]) => (
+          <li>
+            <div class:list={['pr-logo', { 'pr-logo--dark': dark }]}><img src={f} alt={`Agentivity ${t.toLowerCase()}`} width="220" height="48" /></div>
+            <div class="pr-dl"><strong>{t}</strong><span>{n}</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={f} download>Download</a></div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="pr-h3">Screenshots</h3>
+      <ul class="pr-shots">
+        {shots.map(([f, t, n]) => (
+          <li>
+            <a href={`/media/press/${f}`} download><img src={`/media/press/sm-${f}`} alt={n} loading="lazy" decoding="async" /></a>
+            <div class="pr-dl"><strong>{t}</strong><span>{n}</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={`/media/press/${f}`} download>Download JPG</a></div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="pr-h3">The organisation clip</h3>
+      <div class="pr-clip">
+        <video muted loop playsinline preload="metadata" poster="/media/lp/ai-teams/organization.jpg" width="1200" height="900" aria-label="The organisation of an AI company in the Studio: a chief executive, departments, managers and specialists" data-autoplay>
+          <source src="/media/lp/ai-teams/organization.mp4" type="video/mp4" />
+        </video>
+        <div class="pr-dl"><strong>A company of AI agents, on one screen</strong><span>MP4, 10 seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href="/media/lp/ai-teams/organization.mp4" download>Download MP4</a></div>
+      </div>
+
+      <h3 class="pr-h3">More clips</h3>
+      <ul class="pr-clips">
+        {partnerClips.map((c) => (
+          <li>
+            <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1440" height="900" aria-label={c.alt} data-autoplay>
+              <source src={clipSrc(c, 'mp4')} type="video/mp4" />
+            </video>
+            <div class="pr-dl"><strong>{c.title}</strong><span>MP4, {Math.round(c.seconds)} seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={clipSrc(c, 'mp4')} download>Download MP4</a></div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="pr-h3">Films</h3>
+      <ul class="pr-films">
+        {films.map(([href, t, d, img]) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener"><img src={img} alt={`Play on YouTube: ${t}`} width="1280" height="720" loading="lazy" decoding="async" /></a>
+            <div class="pr-dl"><strong>{t}</strong><span>{d}, on YouTube</span></div>
+          </li>
+        ))}
+      </ul>
+      <p class="pr-more">All films on the <a class="ed-link" href="https://www.youtube.com/@agentivity" target="_blank" rel="noopener">Agentivity YouTube channel</a>.</p>
+    </div>
+  </section>
+
+  <section class="ed-wrap ed-sec pr-contact" id="contact">
+    <h2 class="ed-h2 ed-h2--md">Press <em>contact.</em></h2>
+    <p>For an interview, a quote or a demonstration, write to us through the contact form. Say that you are a journalist and when your deadline is.</p>
+    <a class="ed-btn ed-btn--navy" href={contact}>Contact us</a>
+  </section>
+</main>
+
+<SiteFooter lang="en" />
+<VideoAutoplay />
+
+<style>
+.pr-hero { padding: clamp(56px, 8vw, 110px) 0 clamp(40px, 6vw, 72px); max-width: 900px; }
+.pr-hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; margin: 10px 0 18px; }
+.pr-lead { font-size: clamp(18px, 2vw, 22px); color: var(--ed-ink-2); max-width: 760px; }
+.pr-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.pr-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.pr-about p { font-size: 17.5px; line-height: 1.65; color: var(--ed-ink-2); margin: 0 0 16px; }
+.pr-about strong { color: var(--ed-ink); }
+.pr-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.pr-facts div { padding: 16px 0; border-top: 1px solid var(--ed-line, rgba(16, 26, 46, .12)); }
+.pr-facts dt { font-weight: 700; color: var(--ed-ink); margin-bottom: 4px; }
+.pr-facts dd { margin: 0; color: var(--ed-ink-2); line-height: 1.55; }
+.pr-angles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pr-angles li { background: #fff; border-radius: 16px; padding: 26px 26px 22px; border: 1px solid rgba(16, 26, 46, .08); }
+.pr-angles h3 { font-family: var(--ed-serif, 'Instrument Serif', serif); font-weight: 400; font-size: 28px; line-height: 1.15; margin: 0 0 10px; color: var(--ed-ink); }
+.pr-angles p { color: var(--ed-ink-2); line-height: 1.6; margin: 0 0 14px; }
+.pr-founder { display: flex; gap: 24px; align-items: center; }
+.pr-founder-name { font-weight: 700; font-size: 19px; color: var(--ed-ink); margin: 0 0 6px; }
+.pr-founder p { color: var(--ed-ink-2); margin: 0; }
+.pr-h3 { font-size: 20px; font-weight: 700; margin: 40px 0 16px; color: var(--ed-ink); }
+.pr-logos, .pr-shots, .pr-films { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pr-logos li, .pr-shots li, .pr-films li, .pr-clip { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid rgba(16, 26, 46, .08); display: flex; flex-direction: column; gap: 14px; }
+.pr-logo { height: 120px; display: grid; place-items: center; border-radius: 10px; background: #fff; border: 1px solid rgba(16, 26, 46, .08); }
+.pr-logo--dark { background: #152844; }
+.pr-logo img { width: 200px; height: auto; }
+.pr-shots img, .pr-films img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.pr-clip { max-width: 760px; }
+.pr-clips { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pr-clips li { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid rgba(16, 26, 46, .08); display: flex; flex-direction: column; gap: 14px; }
+.pr-clips video { display: block; width: 100%; height: auto; border-radius: 10px; background: #0E1116; }
+.pr-clips li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 720px) { .pr-clips { grid-template-columns: 1fr; } }
+.pr-clip video { display: block; width: 100%; height: auto; border-radius: 10px; background: #0E1116; }
+.pr-dl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--ed-ink-2); font-size: 15px; }
+.pr-dl strong { color: var(--ed-ink); font-size: 17px; }
+.pr-dl .ed-btn { margin-top: 8px; }
+.pr-more { margin-top: 18px; color: var(--ed-ink-2); }
+.pr-contact { max-width: 760px; }
+.pr-contact p { color: var(--ed-ink-2); font-size: 17.5px; line-height: 1.6; margin: 12px 0 22px; }
+@media (max-width: 820px) {
+  .pr-two, .pr-facts, .pr-angles, .pr-logos, .pr-shots, .pr-films { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</Base>
