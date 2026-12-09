@@ -1,14 +1,14 @@
 ---
-// The first-screen loop of the partner pages: short real clips of the product, one after the other (founder,
-// 2026-12-08: "tu ne montres que les teams"). Made from the clips of the site by _agents_tmp/partners/reel/make.mjs:
-// each part lasts STEP seconds, in the order of LABELS; the chip names the part on screen.
-const STEP = 2.4;
-const LABELS = ['Assistant', 'Automations', 'Teams', 'Desk', 'Monitoring', 'VibeApps'];
+// The first-screen loop of the partner pages (founder, 2026-12-09: the most original screens, not the usual ones):
+// stills captured in agl, a slow camera on each, made by _agents_tmp/partners/reel-agl (scene.html + render.mjs).
+// Each part lasts STEP seconds, in the order of LABELS; the chip names the part on screen.
+const STEP = 3.1;
+const LABELS = ['One AI company, live', 'Its org chart in the editor', 'Every agent, by folder', 'The whole workspace'];
 ---
 <figure class="pr" data-step={STEP} data-labels={LABELS.join('|')}>
-  <video muted loop playsinline preload="auto" poster="/media/partners/product-reel.jpg" width="1440" height="900"
-    aria-label="The product, one part after the other: the Assistant builds from a sentence, an automation runs, a team works, the Desk, the monitoring, an app built on a team" data-autoplay>
-    <source src="/media/partners/product-reel.mp4" type="video/mp4" />
+  <video muted loop playsinline preload="auto" poster="/media/partners/partner-reel.jpg" width="1440" height="900"
+    aria-label="An AI company in the Studio: its departments, managers and agents live, its org chart in the editor, the monitoring map grouped by folder, then the whole workspace" data-autoplay>
+    <source src="/media/partners/partner-reel.mp4" type="video/mp4" />
   </video>
   <figcaption aria-hidden="true">{LABELS[0]}</figcaption>
 </figure>
