@@ -54,8 +54,6 @@ const solutionRedirects = {
   '/fr/use-cases/trip-planner': '/fr/solutions/trip-planner',
   '/solutions/makers': '/solutions/your-own-projects',
   '/solutions/builders-and-agencies': '/solutions/freelancers-and-agencies',
-  // No page of its own: /partners leads to the affiliate program (2026-12-08).
-  '/partners': '/partners/affiliates',
   '/solutions/support-desk-team': '/solutions/service-desk',
 };
 
