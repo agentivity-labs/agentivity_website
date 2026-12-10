@@ -5,6 +5,7 @@
 // Every fact is taken from those two pages (20% for 12 months, the same join link, the demo space, Krys who answers).
 // The other kinds of partners (founder, 2026-12-09: links, agencies and freelancers, technology partners, Template makers;
 // "juste leur dire de nous contacter"): no program written for them, so no terms on the page, only the contact form.
+// Technology partners also link to /partners/apps (2026-12-10, ACT-245), the page for the publishers of the connected apps.
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -26,7 +27,7 @@ const contact = '/services#contact';
 const others = [
   { title: 'Links', text: 'A website, a blog or a directory: link to Agentivity, list it, or swap links with us.' },
   { title: 'Agencies and freelancers', text: 'You build automations and AI agents for your clients. Build them on Agentivity, and let us talk about working together.' },
-  { title: 'Technology partners', text: 'Your app as a connection in Agentivity, or Agentivity in your product. Tell us what you have in mind.' },
+  { title: 'Technology partners', text: 'Your app as a connection in Agentivity, or Agentivity in your product. Tell us what you have in mind.', link: ['/partners/apps/', 'For app publishers'] },
   { title: 'Template makers', text: 'You built a Template or a Solution that others could use. Tell us about it.' },
   { title: 'Media', text: 'Writing about AI at work? Our logos and pictures are on the brand page. For an interview or a question, write to us.', link: ['/brand', 'Brand page'] },
 ];

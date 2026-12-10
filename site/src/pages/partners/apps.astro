@@ -1,0 +1,357 @@
+---
+// /partners/apps: for the publishers of the apps Agentivity connects to (Marketing Team for the founder, 2026-12-10, ACT-245:
+// "Yes, build it"). Copy by marketing-partners (_agents_tmp/partners/app-publishers-test-2026-12-10/page-brief.md), the kit
+// from listing-kit.md in the same folder. EN only, like the other /partners pages; indexed, in the sitemap, linked from
+// /partners ("Technology partners"). Facts only: no partner names, no counts, no results. Contact: the form of /services.
+// The kit's app picker lists the apps that have their own page (src/content/integrations, EN and FR): the sentence about the
+// app is that page's description, and the address is that page. The screenshots and loops are the press ones (not workflow-run.jpg, which
+// shows a model's name). The PNG icon is the 180x180 one that exists; larger PNGs come later from Media.
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import VideoAutoplay from '../../components/VideoAutoplay.astro';
+import { integrationPages } from '../../lib/integrations';
+import { partnerClips, clipSrc } from '../../data/partner-clips';
+
+const contact = '/services#contact';
+const site = 'https://www.agentivity.io';
+const clip = partnerClips.find((c) => c.file === 'c5-automations')!;
+
+// One entry per app with a page, in English when it has one, in French otherwise (and both when it has both).
+const en = await integrationPages('en');
+const fr = await integrationPages('fr');
+type Entry = { app: string; en?: { href: string; text: string }; fr?: { href: string; text: string } };
+const byApp = new Map<string, Entry>();
+for (const p of en) byApp.set(p.data.app, { app: p.data.app, en: { href: `${site}/connections/${p.slug}/`, text: p.data.description } });
+for (const p of fr) {
+  const e = byApp.get(p.data.app) ?? { app: p.data.app };
+  e.fr = { href: `${site}/fr/connections/${p.slug}/`, text: p.data.description };
+  byApp.set(p.data.app, e);
+}
+const apps = [...byApp.values()].sort((a, b) => a.app.localeCompare(b.app, 'en', { sensitivity: 'base' }));
+
+// The texts of the kit, in English and in French ({App} is replaced by the app chosen above).
+const texts = {
+  en: {
+    line: 'Agentivity is the AI factory in the cloud: describe the work in plain words, and it builds the automations, AI agents and teams of agents that do it.',
+    w30: 'Agentivity is the AI factory in the cloud. Describe what you need in plain words; it builds automations, AI agents and teams of agents, with a person approving what matters.',
+    w80: 'Agentivity is the AI factory in the cloud. You describe what you need in plain words, and Winston, the assistant built into it, builds the first draft: an automation, an AI agent with its own knowledge and tools, or a team of agents led by a manager. Agentivity has native connections to the tools a business already uses, {App} included. A person approves what matters before anything goes out, and a control center shows every agent, every token and every error.',
+  },
+  fr: {
+    line: "Agentivity est l'usine d'IA dans le cloud : décrivez le travail avec vos mots, elle construit les automatisations, les agents IA et les équipes d'agents qui le font.",
+    w30: "Agentivity est l'usine d'IA dans le cloud. Décrivez votre besoin avec vos mots : elle construit automatisations, agents IA et équipes d'agents, et une personne valide ce qui compte.",
+    w80: "Agentivity est l'usine d'IA dans le cloud. Vous décrivez votre besoin avec vos mots, et Winston, l'assistant intégré, construit une première version : une automatisation, un agent IA avec ses connaissances et ses outils, ou une équipe d'agents menée par un manager. Agentivity se connecte nativement aux outils que l'entreprise utilise déjà, {App} compris. Une personne de l'équipe valide ce qui compte avant que rien ne parte, et un centre de contrôle montre chaque agent, chaque token et chaque erreur.",
+  },
+};
+
+const files = [
+  { t: 'Wordmark, navy', n: 'SVG, for light backgrounds', f: '/agentivity-wordmark-navy.svg', name: 'agentivity-wordmark-navy.svg', kind: 'word' },
+  { t: 'Wordmark, white', n: 'SVG, for dark backgrounds', f: '/agentivity-wordmark-white.svg', name: 'agentivity-wordmark-white.svg', kind: 'word dark' },
+  { t: 'Square icon, colour', n: 'SVG, 512 × 512', f: '/favicon.svg', name: 'agentivity-icon.svg', kind: 'icon' },
+  { t: 'Square icon, white', n: 'SVG, 512 × 512, for dark tiles', f: '/agentivity-icon-white.svg', name: 'agentivity-icon-white.svg', kind: 'icon dark' },
+  { t: 'Square icon, navy tile', n: 'PNG, 180 × 180, for forms that refuse SVG', f: '/apple-touch-icon.png', name: 'agentivity-icon-180.png', kind: 'icon' },
+];
+// The screenshots and the loops of /press (real product, agl, the whole app on screen); the automations loop first.
+const shots = [
+  ['agentivity-ai-company-live.jpg', '3200 × 1343', 'An AI company, live', 'Northmoor Coffee Roasters, a demonstration company, in the Studio: the chief executive, departments, managers and specialists.'],
+  ['agentivity-org-chart-studio.jpg', '3200 × 1343', 'Its org chart in the Studio', 'The same company in the editor: the chief executive and the six departments.'],
+  ['agentivity-organization.jpg', '3200 × 1343', 'The whole organisation', 'Every agent, team and workflow of a workspace, with the links between them.'],
+  ['agentivity-monitoring-map.jpg', '3200 × 1343', 'The monitoring map', 'Every agent, team and workflow of a workspace, grouped by space and by folder.'],
+  ['agentivity-desk.jpg', '2400 × 1030', 'The Desk', "Where people use the company's AI teams: cockpits, requests and the work to start."],
+];
+const clips = [clip, ...partnerClips.filter((c) => c !== clip)];
+
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const copyIcon = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+---
+<Base title="For App Publishers: Your App in Agentivity, the AI Factory"
+  description="Your app is a native connection in Agentivity, with its own page. Review it with us, list Agentivity in your directory, and take the listing kit."
+  lang="en" alternates={false} look="editorial">
+
+<SiteHeader lang="en" minimal dark github={false} ctaHref={contact} ctaLabel="Contact us" />
+
+<main class="ap ed-page">
+  <!-- 1. First screen -->
+  <section class="ap-hero-band">
+    <div class="ed-wrap ap-hero">
+      <div>
+        <p class="ap-eyebrow">For app publishers</p>
+        <h1>Your app is a native connection <em>in Agentivity.</em></h1>
+        <p class="ap-sub">We built it, and it has its own page. Help us get it right, and list us in your directory.</p>
+        <div class="ap-actions">
+          <a class="ed-btn ed-btn--yellow" href={contact}>Contact us</a>
+          <a class="ap-link" href="#kit">See the listing kit <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+      <figure class="ap-clip">
+        <video muted loop playsinline preload="metadata" poster={clipSrc(clip, 'jpg')} width="1440" height="900" aria-label={clip.alt} data-autoplay>
+          <source src={clipSrc(clip, 'mp4')} type="video/mp4" />
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. What we did -->
+  <section class="ed-wrap ed-sec ap-two">
+    <h2 class="ed-h2 ed-h2--md">What we <em>did.</em></h2>
+    <div class="ap-body">
+      <p>Agentivity is the AI factory in the cloud: people describe the work in plain words, and it builds the automations, AI agents and teams of agents that do it, with a person approving what matters. Your app is one of the connections they use.</p>
+      <p>Each connection has its own page: what the agents do with your app, one real example, how to connect it, its limits and a short FAQ.</p>
+      <a class="ed-link" href="/connections/">See all connections &rarr;</a>
+    </div>
+  </section>
+
+  <!-- 3 and 4. What we offer, one ask -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec">
+      <ul class="ap-pair">
+        <li>
+          <span class="ap-eyebrow ap-eyebrow--ink">What we offer</span>
+          <strong>Review your page with us.</strong>
+          <p>Send your wording, your official logo and the use case you want people to see, and we rewrite the page with them, starting with its "One example" section. You tell us what your users really do; we show it.</p>
+        </li>
+        <li>
+          <span class="ap-eyebrow ap-eyebrow--ink">One ask</span>
+          <strong>List Agentivity in your directory.</strong>
+          <p>List Agentivity in your integration directory or marketplace, with a link to your page on our site. That is all we ask.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. The listing kit -->
+  <section class="ed-wrap ed-sec" id="kit">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">The listing <em>kit.</em></h2>
+      <p class="ed-sec-sub">Everything a directory usually asks for, ready to paste.</p>
+    </header>
+
+    <div class="ap-pick">
+      <label>
+        <span>Your app</span>
+        <select id="ap-app">
+          <option value="">Choose your app</option>
+          {apps.map((a, i) => <option value={String(i)}>{a.app}</option>)}
+        </select>
+      </label>
+      <div class="ap-lang" role="group" aria-label="Language of the texts">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+      </div>
+    </div>
+    <p class="ap-pick-note">Not in the list? <a href={contact}>Write to us</a>.</p>
+
+    <dl class="ap-kit">
+      <div>
+        <dt>Name</dt>
+        <dd><span class="ap-val" id="kit-name">Agentivity</span><button type="button" class="ap-copy" data-copy="kit-name" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>In one line</dt>
+        <dd><span class="ap-val" id="kit-line" data-key="line">{texts.en.line}</span><button type="button" class="ap-copy" data-copy="kit-line" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>In 30 words</dt>
+        <dd><span class="ap-val" id="kit-30" data-key="w30">{texts.en.w30}</span><button type="button" class="ap-copy" data-copy="kit-30" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>In 80 words</dt>
+        <dd><span class="ap-val" id="kit-80" data-key="w80">{texts.en.w80}</span><button type="button" class="ap-copy" data-copy="kit-80" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>What the connection does</dt>
+        <dd><span class="ap-val ap-val--empty" id="kit-app">Choose your app above: this is the first line of your page on our site.</span><button type="button" class="ap-copy" data-copy="kit-app" data-done="Copied" disabled><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>How it connects</dt>
+        <dd><span class="ap-val" id="kit-how">Each customer connects their own account from Agentivity, following the steps on your page. There is nothing to install on your side.</span><button type="button" class="ap-copy" data-copy="kit-how" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>Category</dt>
+        <dd><span class="ap-val">Automation, AI agents, Workflow automation. Use your directory's own names, in this order.</span></dd>
+      </div>
+      <div>
+        <dt>Website</dt>
+        <dd><span class="ap-val" id="kit-site">{site}/</span><button type="button" class="ap-copy" data-copy="kit-site" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>Your page on our site</dt>
+        <dd><span class="ap-val ap-val--empty" id="kit-page">Choose your app above.</span><button type="button" class="ap-copy" data-copy="kit-page" data-done="Copied" disabled><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+      <div>
+        <dt>Sign-up link</dt>
+        <dd><span class="ap-val" id="kit-start">{site}/start?plan=pro</span><button type="button" class="ap-copy" data-copy="kit-start" data-done="Copied"><Fragment set:html={copyIcon} />Copy</button></dd>
+      </div>
+    </dl>
+
+    <h3 class="ap-h3">Logos</h3>
+    <ul class="ap-files">
+      {files.map((x) => (
+        <li>
+          <div class:list={['ap-file-img', x.kind.split(' ')]}><img src={x.f} alt={`Agentivity ${x.t.toLowerCase()}`} loading="lazy" /></div>
+          <div class="ap-dl"><strong>{x.t}</strong><span>{x.n}</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={x.f} download={x.name}>Download</a></div>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="ap-h3">Screenshots</h3>
+    <ul class="ap-media">
+      {shots.map(([f, size, t, n]) => (
+        <li>
+          <a href={`/media/press/${f}`} download={f}><img src={`/media/press/sm-${f}`} alt={n} loading="lazy" decoding="async" /></a>
+          <div class="ap-dl"><strong>{t}</strong><span>{n}</span><span>JPG, {size}.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={`/media/press/${f}`} download={f}>Download JPG</a></div>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="ap-h3">Short videos</h3>
+    <p class="ap-h3-sub">Loops of the real product, no sound, for a gallery or a listing that takes a video.</p>
+    <ul class="ap-media">
+      {clips.map((c) => (
+        <li>
+          <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1440" height="900" aria-label={c.alt} data-autoplay>
+            <source src={clipSrc(c, 'mp4')} type="video/mp4" />
+          </video>
+          <div class="ap-dl"><strong>{c.title}</strong><span>MP4, 1440 × 900, {Math.round(c.seconds)} seconds.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={clipSrc(c, 'mp4')} download>Download MP4</a></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 6 and 7. Accuracy, extras -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec ap-two">
+      <h2 class="ed-h2 ed-h2--md">How we keep your page <em>accurate.</em></h2>
+      <div class="ap-body">
+        <p>Your page describes only what the connection does today. When the connection changes, the page changes with it.</p>
+        <p>If something is wrong or out of date, tell us through the contact form and we correct it. If your API or your product changes, tell us too: we update the connection and the page.</p>
+        <h3 class="ap-h3 ap-h3--tight">If you want more</h3>
+        <p>A line in your changelog or your new-integrations post. A joint article on a real use case. Both are optional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="ed-wrap ed-sec"><div class="ap-contact">
+    <h2 class="ed-h2 ed-h2--md">Write <em>to us.</em></h2>
+    <p>Write to us through the contact form. Say which app you publish, and Krys, the founder, answers.</p>
+    <a class="ed-btn ed-btn--navy" href={contact}>Contact us</a>
+  </div></section>
+</main>
+
+<SiteFooter lang="en" />
+<VideoAutoplay />
+
+<script is:inline define:vars={{ apps, texts }}>
+(() => {
+  const select = document.getElementById('ap-app');
+  const buttons = document.querySelectorAll('.ap-lang button');
+  let lang = 'en';
+  const setVal = (id, text) => {
+    const el = document.getElementById(id);
+    const btn = document.querySelector(`[data-copy="${id}"]`);
+    el.textContent = text || (id === 'kit-page' ? 'Choose your app above.' : 'Choose your app above: this is the first line of your page on our site.');
+    el.classList.toggle('ap-val--empty', !text);
+    if (btn) btn.disabled = !text;
+  };
+  const render = () => {
+    const a = select.value === '' ? null : apps[Number(select.value)];
+    const name = a ? a.app : '{App}';
+    document.querySelectorAll('[data-key]').forEach((el) => { el.textContent = texts[lang][el.dataset.key].replace('{App}', name); });
+    const page = a ? (a[lang] || a[lang === 'en' ? 'fr' : 'en']) : null;
+    setVal('kit-app', page && page.text);
+    setVal('kit-page', page && page.href);
+  };
+  select.addEventListener('change', render);
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  document.querySelectorAll('.ap-copy').forEach((button) => {
+    const label = button.innerHTML;
+    button.addEventListener('click', () => {
+      const source = document.getElementById(button.dataset.copy);
+      if (!source || !navigator.clipboard) return;
+      navigator.clipboard.writeText(source.textContent.trim()).then(() => {
+        button.textContent = button.dataset.done;
+        setTimeout(() => { button.innerHTML = label; }, 1800);
+      });
+    });
+  });
+  render();
+})();
+</script>
+</Base>
+
+<style>
+.ap-hero-band { background: #0E1116; color: #fff; }
+.ap-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 5vw, 72px) clamp(56px, 6vw, 96px); }
+.ap-eyebrow { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-on-navy-2); margin-bottom: 14px; }
+.ap-eyebrow--ink { color: var(--ed-ink-2); margin-bottom: 0; }
+.ap-hero h1 { font-family: var(--ed-serif); font-size: clamp(42px, 4.6vw, 70px); line-height: 1.02; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.ap-hero h1 em { display: block; color: var(--ed-yellow); }
+.ap-sub { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--ed-on-navy); max-width: 30em; }
+.ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+.ap-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; text-decoration: none; }
+.ap-link:hover { text-decoration: underline; }
+.ap-clip video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; border-radius: 16px; background: #0B0E13; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+
+.ap-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.ap-body p { font-size: 18px; line-height: 1.65; color: var(--ed-ink-2); margin: 0 0 16px; max-width: 38em; }
+
+.ap-pair { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ap-pair li { display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; }
+.ap-pair strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; color: var(--ed-ink); }
+.ap-pair p { font-size: 17px; line-height: 1.55; color: var(--ed-ink-2); margin: 0; }
+
+.ap-pick { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; padding: 20px 22px; border-radius: 16px; background: var(--ed-mist); }
+.ap-pick label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; color: var(--ed-ink); }
+.ap-pick select { min-width: 260px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--ed-line-2); background: #fff; font: inherit; font-weight: 500; color: var(--ed-ink); }
+.ap-lang { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--ed-line-2); }
+.ap-lang button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 600; color: var(--ed-ink-2); cursor: pointer; }
+.ap-lang button[aria-pressed="true"] { background: var(--ed-navy); color: #fff; }
+.ap-pick-note { margin: 10px 2px 0; font-size: 15px; color: var(--ed-ink-2); }
+.ap-pick-note a { color: var(--ed-ink); font-weight: 700; }
+
+.ap-kit { margin: 28px 0 0; }
+.ap-kit > div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 28px; padding: 18px 0; border-top: 1px solid var(--ed-line-2); }
+.ap-kit > div:last-child { border-bottom: 1px solid var(--ed-line-2); }
+.ap-kit dt { font-weight: 700; color: var(--ed-ink); padding-top: 2px; }
+.ap-kit dd { margin: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.ap-val { font-size: 17px; line-height: 1.6; color: var(--ed-ink-2); }
+.ap-val--empty { font-style: italic; opacity: .75; }
+.ap-copy { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ed-ink); background: transparent; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ed-ink); cursor: pointer; }
+.ap-copy:hover:not(:disabled) { background: var(--ed-ink); color: #fff; }
+.ap-copy:disabled { opacity: .3; cursor: default; }
+
+.ap-h3 { font-size: 20px; font-weight: 700; margin: 44px 0 16px; color: var(--ed-ink); }
+.ap-h3--tight { margin: 30px 0 8px; }
+.ap-files { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ap-files li, .ap-media li { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid rgba(16, 26, 46, .1); display: flex; flex-direction: column; gap: 14px; }
+.ap-file-img { height: 120px; display: grid; place-items: center; border-radius: 10px; background: #fff; border: 1px solid rgba(16, 26, 46, .08); }
+.ap-file-img.dark { background: #152844; }
+.ap-file-img.word img { width: 190px; height: auto; }
+.ap-file-img.icon img { width: 72px; height: 72px; }
+.ap-media { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ap-media li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ap-media img, .ap-media video { display: block; width: 100%; height: auto; border-radius: 10px; background: #0E1116; }
+.ap-h3-sub { margin: -8px 0 16px; color: var(--ed-ink-2); font-size: 16px; }
+.ap-dl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--ed-ink-2); font-size: 15px; }
+.ap-dl strong { color: var(--ed-ink); font-size: 17px; }
+.ap-dl .ed-btn { margin-top: 8px; }
+
+.ap-contact { max-width: 760px; }
+.ap-contact p { color: var(--ed-ink-2); font-size: 18px; line-height: 1.6; margin: 12px 0 22px; }
+
+@media (max-width: 900px) {
+  .ap-hero, .ap-two, .ap-pair { grid-template-columns: 1fr; }
+  .ap-files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap-media { grid-template-columns: 1fr; }
+  .ap-kit > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ap-files { grid-template-columns: 1fr; }
+  .ap-kit dd { flex-direction: column; }
+}
+</style>
