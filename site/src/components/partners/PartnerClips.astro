@@ -6,7 +6,7 @@ import { partnerClips, clipSrc } from '../../data/partner-clips';
 <ul class="pc">
   {partnerClips.map((c) => (
     <li>
-      <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1440" height="900" aria-label={c.alt} data-autoplay>
+      <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1600" height="672" aria-label={c.alt} data-autoplay>
         <source src={clipSrc(c, 'mp4')} type="video/mp4" />
       </video>
       <span>{c.title}</span>

@@ -195,7 +195,7 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
       <ul class="pr-clips">
         {partnerClips.map((c) => (
           <li>
-            <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1440" height="900" aria-label={c.alt} data-autoplay>
+            <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1600" height="672" aria-label={c.alt} data-autoplay>
               <source src={clipSrc(c, 'mp4')} type="video/mp4" />
             </video>
             <div class="pr-dl"><strong>{c.title}</strong><span>MP4, {Math.round(c.seconds)} seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={clipSrc(c, 'mp4')} download>Download MP4</a></div>
