@@ -230,6 +230,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
       {d.faq.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
     <p class="ca-more"><a class="ed-link" href={`${prefix}/connections/`}>{a.back}</a></p>
+    {d.trademark && <p class="ca-tm">{d.trademark}</p>}
   </section>
 
   <!-- 8. The last call, as on /connections -->
@@ -316,6 +317,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ed-navy); color: #fff; font-size: 13px; font-weight: 700; }
 .ca-limits { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding-left: 20px; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-faq-sec { padding-top: 0; }
+.ca-tm { margin: 22px 0 0; font-size: 13px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-faq { display: flex; flex-direction: column; gap: 10px; max-width: 900px; margin-top: 18px; }
 .ca-faq details { padding: 16px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--ed-line); }
 .ca-faq summary { cursor: pointer; font-size: 16.5px; font-weight: 600; color: var(--ed-ink); }

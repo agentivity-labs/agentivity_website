@@ -273,6 +273,7 @@ const integrations = defineCollection({
     lead: z.string(),
     // The app in its publisher's own words, quoted from its site (source: the page read), at most two short sentences.
     about: z.object({ text: z.string(), source: z.string().url() }).optional(),
+    trademark: z.string().optional(),
     does: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), body: z.string() })).min(2) }),
     // What the connector really does, from its definition in agentivity_service (FormServices.cs, FormTriggers.cs…): its
     // triggers and its steps, grouped as in the Studio. When set, the cards show these instead of does.items.

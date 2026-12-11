@@ -5,7 +5,8 @@ h1: Trello
 h1_accent: AI agents
 promise: Meeting notes become
 promise_accent: Trello cards.
-lead: A Trello AI agent turns requests and meeting notes into clear Trello cards, in the right list of the right board. It moves cards along, marks them done, comments, and reads what a list holds.
+lead: A Trello® AI agent turns requests and meeting notes into clear Trello cards, in the right list of the right board. It moves cards along, marks them done, comments, and reads what a list holds.
+trademark: Trello is a registered trademark of Atlassian. Agentivity is not affiliated with, sponsored or endorsed by Atlassian.
 does:
   title: What your agents do in Trello
   items:
