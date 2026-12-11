@@ -53,7 +53,7 @@ hub:
     tool: Trello
     logos:
     - self
-    note: One per action, with its owner and date.
+    note: One per action, its owner named, with its due date.
 example:
   title: One example
   body: Meeting notes that become cards.

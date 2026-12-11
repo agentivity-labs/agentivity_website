@@ -62,8 +62,8 @@ hub:
     title: Supplier e-invoice
     fields:
     - Supplier
+    - Number
     - Amount
-    - Lines
     caption: An e-invoice arrives
     sub: In your company in Pennylane.
   trigger:
@@ -83,7 +83,7 @@ example:
   body: A supplier e-invoice checked before it is paid.
   steps:
   - 'A supplier''s e-invoice reaches your company in Pennylane: this starts the workflow.'
-  - 'An agent reads it and compares it with the order in your table: the supplier, the amount, the lines.'
+  - 'An agent reads it and compares it with the order in your table: the supplier and the amount.'
   - If it matches, the agent writes a short summary. If it does not, it says what differs.
   - A person approves or refuses, and the team is told.
   result: Every supplier invoice is checked against what was ordered, and what does not add up goes to a person.

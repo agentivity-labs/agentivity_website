@@ -65,8 +65,8 @@ hub:
     title: Facture fournisseur
     fields:
     - Fournisseur
+    - Numéro
     - Montant
-    - Lignes
     caption: Une facture électronique arrive
     sub: Dans votre société sur Pennylane.
   trigger:
@@ -86,7 +86,7 @@ example:
   body: Une facture fournisseur vérifiée avant d'être payée.
   steps:
   - 'La facture électronique d''un fournisseur arrive dans Pennylane : le workflow démarre.'
-  - 'Un agent la lit et la compare à la commande de votre table : le fournisseur, le montant, les lignes.'
+  - 'Un agent la lit et la compare à la commande de votre table : le fournisseur et le montant.'
   - Si tout correspond, l'agent écrit un court résumé. Sinon, il dit ce qui diffère.
   - Une personne approuve ou refuse, et l'équipe est prévenue.
   result: Chaque facture fournisseur est vérifiée par rapport à la commande, et ce qui ne colle pas va à une personne.
