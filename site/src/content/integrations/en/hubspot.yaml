@@ -100,7 +100,7 @@ hub:
     - Your request
     button: Send
     caption: A request arrives from your site
-    sub: A webhook starts the workflow.
+    sub: A webhook starts the automation.
   trigger:
     label: Webhook
     sub: from your form
@@ -125,7 +125,7 @@ example:
   title: One example
   body: A request from your website, filed in HubSpot without typing.
   steps:
-  - 'A request arrives from your website form: a webhook starts the workflow.'
+  - 'A request arrives from your website form: a webhook starts the automation.'
   - An agent creates or updates the contact by email address, with the first name, the last name and the phone number.
   - It searches the companies by the email's domain, and creates the company when there is none.
   - 'It adds a note to the contact with a short summary of the request, and a task on it: "Call back about the request".'

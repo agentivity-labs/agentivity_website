@@ -5,7 +5,7 @@ h1: Airtable
 h1_accent: AI agents
 promise: Every new record in Airtable,
 promise_accent: sorted for you.
-lead: An Airtable AI agent works in the tables your team already uses. It reads and writes records by their field names, and a record added or changed can start an agent, a team or a workflow.
+lead: An Airtable AI agent works in the tables your team already uses. It reads and writes records by their field names, and a record added or changed can start an agent, a team or an automation.
 does:
   title: What your agents do in Airtable
   items:
@@ -16,7 +16,7 @@ does:
   - title: Create or update
     body: It updates the record that matches on one to three fields, such as Email, or adds it when there is none.
   - title: Start the work from Airtable
-    body: 'A record added to a table, or a record that changes: each can start an agent, a team or a workflow, with the record''s fields by name.'
+    body: 'A record added to a table, or a record that changes: each can start an agent, a team or an automation, with the record''s fields by name.'
 ops:
   trigger:
   - name: Record created
@@ -73,7 +73,7 @@ example:
   title: One example
   body: Requests sorted as soon as they reach your table.
   steps:
-  - 'A request is added to your Requests table, by your form or a colleague: this starts the workflow, with its fields.'
+  - 'A request is added to your Requests table, by your form or a colleague: this starts the automation, with its fields.'
   - An agent reads the request and decides its type, its priority and a one-line summary.
   - It updates the same record with the Type, Priority and Summary fields.
   - When the priority is High, a message goes to your team's Slack channel.

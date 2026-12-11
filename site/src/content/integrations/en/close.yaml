@@ -14,7 +14,7 @@ does:
   - title: Opportunities, notes and tasks
     body: It adds an opportunity with its value and how likely it is, adds a note to a lead, and creates a task for its owner or a colleague.
   - title: Start the work from Close
-    body: 'A lead added, a lead that changes status, an opportunity added or won: each can start an agent, a team or a workflow.'
+    body: 'A lead added, a lead that changes status, an opportunity added or won: each can start an agent, a team or an automation.'
 ops:
   trigger:
   - name: Lead created
@@ -75,7 +75,7 @@ example:
   title: One example
   body: What happens when a deal is won.
   steps:
-  - 'An opportunity moves to a won status in Close: this starts the workflow.'
+  - 'An opportunity moves to a won status in Close: this starts the automation.'
   - 'An agent reads the lead and the opportunity: the company, the contact, the amount.'
   - It drafts the welcome email and the handover note for the team that delivers.
   - 'It adds a task on the lead in Close: "Kick-off call", for its owner.'
@@ -100,6 +100,6 @@ faq:
   - q: Can it read the history of a lead?
     a: Yes. It reads a lead with its contacts and status before it writes, so the note or the email fits.
   - q: Will it change my pipeline on its own?
-    a: Only what your workflow tells it to change. Put an approval before a step when a person should decide first.
+    a: Only what your automation tells it to change. Put an approval before a step when a person should decide first.
   - q: Which events can start the work?
     a: A lead added, a lead status changed, an opportunity added, an opportunity won.

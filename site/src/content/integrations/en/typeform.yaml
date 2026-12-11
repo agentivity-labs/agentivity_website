@@ -13,7 +13,7 @@ does:
   title: What your agents do in Typeform
   items:
   - title: Start on each response
-    body: 'Choose a form: each response sent starts an agent, a team or a workflow, with the answers under their questions, the first email address given, the hidden fields and the form''s score.'
+    body: 'Choose a form: each response sent starts an agent, a team or an automation, with the answers under their questions, the first email address given, the hidden fields and the form''s score.'
   - title: Read forms and responses
     body: It lists your forms, finds them by title, and reads a form's questions, hidden fields and settings. It lists a form's responses, the newest first, by date, by words in the answers, or by whether they were sent, only started or only opened.
   - title: Clean up
@@ -63,10 +63,10 @@ example:
   title: One example
   body: A customer survey that flags unhappy customers.
   steps:
-  - 'A customer sends your Typeform feedback survey: the response starts the workflow, with each answer under its question.'
+  - 'A customer sends your Typeform feedback survey: the response starts the automation, with each answer under its question.'
   - 'An agent reads the rating and the comment, and sorts the feedback: praise, a bug, a request, or a customer at risk.'
   - A customer at risk is posted in your support channel in Slack, with their email address and what they wrote.
-  - Each Friday, a second workflow lists the week's responses, and an agent sums up what came up most.
+  - Each Friday, a second automation lists the week's responses, and an agent sums up what came up most.
   result: Every unhappy answer reaches a person as soon as it is sent, and the team sees the trends each week.
 connect:
   title: Connect Typeform

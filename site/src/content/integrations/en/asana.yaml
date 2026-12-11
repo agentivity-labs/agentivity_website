@@ -16,7 +16,7 @@ does:
   - title: Read the work
     body: It lists a workspace's projects and people, lists a project's tasks (only the open ones, or all), and reads a task with its projects and section.
   - title: Start the work from Asana
-    body: 'A task added to a project, a task marked done: each can start an agent, a team or a workflow, with the task''s name, description, assignee, due day and address.'
+    body: 'A task added to a project, a task marked done: each can start an agent, a team or an automation, with the task''s name, description, assignee, due day and address.'
 ops:
   trigger:
   - name: Task added
@@ -75,7 +75,7 @@ example:
   - A colleague sends a request on the Desk.
   - An agent writes a clear task name and description, and picks the assignee and the due day.
   - It adds the task to the team's Asana project, with who asked in its description.
-  - 'When the task is marked done, a second workflow starts: an agent reads the task and emails the person who asked.'
+  - 'When the task is marked done, a second automation starts: an agent reads the task and emails the person who asked.'
   result: Requests reach the team as clear tasks, and the person who asked hears back when the work is done.
 connect:
   title: Connect Asana

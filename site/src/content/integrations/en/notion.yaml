@@ -74,7 +74,7 @@ example:
   title: One example
   body: A weekly report written in Notion, from the database your team keeps.
   steps:
-  - 'Every Monday morning, a schedule starts the workflow.'
+  - 'Every Monday morning, a schedule starts the automation.'
   - An agent lists the pages of your Projects database whose status is In progress or Done, with a Notion filter.
   - It writes a short report, project by project.
   - It creates the page "Week report" under your Reports page, with the report as its text.

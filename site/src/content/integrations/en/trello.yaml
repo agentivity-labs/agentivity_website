@@ -85,6 +85,6 @@ faq:
   title: Questions
   items:
   - q: Does it choose the board and the list?
-    a: 'In a workflow step, you pick the board, then the list, from menus. An agent works with the list''s ID, given in its instructions.'
+    a: 'In an automation step, you pick the board, then the list, from menus. An agent works with the list''s ID, given in its instructions.'
   - q: Can it close a card?
     a: 'Yes. It marks the card''s due date done, moves it to your Done list, or archives it.'

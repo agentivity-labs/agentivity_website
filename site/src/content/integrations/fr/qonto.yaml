@@ -16,7 +16,7 @@ does:
   - title: Joindre un justificatif
     body: Il joint un reçu (un PDF, un JPEG ou un PNG à une adresse publique) à une opération, comme votre comptable le demande.
   - title: Démarrer sur une opération
-    body: Une entrée ou une sortie d'argent, sur un compte ou sur tous, peut lancer un agent, une équipe ou un workflow, avec le montant, le libellé, le type (virement, carte, prélèvement) et la référence.
+    body: Une entrée ou une sortie d'argent, sur un compte ou sur tous, peut lancer un agent, une équipe ou une automatisation, avec le montant, le libellé, le type (virement, carte, prélèvement) et la référence.
 ops:
   trigger:
   - name: Transaction
@@ -69,7 +69,7 @@ example:
   title: Un exemple
   body: Chaque virement reçu rapproché de sa facture.
   steps:
-  - "Un virement arrive sur votre compte Qonto : le workflow démarre, avec le montant, le libellé et la référence."
+  - "Un virement arrive sur votre compte Qonto : l'automatisation démarre, avec le montant, le libellé et la référence."
   - "Un agent cherche la facture qui correspond dans votre table de factures : même montant, même référence."
   - Si tout correspond, la facture est marquée payée dans la table. Sinon, l'agent dit ce qui ne colle pas.
   - Les cas douteux attendent la validation d'une personne.
@@ -97,4 +97,4 @@ faq:
   - q: Quels événements peuvent lancer le travail ?
     a: "Une opération : de l'argent qui entre ou qui sort, sur un compte ou sur tous. Vous pouvez ne garder que les entrées, ou que les sorties."
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

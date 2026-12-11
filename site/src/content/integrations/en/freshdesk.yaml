@@ -80,7 +80,7 @@ example:
   title: One example
   body: The new tickets sorted before your support agents start the day.
   steps:
-  - 'Every morning, on a schedule, a workflow searches Freshdesk for the open tickets created since the day before.'
+  - 'Every morning, on a schedule, an automation searches Freshdesk for the open tickets created since the day before.'
   - For each one, an agent reads the ticket and its conversation.
   - It sets the priority, the type and the tags, and assigns the ticket to the support agent who handles that kind of request.
   - It adds a private note with a draft reply, for the support agent who takes the ticket.

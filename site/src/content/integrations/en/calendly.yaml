@@ -13,7 +13,7 @@ does:
   title: What your agents do in Calendly
   items:
   - title: Start on a booking
-    body: 'A meeting booked, or a meeting canceled or moved: each can start an agent, a team or a workflow, with the person''s name, email address, the time, the place and their answers to the booking questions. Choose an event type, or take them all.'
+    body: 'A meeting booked, or a meeting canceled or moved: each can start an agent, a team or an automation, with the person''s name, email address, the time, the place and their answers to the booking questions. Choose an event type, or take them all.'
   - title: Read your meetings
     body: It lists your event types and your meetings, planned or canceled, by date or by an invitee's email address, and reads a meeting with its hosts and the people who booked it.
   - title: Booking links
@@ -80,10 +80,10 @@ example:
   title: One example
   body: Every demo prepared before it starts.
   steps:
-  - 'Someone books a demo with you on Calendly: this starts the workflow, with their name, email address, the time and their answers to the booking questions.'
+  - 'Someone books a demo with you on Calendly: this starts the automation, with their name, email address, the time and their answers to the booking questions.'
   - An agent looks up the person and their company in your CRM by email address.
   - 'It writes a short brief for the host: who they are, what they asked, what to show. It posts it in Slack.'
-  - If the meeting is canceled, a second workflow starts. An agent makes a one-time booking link for the same event type and drafts a note offering another time, for you to check.
+  - If the meeting is canceled, a second automation starts. An agent makes a one-time booking link for the same event type and drafts a note offering another time, for you to check.
   result: Every demo starts with a brief, and a canceled one gets a new time to choose from.
 connect:
   title: Connect Calendly

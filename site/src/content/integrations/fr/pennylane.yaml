@@ -19,7 +19,7 @@ does:
   - title: Lire votre comptabilité
     body: Il liste les factures clients, les factures fournisseurs, les clients et les transactions bancaires avec les filtres de Pennylane, et lit une facture avec ses lignes.
   - title: Démarrer sur une e-facture
-    body: 'Une facture électronique fournisseur reçue, ou une e-facture client qui change de statut (délivrée, refusée, encaissée) : chacune peut lancer un agent, une équipe ou un workflow.'
+    body: 'Une facture électronique fournisseur reçue, ou une e-facture client qui change de statut (délivrée, refusée, encaissée) : chacune peut lancer un agent, une équipe ou une automatisation.'
 ops:
   trigger:
   - name: Facture électronique fournisseur reçue
@@ -85,7 +85,7 @@ example:
   title: Un exemple
   body: Une facture fournisseur vérifiée avant d'être payée.
   steps:
-  - 'La facture électronique d''un fournisseur arrive dans Pennylane : le workflow démarre.'
+  - 'La facture électronique d''un fournisseur arrive dans Pennylane : l''automatisation démarre.'
   - 'Un agent la lit et la compare à la commande de votre table : le fournisseur et le montant.'
   - Si tout correspond, l'agent écrit un court résumé. Sinon, il dit ce qui diffère.
   - Une personne approuve ou refuse, et l'équipe est prévenue.
@@ -113,4 +113,4 @@ faq:
   - q: Peut-il lire mes transactions bancaires ?
     a: Oui, il les liste telles que Pennylane les a, avec ses filtres. Il ne déplace pas d'argent.
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

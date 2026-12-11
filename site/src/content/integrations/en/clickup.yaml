@@ -16,7 +16,7 @@ does:
   - title: Read the work
     body: It lists a list's tasks, only some statuses or with the closed ones, and reads a task with its assignees, dates and address.
   - title: Start the work from ClickUp
-    body: 'A task created, in one list or anywhere in the workspace, a task that moves to another status: each can start an agent, a team or a workflow, with the task''s name, description, status, priority, assignees, due date and list.'
+    body: 'A task created, in one list or anywhere in the workspace, a task that moves to another status: each can start an agent, a team or an automation, with the task''s name, description, status, priority, assignees, due date and list.'
 ops:
   trigger:
   - name: Task created
@@ -71,7 +71,7 @@ example:
   title: One example
   body: New tasks sorted as they arrive.
   steps:
-  - 'A task is created in your intake list: this starts the workflow, with its name and description.'
+  - 'A task is created in your intake list: this starts the automation, with its name and description.'
   - An agent reads the task and sets its priority, from Urgent to Low, by your rules.
   - 'If something is missing, such as the steps to reproduce a bug, it adds a comment that asks for it.'
   - It moves the task to the status your team works from.

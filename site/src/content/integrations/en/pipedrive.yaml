@@ -16,7 +16,7 @@ does:
   - title: Activities and notes
     body: 'It plans an activity on a deal or a person (a call, a meeting, a task, a deadline…) with its due day and owner, and adds a note to a deal, a person or an organization.'
   - title: Start the work from Pipedrive
-    body: 'A deal added, a deal that changes (its stage, its value, won or lost), a person added: each can start an agent, a team or a workflow.'
+    body: 'A deal added, a deal that changes (its stage, its value, won or lost), a person added: each can start an agent, a team or an automation.'
 ops:
   trigger:
   - name: Deal created
@@ -95,7 +95,7 @@ example:
   title: One example
   body: Every new contact gets a deal and a first call.
   steps:
-  - 'A person is added in Pipedrive: this starts the workflow, with their name and email address.'
+  - 'A person is added in Pipedrive: this starts the automation, with their name and email address.'
   - An agent searches the deals by title for the person's name, so nothing is added twice.
   - When there is none, it adds a deal for the person, in the first stage, for the right owner.
   - 'It plans an activity on the deal: "Intro call", type call, due tomorrow, for the owner.'

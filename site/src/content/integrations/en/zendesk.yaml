@@ -18,7 +18,7 @@ does:
   - title: People
     body: It finds people by name or email address, reads a person with their role and organization, and adds a customer.
   - title: Start the work from Zendesk
-    body: 'A ticket opened, a ticket that changes status, a comment added: each can start an agent, a team or a workflow, with the ticket''s subject, description, tags and requester.'
+    body: 'A ticket opened, a ticket that changes status, a comment added: each can start an agent, a team or an automation, with the ticket''s subject, description, tags and requester.'
 ops:
   trigger:
   - name: Ticket created
@@ -87,7 +87,7 @@ example:
   title: One example
   body: Every new ticket sorted before an agent opens it.
   steps:
-  - 'A ticket is opened in Zendesk, by email, form, chat or an agent: this starts the workflow, with its subject, description and requester.'
+  - 'A ticket is opened in Zendesk, by email, form, chat or an agent: this starts the automation, with its subject, description and requester.'
   - An agent searches Zendesk for the customer's other tickets, to see what they asked before.
   - It sets the priority and the tags, and assigns the ticket to the right agent by email address.
   - It adds a private note with a draft reply, for the agent who takes the ticket.

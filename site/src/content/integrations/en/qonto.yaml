@@ -19,7 +19,7 @@ does:
   - title: Receipts
     body: It attaches a receipt, a PDF, JPEG or PNG at a public address, to a transaction. It also lists your labels, and your members with their email address and role.
   - title: Start on a transaction
-    body: 'Money in or out of an account, a transfer, a card payment or a direct debit, can start an agent, a team or a workflow, with its label, amount, side, type, status and reference. Choose an account and a side, or take them all.'
+    body: 'Money in or out of an account, a transfer, a card payment or a direct debit, can start an agent, a team or an automation, with its label, amount, side, type, status and reference. Choose an account and a side, or take them all.'
 ops:
   trigger:
   - name: Transaction
@@ -77,7 +77,7 @@ example:
   title: One example
   body: Missing receipts chased every week.
   steps:
-  - 'Every Monday, a schedule starts the workflow.'
+  - 'Every Monday, a schedule starts the automation.'
   - An agent lists last week's money out on your main account that has no receipt yet.
   - 'It reads each one: who was paid, how much, on which day.'
   - It posts the list in your finance channel in Slack, so each person sends the receipts they owe.

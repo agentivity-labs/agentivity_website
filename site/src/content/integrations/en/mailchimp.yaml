@@ -68,7 +68,7 @@ hub:
     - Interested in
     button: Send
     caption: Someone signs up on your site
-    sub: A webhook starts the workflow.
+    sub: A webhook starts the automation.
   trigger:
     label: Webhook
     sub: from your form
@@ -87,7 +87,7 @@ example:
   title: One example
   body: Sign-ups sorted by what people asked about.
   steps:
-  - 'Someone signs up on your site''s form: a webhook starts the workflow with their answers.'
+  - 'Someone signs up on your site''s form: a webhook starts the automation with their answers.'
   - 'An agent reads the answers: who they are, and what they want to hear about.'
   - It adds the person to your audience with their first and last name, as pending, so Mailchimp sends them a confirmation email first.
   - It gives them the tags of the subjects they chose, such as "Pricing" or "Product news".
@@ -113,6 +113,6 @@ faq:
   - q: Will it create duplicates?
     a: No. "Create or update" finds the contact by email address and updates them when they are in the audience.
   - q: Does a new contact get a confirmation email?
-    a: Only if they are added as pending. Otherwise they are added as subscribed, or with the status your workflow sets.
+    a: Only if they are added as pending. Otherwise they are added as subscribed, or with the status your automation sets.
   - q: Can an agent choose the tags?
     a: Yes. From the form, the order or the conversation, the agent decides which tags fit, following your instructions.

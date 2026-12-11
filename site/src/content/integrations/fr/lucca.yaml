@@ -72,7 +72,7 @@ example:
   title: Un exemple
   body: Le point du lundi sur les absences de l'équipe.
   steps:
-  - Chaque lundi matin, une planification lance le workflow.
+  - Chaque lundi matin, une planification lance l'automatisation.
   - Une étape Lucca liste les absences de la semaine pour le département, une autre les demandes de congés encore en attente.
   - "Un agent en fait un court résumé : qui est absent, quels jours, matin ou après-midi."
   - Le résumé part à l'équipe, par e-mail ou dans Slack.
@@ -100,4 +100,4 @@ faq:
   - q: Voit-il les personnes qui sont parties ?
     a: "Oui, si vous le demandez : la liste des collaborateurs peut inclure celles qui ont quitté l'entreprise."
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

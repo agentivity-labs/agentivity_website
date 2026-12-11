@@ -16,7 +16,7 @@ does:
   - title: Suivre et relancer
     body: Il liste les demandes de signature (en attente, signées, refusées, expirées…), lit l'état de chaque signataire, relance par e-mail ceux qui n'ont pas encore signé, et annule une demande.
   - title: Démarrer sur une signature
-    body: "Un document signé par tous, un signataire qui signe, ou un refus : chacun peut lancer un agent, une équipe ou un workflow, avec le nom de la demande et votre propre identifiant."
+    body: "Un document signé par tous, un signataire qui signe, ou un refus : chacun peut lancer un agent, une équipe ou une automatisation, avec le nom de la demande et votre propre identifiant."
 ops:
   trigger:
   - name: Signé par tous
@@ -73,9 +73,9 @@ example:
   title: Un exemple
   body: Du contrat prêt au contrat signé, sans courir après personne.
   steps:
-  - Le contrat d'un nouveau client est prêt ; le workflow l'envoie à signer au client et à votre gérant, avec l'identifiant de l'affaire.
+  - Le contrat d'un nouveau client est prêt ; l'automatisation l'envoie à signer au client et à votre gérant, avec l'identifiant de l'affaire.
   - Chaque matin, une planification relance les signataires qui n'ont pas encore signé.
-  - Dès que tout le monde a signé, Yousign lance le workflow suivant, avec l'identifiant de l'affaire.
+  - Dès que tout le monde a signé, Yousign lance l'automatisation suivante, avec l'identifiant de l'affaire.
   - Un agent prévient l'équipe dans Slack et met à jour l'affaire dans votre CRM.
   result: Personne ne court après les signatures, et la suite démarre dès que le contrat est signé.
 connect:
@@ -103,4 +103,4 @@ faq:
   - q: Quels événements peuvent lancer le travail ?
     a: Une demande signée par tous, un signataire qui signe, et un refus.
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

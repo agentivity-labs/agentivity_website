@@ -71,7 +71,7 @@ example:
   title: Un exemple
   body: Les questions simples du chat traitées, les autres préparées pour l'équipe.
   steps:
-  - Plusieurs fois par jour, une planification lance le workflow.
+  - Plusieurs fois par jour, une planification lance l'automatisation.
   - Une étape Crisp liste les conversations non résolues.
   - Un agent lit chaque conversation et cherche la réponse dans votre base de connaissances.
   - S'il la trouve, il répond au visiteur et résout la conversation. Sinon, il laisse une note à l'équipe avec ce qu'il a trouvé.
@@ -99,4 +99,4 @@ faq:
   - q: Répond-il sans relecture ?
     a: "Seulement si vous l'autorisez à écrire dans la conversation : le même droit sert au message et à la note. Pour qu'une personne relise d'abord, placez une validation avant l'étape Crisp qui répond, ou réglez cette étape pour qu'elle écrive une note."
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

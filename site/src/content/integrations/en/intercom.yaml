@@ -80,7 +80,7 @@ example:
   title: One example
   body: Every open conversation sorted, with a draft answer.
   steps:
-  - On a schedule you set, the workflow starts.
+  - On a schedule you set, the automation starts.
   - An agent searches Intercom for the open conversations no teammate has taken yet, and reads each one.
   - It looks for the answer in your knowledge base and adds a note with a draft reply.
   - It assigns the conversation to the teammate who handles it, billing, technical questions or sales.

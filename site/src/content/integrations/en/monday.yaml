@@ -18,7 +18,7 @@ does:
   - title: Updates
     body: It writes an update (a comment) on an item, and lists an item's updates, the newest first, with who wrote them.
   - title: Start the work from monday.com
-    body: 'An item added, a value that changes (in any column, or in one), an update posted: each can start an agent, a team or a workflow, on the board you choose.'
+    body: 'An item added, a value that changes (in any column, or in one), an update posted: each can start an agent, a team or an automation, on the board you choose.'
 ops:
   trigger:
   - name: Item created
@@ -89,7 +89,7 @@ example:
   title: One example
   body: Requests sorted as they come in.
   steps:
-  - 'A request is added as an item on your team''s intake board: this starts the workflow.'
+  - 'A request is added as an item on your team''s intake board: this starts the automation.'
   - An agent reads the item and its columns.
   - It sets the priority and the due date, and moves the item to the group of the team that handles it.
   - 'It posts an update on the item: what it understood, and what is missing.'

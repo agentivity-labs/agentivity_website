@@ -51,7 +51,7 @@ hub:
     - Your message
     button: Send
     caption: A customer fills in your form
-    sub: A webhook starts the workflow.
+    sub: A webhook starts the automation.
   trigger:
     label: Webhook
     sub: from your form
@@ -76,7 +76,7 @@ example:
   title: One example
   body: A new customer welcomed without copy and paste.
   steps:
-  - 'A customer fills in your site''s form: a webhook starts the workflow.'
+  - 'A customer fills in your site''s form: a webhook starts the automation.'
   - Brevo adds them as a contact, with their first name and last name, to your list "Customers".
   - An agent writes a welcome note that answers what they asked.
   - Brevo sends it from your verified sender, with replies going to your sales address.
@@ -105,4 +105,4 @@ faq:
   - q: Will it create duplicate contacts?
     a: No. "Create or update" finds the contact by email address and updates them when they exist.
   - q: Can an agent decide what the email says?
-    a: Yes. An agent writes the subject and the text from your instructions and the data of the workflow. Put an approval before the send when a person should read it first.
+    a: Yes. An agent writes the subject and the text from your instructions and the data of the automation. Put an approval before the send when a person should read it first.

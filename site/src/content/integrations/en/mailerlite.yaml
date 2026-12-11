@@ -88,7 +88,7 @@ example:
   title: One example
   body: Turning a buyer into a customer in your list.
   steps:
-  - 'A new order arrives: a webhook from your shop starts the workflow.'
+  - 'A new order arrives: a webhook from your shop starts the automation.'
   - 'An agent reads the order: who bought, and what.'
   - MailerLite updates the buyer as a subscriber, with their name, and puts them in the group "Customers" and the group of the product.
   - The buyer leaves the group "Leads".

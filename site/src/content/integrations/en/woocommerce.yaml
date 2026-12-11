@@ -18,7 +18,7 @@ does:
   - title: Customers
     body: It lists the customers with an account, finds one by email address, reads a customer with their addresses and number of orders, and makes a customer account.
   - title: Start the work from WooCommerce
-    body: 'An order placed, an order that changes, a customer account made: each can start an agent, a team or a workflow, with the order''s number, status, total, lines, shipping address and what the customer wrote, or the new customer''s details.'
+    body: 'An order placed, an order that changes, a customer account made: each can start an agent, a team or an automation, with the order''s number, status, total, lines, shipping address and what the customer wrote, or the new customer''s details.'
 ops:
   trigger:
   - name: Order created
@@ -84,7 +84,7 @@ example:
   title: One example
   body: Special requests seen before the order is packed.
   steps:
-  - 'An order is placed in WooCommerce: this starts the workflow, with its lines, its shipping address and what the customer wrote with it.'
+  - 'An order is placed in WooCommerce: this starts the automation, with its lines, its shipping address and what the customer wrote with it.'
   - 'An agent reads what the customer wrote: a delivery date, a gift message, a question.'
   - When it asks for something your team must handle, the agent adds a private note to the order that says what to do, and puts the order on hold.
   - When there is nothing to handle, it leaves the order as it is.
@@ -112,7 +112,7 @@ faq:
   - q: Is the customer told when an order changes?
     a: 'When an order is moved to completed, WooCommerce sends the customer its usual email. A note is private to the shop, unless it is set to go to the customer.'
   - q: Will it publish products on its own?
-    a: A product it adds is a draft, unless your workflow sets another status.
+    a: A product it adds is a draft, unless your automation sets another status.
   - q: Will it create duplicate customers?
     a: No. WooCommerce refuses a new customer account whose email address another account has.
   - q: Which events can start the work?

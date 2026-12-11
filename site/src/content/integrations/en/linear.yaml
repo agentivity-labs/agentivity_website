@@ -19,7 +19,7 @@ does:
   - title: Read the work
     body: It reads an issue by its identifier, such as ENG-123, and lists the issues of a team or all of them, the most recently changed first.
   - title: Start the work from Linear
-    body: 'An issue created, an issue that changes state, a comment added: each can start an agent, a team or a workflow.'
+    body: 'An issue created, an issue that changes state, a comment added: each can start an agent, a team or an automation.'
 ops:
   trigger:
   - name: Issue created
@@ -71,10 +71,10 @@ example:
   title: One example
   body: A bug report that becomes a ready issue.
   steps:
-  - 'A customer reports a bug through your support form: this starts the workflow.'
+  - 'A customer reports a bug through your support form: this starts the automation.'
   - An agent reads the report, and writes a clear title, the steps to reproduce and the expected result.
   - It creates the issue in the right Linear team, with a priority.
-  - When the issue moves to Done, a second workflow drafts the reply to the customer.
+  - When the issue moves to Done, a second automation drafts the reply to the customer.
   result: Bug reports reach the team as clean issues, and customers hear back when the fix is done.
 connect:
   title: Connect Linear
@@ -95,8 +95,8 @@ faq:
   title: Questions
   items:
   - q: Can it pick the right team?
-    a: Yes. From the request and your instructions, the agent chooses the team; you can also fix it in the workflow.
+    a: Yes. From the request and your instructions, the agent chooses the team; you can also fix it in the automation.
   - q: Does it close issues on its own?
-    a: Only if your workflow tells it to move an issue to a state. Put an approval before a step when a person should decide.
+    a: Only if your automation tells it to move an issue to a state. Put an approval before a step when a person should decide.
   - q: Which events can start the work?
     a: An issue created, an issue state changed, a comment added.

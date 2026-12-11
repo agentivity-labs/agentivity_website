@@ -13,7 +13,7 @@ does:
   title: What your agents do in Tally
   items:
   - title: Start on each submission
-    body: 'Choose a form: each new submission starts an agent, a team or a workflow, with the answers under their questions.'
+    body: 'Choose a form: each new submission starts an agent, a team or an automation, with the answers under their questions.'
   - title: Read the answers
     body: It lists a form's submissions, all of them or since a date, and reads the form's questions to know what each answer means.
   - title: Clean up
@@ -68,7 +68,7 @@ example:
   steps:
   - who: app
     label: Tally
-    text: 'Someone fills in your Tally contact form: the submission starts the workflow.'
+    text: 'Someone fills in your Tally contact form: the submission starts the automation.'
   - who: agent
     label: AI agent
     text: 'An agent reads the answers and sorts the request: a sales lead, a support question or something else.'

@@ -48,7 +48,7 @@ hub:
     - Votre demande
     button: Envoyer
     caption: Un client remplit votre formulaire
-    sub: Un webhook lance le workflow.
+    sub: Un webhook lance l'automatisation.
   trigger:
     label: Webhook
     sub: de votre formulaire
@@ -73,7 +73,7 @@ example:
   title: Un exemple
   body: Un nouveau client accueilli sans copier-coller.
   steps:
-  - "Un client s'inscrit sur votre formulaire : le workflow démarre."
+  - "Un client s'inscrit sur votre formulaire : l'automatisation démarre."
   - Une étape Brevo l'ajoute comme contact, avec son prénom et son nom, dans votre liste « Clients ».
   - Un agent écrit un mot d'accueil qui répond à ce qu'il a demandé.
   - L'e-mail part depuis votre adresse d'expéditeur vérifiée dans Brevo.
@@ -102,4 +102,4 @@ faq:
   - q: Envoie-t-il des e-mails sans mon accord ?
     a: "Seulement si vous l'autorisez : un agent lit par défaut, et l'envoi est un droit à activer sur son outil Brevo. Placez une validation avant l'envoi pour qu'une personne relise d'abord."
   - q: Faut-il savoir coder ?
-    a: Non. Vous construisez le workflow dans le Studio visuel, ou vous le décrivez à Winston, qui en fait une première version.
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

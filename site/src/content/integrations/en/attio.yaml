@@ -16,7 +16,7 @@ does:
   - title: Notes and tasks
     body: It adds a note to a record, such as a call's summary, and creates a task linked to a record, for a member of your workspace.
   - title: Start the work from Attio
-    body: 'A record added, or a record that changes: each can start an agent, a team or a workflow, with its values.'
+    body: 'A record added, or a record that changes: each can start an agent, a team or an automation, with its values.'
 ops:
   trigger:
   - name: Record created

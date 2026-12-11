@@ -16,7 +16,7 @@ does:
   - title: Customers
     body: It finds customers by email address or tag, with their orders and amount spent, reads a customer with their addresses and last orders, adds a customer, and adds tags to a customer.
   - title: Start the work from Shopify
-    body: 'An order placed, an order paid, an order fulfilled, a customer added: each can start an agent, a team or a workflow, with the order''s lines, total, customer and shipping address, or the new customer''s details.'
+    body: 'An order placed, an order paid, an order fulfilled, a customer added: each can start an agent, a team or an automation, with the order''s lines, total, customer and shipping address, or the new customer''s details.'
 ops:
   trigger:
   - name: Order created
@@ -83,7 +83,7 @@ example:
   title: One example
   body: Your best customers, tagged as they order.
   steps:
-  - 'An order is paid in full in Shopify: this starts the workflow, with its total and the customer''s email address.'
+  - 'An order is paid in full in Shopify: this starts the automation, with its total and the customer''s email address.'
   - An agent finds the customer in Shopify by email address, with their number of orders and the amount they have spent.
   - When the customer passes the line your team set, such as a third order, it adds the tag "vip" to them, keeping their other tags.
   - It writes a short line for your team on who joined the list and why.
@@ -111,7 +111,7 @@ faq:
   - q: Can it change prices or stock?
     a: 'No. It reads the price and stock of each variant, but they are set on the variant in Shopify, which it does not change.'
   - q: Will it publish products on its own?
-    a: A product it adds is a draft, unless your workflow sets another status.
+    a: A product it adds is a draft, unless your automation sets another status.
   - q: Will it create duplicate customers?
     a: No. Shopify refuses a new customer whose email address or phone number another customer has.
   - q: Which events can start the work?

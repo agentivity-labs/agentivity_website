@@ -60,7 +60,7 @@ example:
   title: One example
   body: A weekly look at the issues that wait.
   steps:
-  - Each Monday morning, a schedule starts the workflow.
+  - Each Monday morning, a schedule starts the automation.
   - An agent searches Jira with JQL for the open issues of the project not updated for two weeks.
   - It reads each one and adds a comment that asks where it stands.
   - It writes the list for the team lead, with each issue, its status and how long it has waited.
@@ -87,6 +87,6 @@ faq:
   - q: Can it set the priority or a custom field?
     a: 'Yes, by the field''s Jira ID, for example {"priority": {"name": "High"}} or a customfield_ ID.'
   - q: Does it close issues on its own?
-    a: 'Only if you allow it: a workflow step that moves the issue, or the Move permission on an agent''s Jira tool, which is off until you turn it on. Put an approval before a step when a person should decide.'
-  - q: Can a workflow and an agent both use it?
-    a: 'Yes: Jira is a step of a workflow, and a tool an agent uses when it decides to.'
+    a: 'Only if you allow it: an automation step that moves the issue, or the Move permission on an agent''s Jira tool, which is off until you turn it on. Put an approval before a step when a person should decide.'
+  - q: Can an automation and an agent both use it?
+    a: 'Yes: Jira is a step of an automation, and a tool an agent uses when it decides to.'
