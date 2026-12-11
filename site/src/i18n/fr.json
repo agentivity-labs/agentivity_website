@@ -1041,7 +1041,7 @@
   },
   "community_page": {
     "meta": {
-      "title": "Agents IA auto-hébergés : l'édition Community d'Agentivity",
+      "title": "Plateforme d'agents IA auto-hébergée : Agentivity Community",
       "description": "Faites tourner des agents IA, des équipes et des workflows sur votre propre serveur. L'édition Community s'installe avec une commande Docker, Studio inclus."
     },
     "hero": {
@@ -4714,7 +4714,7 @@
             }
           ]
         },
-        "meta_title": "Invoice Clerk : l'IA qui lit et vérifie les factures fournisseurs | Agentivity"
+        "meta_title": "Invoice Clerk IA : factures fournisseurs et doublons"
       },
       {
         "slug": "service-desk",
@@ -9713,7 +9713,7 @@
   },
   "assistant_page": {
     "meta": {
-      "title": "Assistant Agentivity — décrivez une équipe d'IA et faites-la construire",
+      "title": "Assistant de création d'agents IA : décrivez, il construit",
       "description": "Dites à l'Assistant ce dont vous avez besoin, avec vos mots. Il pose ses questions, présente un plan, puis construit un brouillon que vous modifiez et enregistrez. Inclus dans l'édition Community gratuite."
     },
     "hero": {
@@ -10564,7 +10564,7 @@
     "knowledge": {
       "meta": {
         "title": "Knowledge Bases et Data Tables pour vos agents IA | Agentivity",
-        "description": "Donnez à vos agents vos propres textes, trouvés par le sens, et des tableaux à consulter et à remplir. La recherche tourne sur votre serveur. Sans code."
+        "description": "Bases de connaissances : texte, fichiers Markdown, HTML ou JSON, pages web, sitemaps, flux RSS, API et lignes SQL. Les Data Tables gardent le reste."
       },
       "hero": {
         "name": "Connaissances et données",

@@ -929,7 +929,7 @@
   },
   "community_page": {
     "meta": {
-      "title": "Self-Hosted AI Agents: Agentivity Community Edition",
+      "title": "Self-Hosted AI Agent Platform: Agentivity Community Edition",
       "description": "Run AI agents, teams and workflows on your own server. The Community edition of Agentivity installs with one Docker command, the visual Studio included."
     },
     "hero": {
@@ -4604,7 +4604,7 @@
             }
           ]
         },
-        "meta_title": "Invoice Clerk: AI That Reads and Checks Supplier Invoices | Agentivity"
+        "meta_title": "Invoice Clerk AI: Check Supplier Invoices and Duplicates"
       },
       {
         "slug": "service-desk",
@@ -9603,8 +9603,8 @@
   },
   "assistant_page": {
     "meta": {
-      "title": "Agentivity Assistant — Describe an AI Team and Have It Built",
-      "description": "Tell the Assistant what you need, in plain words. It asks, shows a plan, then builds a draft you can change and save. Included in the free Community edition."
+      "title": "AI Agent Builder: Describe a Team, the Assistant Builds It",
+      "description": "Tell the Assistant what you need. It asks, shows a plan, then builds a draft you can change and save. Included in the free Community edition."
     },
     "hero": {
       "eyebrow": "The Assistant",
@@ -10453,7 +10453,7 @@
     "knowledge": {
       "meta": {
         "title": "Knowledge Bases and Data Tables for AI Agents | Agentivity",
-        "description": "Give your agents your own texts, found by meaning, and tables to look up and fill. The search runs on your server. No code."
+        "description": "Knowledge bases for AI agents read typed text, Markdown, HTML or JSON files, web pages, sitemaps, RSS feeds, APIs and SQL rows. Data Tables keep the rest."
       },
       "hero": {
         "name": "Knowledge & Data",
