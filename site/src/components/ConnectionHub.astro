@@ -1,0 +1,326 @@
+---
+// The example of a connection page drawn as the pair at work (2026-12-11, pilot Tally; founder: "pas de captures, schématise
+// Agentivity", and the customer's tools stay outside Agentivity). Left: the app (a form, or the app's card); centre: Agentivity,
+// with the workflow of the example (trigger, AI agent with its knowledge base, a choice, the steps that write into the tools)
+// and what the platform keeps around it (the Desk where a person approves, the Data Tables, the monitoring); right: the
+// customer's tools, with their marks. The flows light one after the other, a token running along each, one way of the choice
+// per pass. Two drawings: wide (a 1600 × 900 stage) and tall for a phone (640 × 1800), each scaled to its box. Stands still,
+// fully lit, when the visitor asks for less motion. Words: the page's hub (src/content.config.ts) and
+// connections_page.app_page.hub of en.json / fr.json.
+import { brandLogos, brandFiles } from '../data/brand-logos';
+
+interface Exit { label: string; icon: 'crm' | 'support' | 'mail' | 'doc' | 'chat' | 'table'; tool: string; logos: string[]; note: string }
+interface Hub {
+  source: { title: string; fields?: string[]; button?: string; caption: string; sub: string };
+  trigger: { label: string; sub: string };
+  agent: { label: string; sub: string };
+  branch?: string;
+  exits: Exit[];
+}
+interface Props { hub: Hub; app: string; mark?: { d: string; c?: string }; file?: string; alt: string; t: any }
+const { hub, app, mark, file, alt, t } = Astro.props;
+const fill = (s: string) => s.replaceAll('{app}', app);
+
+const P: Record<string, string> = {
+  robot: 'M12 2a1 1 0 0 1 1 1v1h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-1v2.5a.5.5 0 0 1-.8.4L11.7 18H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4V3a1 1 0 0 1 1-1zM9 9.5A1.5 1.5 0 1 0 9 12.5 1.5 1.5 0 0 0 9 9.5zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8.5 14.5h7v1.5h-7z',
+  bolt: 'M7 2v11h3v9l7-12h-4l4-8z',
+  branch: 'M14 4l2.29 2.29-2.88 2.88 1.42 1.42 2.88-2.88L20 10V4zm-4 0H4v6l2.29-2.29 4.71 4.7V20h2v-8.41l-5.29-5.3z',
+  book: 'M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1z',
+  crm: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+  support: 'M21 12.22C21 6.73 16.74 3 12 3c-4.69 0-9 3.65-9 9.28-.6.34-1 .98-1 1.72v2c0 1.1.9 2 2 2h1v-6.1c0-3.87 3.13-7 7-7s7 3.13 7 7V19h-8v2h8c1.1 0 2-.9 2-2v-1.22c.59-.31 1-.92 1-1.64v-2.3c0-.7-.41-1.31-1-1.62z',
+  mail: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
+  doc: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+  chat: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
+  table: 'M3 3h18v18H3V3zm2 4v4h6V7H5zm8 0v4h6V7h-6zm-8 6v6h6v-6H5zm8 0v6h6v-6h-6z',
+  bell: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
+  check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+  person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+};
+const exits = hub.exits.slice(0, 2);
+const n = exits.length;
+
+// Where things are, on each stage. Paths are drawn on the same stage, so a token can run along them.
+type Pt = [number, number];
+type L = {
+  kind: 'wide' | 'tall'; w: number; h: number;
+  side: Pt; form: Pt; formW: number; cap: Pt; capW: number;
+  ag: [number, number, number, number]; head: Pt; wf: [number, number, number, number];
+  trg: Pt; agent: Pt; kb: Pt; br: Pt; x: Pt[]; mods: [number, number, number, number][];
+  tools: [number, number, number][]; toolsSide: Pt;
+  f: Record<string, string>;
+};
+const WIDE: L = {
+  kind: 'wide', w: 1600, h: 900,
+  side: [74, 208], form: [64, 250], formW: 300, cap: [74, 715], capW: 300,
+  ag: [452, 70, 736, 750], head: [484, 96], wf: [476, 150, 688, 330],
+  trg: [552, 288], agent: [710, 288], kb: [800, 425], br: [870, 288],
+  x: n === 1 ? [[990, 288]] : [[985, 226], [985, 350]],
+  mods: [[476, 500, 220, 290], [710, 500, 220, 290], [944, 500, 220, 290]],
+  tools: n === 1 ? [[1258, 260, 286]] : [[1258, 160, 286], [1258, 362, 286]], toolsSide: [1258, 128],
+  f: {
+    src: 'M368 420 C 420 420, 440 288, 514 288',
+    trg: 'M590 288 L 664 288',
+    kb: 'M724 334 C 730 380, 800 390, 800 396',
+    br: 'M756 288 L 832 288',
+    ...(n === 1
+      ? { x0: 'M908 288 L 960 288', t0: 'M1020 288 C 1120 288, 1150 330, 1258 330' }
+      : { x0: 'M908 288 C 940 288, 935 226, 955 226', x1: 'M908 288 C 940 288, 935 350, 955 350', t0: 'M1015 226 C 1120 226, 1150 230, 1258 230', t1: 'M1015 350 C 1120 350, 1150 430, 1258 430' }),
+    desk: 'M700 334 C 690 440, 586 450, 586 528',
+  },
+};
+const TALL: L = {
+  kind: 'tall', w: 640, h: 1800,
+  side: [44, 34], form: [120, 80], formW: 400, cap: [44, 0], capW: 0,
+  ag: [24, 640, 592, 920], head: [52, 668], wf: [44, 730, 552, 500],
+  trg: [130, 810], agent: [130, 942], kb: [480, 942], br: [130, 1070],
+  x: n === 1 ? [[320, 1160]] : [[230, 1150], [430, 1150]],
+  mods: [[44, 1250, 176, 290], [232, 1250, 176, 290], [420, 1250, 176, 290]],
+  tools: n === 1 ? [[24, 1610, 592]] : [[24, 1610, 290], [326, 1610, 290]], toolsSide: [44, 1580],
+  f: {
+    src: 'M320 560 C 320 760, 250 810, 170 810',
+    trg: 'M130 848 L 130 894',
+    kb: 'M178 942 L 451 942',
+    br: 'M130 990 L 130 1032',
+    ...(n === 1
+      ? { x0: 'M130 1108 C 130 1140, 280 1160, 290 1160', t0: 'M350 1160 C 600 1160, 632 1180, 632 1380 C 632 1550, 320 1560, 320 1610' }
+      : { x0: 'M130 1108 C 130 1142, 170 1150, 200 1150', x1: 'M168 1070 C 300 1070, 430 1070, 430 1120', t0: 'M260 1150 C 330 1150, 622 1150, 622 1280 L 622 1560 C 622 1585, 169 1580, 169 1610', t1: 'M460 1150 C 520 1150, 634 1160, 634 1280 L 634 1570 C 634 1590, 471 1585, 471 1610' }),
+    desk: 'M82 942 C 56 942, 56 980, 56 1080 L 56 1230 C 56 1240, 100 1240, 132 1264',
+  },
+};
+const LAYOUTS = [WIDE, TALL];
+const pos = (x: number, y: number) => `left:${x}px;top:${y}px`;
+const logoOf = (k: string) => (brandLogos[k] ? { d: brandLogos[k].d, c: brandLogos[k].c } : brandFiles[k] ? { file: brandFiles[k] } : null);
+const h = t.hub;
+const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f-kb', 'kb', ...(hub.branch ? ['f-br', 'br'] : []), `f-x${i}`, `x${i}`, `f-t${i}`, `t${i}`, 'f-desk', 'desk', 'data', 'mon']);
+---
+<div class="ch" data-ch data-stories={JSON.stringify(stories)} role="img" aria-label={alt}>
+  {LAYOUTS.map((L) => (
+    <div class={`ch-fit ch-${L.kind}`} style={`aspect-ratio:${L.w}/${L.h}`} data-w={L.w}>
+      <div class="ch-stage" style={`width:${L.w}px;height:${L.h}px`} aria-hidden="true">
+
+        <svg class="ch-links" viewBox={`0 0 ${L.w} ${L.h}`} width={L.w} height={L.h}>
+          {Object.entries(L.f).map(([k, d]) => <path class={`ch-flow${k === 'kb' ? ' ch-flow--res' : k === 'desk' ? ' ch-flow--desk' : ''}`} data-k={`f-${k}`} d={d} />)}
+          <circle class="ch-token" data-token r={L.kind === 'wide' ? 7 : 10} />
+        </svg>
+
+        <p class="ch-side" style={pos(...L.side)}>{fill(h.in_app)}</p>
+        <div class="ch-form" data-k="src" style={`${pos(L.form[0], L.form[1])};width:${L.formW}px`}>
+          <div class="ch-form-hd">
+            <span class="ch-form-mark">{mark ? <svg viewBox="0 0 24 24"><path d={mark.d} fill={mark.c ?? '#0B0F15'} /></svg> : file ? <img src={file} alt="" /> : <b>{app.charAt(0)}</b>}</span>
+            {hub.source.title}
+          </div>
+          {(hub.source.fields ?? []).map((f, i, all) => (
+            <><label>{f}</label><div class={`ch-in${i === all.length - 1 ? ' ch-in--ta' : ''}`}>{(i === all.length - 1 ? [92, 80, 54] : [46 + i * 16]).map((w) => <i style={`width:${w}%`}></i>)}</div></>
+          ))}
+          {hub.source.button && <span class="ch-form-btn">{hub.source.button}</span>}
+        </div>
+        {L.kind === 'wide' && <div class="ch-cap" style={`${pos(...L.cap)};width:${L.capW}px`}><b>{hub.source.caption}</b>{hub.source.sub}</div>}
+
+        <div class="ch-ag" style={`${pos(L.ag[0], L.ag[1])};width:${L.ag[2]}px;height:${L.ag[3]}px`}></div>
+        <div class="ch-head" style={pos(...L.head)}><img src="/agentivity-wordmark-white.svg" alt="" /><span>{h.tagline}</span></div>
+
+        <div class="ch-mod" style={`${pos(L.wf[0], L.wf[1])};width:${L.wf[2]}px;height:${L.wf[3]}px`}><span class="ch-mod-t">{h.workflow}</span></div>
+        <div class="ch-node ch-node--trg" data-k="trg" style={pos(...L.trg)}><svg viewBox="0 0 24 24"><path d={P.bolt} /></svg></div>
+        <div class={`ch-label ch-label--${L.kind}-trg`} style={pos(...L.trg)}>{hub.trigger.label}<small>{hub.trigger.sub}</small></div>
+        <div class="ch-node ch-node--agent" data-k="agent" style={pos(...L.agent)}><svg viewBox="0 0 24 24"><path d={P.robot} /></svg></div>
+        <div class={`ch-label ch-label--${L.kind}-agent`} style={pos(...L.agent)}>{hub.agent.label}<small>{hub.agent.sub}</small></div>
+        <div class="ch-node ch-node--kb" data-k="kb" style={pos(...L.kb)}><svg viewBox="0 0 24 24"><path d={P.book} /></svg></div>
+        <div class={`ch-label ch-label--${L.kind}-kb`} style={pos(...L.kb)}>{h.kb}<small>{h.kb_sub}</small></div>
+        {hub.branch && <div class="ch-node" data-k="br" style={pos(...L.br)}><svg viewBox="0 0 24 24"><path d={P.branch} /></svg></div>}
+        {hub.branch && <div class={`ch-label ch-label--${L.kind}-br`} style={pos(...L.br)}>{hub.branch}</div>}
+        {exits.map((x, i) => (
+          <>
+            <div class="ch-node ch-node--x" data-k={`x${i}`} style={pos(...L.x[i])}><svg viewBox="0 0 24 24"><path d={P[x.icon]} /></svg></div>
+            <div class={`ch-label ch-label--${L.kind}-x${n === 1 ? 'one' : i}`} style={pos(...L.x[i])}>{x.label}</div>
+          </>
+        ))}
+
+        <div class="ch-mod" data-k="desk" style={`${pos(L.mods[0][0], L.mods[0][1])};width:${L.mods[0][2]}px;height:${L.mods[0][3]}px`}>
+          <span class="ch-mod-t">{h.desk}</span>
+          <div class="ch-desk"><div class="ch-who"><span><svg viewBox="0 0 24 24"><path d={P.person} /></svg></span>{h.desk_card}</div><i style="width:94%"></i><i style="width:82%"></i><i style="width:66%"></i>
+            <div class="ch-acts"><b>{h.approve}</b><em>{h.edit}</em></div></div>
+          <p class="ch-mcap"><b>{h.desk_b}</b> {h.desk_t}</p>
+        </div>
+        <div class="ch-mod" data-k="data" style={`${pos(L.mods[1][0], L.mods[1][1])};width:${L.mods[1][2]}px;height:${L.mods[1][3]}px`}>
+          <span class="ch-mod-t">{h.data}</span>
+          <div class="ch-tbl"><div class="ch-r ch-r--h"><i></i><i></i><i></i></div>{['p1', 'p2', 'p1', 'p3'].map((c) => <div class="ch-r"><i></i><span class={`ch-pill ch-${c}`}></span><i></i></div>)}</div>
+          <p class="ch-mcap"><b>{h.data_b}</b> {h.data_t}</p>
+        </div>
+        <div class="ch-mod" data-k="mon" style={`${pos(L.mods[2][0], L.mods[2][1])};width:${L.mods[2][2]}px;height:${L.mods[2][3]}px`}>
+          <span class="ch-mod-t">{h.monitoring}</span>
+          <div class="ch-mon"><svg class="ch-spark" viewBox="0 0 184 86" preserveAspectRatio="none"><path d="M0 70 L18 62 L34 66 L52 44 L70 52 L88 30 L106 40 L124 22 L142 34 L160 18 L184 26 L184 86 L0 86Z" class="ch-area" /><path d="M0 70 L18 62 L34 66 L52 44 L70 52 L88 30 L106 40 L124 22 L142 34 L160 18 L184 26" class="ch-line" /></svg>
+            <div class="ch-chips"><span><svg viewBox="0 0 24 24"><path d={P.check} /></svg>{h.traced}</span><span class="ch-al"><svg viewBox="0 0 24 24"><path d={P.bell} /></svg>{h.alerts}</span></div></div>
+          <p class="ch-mcap"><b>{h.mon_b}</b> {h.mon_t}</p>
+        </div>
+
+        <p class="ch-side" style={pos(...L.toolsSide)}>{h.in_tools}</p>
+        {exits.map((x, i) => (
+          <div class="ch-tool" data-k={`t${i}`} style={`${pos(L.tools[i][0], L.tools[i][1])};width:${L.tools[i][2]}px`}>
+            <div class="ch-tool-t"><svg viewBox="0 0 24 24"><path d={P[x.icon]} /></svg>{x.tool}</div>
+            <div class="ch-logos">{x.logos.map((k) => { const g = logoOf(k); return g && <span>{'d' in g ? <svg viewBox="0 0 24 24"><path d={g.d} fill={g.c} /></svg> : <img src={g.file} alt="" />}</span>; })}</div>
+            <small>{x.note}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+.ch { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(1200px 700px at 50% 45%, #18264A 0%, #0D1424 70%); }
+.ch-fit { position: relative; width: 100%; overflow: hidden; }
+.ch-tall { display: none; }
+@media (max-width: 760px) { .ch-wide { display: none; } .ch-tall { display: block; } }
+.ch-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--k, .7)); color: #fff; font-family: var(--ed-sans); background-image: radial-gradient(rgba(255, 255, 255, .06) 1.3px, transparent 1.3px); background-size: 26px 26px; }
+.ch-stage > * { position: absolute; margin: 0; }
+.ch-links { left: 0; top: 0; pointer-events: none; z-index: 3; }
+.ch-flow { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 3.5; stroke-linecap: round; transition: stroke .4s ease, filter .4s ease; }
+.ch-flow.is-on { stroke: var(--ed-yellow); filter: drop-shadow(0 0 6px rgba(255, 200, 61, .7)); }
+.ch-flow--res, .ch-flow--desk { stroke-width: 2.5; stroke-dasharray: 3 8; }
+.ch-token { fill: var(--ed-yellow); opacity: 0; filter: drop-shadow(0 0 8px rgba(255, 200, 61, .9)); }
+
+.ch-side { font-size: 14px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+.ch-form { padding: 26px 24px; border-radius: 20px; background: #fff; color: #0B0F15; transform: rotate(-3deg); box-shadow: 0 30px 70px rgba(0, 0, 0, .45); transition: box-shadow .4s ease; z-index: 2; }
+.ch-form.is-on { box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 4px rgba(255, 200, 61, .7); }
+.ch-form-hd { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; margin-bottom: 18px; }
+.ch-form-mark svg, .ch-form-mark img { display: block; width: 30px; height: 30px; }
+.ch-form label { display: block; font-size: 12.5px; font-weight: 700; color: #6B7280; margin: 12px 0 6px; }
+.ch-in { height: 34px; border-radius: 8px; border: 1.5px solid #E5E7EB; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.ch-in--ta { height: 78px; }
+.ch-in i { display: block; height: 8px; border-radius: 4px; background: #D1D5DB; }
+.ch-form-btn { display: inline-block; margin-top: 18px; padding: 10px 20px; border-radius: 9px; background: #0B0F15; color: #fff; font-weight: 700; font-size: 14px; }
+.ch-cap { font-size: 16px; line-height: 1.35; color: rgba(255, 255, 255, .72); }
+.ch-cap b { display: block; font-size: 19px; color: #fff; margin-bottom: 3px; }
+
+.ch-ag { border-radius: 30px; background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .03)); border: 1.5px solid rgba(255, 255, 255, .18); box-shadow: 0 40px 120px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12); }
+.ch-head { display: flex; align-items: center; gap: 14px; }
+.ch-head img { height: 30px; width: auto; }
+.ch-head span { font-size: 16px; color: rgba(255, 255, 255, .6); padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .2); }
+.ch-mod { border-radius: 20px; background: rgba(9, 14, 26, .55); border: 1px solid rgba(255, 255, 255, .12); transition: border-color .4s ease, box-shadow .4s ease; }
+.ch-mod.is-on { border-color: rgba(255, 200, 61, .8); box-shadow: 0 0 30px rgba(255, 200, 61, .18); }
+.ch-mod-t { position: absolute; left: 18px; top: 14px; font-size: 14px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ed-yellow); }
+
+.ch-node { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 20px; display: grid; place-items: center; background: #222B3D; border: 1.5px solid rgba(255, 255, 255, .18); z-index: 4; transition: background .4s ease, border-color .4s ease, box-shadow .4s ease, transform .4s ease; }
+.ch-node svg { width: 38px; height: 38px; fill: rgba(255, 255, 255, .9); transition: fill .4s ease; }
+.ch-node.is-on { background: #fff; border-color: #fff; box-shadow: 0 0 0 8px rgba(255, 200, 61, .18), 0 0 40px rgba(255, 200, 61, .45); transform: scale(1.05); }
+.ch-node.is-on svg { fill: #13223F; }
+.ch-node--trg { background: #3A3320; border-color: rgba(255, 200, 61, .5); } .ch-node--trg svg { fill: var(--ed-yellow); }
+.ch-node--trg.is-on { background: var(--ed-yellow); border-color: var(--ed-yellow); } .ch-node--trg.is-on svg { fill: #0D1424; }
+.ch-node--agent { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 24px; }
+.ch-node--agent svg { width: 48px; height: 48px; }
+.ch-node--kb { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 99px; } .ch-node--kb svg { width: 28px; height: 28px; }
+.ch-node--x { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 16px; } .ch-node--x svg { width: 30px; height: 30px; }
+
+.ch-label { font-size: 16px; font-weight: 700; line-height: 1.3; color: rgba(255, 255, 255, .85); white-space: nowrap; z-index: 4; }
+.ch-label small { display: block; font-weight: 500; color: rgba(255, 255, 255, .6); font-size: 14px; }
+.ch-label--wide-trg, .ch-label--wide-br { transform: translate(-50%, 50px); text-align: center; }
+.ch-label--wide-agent { transform: translate(-50%, -92px); text-align: center; }
+.ch-label--wide-kb { transform: translate(42px, -16px); }
+.ch-label--wide-x0 { transform: translate(-10px, -58px); }
+.ch-label--wide-x1 { transform: translate(-10px, 38px); }
+.ch-label--wide-xone { transform: translate(-50%, 42px); text-align: center; }
+
+.ch-desk { position: absolute; left: 18px; right: 18px; top: 46px; padding: 14px; border-radius: 14px; background: #fff; color: #0D1424; }
+.ch-who { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px; }
+.ch-who span { width: 24px; height: 24px; border-radius: 99px; background: #E8ECF5; display: grid; place-items: center; } .ch-who svg { width: 15px; height: 15px; fill: #13223F; }
+.ch-desk > i { display: block; height: 7px; border-radius: 4px; background: #D9DEE8; margin: 6px 0; }
+.ch-acts { display: flex; gap: 8px; margin-top: 12px; }
+.ch-acts b { padding: 7px 12px; border-radius: 8px; font-size: 12.5px; background: var(--ed-yellow); } .ch-acts em { font-style: normal; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; border: 1.5px solid #D9DEE8; }
+.ch-mod.is-on .ch-acts b { box-shadow: 0 0 0 3px rgba(255, 200, 61, .35); }
+.ch-tbl { position: absolute; left: 18px; right: 18px; top: 46px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); }
+.ch-r { display: grid; grid-template-columns: 1.3fr 1fr .9fr; gap: 8px; align-items: center; padding: 9px 10px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ch-r--h { border-top: 0; background: rgba(255, 255, 255, .08); }
+.ch-r i { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .28); display: block; }
+.ch-r--h i { background: rgba(255, 255, 255, .55); }
+.ch-pill { height: 16px; border-radius: 99px; } .ch-p1 { background: #5BD6A0; } .ch-p2 { background: #7AA7FF; } .ch-p3 { background: #C9A7FF; }
+.ch-mon { position: absolute; left: 18px; right: 18px; top: 46px; }
+.ch-spark { width: 100%; height: 86px; display: block; }
+.ch-area { fill: rgba(122, 167, 255, .18); } .ch-line { fill: none; stroke: #7AA7FF; stroke-width: 2.5; }
+.ch-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ch-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: rgba(91, 214, 160, .16); color: #8BE8C0; }
+.ch-chips span.ch-al { background: rgba(255, 200, 61, .14); color: #FFD772; }
+.ch-chips svg { width: 14px; height: 14px; fill: currentColor; }
+.ch-mcap { position: absolute; left: 18px; right: 18px; bottom: 16px; margin: 0; font-size: 16px; line-height: 1.35; color: rgba(255, 255, 255, .75); }
+.ch-mcap b { color: #fff; }
+
+.ch-tool { padding: 20px 22px; border-radius: 20px; background: #fff; color: #0D1424; box-shadow: 0 24px 60px rgba(0, 0, 0, .4); transition: box-shadow .4s ease; }
+.ch-tool.is-on { box-shadow: 0 24px 60px rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 200, 61, .7); }
+.ch-tool-t { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+.ch-tool-t svg { width: 24px; height: 24px; fill: #13223F; }
+.ch-logos { display: flex; gap: 10px; margin-top: 14px; }
+.ch-logos span { width: 46px; height: 46px; border-radius: 12px; border: 1px solid #E5E7EB; display: grid; place-items: center; }
+.ch-logos svg, .ch-logos img { width: 26px; height: 26px; }
+.ch-tool small { display: block; margin-top: 10px; font-size: 15px; color: #5B6475; }
+
+/* The tall stage: bigger words, as it is shown about 0.6 times its size. */
+.ch-tall .ch-side { font-size: 20px; }
+.ch-tall .ch-form { transform: rotate(-2deg); padding: 30px 30px; }
+.ch-tall .ch-form-hd { font-size: 28px; } .ch-tall .ch-form-mark svg, .ch-tall .ch-form-mark img { width: 40px; height: 40px; }
+.ch-tall .ch-form label { font-size: 19px; } .ch-tall .ch-in { height: 44px; } .ch-tall .ch-in--ta { height: 96px; }
+.ch-tall .ch-form-btn { font-size: 20px; padding: 12px 24px; }
+.ch-tall .ch-head img { height: 40px; } .ch-tall .ch-head span { font-size: 20px; }
+.ch-tall .ch-mod-t { font-size: 18px; }
+.ch-tall .ch-label { font-size: 22px; } .ch-tall .ch-label small { font-size: 19px; }
+.ch-label--tall-trg, .ch-label--tall-agent, .ch-label--tall-br { transform: translate(64px, -50%); }
+.ch-label--tall-kb { transform: translate(-50%, 40px); text-align: center; }
+.ch-label--tall-x0, .ch-label--tall-x1, .ch-label--tall-xone { transform: translate(-50%, 38px); text-align: center; font-size: 20px !important; }
+.ch-tall .ch-desk { padding: 12px; } .ch-tall .ch-who { font-size: 15px; } .ch-tall .ch-acts b, .ch-tall .ch-acts em { font-size: 15px; padding: 6px 9px; }
+.ch-tall .ch-acts { gap: 6px; }
+.ch-tall .ch-mcap { font-size: 17px; }
+.ch-tall .ch-mcap { display: none; }
+.ch-tall .ch-chips span { font-size: 15px; }
+.ch-tall .ch-tool-t { font-size: 22px; } .ch-tall .ch-tool small { font-size: 17px; }
+.ch-tall .ch-logos span { width: 54px; height: 54px; } .ch-tall .ch-logos svg, .ch-tall .ch-logos img { width: 30px; height: 30px; }
+</style>
+
+<script>
+  const MOVE = 700, HOLD = 650, REST = 1600;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-ch]').forEach((root) => {
+    // Each stage keeps its own size and is scaled to its box.
+    const fits = [...root.querySelectorAll<HTMLElement>('.ch-fit')];
+    const fit = () => fits.forEach((f) => { const s = f.querySelector<HTMLElement>('.ch-stage'); if (s) s.style.setProperty('--k', String(f.clientWidth / Number(f.dataset.w))); });
+    new ResizeObserver(fit).observe(root);
+    fit();
+    const stories: string[][] = JSON.parse(root.dataset.stories || '[]');
+    const all = (k: string) => [...root.querySelectorAll<Element>(`[data-k="${k}"]`)];
+    if (reduce) { stories.flat().forEach((k) => all(k).forEach((el) => el.classList.add('is-on'))); return; }
+    const stage = () => fits.find((f) => f.offsetWidth > 0);
+    let visible = false, running = false;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const until = async () => { while (!visible) await wait(300); };
+    function run(k: string) {
+      const f = stage();
+      const path = f?.querySelector<SVGPathElement>(`path[data-k="${k}"]`);
+      const token = f?.querySelector<SVGCircleElement>('[data-token]');
+      all(k).forEach((el) => el.classList.add('is-on'));
+      if (!path || !token) return wait(MOVE);
+      const len = path.getTotalLength();
+      token.style.opacity = '1';
+      return new Promise<void>((done) => {
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - t0) / MOVE), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const pt = path.getPointAtLength(e * len);
+          token.setAttribute('cx', String(pt.x)); token.setAttribute('cy', String(pt.y));
+          if (p < 1) requestAnimationFrame(step); else { token.style.opacity = '0'; done(); }
+        };
+        requestAnimationFrame(step);
+      });
+    }
+    async function play() {
+      if (running) return;
+      running = true;
+      for (let s = 0; ; s = (s + 1) % stories.length) {
+        root.querySelectorAll('.is-on').forEach((el) => el.classList.remove('is-on'));
+        for (const k of stories[s]) {
+          await until();
+          if (k.startsWith('f-')) await run(k);
+          else { all(k).forEach((el) => el.classList.add('is-on')); await wait(HOLD); }
+        }
+        await wait(REST);
+      }
+    }
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) play(); }), { threshold: .2 }).observe(root);
+  });
+</script>

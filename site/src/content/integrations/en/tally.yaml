@@ -3,7 +3,12 @@ title: 'Tally AI Agents: Act on Every Form Answer | Agentivity'
 description: 'A Tally AI agent starts on each form submission, reads every answer under its question and does the work: reply, file, qualify, alert.'
 h1: Tally
 h1_accent: AI agents
+promise: Every Tally answer becomes
+promise_accent: work done.
 lead: A Tally AI agent starts the moment someone submits your form. It gets each answer under its question's title, so it can qualify a lead, file a request or draft a reply without anyone copying the answers by hand.
+about:
+  text: 'The simplest way to create forms. Say goodbye to boring forms and surveys. Meet Tally — the free, intuitive form builder you’ve been looking for.'
+  source: https://tally.so/
 does:
   title: What your agents do in Tally
   items:
@@ -13,14 +18,66 @@ does:
     body: It lists a form's submissions, all of them or since a date, and reads the form's questions to know what each answer means.
   - title: Clean up
     body: It deletes a submission for good, for example once the data is filed elsewhere.
+ops:
+  trigger:
+  - name: Form answered
+    body: Starts the work when someone submits the form you chose, with each answer under its question's title.
+  actions:
+  - group: Forms
+    items:
+    - name: List the forms
+      body: Their name, their status and how many submissions each has.
+    - name: Read a form
+      body: Its blocks and its settings.
+    - name: Read its questions
+      body: Each question's type and title, to know what each answer means.
+  - group: Submissions
+    items:
+    - name: List the submissions
+      body: All of them, or only the completed or partial ones, between two dates or after a given submission.
+    - name: Delete a submission
+      body: For good, for example once the data is filed elsewhere.
+hub:
+  source:
+    title: Contact us
+    fields: [Name, Email, How can we help?]
+    button: Submit
+    caption: Someone answers your form
+    sub: Each answer arrives under its question's title.
+  trigger:
+    label: Form answered
+    sub: Tally trigger
+  agent:
+    label: AI agent
+    sub: reads and sorts
+  branch: Lead or support?
+  exits:
+  - label: Add the lead
+    icon: crm
+    tool: Your CRM
+    logos: [hubspot, pipedrive, attio]
+    note: The lead, with its answers.
+  - label: Open a ticket
+    icon: support
+    tool: Your support
+    logos: [zendesk, freshdesk, intercom]
+    note: The question, for your team.
 example:
   title: One example
   body: A contact form that qualifies each request.
   steps:
-  - 'Someone fills in your Tally contact form: the submission starts the workflow.'
-  - 'An agent reads the answers and sorts the request: a sales lead, a support question or something else.'
-  - A sales lead is added to your CRM; a support question goes to your support team.
-  - The agent drafts a reply for the person who answered, for you to check.
+  - who: app
+    label: Tally
+    text: 'Someone fills in your Tally contact form: the submission starts the workflow.'
+  - who: agent
+    label: AI agent
+    text: 'An agent reads the answers and sorts the request: a sales lead, a support question or something else.'
+  - who: branch
+    label: CRM or support
+    text: A sales lead is added to your CRM; a support question goes to your support team.
+  - who: person
+    label: You
+    text: The agent drafts a reply for the person who answered, for you to check.
   result: Each request lands in the right place, with a reply ready, as soon as it is sent.
 connect:
   title: Connect Tally

@@ -267,12 +267,39 @@ const integrations = defineCollection({
     draft: z.boolean().default(false),
     h1: z.string(),
     h1_accent: z.string().optional(),
+    // A promise in one line (2026-12-11, pilot Tally): when set it is the h1, and "<h1> <h1_accent>" moves above it.
+    promise: z.string().optional(),
+    promise_accent: z.string().optional(),
     lead: z.string(),
+    // The app in its publisher's own words, quoted from its site (source: the page read), at most two short sentences.
+    about: z.object({ text: z.string(), source: z.string().url() }).optional(),
     does: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), body: z.string() })).min(2) }),
+    // What the connector really does, from its definition in agentivity_service (FormServices.cs, FormTriggers.cs…): its
+    // triggers and its steps, grouped as in the Studio. When set, the cards show these instead of does.items.
+    ops: z.object({
+      trigger: z.array(z.object({ name: z.string(), body: z.string() })).default([]),
+      actions: z.array(z.object({ group: z.string(), items: z.array(z.object({ name: z.string(), body: z.string() })).min(1) })).min(1),
+    }).optional(),
+    // The Studio at work with the app: an image (or a clip, .mp4) of a real workflow that uses it.
+    shot: z.object({ src: z.string(), poster: z.string().optional(), w: z.number(), h: z.number(), alt: z.string(), caption: z.string() }).optional(),
+    // The example drawn as the pair at work (ConnectionHub, 2026-12-11): the app on the left, the workflow in Agentivity, the
+    // customer's tools on the right (one or two ways out, each with the marks of src/data/brand-logos.ts).
+    hub: z.object({
+      source: z.object({ title: z.string(), fields: z.array(z.string()).optional(), button: z.string().optional(), caption: z.string(), sub: z.string() }),
+      trigger: z.object({ label: z.string(), sub: z.string() }),
+      agent: z.object({ label: z.string(), sub: z.string() }),
+      branch: z.string().optional(),
+      exits: z.array(z.object({ label: z.string(), icon: z.enum(['crm', 'support', 'mail', 'doc', 'chat', 'table']), tool: z.string(), logos: z.array(z.string()), note: z.string() })).min(1).max(2),
+    }).optional(),
     example: z.object({
       title: z.string(),
       body: z.string().optional(),
-      steps: z.array(z.string()).min(2),
+      // A step is a sentence, or a sentence with who does it (drawn as a node of the flow): the app itself, an AI agent,
+      // a choice between two ways, another tool, or a person. label is the node's short name.
+      steps: z.array(z.union([
+        z.string(),
+        z.object({ text: z.string(), who: z.enum(['app', 'agent', 'branch', 'tool', 'person']), label: z.string() }),
+      ])).min(2),
       result: z.string().optional(),
       // A page of the site that shows it at work (a solution, an article).
       link: z.object({ label: z.string(), href: z.string() }).optional(),

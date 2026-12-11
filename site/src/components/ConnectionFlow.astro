@@ -1,0 +1,139 @@
+---
+// The example of a connection page (/connections/<slug>/), drawn as a flow on the Studio's dark canvas (2026-12-11, pilot
+// Tally): one node per step, lit one after the other in a loop, the path taken staying yellow, the sentence of the step under
+// its node. A step written with who does it (src/content.config.ts, integrations: example.steps) gets its icon and its short
+// name: the app's own mark, an AI agent, a choice, another tool or a person. A plain sentence gets its number. Wide: left to
+// right; on a phone: top to bottom, the sentence beside the node. Stands still, fully lit, when the visitor asks for less motion.
+interface Step { text: string; who?: 'app' | 'agent' | 'branch' | 'tool' | 'person'; label?: string }
+interface Props { steps: (string | Step)[]; app: string; mark?: { d: string; c?: string }; file?: string; alt: string; starts?: boolean }
+const { steps: raw, app, mark, file, alt, starts } = Astro.props;
+const steps: Step[] = raw.map((s, i) => (typeof s === 'string' ? { text: s, ...(i === 0 && starts ? { who: 'app' as const } : {}) } : s));
+// The app's own steps at the start happen in the app; the rest happens in Agentivity, drawn inside its frame.
+let k = 0;
+while (k < steps.length - 1 && steps[k].who === 'app') k++;
+const groups = [steps.slice(0, k), steps.slice(k)];
+
+const ICON: Record<string, string> = {
+  agent: 'M12 2a1 1 0 0 1 1 1v1h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-1v2.5a.5.5 0 0 1-.8.4L11.7 18H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4V3a1 1 0 0 1 1-1zM9 9.5A1.5 1.5 0 1 0 9 12.5 1.5 1.5 0 0 0 9 9.5zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8.5 14.5h7v1.5h-7z',
+  branch: 'M14 4l2.29 2.29-2.88 2.88 1.42 1.42 2.88-2.88L20 10V4zm-4 0H4v6l2.29-2.29 4.71 4.7V20h2v-8.41l-5.29-5.3z',
+  tool: 'M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z',
+  person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+};
+---
+<div class="cf" data-cf role="img" aria-label={alt} style={`--a:${k}fr;--b:${steps.length - k}fr`}>
+  <div class={`cf-row${k ? '' : ' cf-row--in'}`}>
+    {groups.map((g, gi) => g.length > 0 && (
+      <div class={gi ? 'cf-zone' : 'cf-out'}>
+        {gi === 1 && <p class="cf-zone-h"><img src="/agentivity-wordmark-white.svg" alt="Agentivity" width="120" height="24" /></p>}
+        <ol class="cf-list" style={`--n:${g.length}`}>
+          {g.map((s, j) => { const i = gi ? k + j : j; return (
+            <li class={`cf-step cf-${s.who ?? 'n'}`} data-step>
+              <div class="cf-node" aria-hidden="true">
+                <span class="cf-halo"></span>
+                <span class="cf-box">
+                  {s.who === 'app'
+                    ? (mark ? <svg viewBox="0 0 24 24"><path d={mark.d} fill={mark.c ?? '#0B0F15'} /></svg> : file ? <img src={file} alt="" width="40" height="40" /> : <b>{app.charAt(0)}</b>)
+                    : s.who ? <svg viewBox="0 0 24 24"><path d={ICON[s.who]} /></svg>
+                    : <b>{i + 1}</b>}
+                </span>
+                {i < steps.length - 1 && <span class="cf-link"><span class="cf-trail"></span><span class="cf-dot"></span></span>}
+              </div>
+              <div class="cf-text">
+                {(s.label || s.who === 'app') && <strong>{s.label ?? app}</strong>}
+                <span>{s.text}</span>
+              </div>
+            </li>
+          ); })}
+        </ol>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+.cf { position: relative; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); border-radius: 22px; background-color: #151A23; background-image: radial-gradient(rgba(255, 255, 255, .07) 1.4px, transparent 1.4px); background-size: 24px 24px; color: #fff; }
+.cf-row { display: grid; grid-template-columns: minmax(0, var(--a)) minmax(0, var(--b)); align-items: stretch; }
+.cf-row--in { grid-template-columns: minmax(0, 1fr); }
+.cf-out { padding-top: 58px; }
+.cf-zone { position: relative; padding: 18px 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, .045); border: 1.5px solid rgba(255, 200, 61, .45); }
+.cf-zone-h { margin: 0 0 18px; height: 30px; }
+.cf-zone-h img { height: 28px; width: auto; display: block; }
+.cf-list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cf-out .cf-step { padding-right: 0; }
+.cf-out .cf-link { right: -22px; }
+.cf-step { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding-right: 18px; }
+.cf-node { position: relative; height: 84px; }
+.cf-box, .cf-halo { position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 22px; }
+.cf-halo { background: var(--ed-yellow); filter: blur(14px); opacity: 0; transition: opacity .4s ease; }
+.cf-box { display: grid; place-items: center; background: #222833; border: 1.5px solid rgba(255, 255, 255, .14); transition: background .4s ease, border-color .4s ease, transform .4s ease; }
+.cf-box svg { width: 40px; height: 40px; fill: rgba(255, 255, 255, .85); transition: fill .4s ease; }
+.cf-box img { width: 42px; height: 42px; }
+.cf-box b { font-size: 26px; font-weight: 700; color: rgba(255, 255, 255, .85); }
+.cf-app .cf-box { background: #fff; border-color: #fff; }
+.cf-link { position: absolute; left: 96px; right: 0; top: 41px; height: 2px; background: rgba(255, 255, 255, .12); }
+.cf-trail { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--ed-yellow); transition: transform .6s ease; }
+.cf-dot { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 99px; background: var(--ed-yellow); box-shadow: 0 0 10px rgba(255, 200, 61, .8); opacity: 0; }
+.cf-text { display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, .62); transition: color .4s ease; }
+.cf-text strong { font-size: 17px; color: #fff; }
+
+.cf-step.is-on .cf-halo { opacity: .28; }
+.cf-step.is-on .cf-box { background: #fff; border-color: #fff; transform: scale(1.06); }
+.cf-step.is-on .cf-box svg { fill: var(--ed-navy); }
+.cf-step.is-on .cf-box b { color: var(--ed-navy); }
+.cf-step.is-on .cf-text, .cf-step.is-done .cf-text { color: rgba(255, 255, 255, .9); }
+.cf-step.is-done .cf-trail { transform: scaleX(1); }
+.cf-step.is-going .cf-dot { animation: cf-go .6s ease forwards; }
+@keyframes cf-go { from { left: 0; opacity: 1; } to { left: calc(100% - 12px); opacity: 1; } }
+
+@media (max-width: 760px) {
+  .cf-row { grid-template-columns: minmax(0, 1fr); }
+  .cf-list { grid-template-columns: minmax(0, 1fr); }
+  .cf-out { padding-top: 0; }
+  .cf-out .cf-link { bottom: -34px; }
+  .cf-zone { padding: 16px 14px 0; }
+  .cf-step { flex-direction: row; gap: 16px; padding: 0 0 22px; }
+  .cf-node { flex: none; width: 64px; height: auto; }
+  .cf-box, .cf-halo { width: 64px; height: 64px; border-radius: 18px; }
+  .cf-box svg { width: 32px; height: 32px; }
+  .cf-box img { width: 32px; height: 32px; }
+  .cf-link { left: 31px; right: auto; top: 74px; bottom: -12px; width: 2px; height: auto; }
+  .cf-trail { transform-origin: top; transform: scaleY(0); }
+  .cf-step.is-done .cf-trail { transform: scaleY(1); }
+  .cf-dot { left: -5px; top: 0; }
+  .cf-step.is-going .cf-dot { animation-name: cf-go-v; }
+  .cf-text { padding-top: 4px; }
+}
+@keyframes cf-go-v { from { top: 0; opacity: 1; } to { top: calc(100% - 12px); opacity: 1; } }
+</style>
+
+<script>
+  const HOLD = 1700, MOVE = 600, REST = 1800;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-cf]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    if (reduce) { steps.forEach((s) => s.classList.add('is-on', 'is-done')); return; }
+    let visible = false, running = false;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const until = async () => { while (!visible) await wait(300); };
+    async function play() {
+      if (running) return;
+      running = true;
+      for (;;) {
+        steps.forEach((s) => s.classList.remove('is-on', 'is-done', 'is-going'));
+        for (let i = 0; i < steps.length; i++) {
+          await until();
+          steps[i].classList.add('is-on');
+          await wait(HOLD);
+          if (i < steps.length - 1) {
+            steps[i].classList.add('is-going');
+            await wait(MOVE);
+            steps[i].classList.remove('is-on', 'is-going');
+            steps[i].classList.add('is-done');
+          }
+        }
+        await wait(REST);
+      }
+    }
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) play(); }), { threshold: .25 }).observe(root);
+  });
+</script>
