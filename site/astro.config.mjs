@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { lastmods } from './src/lib/lastmod.mjs';
 
 // The menu of the documentation comes from agentivity_docs (docs.json), through tools/docs.mjs.
 // Pages marked draft are shown by the local server (astro dev) and left out of the build: the published site lists
@@ -57,6 +58,8 @@ const solutionRedirects = {
   '/solutions/support-desk-team': '/solutions/service-desk',
 };
 
+const pageDates = lastmods(fileURLToPath(new URL('.', import.meta.url)));
+
 export default defineConfig({
   site: 'https://www.agentivity.io',
 
@@ -96,6 +99,11 @@ export default defineConfig({
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en-US', fr: 'fr-FR' },
+      },
+      // <lastmod>: the date the page really last changed, only when it is sure (src/lib/lastmod.mjs).
+      serialize: (item) => {
+        const date = pageDates.get(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
       },
     }),
   ],
