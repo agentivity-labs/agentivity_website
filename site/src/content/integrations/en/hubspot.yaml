@@ -3,6 +3,8 @@ title: 'HubSpot AI Agents: Your CRM Kept Up to Date | Agentivity'
 description: A HubSpot AI agent finds, creates and updates contacts, companies, deals and tickets, and adds notes and tasks to them.
 h1: HubSpot
 h1_accent: AI agents
+promise: Every website request,
+promise_accent: filed in HubSpot.
 lead: A HubSpot AI agent keeps your CRM up to date without manual entry. It finds or adds the contact, the company, the deal or the ticket, changes their properties, and writes the note and the next task on the record.
 does:
   title: What your agents do in HubSpot
@@ -15,6 +17,110 @@ does:
     body: It adds a note, such as a call's summary, or a task to a contact, a company, a deal or a ticket.
   - title: Clean up
     body: It deletes a record, which HubSpot moves to its recycling bin.
+ops:
+  trigger: []
+  actions:
+  - group: Contacts
+    items:
+    - name: Create a contact
+      body: With email, name, phone, owner and any other property.
+    - name: Create or update a contact
+      body: Updates the contact with this email, or creates it.
+    - name: Update a contact
+      body: Changes the properties given.
+    - name: Read a contact
+      body: One contact by ID, with the properties you choose.
+    - name: List the contacts
+      body: All contacts, with the properties you choose.
+    - name: Search the contacts
+      body: By words or filters, at most 10,000 results.
+    - name: Delete a contact
+      body: Moves it to the recycling bin.
+  - group: Companies
+    items:
+    - name: Create a company
+      body: With name, web domain, owner and any other property.
+    - name: Update a company
+      body: Changes the properties given.
+    - name: Read a company
+      body: One company by ID, with the properties you choose.
+    - name: List the companies
+      body: All companies, with the properties you choose.
+    - name: Search the companies
+      body: By words or filters, at most 10,000 results.
+    - name: Delete a company
+      body: Moves it to the recycling bin.
+  - group: Deals
+    items:
+    - name: Create a deal
+      body: With name, amount, stage, owner and any other property.
+    - name: Update a deal
+      body: Changes the properties given.
+    - name: Read a deal
+      body: One deal by ID, with the properties you choose.
+    - name: List the deals
+      body: All deals, with the properties you choose.
+    - name: Search the deals
+      body: By words or filters, at most 10,000 results.
+    - name: Delete a deal
+      body: Moves it to the recycling bin.
+  - group: Tickets
+    items:
+    - name: Create a ticket
+      body: With subject, stage, text, owner and any other property.
+    - name: Update a ticket
+      body: Changes the properties given.
+    - name: Read a ticket
+      body: One ticket by ID, with the properties you choose.
+    - name: List the tickets
+      body: All tickets, with the properties you choose.
+    - name: Search the tickets
+      body: By words or filters, at most 10,000 results.
+    - name: Delete a ticket
+      body: Moves it to the recycling bin.
+  - group: Contact lists
+    items:
+    - name: Read a list's members
+      body: The records in a contact list.
+  - group: Notes and tasks
+    items:
+    - name: Add a note
+      body: On a contact, a company, a deal or a ticket.
+    - name: Add a task
+      body: A titled task on a contact, company, deal or ticket.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Name
+    - Email
+    - Your request
+    button: Send
+    caption: A request arrives from your site
+    sub: A webhook starts the workflow.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: sums up the request
+  exits:
+  - label: Contact and company
+    icon: crm
+    tool: HubSpot
+    logos:
+    - self
+    note: Created or updated, by email address.
+  - label: Note and task
+    icon: task
+    tool: HubSpot
+    logos:
+    - self
+    note: '"Call back about the request".'
 example:
   title: One example
   body: A request from your website, filed in HubSpot without typing.

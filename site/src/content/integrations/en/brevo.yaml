@@ -3,7 +3,12 @@ title: 'Brevo AI Agents: Emails, Contacts and Lists | Agentivity'
 description: A Brevo AI agent sends your emails, written for the occasion or from a Brevo template, and keeps your contacts and their lists current.
 h1: Brevo
 h1_accent: AI agents
+promise: Every new customer welcomed,
+promise_accent: in Brevo.
 lead: 'A Brevo AI agent sends the emails your work produces and keeps your contacts in order: a reply, a welcome, a follow-up, then the person added or updated in the right lists.'
+about:
+  text: One AI-powered customer platform for all your marketing and sales needs.
+  source: https://www.brevo.com/
 does:
   title: What your agents do in Brevo
   items:
@@ -15,6 +20,58 @@ does:
     body: It changes a contact's attributes, adds them to lists and takes them out of others.
   - title: Read, list, delete
     body: It reads a contact with their attributes and lists, lists the contacts of the account or of one list, and deletes a contact for good.
+ops:
+  trigger: []
+  actions:
+  - group: Emails
+    items:
+    - name: Send an email
+      body: To one or more people, written here or from a template, with files attached if needed.
+  - group: Contacts
+    items:
+    - name: Create or update a contact
+      body: Finds the contact by email address, or creates it, and adds it to lists.
+    - name: Read a contact
+      body: Found by email address, with its attributes and its lists.
+    - name: Update a contact
+      body: Changes its attributes, and adds it to or removes it from lists.
+    - name: List the contacts
+      body: All the account's contacts, or only those of one list.
+    - name: Delete a contact
+      body: Deletes a contact permanently.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Name
+    - Email
+    - Your message
+    button: Send
+    caption: A customer fills in your form
+    sub: A webhook starts the workflow.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: writes the welcome
+  exits:
+  - label: Add the contact
+    icon: crm
+    tool: Brevo
+    logos:
+    - self
+    note: In your list "Customers".
+  - label: Send the welcome
+    icon: mail
+    tool: Brevo
+    logos:
+    - self
+    note: From your verified sender.
 example:
   title: One example
   body: A new customer welcomed without copy and paste.

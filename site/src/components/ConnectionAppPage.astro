@@ -36,8 +36,38 @@ const both = other.some((o) => o.slug === page.slug);
 const host = d.about ? new URL(d.about.source).hostname.replace(/^www\./, '') : '';
 const video = d.shot?.src.endsWith('.mp4');
 const steps = d.example.steps.map((s) => (typeof s === 'string' ? s : s.text));
+const pages = await integrationPages(lang);
+const pageOf = new Map(pages.map((x) => [x.data.app, `${prefix}/connections/${x.slug}/`]));
+const byLogo = new Map(connections.filter((c) => c.logo).map((c) => [c.logo as string, c]));
+const related = [...new Set([
+  ...(d.hub?.exits.flatMap((x) => x.logos).map((k) => byLogo.get(k)?.name).filter(Boolean) as string[] ?? []),
+  ...connections.filter((c) => item && c.cat === item.cat).map((c) => c.name),
+])].filter((n) => n !== d.app && pageOf.has(n)).slice(0, 8)
+  .map((n) => { const c = connections.find((x) => x.name === n)!; return { name: n, href: pageOf.get(n)!, mark: c.logo ? brandLogos[c.logo] : undefined, file: c.logo ? brandFiles[c.logo] : undefined }; });
 
+const site = Astro.site ?? new URL('https://www.agentivity.io');
+const url = new URL(`${prefix}/connections/${page.slug}/`, site).href;
 const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': url,
+    url,
+    name: d.title,
+    description: d.description,
+    inLanguage: lang,
+    about: [
+      { '@type': 'SoftwareApplication', name: d.app, ...(d.about ? { url: d.about.source } : {}) },
+      { '@type': 'SoftwareApplication', name: 'Agentivity', url: site.href, applicationCategory: 'BusinessApplication' },
+    ],
+    ...(d.ops ? { mainEntity: { '@type': 'ItemList', name: fill(a.ops_title), itemListElement: [...d.ops.trigger, ...d.ops.actions.flatMap((g) => g.items)].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, description: x.body })) } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: d.connect.title,
+    step: d.connect.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -75,7 +105,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
       <span class="ca-tile ca-tile--us"><img src="/agentivity-icon-white.svg" alt="" width="48" height="48" /></span>
     </div>
     {d.promise
-      ? <><p class="ca-eyebrow">{d.h1} {d.h1_accent}</p><h1>{d.promise} {d.promise_accent && <em>{d.promise_accent}</em>}</h1></>
+      ? <h1><span class="ca-eyebrow">{d.h1} {d.h1_accent}</span> {d.promise} {d.promise_accent && <em>{d.promise_accent}</em>}</h1>
       : <h1>{d.h1} {d.h1_accent && <em>{d.h1_accent}</em>}</h1>}
     <p class="ca-lead">{d.lead}</p>
     <div class="ca-act">
@@ -104,6 +134,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
     {d.hub
       ? <ConnectionHub hub={d.hub} app={d.app} mark={mark} file={file} t={a} alt={`${a.flow_alt}: ${steps.join(' ')}`} />
       : <ConnectionFlow steps={d.example.steps} app={d.app} mark={mark} file={file} starts={item?.starts} alt={`${a.flow_alt}: ${steps.join(' ')}`} />}
+    {d.hub && <ol class="ca-steps-mini">{steps.map((s, i) => <li><span class="ca-n">{i + 1}</span><span>{s}</span></li>)}</ol>}
     <div class="ca-after">
       {d.example.result && <p class="ca-result">{d.example.result}</p>}
       <p class="ca-pub">{fill(a.publisher)} <a class="ed-link" href="/partners/apps/">{a.publisher_link}</a></p>
@@ -115,8 +146,8 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
   <section class="ed-band--navy">
     <div class="ed-wrap ed-sec ca-shot">
       <header class="ed-sec-head">
-        <h2 class="ed-h2 ed-h2--md">{d.shot ? d.shot.caption : p.clip.h2}</h2>
-        {!d.shot && <p class="ed-sec-sub">{p.clip.sub}</p>}
+        <h2 class="ed-h2 ed-h2--md">{d.shot ? d.shot.caption : a.clip_h2}</h2>
+        {!d.shot && <p class="ed-sec-sub">{fill(a.clip_sub)}</p>}
       </header>
       <div class="ca-frame">
         {d.shot && !video && <img src={d.shot.src} alt={d.shot.alt} width={d.shot.w} height={d.shot.h} loading="lazy" decoding="async" />}
@@ -185,6 +216,13 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
     </div>
   </section>
 
+  {related.length > 0 && (
+    <section class="ed-wrap ca-rel">
+      <h2 class="ca-h3">{a.related}</h2>
+      <ul>{related.map((r) => <li><a href={r.href}><span class="ca-rel-mark">{r.mark ? <svg viewBox="0 0 24 24"><path d={r.mark.d} fill={r.mark.c} /></svg> : r.file ? <img src={r.file} alt="" width="22" height="22" /> : <b>{r.name.charAt(0)}</b>}</span>{r.name}</a></li>)}</ul>
+    </section>
+  )}
+
   <!-- 7. Questions -->
   <section class="ed-wrap ed-sec ca-faq-sec">
     <h2 class="ca-h3">{d.faq.title}</h2>
@@ -223,7 +261,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-join span { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 99px; background: var(--ed-yellow); box-shadow: 0 0 8px rgba(255, 200, 61, .9); animation: ca-join 2.4s ease-in-out infinite; }
 @keyframes ca-join { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ca-join span { animation: none; left: calc(50% - 5px); } }
-.ca-eyebrow { margin: 6px 0 -6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
+.ca-eyebrow { display: block; font-family: var(--ed-sans); line-height: 1.3; margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
 .ca-hero h1 { max-width: 920px; margin: 0; font-family: var(--ed-serif); font-weight: 400; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; color: var(--ed-ink); }
 .ca-hero h1 em { font-style: italic; }
 .ca-lead { max-width: 680px; margin: 0; font-size: 19px; line-height: 1.55; color: var(--ed-ink-2); }
@@ -236,6 +274,14 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-about blockquote::before { content: '“'; } .ca-about blockquote::after { content: '”'; }
 .ca-src { font-size: 14px; color: var(--ed-ink-3); }
 
+.ca-steps-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--ed-ink-2); }
+.ca-steps-mini li { display: flex; gap: 10px; align-items: flex-start; }
+.ca-rel { padding-block: 0 clamp(32px, 4vw, 56px); }
+.ca-rel ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ca-rel a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--ed-line); background: #fff; font-size: 15px; font-weight: 600; color: var(--ed-ink); text-decoration: none; }
+.ca-rel a:hover { border-color: var(--ed-navy); }
+.ca-rel-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; background: var(--ed-mist); }
+.ca-rel-mark svg, .ca-rel-mark img { width: 18px; height: 18px; }
 .ca-after { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; align-items: stretch; }
 .ca-result { margin: 0; padding: 16px 20px; border-left: 4px solid var(--ed-yellow); background: var(--ed-mist); font-size: 16.5px; line-height: 1.5; color: var(--ed-ink); }
 .ca-pub { margin: 0; padding: 16px 20px; border-radius: 14px; border: 1.5px dashed var(--ed-line); font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }

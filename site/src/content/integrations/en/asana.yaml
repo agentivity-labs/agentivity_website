@@ -3,6 +3,8 @@ title: 'Asana AI Agents: Requests Turned Into Tasks | Agentivity'
 description: An Asana AI agent creates and updates tasks in your projects, assigns them, comments, and starts work when a task is added or marked done.
 h1: Asana
 h1_accent: AI agents
+promise: A request on the Desk becomes
+promise_accent: a clear Asana task.
 lead: An Asana AI agent turns a request into a clear Asana task, in the right project, for the right person. It follows the project's open tasks, comments, and starts the next step when a task is added or marked done.
 does:
   title: What your agents do in Asana
@@ -15,6 +17,57 @@ does:
     body: It lists a workspace's projects and people, lists a project's tasks (only the open ones, or all), and reads a task with its projects and section.
   - title: Start the work from Asana
     body: 'A task added to a project, a task marked done: each can start an agent, a team or a workflow, with the task''s name, description, assignee, due day and address.'
+ops:
+  trigger:
+  - name: Task added
+    body: Starts the work when a task is added to the project you chose.
+  - name: Task completed
+    body: Starts the work when a task of the project you chose is marked done.
+  actions:
+  - group: Projects
+    items:
+    - name: List the projects
+      body: A workspace's projects that are not archived, with their name.
+  - group: Tasks
+    items:
+    - name: List the tasks
+      body: A project's tasks with their name, whether done, due day, assignee and link, or only open ones.
+    - name: Read a task
+      body: Its name, description, assignee, due day, whether it is done, its projects and section.
+    - name: Create a task
+      body: Adds a task to a project, with a description, an assignee and a due day.
+    - name: Update a task
+      body: Changes a task or marks it done or not done; what is left empty stays as it is.
+    - name: Delete a task
+      body: Deletes a task, which stays in the trash for 30 days.
+    - name: Comment on a task
+      body: Adds a comment in plain text, in the name of the person who connected the account.
+  - group: People
+    items:
+    - name: List the people
+      body: A workspace's people with their name and email address, to assign a task.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: A colleague sends a request
+    sub: In their own words, on the Desk.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: writes the task
+  exits:
+  - label: Add the task
+    icon: task
+    tool: Asana
+    logos:
+    - self
+    note: Name, description, assignee, due day.
 example:
   title: One example
   body: A request that becomes a task, and a reply when it is done.

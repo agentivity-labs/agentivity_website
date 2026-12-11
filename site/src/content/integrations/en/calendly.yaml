@@ -3,7 +3,12 @@ title: 'Calendly AI Agents: Act on Every Booking | Agentivity'
 description: A Calendly AI agent starts when a meeting is booked or canceled, reads your meetings and invitees, makes booking links and cancels meetings.
 h1: Calendly
 h1_accent: AI agents
+promise: Every Calendly demo,
+promise_accent: prepared before it starts.
 lead: A Calendly AI agent works around the meetings people book with you. It starts as soon as a meeting is booked or canceled, with the person's answers to your booking questions, and can prepare the meeting, send a one-time booking link or cancel with a reason.
+about:
+  text: All the work around meetings, handled.
+  source: https://calendly.com/
 does:
   title: What your agents do in Calendly
   items:
@@ -15,6 +20,62 @@ does:
     body: It makes a booking link for one meeting of an event type, to send to one person. The link works once.
   - title: Cancel a meeting
     body: It cancels a meeting for everyone in it, with a reason. Calendly tells the invitees.
+ops:
+  trigger:
+  - name: Meeting booked
+    body: Starts the work when someone books a meeting with you, with their name, email, time and answers.
+  - name: Meeting canceled
+    body: Starts the work when a meeting booked with you is canceled or moved to another time.
+  actions:
+  - group: Event types
+    items:
+    - name: List the event types
+      body: Their name, length, booking page and address, which a booking link needs.
+  - group: Meetings
+    items:
+    - name: List the meetings
+      body: Soonest first, planned or canceled, between two moments or with a given invitee.
+    - name: Read a meeting
+      body: Its name, start, end, place, status and hosts.
+    - name: List a meeting's invitees
+      body: Their name, email, answers to the booking questions, and their links to cancel or move it.
+    - name: Cancel a meeting
+      body: Cancels it for everyone in it; the invitees are told, with the reason given.
+  - group: Booking links
+    items:
+    - name: Create a booking link
+      body: A link for one person to book one meeting; it works once and ends unused after 90 days.
+hub:
+  source:
+    kind: record
+    title: New booking
+    fields:
+    - Name
+    - Email
+    - Time
+    caption: Someone books a demo
+    sub: With their answers to your booking questions.
+  trigger:
+    label: Meeting booked
+    sub: Calendly trigger
+  agent:
+    label: AI agent
+    sub: writes the brief
+  exits:
+  - label: Look up the person
+    icon: crm
+    tool: Your CRM
+    logos:
+    - hubspot
+    - pipedrive
+    - attio
+    note: Found by email address.
+  - label: Post the brief
+    icon: chat
+    tool: Slack
+    logos:
+    - slack
+    note: Who they are and what to show.
 example:
   title: One example
   body: Every demo prepared before it starts.

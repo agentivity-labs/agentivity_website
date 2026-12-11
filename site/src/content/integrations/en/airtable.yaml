@@ -3,6 +3,8 @@ title: 'Airtable AI Agents: Your Tables Kept Up to Date | Agentivity'
 description: An Airtable AI agent lists, reads, adds, updates and deletes your records, and starts work when a record is added or changes.
 h1: Airtable
 h1_accent: AI agents
+promise: Every new record in Airtable,
+promise_accent: sorted for you.
 lead: An Airtable AI agent works in the tables your team already uses. It reads and writes records by their field names, and a record added or changed can start an agent, a team or a workflow.
 does:
   title: What your agents do in Airtable
@@ -15,6 +17,58 @@ does:
     body: It updates the record that matches on one to three fields, such as Email, or adds it when there is none.
   - title: Start the work from Airtable
     body: 'A record added to a table, or a record that changes: each can start an agent, a team or a workflow, with the record''s fields by name.'
+ops:
+  trigger:
+  - name: Record created
+    body: Starts the work when a record is added to the table you chose, with its fields by name.
+  - name: Record updated
+    body: Starts the work when a record of the table you chose changes, with its current fields.
+  actions:
+  - group: Records
+    items:
+    - name: List the records
+      body: All of a table's records, or only those that match a formula or a view.
+    - name: Read a record
+      body: One record, found by its ID.
+    - name: Create a record
+      body: Adds a record with its fields by name, turning text into each field's type if asked.
+    - name: Create several records
+      body: Adds several records to a table at once, sent ten at a time.
+    - name: Update a record
+      body: Changes the fields given; the other fields keep their value.
+    - name: Create or update a record
+      body: Updates the record matching up to three chosen fields, or adds one; fails if several match.
+    - name: Delete a record
+      body: Removes a record from its table.
+hub:
+  source:
+    kind: record
+    title: Requests
+    fields:
+    - Request
+    - From
+    - Type
+    caption: A request is added
+    sub: By your form or a colleague, with its fields.
+  trigger:
+    label: Record created
+    sub: Airtable trigger
+  agent:
+    label: AI agent
+    sub: type, priority, summary
+  exits:
+  - label: Update the record
+    icon: table
+    tool: Airtable
+    logos:
+    - self
+    note: Type, priority and summary filled in.
+  - label: Tell the team
+    icon: chat
+    tool: Slack
+    logos:
+    - slack
+    note: Only when the priority is High.
 example:
   title: One example
   body: Requests sorted as soon as they reach your table.

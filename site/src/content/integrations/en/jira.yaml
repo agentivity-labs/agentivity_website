@@ -3,6 +3,8 @@ title: 'Jira AI Agents: Issues Written and Moved | Agentivity'
 description: A Jira AI agent creates clear Jira issues, finds them with JQL, updates and comments them, and moves them along your workflow.
 h1: Jira
 h1_accent: AI agents
+promise: No Jira issue
+promise_accent: left waiting.
 lead: A Jira AI agent turns a request or a bug report into a clear Jira issue in the right project. It finds the issues a JQL search returns, comments them, and moves them along your workflow.
 does:
   title: What your agents do in Jira
@@ -15,6 +17,45 @@ does:
     body: It changes an issue's summary, description, labels or other fields, and what it leaves empty stays as it is. It adds comments to an issue.
   - title: Move along the workflow
     body: It moves an issue by the transition's name, as Jira shows it on the issue (Start progress, Done). When the issue cannot take it now, the step says which transitions it can.
+ops:
+  trigger: []
+  actions:
+  - group: Issues
+    items:
+    - name: Create an issue
+      body: Creates an issue in a project with its type, summary, description, labels and other fields.
+    - name: Read an issue
+      body: One issue, found by its key such as ENG-42.
+    - name: Update an issue
+      body: Changes its summary, description, labels or other fields; what is left empty stays as it is.
+    - name: Search the issues
+      body: Finds issues with a query, such as a project's open issues sorted by last change.
+    - name: Move an issue
+      body: Moves an issue along its steps by the step's name, such as Start progress or Done.
+    - name: Comment on an issue
+      body: Adds a comment to an issue, each line a paragraph.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: Every Monday
+    caption: Every Monday
+    sub: a weekly schedule
+  trigger:
+    label: Schedule
+    sub: every monday
+    icon: clock
+  agent:
+    label: AI agent
+    sub: finds what waits
+  exits:
+  - label: Ask where it stands
+    icon: chat
+    tool: Jira
+    logos:
+    - self
+    note: A comment on each issue.
 example:
   title: One example
   body: A weekly look at the issues that wait.

@@ -3,7 +3,12 @@ title: 'Resend AI Agents: Send Emails From Workflows | Agentivity'
 description: A Resend AI agent sends your emails, with files attached, checks what happened to each one and keeps your Resend contacts up to date.
 h1: Resend
 h1_accent: AI agents
+promise: Every new customer gets
+promise_accent: their welcome pack.
 lead: 'A Resend AI agent sends the emails your work produces: a confirmation, a report, an invoice in PDF. It sends them from your own domain, and it can check later whether each one was delivered, opened or bounced.'
+about:
+  text: Email for developers. The best way to reach humans instead of spam folders.
+  source: https://resend.com/
 does:
   title: What your agents do in Resend
   items:
@@ -13,6 +18,54 @@ does:
     body: 'It reads a sent email: its recipients, its subject and its latest status (delivered, opened, bounced). So a workflow can follow up when an email bounced.'
   - title: Keep your contacts
     body: It adds, reads, changes and deletes Resend contacts, and marks one as unsubscribed.
+ops:
+  trigger: []
+  actions:
+  - group: Emails
+    items:
+    - name: Send an email
+      body: From an address of a checked domain, with copies and files, now or at a set time.
+    - name: Read a sent email
+      body: Its recipients, its subject and what last happened to it, delivered, opened or bounced.
+  - group: Contacts
+    items:
+    - name: Create a contact
+      body: Adds a contact with a name, and whether they unsubscribed from every email.
+    - name: Read a contact
+      body: Found by its ID or its email address.
+    - name: Update a contact
+      body: Changes the name or the unsubscribe choice; what is left empty stays as it is.
+    - name: List the contacts
+      body: All the contacts.
+    - name: Delete a contact
+      body: Deletes a contact.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Name
+    - Email
+    - Your message
+    button: Send
+    caption: A new customer is added
+    sub: A webhook from your shop or your form.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: writes the message
+  exits:
+  - label: Send with the PDF
+    icon: mail
+    tool: Resend
+    logos:
+    - self
+    note: From hello@your-domain, as a contact.
 example:
   title: One example
   body: A workflow that sends each new customer their welcome pack.

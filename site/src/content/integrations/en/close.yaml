@@ -3,6 +3,8 @@ title: 'Close CRM AI Agents: Leads Kept Up to Date | Agentivity'
 description: A Close AI agent adds leads, updates their status, adds opportunities, notes and tasks, and starts work when a lead moves or a deal is won.
 h1: Close
 h1_accent: AI agents
+promise: Every deal won in Close
+promise_accent: starts its onboarding.
 lead: A Close AI agent keeps your pipeline up to date without anyone typing into the CRM. It adds the lead after a form, writes the note after a call, and starts the next step when a lead changes status or an opportunity is won.
 does:
   title: What your agents do in Close
@@ -13,6 +15,62 @@ does:
     body: It adds an opportunity with its value and how likely it is, adds a note to a lead, and creates a task for its owner or a colleague.
   - title: Start the work from Close
     body: 'A lead added, a lead that changes status, an opportunity added or won: each can start an agent, a team or a workflow.'
+ops:
+  trigger:
+  - name: Lead created
+    body: Starts the work when a lead is added.
+  - name: Lead status changed
+    body: Starts the work when a lead moves to another status.
+  - name: Opportunity created
+    body: Starts the work when an opportunity is added.
+  - name: Opportunity won
+    body: Starts the work when an opportunity moves to a won status.
+  actions:
+  - group: Leads
+    items:
+    - name: List the leads
+      body: The latest changed first, with their name, status, contacts and link.
+    - name: Read a lead
+      body: With its contacts, opportunities, tasks and custom fields.
+    - name: Create a lead
+      body: Adds a company as a lead, with its first contact, its status, website and description.
+    - name: Update a lead
+      body: Changes its status, name, description or custom fields; what is left empty stays as it is.
+  - group: Opportunities
+    items:
+    - name: Create an opportunity
+      body: Adds one to a lead, with its value, how it is paid, its status and likelihood.
+  - group: Notes
+    items:
+    - name: Add a note
+      body: Adds a note to a lead.
+  - group: Tasks
+    items:
+    - name: Add a task
+      body: Adds a task on a lead, with a date, for its owner or a chosen user.
+hub:
+  source:
+    kind: record
+    title: Opportunity
+    fields:
+    - Company
+    - Amount
+    - Status
+    caption: A deal is won
+    sub: The opportunity moves to a won status.
+  trigger:
+    label: Opportunity won
+    sub: Close trigger
+  agent:
+    label: AI agent
+    sub: drafts the handover
+  exits:
+  - label: Add the task
+    icon: task
+    tool: Close
+    logos:
+    - self
+    note: "\"Kick-off call\", for the lead's owner."
 example:
   title: One example
   body: What happens when a deal is won.

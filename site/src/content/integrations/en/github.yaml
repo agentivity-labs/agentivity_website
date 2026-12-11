@@ -3,6 +3,8 @@ title: 'GitHub AI Agents: Issues Triaged and Answered | Agentivity'
 description: A GitHub AI agent opens, labels and comments on issues, lists pull requests, and starts work when an issue, a pull request or a release comes in.
 h1: GitHub
 h1_accent: AI agents
+promise: Every new GitHub issue,
+promise_accent: sorted and answered.
 lead: A GitHub AI agent keeps your repository's issues in order. It opens an issue from a bug report, labels and assigns it, answers in a comment, and starts as soon as an issue or a pull request is opened, a comment is added or a release is published.
 does:
   title: What your agents do in GitHub
@@ -15,6 +17,64 @@ does:
     body: It adds a comment in Markdown to an issue or a pull request.
   - title: Start the work from GitHub
     body: 'An issue opened, a pull request opened, a comment added, a release published: each can start an agent, a team or a workflow, in the repository you choose.'
+ops:
+  trigger:
+  - name: Issue opened
+    body: Starts the work when an issue is opened in the repository you chose.
+  - name: Pull request opened
+    body: Starts the work when a pull request is opened in the repository you chose, draft or ready.
+  - name: Comment added
+    body: Starts the work when someone comments on an issue or a pull request of the repository.
+  - name: Release published
+    body: Starts the work when a release of the repository you chose is published.
+  actions:
+  - group: Issues
+    items:
+    - name: Create an issue
+      body: Opens an issue in a repository, with its text, labels and assignees.
+    - name: Update an issue
+      body: Changes it, or closes or reopens it; what is left empty stays as it is.
+    - name: Read an issue
+      body: One issue of a repository, found by its number.
+    - name: List the issues
+      body: A repository's issues, newest first, open, closed or all, by label; pull requests included.
+    - name: Comment on an issue
+      body: Adds a comment to an issue or a pull request.
+    - name: Search the issues
+      body: Finds issues and pull requests with search words, at most 1,000.
+  - group: Pull requests
+    items:
+    - name: List the pull requests
+      body: A repository's pull requests, newest first, open, closed or all.
+hub:
+  source:
+    kind: record
+    title: New issue
+    fields:
+    - Title
+    - Text
+    - Author
+    caption: An issue is opened
+    sub: In your repository.
+  trigger:
+    label: Issue opened
+    sub: GitHub trigger
+  agent:
+    label: AI agent
+    sub: finds related issues
+  exits:
+  - label: Label and assign
+    icon: code
+    tool: GitHub
+    logos:
+    - self
+    note: To the person who looks after that part.
+  - label: Comment
+    icon: chat
+    tool: GitHub
+    logos:
+    - self
+    note: Related issues, and what is missing.
 example:
   title: One example
   body: Every new issue sorted and answered.

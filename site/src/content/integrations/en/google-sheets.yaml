@@ -3,6 +3,8 @@ title: 'Google Sheets AI Agents: Rows Read and Written | Agentivity'
 description: A Google Sheets AI agent reads your rows as records, adds rows under the right columns, and updates or clears cells in the sheets your team uses.
 h1: Google Sheets
 h1_accent: AI agents
+promise: Your Google Sheet,
+promise_accent: summed up every Monday.
 lead: A Google Sheets AI agent works in the spreadsheet your team already uses. It reads the rows as records, adds new rows under the right columns, and updates or clears cells, so nobody copies figures by hand.
 does:
   title: What your agents do in Google Sheets
@@ -15,6 +17,47 @@ does:
     body: 'It writes values into a range of cells as a person types them: a date stays a date, a formula is computed. It also empties a range and keeps its formatting.'
   - title: Know the spreadsheet
     body: It reads the title of a spreadsheet and the names of its sheets. You give the spreadsheet by its address or its ID.
+ops:
+  trigger: []
+  actions:
+  - group: Rows
+    items:
+    - name: Read the rows
+      body: A sheet's rows; with a header row, each row's values are named by the first row.
+    - name: Add rows
+      body: Adds rows after the last one, each value under the column named in the first row.
+  - group: Cells
+    items:
+    - name: Update cells
+      body: Writes values into a range of cells, starting at its top-left cell.
+    - name: Clear cells
+      body: Empties a range of cells and keeps their formatting.
+  - group: Spreadsheets
+    items:
+    - name: Read a spreadsheet
+      body: Its title and the names of its sheets.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: Every Monday
+    caption: Every Monday
+    sub: a weekly schedule
+  trigger:
+    label: Schedule
+    sub: every monday
+    icon: clock
+  agent:
+    label: AI agent
+    sub: reads the Orders sheet
+  exits:
+  - label: Add the summary
+    icon: table
+    tool: Google Sheets
+    logos:
+    - self
+    note: One row in the Weekly sheet.
 example:
   title: One example
   body: A weekly summary written from the team's sheet.

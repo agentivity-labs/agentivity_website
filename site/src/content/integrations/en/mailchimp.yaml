@@ -3,6 +3,8 @@ title: 'Mailchimp AI Agents: Your Audience Kept Current | Agentivity'
 description: A Mailchimp AI agent adds and updates your audience contacts, tags them, and archives or deletes them, from your forms, orders and calls.
 h1: Mailchimp
 h1_accent: AI agents
+promise: Every sign-up,
+promise_accent: tagged by what they asked.
 lead: A Mailchimp AI agent keeps your audience right without anyone exporting a file. After a form, a purchase or a call, it adds the person or updates them, and gives them the tags that fit.
 does:
   title: What your agents do in Mailchimp
@@ -15,6 +17,72 @@ does:
     body: It reads a contact of an audience by email address, and lists the contacts of an audience, all or those with a status. It also lists your campaigns, with their subject, status and when they were sent.
   - title: Archive or delete
     body: It archives a contact, who leaves the audience and can be added back, or deletes them and their personal data for good.
+ops:
+  trigger: []
+  actions:
+  - group: Members
+    items:
+    - name: Create or update a member
+      body: By email address, with its fields, tags and first status.
+    - name: Read a member
+      body: One audience member, found by email address.
+    - name: List the members
+      body: An audience's members, all or those with one status.
+    - name: Tag a member
+      body: Adds tags to a member, or takes them off.
+    - name: Archive a member
+      body: It leaves the audience and can be added back.
+    - name: Delete a member for good
+      body: With its personal data; it can never be imported again.
+  - group: Campaigns
+    items:
+    - name: List the campaigns
+      body: Newest first, with title, subject, status and sending time.
+    - name: Read a campaign
+      body: Its audience, subject, status, and opens and clicks once sent.
+    - name: Create a campaign
+      body: A draft with subject, sender and content; nothing is sent.
+    - name: Check a campaign before sending
+      body: Says whether it is ready, and what is missing.
+    - name: Send a test
+      body: Sends a draft to a few addresses, not the audience.
+    - name: Send a campaign now
+      body: To its whole audience or segment; cannot be called back.
+    - name: Schedule a campaign
+      body: At a quarter-hour; can be unscheduled until it starts.
+    - name: Unschedule a campaign
+      body: Takes it back to draft before it starts sending.
+  - group: Segments
+    items:
+    - name: List the segments
+      body: An audience's segments and tags, with their member count.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Name
+    - Email
+    - Interested in
+    button: Send
+    caption: Someone signs up on your site
+    sub: A webhook starts the workflow.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: reads the answers
+  exits:
+  - label: Add and tag
+    icon: mail
+    tool: Mailchimp
+    logos:
+    - self
+    note: Pending, so Mailchimp confirms first.
 example:
   title: One example
   body: Sign-ups sorted by what people asked about.

@@ -3,6 +3,8 @@ title: 'Sellsy AI Agents: Quotes, Invoices, Companies | Agentivity'
 description: A Sellsy AI agent adds companies and contacts and drafts quotes with their lines; a workflow step drafts the invoice and follows the quote.
 h1: Sellsy
 h1_accent: AI agents
+promise: A request for a quote becomes
+promise_accent: a draft in Sellsy.
 lead: A Sellsy AI agent turns a request into a draft quote in Sellsy, with its lines, so nobody types it twice. It also adds the company and the contact. A workflow step drafts the invoice for a customer company.
 does:
   title: What your agents and workflows do in Sellsy
@@ -15,6 +17,72 @@ does:
     body: 'A workflow step changes a quote''s status: sent, accepted, refused or cancelled. An agent lists quotes by status.'
   - title: Draft invoices
     body: A workflow step drafts an invoice for a customer company, with its lines and due date. An agent lists and reads quotes and invoices.
+ops:
+  trigger: []
+  actions:
+  - group: Companies
+    items:
+    - name: List the companies
+      body: Or find one by exact name, email or type.
+    - name: Read a company
+      body: One company, found by its ID.
+    - name: Create a company
+      body: A prospect unless said, with email, phone and website.
+  - group: Contacts
+    items:
+    - name: List the contacts
+      body: Or find one by email address.
+    - name: Create a contact
+      body: With name, email, phone and position.
+  - group: Quotes
+    items:
+    - name: List the quotes
+      body: Latest first, with number, status, amounts and PDF link.
+    - name: Read a quote
+      body: With its lines, amounts and PDF link.
+    - name: Create a quote
+      body: A draft for a company, with its lines and tax.
+    - name: Change a quote's status
+      body: Sent, accepted, refused or cancelled; marking sent emails nothing.
+  - group: Invoices
+    items:
+    - name: List the invoices
+      body: Latest first, with status, amounts, due date and PDF link.
+    - name: Read an invoice
+      body: With its lines, amounts and PDF link.
+    - name: Create an invoice
+      body: A draft for a customer company, with its lines.
+  - group: Opportunities
+    items:
+    - name: List the opportunities
+      body: Latest first, with amount, pipeline step, status and due date.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Company
+    - Email
+    - What you need
+    button: Send
+    caption: A request for a quote arrives
+    sub: Through your form.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: drafts the quote
+  exits:
+  - label: Company and quote
+    icon: doc
+    tool: Sellsy
+    logos:
+    - self
+    note: A person checks the draft and sends it.
 example:
   title: One example
   body: From a request for a quote to a draft in Sellsy.

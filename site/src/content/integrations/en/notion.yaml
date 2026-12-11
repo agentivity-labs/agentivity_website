@@ -3,6 +3,8 @@ title: 'Notion AI Agents: Your Pages and Databases | Agentivity'
 description: A Notion AI agent reads and writes your Notion pages and databases, fills their fields, adds content and finds pages by title.
 h1: Notion
 h1_accent: AI agents
+promise: Your weekly report,
+promise_accent: written in Notion.
 lead: A Notion AI agent writes the results of your work where your team already reads them. It adds pages to a database with their fields, writes text into a page, and reads a database to know what is planned or done.
 does:
   title: What your agents do in Notion
@@ -15,6 +17,59 @@ does:
     body: It creates a page under another page, with a title and text, and adds text or Notion blocks at the end of a page, such as headings and lists.
   - title: Find and tidy
     body: It finds the pages shared with it by their title, reads the content of a page, and moves a page to Notion's trash, where it can be restored.
+ops:
+  trigger: []
+  actions:
+  - group: Database pages
+    items:
+    - name: Create a database page
+      body: Adds a page to a database, with its fields and its text, each line a paragraph.
+    - name: Read a database page
+      body: A page and its fields.
+    - name: List the database pages
+      body: A database's pages, filtered and sorted if asked.
+    - name: Update a database page
+      body: Changes the fields of a database page.
+  - group: Databases
+    items:
+    - name: Read a database's fields
+      body: Its fields and their types.
+  - group: Pages
+    items:
+    - name: Create a page
+      body: Adds a page with a title and text under another page.
+    - name: Search the pages
+      body: Finds pages shared with the connection, by title.
+    - name: Archive a page
+      body: Moves a page to the trash, where it can be restored.
+  - group: Page content
+    items:
+    - name: Add content
+      body: Adds text, or blocks such as headings and lists, at the end of a page.
+    - name: Read the content
+      body: A page's blocks.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: Every Monday
+    caption: Every Monday
+    sub: a weekly schedule
+  trigger:
+    label: Schedule
+    sub: every monday
+    icon: clock
+  agent:
+    label: AI agent
+    sub: reads the projects
+  exits:
+  - label: Create the page
+    icon: doc
+    tool: Notion
+    logos:
+    - self
+    note: '"Week report", under your Reports page.'
 example:
   title: One example
   body: A weekly report written in Notion, from the database your team keeps.

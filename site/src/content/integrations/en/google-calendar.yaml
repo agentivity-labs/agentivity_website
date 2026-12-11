@@ -3,6 +3,8 @@ title: 'Google Calendar AI Agents: Meetings Booked | Agentivity'
 description: A Google Calendar AI agent lists what is planned, books meetings with their guests, and moves or removes events in your Google calendars.
 h1: Google Calendar
 h1_accent: AI agents
+promise: A meeting booked
+promise_accent: from one request.
 lead: A Google Calendar AI agent reads what is planned and books, moves or removes events for you. It finds the events of a period, creates a meeting with its guests, and changes it when plans change.
 does:
   title: What your agents do in Google Calendar
@@ -15,6 +17,43 @@ does:
     body: It changes an event, and what it leaves empty stays as it is. It deletes an event, without notifying its guests.
   - title: Any of your calendars
     body: It works on the account's own calendar, or on another one by its ID, and reads a single event by its ID.
+ops:
+  trigger: []
+  actions:
+  - group: Events
+    items:
+    - name: List the events
+      body: Between two moments, in time order, each repeat on its own, or only those matching words.
+    - name: Read an event
+      body: One event of a calendar, found by its ID.
+    - name: Create an event
+      body: Adds a timed or all-day event, with description, place and guests, who get an invitation.
+    - name: Update an event
+      body: Changes an event; what is left empty stays as it is.
+    - name: Delete an event
+      body: Deletes an event; its guests are not told.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: A colleague asks for a meeting
+    sub: An hour next week, with a customer.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: finds a free hour
+  exits:
+  - label: Create the event
+    icon: calendar
+    tool: Google Calendar
+    logos:
+    - self
+    note: Google sends the invitation.
 example:
   title: One example
   body: A meeting booked from a request on the Desk.

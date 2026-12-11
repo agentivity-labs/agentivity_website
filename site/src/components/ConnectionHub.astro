@@ -9,10 +9,13 @@
 // connections_page.app_page.hub of en.json / fr.json.
 import { brandLogos, brandFiles } from '../data/brand-logos';
 
-interface Exit { label: string; icon: 'crm' | 'support' | 'mail' | 'doc' | 'chat' | 'table'; tool: string; logos: string[]; note: string }
+type Icon = 'crm' | 'support' | 'mail' | 'doc' | 'chat' | 'table' | 'task' | 'calendar' | 'cart' | 'money' | 'code';
+interface Exit { label: string; icon: Icon; tool: string; logos: string[]; note: string }
 interface Hub {
-  source: { title: string; fields?: string[]; button?: string; caption: string; sub: string };
-  trigger: { label: string; sub: string };
+  // Where the work starts: a form, a record of an app (an order, a booking…), a schedule or a request on the Desk. app: the
+  // page's app is the source (its mark on the card, "In <app>" above it); else side names the place.
+  source: { kind?: 'form' | 'record' | 'schedule' | 'desk'; app?: boolean; side?: string; title: string; fields?: string[]; button?: string; caption: string; sub: string };
+  trigger: { label: string; sub: string; icon?: 'bolt' | 'clock' | 'chat' | 'webhook' };
   agent: { label: string; sub: string };
   branch?: string;
   exits: Exit[];
@@ -32,12 +35,23 @@ const P: Record<string, string> = {
   doc: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
   chat: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
   table: 'M3 3h18v18H3V3zm2 4v4h6V7H5zm8 0v4h6V7h-6zm-8 6v6h6v-6H5zm8 0v6h6v-6h-6z',
+  task: 'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+  calendar: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z',
+  cart: 'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1z',
+  money: 'M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z',
+  code: 'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
+  clock: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+  webhook: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
   bell: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
   check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
   person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
 };
 const exits = hub.exits.slice(0, 2);
 const n = exits.length;
+// Two ways out into the same tool make one card, with both.
+const toolNames = [...new Set(exits.map((x) => x.tool))];
+const one = n === 2 && toolNames.length === 1;
+const cards = toolNames.map((name) => ({ name, ways: exits.map((x, i) => ({ ...x, i })).filter((x) => x.tool === name) }));
 
 // Where things are, on each stage. Paths are drawn on the same stage, so a token can run along them.
 type Pt = [number, number];
@@ -54,17 +68,17 @@ const WIDE: L = {
   side: [74, 208], form: [64, 250], formW: 300, cap: [74, 715], capW: 300,
   ag: [452, 70, 736, 750], head: [484, 96], wf: [476, 150, 688, 330],
   trg: [552, 288], agent: [710, 288], kb: [800, 425], br: [870, 288],
-  x: n === 1 ? [[990, 288]] : [[985, 226], [985, 350]],
+  x: n === 1 ? [[hub.branch ? 1020 : 990, 288]] : [[985, 226], [985, 350]],
   mods: [[476, 500, 220, 290], [710, 500, 220, 290], [944, 500, 220, 290]],
-  tools: n === 1 ? [[1258, 260, 286]] : [[1258, 160, 286], [1258, 362, 286]], toolsSide: [1258, 128],
+  tools: n === 1 || one ? [[1258, 236, 286]] : [[1258, 160, 286], [1258, 362, 286]], toolsSide: [1258, n === 1 || one ? 204 : 128],
   f: {
     src: 'M368 420 C 420 420, 440 288, 514 288',
     trg: 'M590 288 L 664 288',
     kb: 'M724 334 C 730 380, 800 390, 800 396',
     br: 'M756 288 L 832 288',
     ...(n === 1
-      ? { x0: 'M908 288 L 960 288', t0: 'M1020 288 C 1120 288, 1150 330, 1258 330' }
-      : { x0: 'M908 288 C 940 288, 935 226, 955 226', x1: 'M908 288 C 940 288, 935 350, 955 350', t0: 'M1015 226 C 1120 226, 1150 230, 1258 230', t1: 'M1015 350 C 1120 350, 1150 430, 1258 430' }),
+      ? (hub.branch ? { x0: 'M908 288 L 990 288', t0: 'M1050 288 C 1140 288, 1160 330, 1258 330' } : { x0: 'M908 288 L 960 288', t0: 'M1020 288 C 1120 288, 1150 330, 1258 330' })
+      : { x0: 'M908 288 C 940 288, 935 226, 955 226', x1: 'M908 288 C 940 288, 935 350, 955 350', ...(one ? { t0: 'M1015 226 C 1120 226, 1150 290, 1258 290', t1: 'M1015 350 C 1120 350, 1150 330, 1258 330' } : { t0: 'M1015 226 C 1120 226, 1150 230, 1258 230', t1: 'M1015 350 C 1120 350, 1150 430, 1258 430' }) }),
     desk: 'M700 334 C 690 440, 586 450, 586 528',
   },
 };
@@ -75,7 +89,7 @@ const TALL: L = {
   trg: [130, 810], agent: [130, 942], kb: [480, 942], br: [130, 1070],
   x: n === 1 ? [[320, 1160]] : [[230, 1150], [430, 1150]],
   mods: [[44, 1250, 176, 290], [232, 1250, 176, 290], [420, 1250, 176, 290]],
-  tools: n === 1 ? [[24, 1610, 592]] : [[24, 1610, 290], [326, 1610, 290]], toolsSide: [44, 1580],
+  tools: n === 1 || one ? [[24, 1610, 592]] : [[24, 1610, 290], [326, 1610, 290]], toolsSide: [44, 1580],
   f: {
     src: 'M320 560 C 320 760, 250 810, 170 810',
     trg: 'M130 848 L 130 894',
@@ -83,15 +97,22 @@ const TALL: L = {
     br: 'M130 990 L 130 1032',
     ...(n === 1
       ? { x0: 'M130 1108 C 130 1140, 280 1160, 290 1160', t0: 'M350 1160 C 600 1160, 632 1180, 632 1380 C 632 1550, 320 1560, 320 1610' }
-      : { x0: 'M130 1108 C 130 1142, 170 1150, 200 1150', x1: 'M168 1070 C 300 1070, 430 1070, 430 1120', t0: 'M260 1150 C 330 1150, 622 1150, 622 1280 L 622 1560 C 622 1585, 169 1580, 169 1610', t1: 'M460 1150 C 520 1150, 634 1160, 634 1280 L 634 1570 C 634 1590, 471 1585, 471 1610' }),
+      : { x0: 'M130 1108 C 130 1142, 170 1150, 200 1150', x1: 'M168 1070 C 300 1070, 430 1070, 430 1120', ...(one ? { t0: 'M260 1150 C 330 1150, 622 1150, 622 1280 L 622 1560 C 622 1585, 230 1580, 230 1610', t1: 'M460 1150 C 520 1150, 634 1160, 634 1280 L 634 1570 C 634 1590, 430 1585, 430 1610' } : { t0: 'M260 1150 C 330 1150, 622 1150, 622 1280 L 622 1560 C 622 1585, 169 1580, 169 1610', t1: 'M460 1150 C 520 1150, 634 1160, 634 1280 L 634 1570 C 634 1590, 471 1585, 471 1610' }) }),
     desk: 'M82 942 C 56 942, 56 980, 56 1080 L 56 1230 C 56 1240, 100 1240, 132 1264',
   },
 };
 const LAYOUTS = [WIDE, TALL];
 const pos = (x: number, y: number) => `left:${x}px;top:${y}px`;
-const logoOf = (k: string) => (brandLogos[k] ? { d: brandLogos[k].d, c: brandLogos[k].c } : brandFiles[k] ? { file: brandFiles[k] } : null);
+const self = mark ? { d: mark.d, c: mark.c ?? '#0B0F15' } : file ? { file } : null;
+const src = { kind: 'form', app: true, ...hub.source };
+const srcMark = src.app ? self : null;
+const logoOf = (k: string) => k === 'self' ? self : (brandLogos[k] ? { d: brandLogos[k].d, c: brandLogos[k].c } : brandFiles[k] ? { file: brandFiles[k] } : null);
 const h = t.hub;
-const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f-kb', 'kb', ...(hub.branch ? ['f-br', 'br'] : []), `f-x${i}`, `x${i}`, `f-t${i}`, `t${i}`, 'f-desk', 'desk', 'data', 'mon']);
+// With a choice, each pass takes one way; without one, the agent does both, one after the other.
+const head = ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f-kb', 'kb', 'f-br', 'br'];
+const out = (i: number) => [`f-x${i}`, `x${i}`, `f-t${i}`, `t${i}`];
+const tail = ['f-desk', 'desk', 'data', 'mon'];
+const stories = hub.branch || n === 1 ? exits.map((_, i) => [...head, ...out(i), ...tail]) : [[...head, ...exits.flatMap((_, i) => out(i)), ...tail]];
 ---
 <div class="ch" data-ch data-stories={JSON.stringify(stories)} role="img" aria-label={alt}>
   {LAYOUTS.map((L) => (
@@ -103,35 +124,40 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
           <circle class="ch-token" data-token r={L.kind === 'wide' ? 7 : 10} />
         </svg>
 
-        <p class="ch-side" style={pos(...L.side)}>{fill(h.in_app)}</p>
+        <p class="ch-side" style={pos(...L.side)}>{src.side ?? (src.app ? fill(h.in_app) : h.start)}</p>
         <div class="ch-form" data-k="src" style={`${pos(L.form[0], L.form[1])};width:${L.formW}px`}>
           <div class="ch-form-hd">
-            <span class="ch-form-mark">{mark ? <svg viewBox="0 0 24 24"><path d={mark.d} fill={mark.c ?? '#0B0F15'} /></svg> : file ? <img src={file} alt="" /> : <b>{app.charAt(0)}</b>}</span>
-            {hub.source.title}
+            <span class="ch-form-mark">{srcMark ? ('d' in srcMark ? <svg viewBox="0 0 24 24"><path d={srcMark.d} fill={srcMark.c} /></svg> : <img src={srcMark.file} alt="" />) : <svg class="ch-gen" viewBox="0 0 24 24"><path d={P[src.kind === 'schedule' ? 'clock' : src.kind === 'desk' ? 'person' : src.kind === 'form' ? 'doc' : 'table']} /></svg>}</span>
+            {src.title}
           </div>
-          {(hub.source.fields ?? []).map((f, i, all) => (
+          {src.kind === 'form' && (src.fields ?? []).map((f, i, all) => (
             <><label>{f}</label><div class={`ch-in${i === all.length - 1 ? ' ch-in--ta' : ''}`}>{(i === all.length - 1 ? [92, 80, 54] : [46 + i * 16]).map((w) => <i style={`width:${w}%`}></i>)}</div></>
           ))}
-          {hub.source.button && <span class="ch-form-btn">{hub.source.button}</span>}
+          {src.kind === 'record' && <div class="ch-rec">{(src.fields ?? []).map((f, i) => <div><span>{f}</span><i style={`width:${[70, 52, 84, 60, 44][i % 5]}%`}></i></div>)}</div>}
+          {src.kind === 'schedule' && <div class="ch-week">{[0, 1, 2, 3, 4, 5, 6].map((i) => <span class={i === 0 ? 'is-day' : ''}></span>)}</div>}
+          {src.kind === 'schedule' && (src.fields ?? []).length > 0 && <div class="ch-rec">{src.fields!.map((f, i) => <div><span>{f}</span><i style={`width:${[70, 52, 84][i % 3]}%`}></i></div>)}</div>}
+          {src.kind === 'desk' && <div class="ch-bubble"><i style="width:92%"></i><i style="width:84%"></i><i style="width:58%"></i></div>}
+          {src.kind === 'desk' && (src.fields ?? []).length > 0 && <div class="ch-rec">{src.fields!.map((f, i) => <div><span>{f}</span><i style={`width:${[70, 52, 84][i % 3]}%`}></i></div>)}</div>}
+          {src.button && <span class="ch-form-btn">{src.button}</span>}
         </div>
-        {L.kind === 'wide' && <div class="ch-cap" style={`${pos(...L.cap)};width:${L.capW}px`}><b>{hub.source.caption}</b>{hub.source.sub}</div>}
+        {L.kind === 'wide' && <div class="ch-cap" style={`${pos(...L.cap)};width:${L.capW}px`}><b>{src.caption}</b>{src.sub}</div>}
 
         <div class="ch-ag" style={`${pos(L.ag[0], L.ag[1])};width:${L.ag[2]}px;height:${L.ag[3]}px`}></div>
         <div class="ch-head" style={pos(...L.head)}><img src="/agentivity-wordmark-white.svg" alt="" /><span>{h.tagline}</span></div>
 
         <div class="ch-mod" style={`${pos(L.wf[0], L.wf[1])};width:${L.wf[2]}px;height:${L.wf[3]}px`}><span class="ch-mod-t">{h.workflow}</span></div>
-        <div class="ch-node ch-node--trg" data-k="trg" style={pos(...L.trg)}><svg viewBox="0 0 24 24"><path d={P.bolt} /></svg></div>
+        <div class="ch-node ch-node--trg" data-k="trg" style={pos(...L.trg)}><svg viewBox="0 0 24 24"><path d={P[hub.trigger.icon ?? 'bolt']} /></svg></div>
         <div class={`ch-label ch-label--${L.kind}-trg`} style={pos(...L.trg)}>{hub.trigger.label}<small>{hub.trigger.sub}</small></div>
         <div class="ch-node ch-node--agent" data-k="agent" style={pos(...L.agent)}><svg viewBox="0 0 24 24"><path d={P.robot} /></svg></div>
         <div class={`ch-label ch-label--${L.kind}-agent`} style={pos(...L.agent)}>{hub.agent.label}<small>{hub.agent.sub}</small></div>
         <div class="ch-node ch-node--kb" data-k="kb" style={pos(...L.kb)}><svg viewBox="0 0 24 24"><path d={P.book} /></svg></div>
         <div class={`ch-label ch-label--${L.kind}-kb`} style={pos(...L.kb)}>{h.kb}<small>{h.kb_sub}</small></div>
-        {hub.branch && <div class="ch-node" data-k="br" style={pos(...L.br)}><svg viewBox="0 0 24 24"><path d={P.branch} /></svg></div>}
+        {hub.branch ? <div class="ch-node" data-k="br" style={pos(...L.br)}><svg viewBox="0 0 24 24"><path d={P.branch} /></svg></div> : <div class="ch-junction" data-k="br" style={pos(...L.br)}></div>}
         {hub.branch && <div class={`ch-label ch-label--${L.kind}-br`} style={pos(...L.br)}>{hub.branch}</div>}
         {exits.map((x, i) => (
           <>
             <div class="ch-node ch-node--x" data-k={`x${i}`} style={pos(...L.x[i])}><svg viewBox="0 0 24 24"><path d={P[x.icon]} /></svg></div>
-            <div class={`ch-label ch-label--${L.kind}-x${n === 1 ? 'one' : i}`} style={pos(...L.x[i])}>{x.label}</div>
+            <div class={`ch-label ch-label--${L.kind}-x${n === 1 ? (hub.branch ? 'up' : 'one') : i}`} style={pos(...L.x[i])}>{x.label}</div>
           </>
         ))}
 
@@ -154,11 +180,11 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
         </div>
 
         <p class="ch-side" style={pos(...L.toolsSide)}>{h.in_tools}</p>
-        {exits.map((x, i) => (
-          <div class="ch-tool" data-k={`t${i}`} style={`${pos(L.tools[i][0], L.tools[i][1])};width:${L.tools[i][2]}px`}>
-            <div class="ch-tool-t"><svg viewBox="0 0 24 24"><path d={P[x.icon]} /></svg>{x.tool}</div>
-            <div class="ch-logos">{x.logos.map((k) => { const g = logoOf(k); return g && <span>{'d' in g ? <svg viewBox="0 0 24 24"><path d={g.d} fill={g.c} /></svg> : <img src={g.file} alt="" />}</span>; })}</div>
-            <small>{x.note}</small>
+        {cards.map((c, ci) => (
+          <div class="ch-tool" data-k={c.ways.map((w) => `t${w.i}`).join(' ')} style={`${pos(L.tools[ci][0], L.tools[ci][1])};width:${L.tools[ci][2]}px`}>
+            <div class="ch-tool-t"><svg viewBox="0 0 24 24"><path d={P[c.ways[0].icon]} /></svg>{c.name}</div>
+            <div class="ch-logos">{c.ways[0].logos.map((k) => { const g = logoOf(k); return g && <span>{'d' in g ? <svg viewBox="0 0 24 24"><path d={g.d} fill={g.c} /></svg> : <img src={g.file} alt="" />}</span>; })}</div>
+            {c.ways.map((w) => <small>{w.note}</small>)}
           </div>
         ))}
       </div>
@@ -188,6 +214,16 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
 .ch-in { height: 34px; border-radius: 8px; border: 1.5px solid #E5E7EB; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 .ch-in--ta { height: 78px; }
 .ch-in i { display: block; height: 8px; border-radius: 4px; background: #D1D5DB; }
+.ch-gen { fill: #13223F; }
+.ch-rec { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.ch-rec div { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #EEF0F4; }
+.ch-rec span { font-size: 12.5px; font-weight: 700; color: #6B7280; }
+.ch-rec i { display: block; height: 8px; border-radius: 4px; background: #D1D5DB; }
+.ch-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 4px 0 16px; }
+.ch-week span { height: 34px; border-radius: 8px; background: #EEF0F4; }
+.ch-week span.is-day { background: var(--ed-yellow); }
+.ch-bubble { padding: 14px; border-radius: 14px 14px 14px 4px; background: #EEF2FA; display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.ch-bubble i { display: block; height: 8px; border-radius: 4px; background: #C9D1E0; }
 .ch-form-btn { display: inline-block; margin-top: 18px; padding: 10px 20px; border-radius: 9px; background: #0B0F15; color: #fff; font-weight: 700; font-size: 14px; }
 .ch-cap { font-size: 16px; line-height: 1.35; color: rgba(255, 255, 255, .72); }
 .ch-cap b { display: block; font-size: 19px; color: #fff; margin-bottom: 3px; }
@@ -209,6 +245,8 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
 .ch-node--agent { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 24px; }
 .ch-node--agent svg { width: 48px; height: 48px; }
 .ch-node--kb { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 99px; } .ch-node--kb svg { width: 28px; height: 28px; }
+.ch-junction { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 99px; background: #222B3D; border: 2px solid rgba(255, 255, 255, .3); z-index: 4; transition: background .4s ease; }
+.ch-junction.is-on { background: var(--ed-yellow); border-color: var(--ed-yellow); }
 .ch-node--x { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 16px; } .ch-node--x svg { width: 30px; height: 30px; }
 
 .ch-label { font-size: 16px; font-weight: 700; line-height: 1.3; color: rgba(255, 255, 255, .85); white-space: nowrap; z-index: 4; }
@@ -218,6 +256,7 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
 .ch-label--wide-kb { transform: translate(42px, -16px); }
 .ch-label--wide-x0 { transform: translate(-10px, -58px); }
 .ch-label--wide-x1 { transform: translate(-10px, 38px); }
+.ch-label--wide-xup { transform: translate(-50%, -66px); text-align: center; }
 .ch-label--wide-xone { transform: translate(-50%, 42px); text-align: center; }
 
 .ch-desk { position: absolute; left: 18px; right: 18px; top: 46px; padding: 14px; border-radius: 14px; background: #fff; color: #0D1424; }
@@ -250,20 +289,20 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
 .ch-logos { display: flex; gap: 10px; margin-top: 14px; }
 .ch-logos span { width: 46px; height: 46px; border-radius: 12px; border: 1px solid #E5E7EB; display: grid; place-items: center; }
 .ch-logos svg, .ch-logos img { width: 26px; height: 26px; }
-.ch-tool small { display: block; margin-top: 10px; font-size: 15px; color: #5B6475; }
+.ch-tool small { display: block; margin-top: 8px; font-size: 15px; color: #5B6475; }
 
 /* The tall stage: bigger words, as it is shown about 0.6 times its size. */
 .ch-tall .ch-side { font-size: 20px; }
 .ch-tall .ch-form { transform: rotate(-2deg); padding: 30px 30px; }
 .ch-tall .ch-form-hd { font-size: 28px; } .ch-tall .ch-form-mark svg, .ch-tall .ch-form-mark img { width: 40px; height: 40px; }
-.ch-tall .ch-form label { font-size: 19px; } .ch-tall .ch-in { height: 44px; } .ch-tall .ch-in--ta { height: 96px; }
+.ch-tall .ch-form label, .ch-tall .ch-rec span { font-size: 19px; } .ch-tall .ch-rec div { grid-template-columns: 140px 1fr; } .ch-tall .ch-in { height: 44px; } .ch-tall .ch-in--ta { height: 96px; }
 .ch-tall .ch-form-btn { font-size: 20px; padding: 12px 24px; }
 .ch-tall .ch-head img { height: 40px; } .ch-tall .ch-head span { font-size: 20px; }
 .ch-tall .ch-mod-t { font-size: 18px; }
 .ch-tall .ch-label { font-size: 22px; } .ch-tall .ch-label small { font-size: 19px; }
 .ch-label--tall-trg, .ch-label--tall-agent, .ch-label--tall-br { transform: translate(64px, -50%); }
 .ch-label--tall-kb { transform: translate(-50%, 40px); text-align: center; }
-.ch-label--tall-x0, .ch-label--tall-x1, .ch-label--tall-xone { transform: translate(-50%, 38px); text-align: center; font-size: 20px !important; }
+.ch-label--tall-x0, .ch-label--tall-x1, .ch-label--tall-xone, .ch-label--tall-xup { transform: translate(-50%, 38px); text-align: center; font-size: 20px !important; }
 .ch-tall .ch-desk { padding: 12px; } .ch-tall .ch-who { font-size: 15px; } .ch-tall .ch-acts b, .ch-tall .ch-acts em { font-size: 15px; padding: 6px 9px; }
 .ch-tall .ch-acts { gap: 6px; }
 .ch-tall .ch-mcap { font-size: 17px; }
@@ -283,7 +322,7 @@ const stories = exits.map((_, i) => ['src', 'f-src', 'trg', 'f-trg', 'agent', 'f
     new ResizeObserver(fit).observe(root);
     fit();
     const stories: string[][] = JSON.parse(root.dataset.stories || '[]');
-    const all = (k: string) => [...root.querySelectorAll<Element>(`[data-k="${k}"]`)];
+    const all = (k: string) => [...root.querySelectorAll<Element>(`[data-k~="${k}"]`)];
     if (reduce) { stories.flat().forEach((k) => all(k).forEach((el) => el.classList.add('is-on'))); return; }
     const stage = () => fits.find((f) => f.offsetWidth > 0);
     let visible = false, running = false;

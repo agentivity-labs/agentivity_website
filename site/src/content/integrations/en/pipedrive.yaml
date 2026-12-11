@@ -3,6 +3,8 @@ title: 'Pipedrive AI Agents: Your Pipeline Kept Current | Agentivity'
 description: A Pipedrive AI agent finds and adds people, organizations and deals, moves deals, plans activities, and starts work when a deal is added or changes.
 h1: Pipedrive
 h1_accent: AI agents
+promise: Every new Pipedrive contact gets
+promise_accent: a deal and a first call.
 lead: A Pipedrive AI agent keeps your pipeline current without manual entry. It adds the person and the deal, moves the deal to its stage, plans the next call, and starts the next step when a deal is added or changes.
 does:
   title: What your agents do in Pipedrive
@@ -15,6 +17,80 @@ does:
     body: 'It plans an activity on a deal or a person (a call, a meeting, a task, a deadline…) with its due day and owner, and adds a note to a deal, a person or an organization.'
   - title: Start the work from Pipedrive
     body: 'A deal added, a deal that changes (its stage, its value, won or lost), a person added: each can start an agent, a team or a workflow.'
+ops:
+  trigger:
+  - name: Deal created
+    body: Starts the work when a deal is added.
+  - name: Deal updated
+    body: Starts the work when a deal changes, its stage, value, won or lost, with what changed.
+  - name: Person created
+    body: Starts the work when a person is added.
+  actions:
+  - group: People
+    items:
+    - name: Create a person
+      body: With email, phone, organization and owner.
+    - name: Update a person
+      body: A new email or phone replaces the old one.
+    - name: Read a person
+      body: One person, found by ID.
+    - name: Search the people
+      body: By name, email address or phone number.
+  - group: Organizations
+    items:
+    - name: Create an organization
+      body: With its name and owner.
+    - name: Search the organizations
+      body: By name or address.
+  - group: Deals
+    items:
+    - name: Create a deal
+      body: For a person or organization, with value and stage.
+    - name: Update a deal
+      body: Changes it, moves its stage, marks it won or lost.
+    - name: Read a deal
+      body: One deal, found by ID.
+    - name: List the deals
+      body: All of them, or those of one stage.
+    - name: Search the deals
+      body: By title.
+  - group: Activities
+    items:
+    - name: Create an activity
+      body: A call, meeting or task on a deal or person.
+  - group: Notes
+    items:
+    - name: Create a note
+      body: On a deal, a person or an organization.
+hub:
+  source:
+    kind: record
+    title: New person
+    fields:
+    - Name
+    - Email
+    - Owner
+    caption: A person is added
+    sub: In Pipedrive.
+  trigger:
+    label: Person created
+    sub: Pipedrive trigger
+  agent:
+    label: AI agent
+    sub: checks for a deal
+  exits:
+  - label: Add the deal
+    icon: money
+    tool: Pipedrive
+    logos:
+    - self
+    note: In the first stage, for the right owner.
+  - label: Plan the call
+    icon: calendar
+    tool: Pipedrive
+    logos:
+    - self
+    note: '"Intro call", due tomorrow.'
 example:
   title: One example
   body: Every new contact gets a deal and a first call.

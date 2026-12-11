@@ -3,6 +3,8 @@ title: 'Agents IA Sellsy : devis, factures et clients | Agentivity'
 description: Un agent IA Sellsy ajoute entreprises et contacts et prépare des devis avec leurs lignes ; une étape de workflow prépare la facture et suit le devis.
 h1: Sellsy
 h1_accent: agents IA
+promise: Une demande de devis devient
+promise_accent: un brouillon dans Sellsy.
 lead: Un agent IA Sellsy transforme une demande en brouillon de devis dans Sellsy, avec ses lignes, pour que personne ne la ressaisisse. Il ajoute aussi l'entreprise et le contact. Une étape de workflow prépare la facture d'une entreprise cliente.
 does:
   title: Ce que vos agents et workflows font dans Sellsy
@@ -15,6 +17,72 @@ does:
     body: 'Une étape de workflow change le statut d''un devis : envoyé, accepté, refusé ou annulé. Un agent liste les devis par statut.'
   - title: Préparer des factures
     body: Une étape de workflow prépare une facture pour une entreprise cliente, avec ses lignes et son échéance. Un agent liste et lit devis et factures.
+ops:
+  trigger: []
+  actions:
+  - group: Sociétés
+    items:
+    - name: Lister les sociétés
+      body: Ou en trouver une par nom exact, e-mail ou type.
+    - name: Lire une société
+      body: Une société, trouvée par son identifiant.
+    - name: Créer une société
+      body: Prospect sauf mention contraire, avec e-mail, téléphone et site.
+  - group: Contacts
+    items:
+    - name: Lister les contacts
+      body: Ou en trouver un par adresse e-mail.
+    - name: Créer un contact
+      body: Avec nom, e-mail, téléphone et fonction.
+  - group: Devis
+    items:
+    - name: Lister les devis
+      body: Les plus récents d'abord, avec numéro, statut, montants, lien PDF.
+    - name: Lire un devis
+      body: Avec ses lignes, ses montants et son lien PDF.
+    - name: Créer un devis
+      body: Brouillon pour une société, avec ses lignes et la taxe.
+    - name: Changer le statut d'un devis
+      body: Envoyé, accepté, refusé ou annulé ; « envoyé » n'envoie aucun e-mail.
+  - group: Factures
+    items:
+    - name: Lister les factures
+      body: Les plus récentes d'abord, avec statut, montants, échéance, lien PDF.
+    - name: Lire une facture
+      body: Avec ses lignes, ses montants et son lien PDF.
+    - name: Créer une facture
+      body: Brouillon pour une société cliente, avec ses lignes.
+  - group: Opportunités
+    items:
+    - name: Lister les opportunités
+      body: Les plus récentes d'abord, avec montant, étape, statut, échéance.
+hub:
+  source:
+    kind: form
+    app: false
+    side: Sur votre site
+    title: Votre formulaire
+    fields:
+    - Société
+    - E-mail
+    - Votre besoin
+    button: Envoyer
+    caption: Une demande de devis arrive
+    sub: Par votre formulaire.
+  trigger:
+    label: Webhook
+    sub: de votre formulaire
+    icon: webhook
+  agent:
+    label: Agent IA
+    sub: prépare le devis
+  exits:
+  - label: Société et devis
+    icon: doc
+    tool: Sellsy
+    logos:
+    - self
+    note: Une personne vérifie le brouillon et l’envoie.
 example:
   title: Un exemple
   body: D'une demande de devis à un brouillon dans Sellsy.

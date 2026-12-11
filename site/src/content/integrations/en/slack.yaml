@@ -3,6 +3,8 @@ title: 'Slack AI Agents: Post, Read and Ask in Slack | Agentivity'
 description: A Slack AI agent posts and reads messages, shares files and asks a person in Slack when it needs an answer, then carries on with the reply.
 h1: Slack
 h1_accent: AI agents
+promise: A missing detail,
+promise_accent: settled in Slack.
 lead: A Slack AI agent posts what your work produces in the right channel, reads what was said there, and asks a person in Slack when something is missing. The reply in the thread goes straight back to the agent.
 does:
   title: What your agents do in Slack
@@ -15,6 +17,63 @@ does:
     body: It lists the channels it can see, reads the latest messages of a channel, only those after a given message if asked, and reads a person's profile.
   - title: Share files
     body: It shares a file in a channel, from text a step wrote or from a public address, with a message.
+ops:
+  trigger: []
+  actions:
+  - group: Messages
+    items:
+    - name: Send a message
+      body: Posts a message to a channel, or replies in a thread.
+    - name: Send a message and wait for a reply
+      body: Posts a message and pauses until someone replies in its thread, with an optional time limit.
+    - name: Update a message
+      body: Replaces the text of a message the bot posted.
+    - name: Delete a message
+      body: Deletes a message the bot posted.
+    - name: Add a reaction
+      body: Adds an emoji reaction to a message.
+  - group: Channels
+    items:
+    - name: List the channels
+      body: The channels the bot can see, of the kinds you choose.
+    - name: Read a channel's history
+      body: Its latest messages, newest first; the bot must be a member.
+  - group: Files
+    items:
+    - name: Send a file
+      body: Shares a file in a channel, from text or a public address, with a message.
+  - group: Users
+    items:
+    - name: Read a person's profile
+      body: The profile of a person in the workspace.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: A request, with a detail missing
+    sub: Sent on the Desk.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: asks, then finishes
+  exits:
+  - label: Ask in the thread
+    icon: chat
+    tool: Slack
+    logos:
+    - self
+    note: A colleague answers there.
+  - label: Post the request
+    icon: chat
+    tool: Slack
+    logos:
+    - self
+    note: Complete, in the manager's channel.
 example:
   title: One example
   body: A request that is missing a detail, settled in Slack.

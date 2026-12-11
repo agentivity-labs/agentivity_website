@@ -3,6 +3,8 @@ title: "Agents IA Brevo : e-mails et contacts | Agentivity"
 description: Un agent IA Brevo envoie vos e-mails, écrits pour l'occasion ou tirés d'un modèle Brevo, et tient vos contacts et vos listes à jour.
 h1: Brevo
 h1_accent: agents IA
+promise: Chaque nouveau client accueilli,
+promise_accent: dans Brevo.
 lead: "Un agent IA Brevo envoie vos e-mails et tient vos contacts à jour : il ajoute ou met à jour le contact, le range dans vos listes, et envoie le message, écrit pour l'occasion ou tiré d'un de vos modèles Brevo."
 does:
   title: Ce que vos agents font dans Brevo
@@ -15,6 +17,58 @@ does:
     body: Il ajoute un contact à des listes ou l'en retire, lit un contact avec ses attributs et ses listes, et liste les contacts du compte ou d'une liste.
   - title: Supprimer un contact
     body: Il supprime un contact définitivement, si vous lui en donnez le droit. Par défaut, un agent lit seulement ; envoyer, modifier et supprimer s'autorisent un par un sur son outil Brevo.
+ops:
+  trigger: []
+  actions:
+  - group: E-mails
+    items:
+    - name: Envoyer un e-mail
+      body: À une ou plusieurs personnes, écrit ici ou depuis un modèle, avec pièces jointes si besoin.
+  - group: Contacts
+    items:
+    - name: Créer ou mettre à jour un contact
+      body: Trouve le contact par son adresse e-mail, ou le crée, et l'ajoute à des listes.
+    - name: Lire un contact
+      body: Trouvé par son adresse e-mail, avec ses attributs et ses listes.
+    - name: Mettre à jour un contact
+      body: Change ses attributs, et l'ajoute à des listes ou l'en retire.
+    - name: Lister les contacts
+      body: Tous ceux du compte, ou seulement ceux d'une liste.
+    - name: Supprimer un contact
+      body: Supprime un contact définitivement.
+hub:
+  source:
+    kind: form
+    app: false
+    side: Sur votre site
+    title: Votre formulaire
+    fields:
+    - Nom
+    - E-mail
+    - Votre demande
+    button: Envoyer
+    caption: Un client remplit votre formulaire
+    sub: Un webhook lance le workflow.
+  trigger:
+    label: Webhook
+    sub: de votre formulaire
+    icon: webhook
+  agent:
+    label: Agent IA
+    sub: écrit l’accueil
+  exits:
+  - label: Ajouter le contact
+    icon: crm
+    tool: Brevo
+    logos:
+    - self
+    note: Dans votre liste « Clients ».
+  - label: Envoyer l’accueil
+    icon: mail
+    tool: Brevo
+    logos:
+    - self
+    note: Depuis votre expéditeur vérifié.
 example:
   title: Un exemple
   body: Un nouveau client accueilli sans copier-coller.

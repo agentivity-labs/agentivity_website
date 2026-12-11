@@ -3,6 +3,8 @@ title: 'Intercom AI Agents: Conversations Answered | Agentivity'
 description: An Intercom AI agent finds and reads conversations, replies as a teammate, adds notes, assigns and closes them, and keeps your contacts current.
 h1: Intercom
 h1_accent: AI agents
+promise: Every open Intercom conversation,
+promise_accent: with a draft answer.
 lead: An Intercom AI agent takes the first pass on your conversations. It reads the conversation, writes a reply or a note as a teammate, assigns it to the right person and closes it when it is done, and keeps your users and leads up to date.
 does:
   title: What your agents do in Intercom
@@ -13,6 +15,67 @@ does:
     body: It replies to the customer, adds a note only your teammates see, assigns the conversation to a teammate, and closes it, with a last message when one is given. Each is written as the teammate you choose.
   - title: Contacts
     body: It finds contacts by email address, reads a contact with their company, tags and attributes, adds a user or a lead, changes a contact, and adds a note to it.
+ops:
+  trigger: []
+  actions:
+  - group: Contacts
+    items:
+    - name: Search the contacts
+      body: Finds contacts by email address or with a query, with their role, name and attributes.
+    - name: Read a contact
+      body: Their name, email address, role, company, tags and attributes.
+    - name: Create a contact
+      body: Adds a user who signed up or a lead, with email, name, phone and custom attributes.
+    - name: Update a contact
+      body: Changes a contact; what is left empty stays as it is.
+    - name: Add a note to a contact
+      body: A note seen by the teammates only, written as a chosen teammate.
+  - group: Conversations
+    items:
+    - name: Search the conversations
+      body: Finds them by state (open, snoozed, closed) or with a query.
+    - name: Read a conversation
+      body: With its messages, as plain text.
+    - name: Reply to a conversation
+      body: Replies to the customer as a chosen teammate.
+    - name: Add a note to a conversation
+      body: A note seen by the teammates only, written as a chosen teammate.
+    - name: Assign a conversation
+      body: Gives a conversation to a teammate.
+    - name: Close a conversation
+      body: Closes it, with a last message to the customer when one is given.
+  - group: Teammates
+    items:
+    - name: List the teammates
+      body: Their ID, name and email address, to write or assign as one of them.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: On your schedule
+    caption: On your schedule
+    sub: the open conversations
+  trigger:
+    label: Schedule
+    sub: on your schedule
+    icon: clock
+  agent:
+    label: AI agent
+    sub: reads each one
+  exits:
+  - label: Add a draft reply
+    icon: doc
+    tool: Intercom
+    logos:
+    - self
+    note: A note, from your knowledge base.
+  - label: Assign it
+    icon: support
+    tool: Intercom
+    logos:
+    - self
+    note: Billing, technical questions or sales.
 example:
   title: One example
   body: Every open conversation sorted, with a draft answer.

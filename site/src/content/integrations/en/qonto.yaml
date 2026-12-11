@@ -3,7 +3,12 @@ title: 'Qonto AI Agents: Transactions and Receipts | Agentivity'
 description: A Qonto AI agent reads your accounts and transactions, attaches receipts, and starts work when money comes in or goes out. It never moves money.
 h1: Qonto
 h1_accent: AI agents
+promise: Missing receipts,
+promise_accent: chased every week.
 lead: A Qonto AI agent keeps an eye on your business account. It reads the balances and the transactions, finds those with no receipt, attaches the receipt, and starts as soon as money comes in or goes out. It never moves money.
+about:
+  text: Business banking that connects all your numbers.
+  source: https://qonto.com/en
 does:
   title: What your agents do in Qonto
   items:
@@ -15,6 +20,59 @@ does:
     body: It attaches a receipt, a PDF, JPEG or PNG at a public address, to a transaction. It also lists your labels, and your members with their email address and role.
   - title: Start on a transaction
     body: 'Money in or out of an account, a transfer, a card payment or a direct debit, can start an agent, a team or a workflow, with its label, amount, side, type, status and reference. Choose an account and a side, or take them all.'
+ops:
+  trigger:
+  - name: Transaction
+    body: Starts the work on each transfer, card payment or direct debit, in or out, or one side only.
+  actions:
+  - group: Bank accounts
+    items:
+    - name: List the bank accounts
+      body: Their name, IBAN, balance and the balance that can be spent.
+  - group: Transactions
+    items:
+    - name: List the transactions
+      body: Latest settled first, money in or out, since a date, or those without a receipt.
+    - name: Read a transaction
+      body: Its label, amount, counterparty, dates, category, labels and receipts.
+    - name: Attach a receipt
+      body: Attaches a PDF or image found at a public address to a transaction.
+  - group: Labels
+    items:
+    - name: List the labels
+      body: The labels transactions are sorted with.
+  - group: Members
+    items:
+    - name: List the members
+      body: The organization's members, with their name, email address and role.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: Every Monday
+    caption: Every Monday
+    sub: a weekly schedule
+  trigger:
+    label: Schedule
+    sub: every monday
+    icon: clock
+  agent:
+    label: AI agent
+    sub: finds missing receipts
+  exits:
+  - label: Read the transactions
+    icon: money
+    tool: Qonto
+    logos:
+    - self
+    note: Who was paid, how much, which day.
+  - label: Post the list
+    icon: chat
+    tool: Slack
+    logos:
+    - slack
+    note: In your finance channel.
 example:
   title: One example
   body: Missing receipts chased every week.

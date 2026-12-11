@@ -3,6 +3,8 @@ title: "Agents IA Axonaut : devis, factures et clients | Agentivity"
 description: Un agent IA Axonaut ajoute entreprises et contacts et crée des devis avec leurs lignes ; une étape de workflow crée la facture et note la réponse du client.
 h1: Axonaut
 h1_accent: agents IA
+promise: Une demande de devis devient
+promise_accent: un devis prêt dans Axonaut.
 lead: Un agent IA Axonaut transforme une demande client en devis dans Axonaut, avec ses lignes, pour que personne ne la ressaisisse. Il ajoute l'entreprise et son contact. Une étape de workflow crée la facture et note la réponse du client au devis.
 does:
   title: Ce que vos agents font dans Axonaut
@@ -15,6 +17,73 @@ does:
     body: "Une étape de workflow note la réponse du client : accepté (Axonaut crée alors le contrat) ou refusé. Un agent liste les devis par statut, par entreprise ou depuis une date, avec l'adresse de leur PDF."
   - title: Factures et paiements
     body: Une étape de workflow crée une facture pour une entreprise avec ses lignes, son échéance et le numéro de commande du client. Un agent liste les factures non payées, lit une facture avec ses paiements, et liste les paiements reçus.
+ops:
+  trigger: []
+  actions:
+  - group: Sociétés
+    items:
+    - name: Lister les sociétés
+      body: Clients, prospects ou fournisseurs, ou trouvées par leur nom.
+    - name: Lire une société
+      body: Adresse, contacts, SIRET et numéro de TVA.
+    - name: Créer une société
+      body: Prospect sauf mention contraire, avec un contact si e-mail donné.
+  - group: Contacts
+    items:
+    - name: Lister les contacts
+      body: Ceux des sociétés, ou un seul par adresse e-mail.
+    - name: Créer un contact
+      body: Ajoute un contact à une société, avec poste et téléphone.
+  - group: Devis
+    items:
+    - name: Lister les devis
+      body: Par statut, société ou date, avec montants et lien PDF.
+    - name: Lire un devis
+      body: Avec ses lignes, ses montants et son lien PDF.
+    - name: Créer un devis
+      body: Pour une société, avec ses lignes, en attente de réponse.
+    - name: Marquer un devis accepté ou refusé
+      body: Note la réponse du client ; accepté, un contrat est créé.
+  - group: Factures
+    items:
+    - name: Lister les factures
+      body: Impayées ou datées après un jour, avec montants et échéance.
+    - name: Lire une facture
+      body: Lignes, montants, paiements et lien PDF.
+    - name: Créer une facture
+      body: Pour une société, avec lignes, échéance et numéro de commande.
+  - group: Paiements
+    items:
+    - name: Lister les paiements
+      body: Reçus, avec montant, date, facture et société.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: Un collègue demande
+    title: Sur le Desk
+    caption: Une demande de devis, collée sur le Desk
+    sub: Telle que le client l’a écrite.
+  trigger:
+    label: Demande Desk
+    sub: un collègue demande
+    icon: chat
+  agent:
+    label: Agent IA
+    sub: prépare le devis
+  exits:
+  - label: Société et contact
+    icon: crm
+    tool: Axonaut
+    logos:
+    - self
+    note: Trouvés, ou ajoutés comme prospect.
+  - label: Créer le devis
+    icon: doc
+    tool: Axonaut
+    logos:
+    - self
+    note: Lignes et prix de votre table de tarifs.
 example:
   title: Un exemple
   body: D'une demande de devis à un devis prêt dans Axonaut.

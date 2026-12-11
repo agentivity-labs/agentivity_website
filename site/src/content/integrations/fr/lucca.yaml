@@ -3,6 +3,8 @@ title: "Agents IA Lucca : équipes et absences | Agentivity"
 description: Un agent IA Lucca lit vos collaborateurs, vos départements, les absences et les demandes de congés. Il ne modifie rien dans Lucca.
 h1: Lucca
 h1_accent: agents IA
+promise: Les absences de la semaine,
+promise_accent: résumées chaque lundi.
 lead: "Un agent IA Lucca sait qui travaille où et qui est absent : il lit vos collaborateurs, vos départements, les absences et les demandes de congés, pour préparer un planning ou répondre à une question. Il ne modifie rien dans Lucca."
 does:
   title: Ce que vos agents font avec Lucca
@@ -15,6 +17,57 @@ does:
     body: "Il liste les demandes de congés : qui a demandé, pour quand, sur quel compteur, et leur statut (en attente, acceptée, refusée, annulée)."
   - title: Organisation
     body: Il liste les départements, avec le département au-dessus et son responsable, et les entités juridiques avec leur pays.
+ops:
+  trigger: []
+  actions:
+  - group: Personnes
+    items:
+    - name: Lister les personnes
+      body: Celles en poste, ou aussi les départs, ou un service, avec poste, manager et dates de contrat.
+    - name: Lire une personne
+      body: Son nom, son e-mail, son poste, son service, son entité, son manager et ses dates de contrat.
+  - group: Absences
+    items:
+    - name: Lister les absences
+      body: Demi-journées d'absence entre deux jours, par personne ou service, avec leur compte, confirmées ou non.
+    - name: Lister les demandes de congé
+      body: Qui a demandé, pour quand, sur quel compte, et leur statut (en attente, acceptée, refusée, annulée).
+  - group: Services
+    items:
+    - name: Lister les services
+      body: Leur nom, le service au-dessus et son responsable.
+  - group: Entités juridiques
+    items:
+    - name: Lister les entités juridiques
+      body: Leur nom et leur pays.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: Planifié
+    title: Chaque lundi
+    caption: Chaque lundi
+    sub: une planification hebdomadaire
+  trigger:
+    label: Planification
+    sub: chaque lundi
+    icon: clock
+  agent:
+    label: Agent IA
+    sub: résume la semaine
+  exits:
+  - label: Lire les absences
+    icon: calendar
+    tool: Lucca
+    logos:
+    - self
+    note: Absences et congés en attente du service.
+  - label: Envoyer le résumé
+    icon: chat
+    tool: Votre équipe
+    logos:
+    - slack
+    note: Par e-mail ou dans Slack.
 example:
   title: Un exemple
   body: Le point du lundi sur les absences de l'équipe.

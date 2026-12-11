@@ -60,7 +60,7 @@ hub:
   - label: Open a ticket
     icon: support
     tool: Your support
-    logos: [zendesk, freshdesk, intercom]
+    logos: [zendesk, freshdesk]
     note: The question, for your team.
 example:
   title: One example

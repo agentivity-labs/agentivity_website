@@ -3,6 +3,8 @@ title: "Agents IA Qonto : opérations et justificatifs | Agentivity"
 description: Un agent IA Qonto lit vos comptes et vos opérations, joint les justificatifs et démarre à chaque entrée ou sortie d'argent. Il ne fait aucun virement.
 h1: Qonto
 h1_accent: agents IA
+promise: Chaque virement reçu,
+promise_accent: rapproché de sa facture.
 lead: "Un agent IA Qonto suit votre compte à votre place : il lit vos opérations, joint le justificatif à la bonne transaction et démarre dès que de l'argent entre ou sort. Il ne déplace jamais d'argent."
 does:
   title: Ce que vos agents font dans Qonto
@@ -15,6 +17,54 @@ does:
     body: Il joint un reçu (un PDF, un JPEG ou un PNG à une adresse publique) à une opération, comme votre comptable le demande.
   - title: Démarrer sur une opération
     body: Une entrée ou une sortie d'argent, sur un compte ou sur tous, peut lancer un agent, une équipe ou un workflow, avec le montant, le libellé, le type (virement, carte, prélèvement) et la référence.
+ops:
+  trigger:
+  - name: Transaction
+    body: Démarre le travail à chaque virement, paiement par carte ou prélèvement, entrant ou sortant, ou d'un seul sens.
+  actions:
+  - group: Comptes bancaires
+    items:
+    - name: Lister les comptes bancaires
+      body: Leur nom, leur IBAN, leur solde et le solde disponible.
+  - group: Transactions
+    items:
+    - name: Lister les transactions
+      body: Les dernières réglées d'abord, entrées ou sorties, depuis une date, ou celles sans justificatif.
+    - name: Lire une transaction
+      body: Son libellé, son montant, la contrepartie, les dates, la catégorie, les étiquettes et les justificatifs.
+    - name: Joindre un justificatif
+      body: Joint à une transaction un PDF ou une image trouvés à une adresse publique.
+  - group: Étiquettes
+    items:
+    - name: Lister les étiquettes
+      body: Les étiquettes qui servent à classer les transactions.
+  - group: Membres
+    items:
+    - name: Lister les membres
+      body: Les membres de l'organisation, avec leur nom, leur adresse e-mail et leur rôle.
+hub:
+  source:
+    kind: record
+    title: Virement reçu
+    fields:
+    - Montant
+    - Libellé
+    - Référence
+    caption: Un virement arrive
+    sub: Sur votre compte Qonto.
+  trigger:
+    label: Transaction
+    sub: déclencheur Qonto
+  agent:
+    label: Agent IA
+    sub: cherche la facture
+  exits:
+  - label: Lire la transaction
+    icon: money
+    tool: Qonto
+    logos:
+    - self
+    note: Montant, libellé et référence.
 example:
   title: Un exemple
   body: Chaque virement reçu rapproché de sa facture.

@@ -3,6 +3,8 @@ title: 'Shopify AI Agents: Orders, Products, Customers | Agentivity'
 description: A Shopify AI agent reads orders, adds draft products, tags customers, and starts work when an order is placed, paid or fulfilled.
 h1: Shopify
 h1_accent: AI agents
+promise: Your best Shopify customers,
+promise_accent: tagged as they order.
 lead: A Shopify AI agent takes the routine work of your store off your hands. It reads an order with its lines and address, adds a product as a draft, tags a customer, and starts the next step when an order is placed, paid or fulfilled, or a customer is added.
 does:
   title: What your agents do in Shopify
@@ -15,6 +17,68 @@ does:
     body: It finds customers by email address or tag, with their orders and amount spent, reads a customer with their addresses and last orders, adds a customer, and adds tags to a customer.
   - title: Start the work from Shopify
     body: 'An order placed, an order paid, an order fulfilled, a customer added: each can start an agent, a team or a workflow, with the order''s lines, total, customer and shipping address, or the new customer''s details.'
+ops:
+  trigger:
+  - name: Order created
+    body: Starts the work when an order is placed in the store, paid or not yet.
+  - name: Order paid
+    body: Starts the work when an order is paid in full.
+  - name: Order fulfilled
+    body: Starts the work when every line of an order is shipped or handed over.
+  - name: Customer created
+    body: Starts the work when a customer is added, at checkout, in the shop or by the admin.
+  actions:
+  - group: Orders
+    items:
+    - name: List the orders
+      body: Newest first, with date, customer, total and statuses; last 60 days unless all orders are allowed.
+    - name: Read an order
+      body: Its customer, address, lines, totals and statuses.
+    - name: Add tags to an order
+      body: Adds tags, keeping those it already has.
+  - group: Products
+    items:
+    - name: List the products
+      body: By name, with their status, vendor, type, tags and stock, or found by a search.
+    - name: Read a product
+      body: Its description and its variants with their price, SKU and stock.
+    - name: Create a product
+      body: A draft unless another status is set, with description, vendor, type and tags.
+    - name: Update a product
+      body: Changes name, description, vendor, type, tags or status; what is left empty stays as it is.
+  - group: Customers
+    items:
+    - name: List the customers
+      body: All of them or found by a search, with name, email, orders and amount spent.
+    - name: Read a customer
+      body: With their addresses and their last orders.
+    - name: Create a customer
+      body: Adds a customer; an email or phone another customer has is refused.
+    - name: Add tags to a customer
+      body: Adds tags, keeping those they already have.
+hub:
+  source:
+    kind: record
+    title: Order paid
+    fields:
+    - Customer
+    - Email
+    - Total
+    caption: An order is paid in full
+    sub: With its total and the customer's email.
+  trigger:
+    label: Order paid
+    sub: Shopify trigger
+  agent:
+    label: AI agent
+    sub: counts their orders
+  exits:
+  - label: Tag "vip"
+    icon: cart
+    tool: Shopify
+    logos:
+    - self
+    note: Keeping their other tags.
 example:
   title: One example
   body: Your best customers, tagged as they order.

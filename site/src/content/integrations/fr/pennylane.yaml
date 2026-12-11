@@ -3,7 +3,12 @@ title: 'Agents IA pour Pennylane : factures et clients | Agentivity'
 description: Un agent IA Pennylane prépare vos factures clients, ajoute vos clients, lit factures fournisseurs et transactions, et démarre à chaque e-facture.
 h1: Pennylane
 h1_accent: agents IA
+promise: Chaque facture fournisseur
+promise_accent: vérifiée avant d’être payée.
 lead: 'Un agent IA Pennylane vous libère des tâches de comptabilité : il prépare la facture client, ajoute le nouveau client et réagit quand la facture électronique d''un fournisseur arrive. Vous gardez le dernier mot avant que rien ne soit définitif.'
+about:
+  text: L’outil qui réunit vos finances, votre comptabilité et votre Compte Pro
+  source: https://www.pennylane.com/fr
 does:
   title: Ce que vos agents font dans Pennylane
   items:
@@ -15,6 +20,67 @@ does:
     body: Il liste les factures clients, les factures fournisseurs, les clients et les transactions bancaires avec les filtres de Pennylane, et lit une facture avec ses lignes.
   - title: Démarrer sur une e-facture
     body: 'Une facture électronique fournisseur reçue, ou une e-facture client qui change de statut (délivrée, refusée, encaissée) : chacune peut lancer un agent, une équipe ou un workflow.'
+ops:
+  trigger:
+  - name: Facture électronique fournisseur reçue
+    body: Démarre le travail quand la facture électronique d'un fournisseur arrive à la société.
+  - name: Statut d'une facture électronique changé
+    body: Démarre le travail quand une facture électronique envoyée à un client change de statut, livrée, refusée, encaissée.
+  actions:
+  - group: Factures clients
+    items:
+    - name: Lister les factures clients
+      body: Les plus récentes d'abord, avec numéro, client, montants, statut et lien PDF, filtrées si besoin.
+    - name: Lire une facture client
+      body: Ses lignes, ses montants, son statut, le reste à payer et son lien PDF valable 30 minutes.
+    - name: Créer un brouillon de facture
+      body: Une ligne par article, prix hors taxes ; à finaliser pour la numéroter et l'envoyer.
+    - name: Finaliser une facture
+      body: Le brouillon reçoit son numéro et ne peut plus être modifié.
+    - name: Marquer une facture comme payée
+      body: Pour une facture finalisée dont le paiement n'a pas été vu.
+  - group: Clients
+    items:
+    - name: Lister les clients
+      body: Sociétés et personnes, avec leur nom, leurs e-mails et leur adresse.
+    - name: Créer une société cliente
+      body: Ajoute une société avec son adresse de facturation, son SIREN et son numéro de TVA.
+    - name: Créer une personne cliente
+      body: Ajoute une personne avec son adresse de facturation et les e-mails où vont les factures.
+  - group: Factures fournisseurs
+    items:
+    - name: Lister les factures fournisseurs
+      body: Les plus récentes d'abord, avec le fournisseur, les montants, la date et si elles sont payées.
+  - group: Produits
+    items:
+    - name: Lister les produits
+      body: Leur libellé, prix hors taxes, taux de TVA et unité, pour les lignes d'une facture.
+  - group: Transactions bancaires
+    items:
+    - name: Lister les transactions bancaires
+      body: Celles reçues des banques de la société, avec leur date, leur libellé et leur montant.
+hub:
+  source:
+    kind: record
+    title: Facture fournisseur
+    fields:
+    - Fournisseur
+    - Montant
+    - Lignes
+    caption: Une facture électronique arrive
+    sub: Dans votre société sur Pennylane.
+  trigger:
+    label: Facture fournisseur reçue
+    sub: déclencheur Pennylane
+  agent:
+    label: Agent IA
+    sub: compare à la commande
+  exits:
+  - label: Prévenir l’équipe
+    icon: mail
+    tool: Votre équipe
+    logos: []
+    note: Une fois qu’une personne a validé ou refusé.
 example:
   title: Un exemple
   body: Une facture fournisseur vérifiée avant d'être payée.

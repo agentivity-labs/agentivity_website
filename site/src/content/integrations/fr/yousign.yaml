@@ -3,6 +3,8 @@ title: "Agents IA Yousign : signatures électroniques | Agentivity"
 description: Un agent IA Yousign envoie vos documents à signer, relance les signataires et démarre dès qu'un document est signé ou refusé.
 h1: Yousign
 h1_accent: agents IA
+promise: Du contrat prêt
+promise_accent: au contrat signé.
 lead: "Un agent IA Yousign fait signer vos contrats, devis et offres sans relance à la main : il envoie le document, relance ceux qui n'ont pas signé, et lance la suite dès que tout le monde a signé."
 does:
   title: Ce que vos agents font dans Yousign
@@ -15,6 +17,58 @@ does:
     body: Il liste les demandes de signature (en attente, signées, refusées, expirées…), lit l'état de chaque signataire, relance par e-mail ceux qui n'ont pas encore signé, et annule une demande.
   - title: Démarrer sur une signature
     body: "Un document signé par tous, un signataire qui signe, ou un refus : chacun peut lancer un agent, une équipe ou un workflow, avec le nom de la demande et votre propre identifiant."
+ops:
+  trigger:
+  - name: Signé par tous
+    body: Démarre le travail quand tous les signataires ont signé une demande de signature.
+  - name: Un signataire a signé
+    body: Démarre le travail quand l'un des signataires d'une demande de signature signe.
+  - name: Refusée
+    body: Démarre le travail quand un signataire refuse une demande de signature.
+  actions:
+  - group: Demandes de signature
+    items:
+    - name: Lister les demandes de signature
+      body: Les plus récentes d'abord, par statut ou par nom, avec leurs signataires.
+    - name: Lire une demande de signature
+      body: Son statut, ses documents et le statut de chaque signataire.
+    - name: Envoyer pour signature
+      body: Envoie un document à un ou plusieurs signataires par e-mail, avec un niveau de signature au choix.
+    - name: Relancer les signataires
+      body: Relance par e-mail chaque signataire qui n'a pas encore signé.
+    - name: Annuler une demande de signature
+      body: Elle ne peut plus être signée ni reprise, avec une raison si besoin.
+hub:
+  source:
+    kind: record
+    title: Demande de signature
+    fields:
+    - Client
+    - Gérant
+    - Affaire
+    caption: Tout le monde a signé
+    sub: Avec l’identifiant de l’affaire.
+  trigger:
+    label: Signé par tous
+    sub: déclencheur Yousign
+  agent:
+    label: Agent IA
+    sub: lance la suite
+  exits:
+  - label: Prévenir l’équipe
+    icon: chat
+    tool: Slack
+    logos:
+    - slack
+    note: Le contrat est signé.
+  - label: Mettre à jour l’affaire
+    icon: crm
+    tool: Votre CRM
+    logos:
+    - hubspot
+    - pipedrive
+    - attio
+    note: Dans votre CRM.
 example:
   title: Un exemple
   body: Du contrat prêt au contrat signé, sans courir après personne.

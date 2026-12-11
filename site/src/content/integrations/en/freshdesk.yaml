@@ -3,6 +3,8 @@ title: 'Freshdesk AI Agents: Support Tickets Answered | Agentivity'
 description: A Freshdesk AI agent reads tickets with their conversation, sets status, priority and tags, replies to customers and adds private notes.
 h1: Freshdesk
 h1_accent: AI agents
+promise: Freshdesk tickets sorted
+promise_accent: before the day starts.
 lead: A Freshdesk AI agent takes the first pass on your support tickets. It reads the ticket and its conversation, sets the status, priority, type and tags, and writes a reply to the customer or a private note for your support team.
 does:
   title: What your agents do in Freshdesk
@@ -15,6 +17,65 @@ does:
     body: It changes a ticket's subject, status, priority, type, tags or assigned agent, and opens a ticket for a customer by their email address. It can also move a ticket to Freshdesk's trash.
   - title: Contacts
     body: It finds a contact by email address or phone, reads a contact, adds one, and changes their name, email address, phone or job title.
+ops:
+  trigger: []
+  actions:
+  - group: Tickets
+    items:
+    - name: List the tickets
+      body: Newest first, from the last 30 days or changed since a date, or one requester's.
+    - name: Search the tickets
+      body: Finds tickets by status, priority, tag or date with a query, at most 300.
+    - name: Read a ticket
+      body: With its conversation, its replies and its notes.
+    - name: Create a ticket
+      body: Opens a ticket for a customer by email address, with status, priority, type, tags and agent.
+    - name: Update a ticket
+      body: Changes its subject, status, priority, type, tags or agent; what is left empty stays as it is.
+    - name: Reply to a ticket
+      body: Replies to the customer, who gets the answer by email.
+    - name: Add a note to a ticket
+      body: A note private to the agents unless said otherwise.
+    - name: Delete a ticket
+      body: Moves it to the trash, where it can be restored.
+  - group: Contacts
+    items:
+    - name: List the contacts
+      body: All of them, or the one with a given email address or phone number.
+    - name: Read a contact
+      body: One contact, found by its ID.
+    - name: Create a contact
+      body: Adds a contact with name, email, phone and job title; an email already used is refused.
+    - name: Update a contact
+      body: Changes its name, email, phone or job title; what is left empty stays as it is.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: On a schedule
+    title: Every morning
+    caption: Every morning
+    sub: the open tickets since yesterday
+  trigger:
+    label: Schedule
+    sub: every morning
+    icon: clock
+  agent:
+    label: AI agent
+    sub: reads each ticket
+  exits:
+  - label: Sort and assign
+    icon: support
+    tool: Freshdesk
+    logos:
+    - self
+    note: Priority, type, tags and the right agent.
+  - label: Add a draft reply
+    icon: doc
+    tool: Freshdesk
+    logos:
+    - self
+    note: A private note to start from.
 example:
   title: One example
   body: The new tickets sorted before your support agents start the day.

@@ -3,6 +3,8 @@ title: 'Attio AI Agents: Your CRM Records Kept Current | Agentivity'
 description: An Attio AI agent finds, creates and updates your CRM records, adds notes and tasks, and starts work when a record is added or changes.
 h1: Attio
 h1_accent: AI agents
+promise: Every sales call, filed in Attio
+promise_accent: without typing.
 lead: An Attio AI agent keeps your CRM records current without manual entry. It adds or updates the person, the company or the deal, writes the note after a call, and starts the next step when a record changes.
 does:
   title: What your agents do in Attio
@@ -15,6 +17,67 @@ does:
     body: It adds a note to a record, such as a call's summary, and creates a task linked to a record, for a member of your workspace.
   - title: Start the work from Attio
     body: 'A record added, or a record that changes: each can start an agent, a team or a workflow, with its values.'
+ops:
+  trigger:
+  - name: Record created
+    body: Starts the work when a record is added to the chosen object (people, companies, deals), with its values.
+  - name: Record updated
+    body: Starts the work when a record changes, with its values as they are now and what changed.
+  actions:
+  - group: Records
+    items:
+    - name: Search the records
+      body: Finds an object's records with a filter and an order, each with its current values.
+    - name: Read a record
+      body: One record, with its values as they are now.
+    - name: Create a record
+      body: Adds a record with its values; refused if another record has the same unique value.
+    - name: Create or update a record
+      body: Updates the record matching an email address, a domain or another unique value, or adds it.
+    - name: Update a record
+      body: Changes the values given; a list of values gets the given ones added.
+    - name: Delete a record
+      body: Deletes a record for good.
+  - group: Notes
+    items:
+    - name: Add a note
+      body: Adds a titled note to a record, such as a call's summary or an email's gist.
+  - group: Tasks
+    items:
+    - name: Add a task
+      body: Adds a task with a due time and an assignee, linked to a record when one is given.
+  - group: Attributes
+    items:
+    - name: List the attributes
+      body: An object's attributes with their key, title and type, which records' values use.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: Call notes, pasted on the Desk
+    sub: Right after the call.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: finds the records
+  exits:
+  - label: Add the note
+    icon: doc
+    tool: Attio
+    logos:
+    - self
+    note: What was said and agreed, on the company.
+  - label: Create the task
+    icon: task
+    tool: Attio
+    logos:
+    - self
+    note: The next step, for the account owner.
 example:
   title: One example
   body: The notes after a sales call, filed without typing.

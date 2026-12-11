@@ -3,6 +3,8 @@ title: 'ClickUp AI Agents: Tasks Triaged on Arrival | Agentivity'
 description: A ClickUp AI agent creates and updates tasks, sets their status and priority, comments, and starts work when a task is created or changes status.
 h1: ClickUp
 h1_accent: AI agents
+promise: New ClickUp tasks,
+promise_accent: sorted as they arrive.
 lead: A ClickUp AI agent keeps your lists in order. It turns a request into a task in the right list, sets its priority and status, comments, and starts the next step when a task is created or moves to another status.
 does:
   title: What your agents do in ClickUp
@@ -15,6 +17,56 @@ does:
     body: It lists a list's tasks, only some statuses or with the closed ones, and reads a task with its assignees, dates and address.
   - title: Start the work from ClickUp
     body: 'A task created, in one list or anywhere in the workspace, a task that moves to another status: each can start an agent, a team or a workflow, with the task''s name, description, status, priority, assignees, due date and list.'
+ops:
+  trigger:
+  - name: Task created
+    body: Starts the work when a task is added to the list you chose, or anywhere in the workspace.
+  - name: Task status changed
+    body: Starts the work when a task moves to another status, with its status before and now.
+  actions:
+  - group: Tasks
+    items:
+    - name: List the tasks
+      body: A list's tasks with their status, priority, assignees and due date; closed ones only when asked.
+    - name: Read a task
+      body: Its name, description, status, priority, assignees, dates, list and link.
+    - name: Create a task
+      body: Adds a task to a list with a description, status, priority, due date, assignees and tags.
+    - name: Update a task
+      body: Changes its name, description, status, priority or due date; what is left empty stays as it is.
+    - name: Delete a task
+      body: Deletes a task.
+    - name: Comment on a task
+      body: Adds a comment in the name of the person who connected the account.
+hub:
+  source:
+    kind: record
+    title: Intake list
+    fields:
+    - Task
+    - Description
+    - Status
+    caption: A task is created
+    sub: In your intake list.
+  trigger:
+    label: Task created
+    sub: ClickUp trigger
+  agent:
+    label: AI agent
+    sub: sets the priority
+  exits:
+  - label: Ask what is missing
+    icon: chat
+    tool: ClickUp
+    logos:
+    - self
+    note: A comment, such as the steps to reproduce.
+  - label: Move the task
+    icon: task
+    tool: ClickUp
+    logos:
+    - self
+    note: To the status your team works from.
 example:
   title: One example
   body: New tasks sorted as they arrive.

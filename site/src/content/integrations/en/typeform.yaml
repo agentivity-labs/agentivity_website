@@ -3,7 +3,12 @@ title: 'Typeform AI Agents: Act on Every Response | Agentivity'
 description: 'A Typeform AI agent starts on each form response, reads every answer under its question and does the work: sort, alert, reply or file.'
 h1: Typeform
 h1_accent: AI agents
+promise: Every unhappy customer,
+promise_accent: flagged as they answer.
 lead: A Typeform AI agent starts as soon as someone sends your form. It gets each answer under its question's title, with the hidden fields and the score, so it can sort the response, alert the right person or draft a reply without anyone copying the answers by hand.
+about:
+  text: Your favorite forms. Now with AI automation.
+  source: https://www.typeform.com/
 does:
   title: What your agents do in Typeform
   items:
@@ -13,6 +18,47 @@ does:
     body: It lists your forms, finds them by title, and reads a form's questions, hidden fields and settings. It lists a form's responses, the newest first, by date, by words in the answers, or by whether they were sent, only started or only opened.
   - title: Clean up
     body: It deletes responses for good, up to 1,000 at a time, for example once their data is filed elsewhere.
+ops:
+  trigger:
+  - name: Form answered
+    body: Starts the work when someone answers the chosen form, each answer under its question's title; paid plans only.
+  actions:
+  - group: Forms
+    items:
+    - name: List the forms
+      body: Last changed first, with their title and link, or only those whose title holds given words.
+    - name: Read a form
+      body: Its questions with their title, its hidden fields and its settings.
+  - group: Responses
+    items:
+    - name: List the responses
+      body: Newest first, between two dates, by completion or text; a new one can take 30 minutes to appear.
+    - name: Delete responses
+      body: For good, up to 1,000 at a time, chosen by their IDs.
+hub:
+  source:
+    kind: record
+    title: Feedback survey
+    fields:
+    - Rating
+    - Comment
+    - Email
+    caption: A customer sends your survey
+    sub: Each answer under its question.
+  trigger:
+    label: Form answered
+    sub: Typeform trigger
+  agent:
+    label: AI agent
+    sub: sorts the feedback
+  branch: Customer at risk?
+  exits:
+  - label: Warn support
+    icon: chat
+    tool: Slack
+    logos:
+    - slack
+    note: With their email and what they wrote.
 example:
   title: One example
   body: A customer survey that flags unhappy customers.

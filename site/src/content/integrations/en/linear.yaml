@@ -3,7 +3,12 @@ title: 'Linear AI Agents: Issues From Every Request | Agentivity'
 description: A Linear AI agent turns requests and bug reports into Linear issues, updates their state, comments, and starts work when an issue moves.
 h1: Linear
 h1_accent: AI agents
+promise: A bug report becomes
+promise_accent: a ready Linear issue.
 lead: A Linear AI agent turns a request, a bug report or an agent's finding into a clear Linear issue, in the right team. When an issue is created, moves to another state or gets a comment, it can start the next step.
+about:
+  text: Where your teams plan, build, and review software
+  source: https://linear.app/
 does:
   title: What your agents do in Linear
   items:
@@ -15,6 +20,53 @@ does:
     body: It reads an issue by its identifier, such as ENG-123, and lists the issues of a team or all of them, the most recently changed first.
   - title: Start the work from Linear
     body: 'An issue created, an issue that changes state, a comment added: each can start an agent, a team or a workflow.'
+ops:
+  trigger:
+  - name: Issue created
+    body: Starts the work when an issue is created in the team you chose; needs a workspace admin's key.
+  - name: Issue state changed
+    body: Starts the work when a team's issue moves to another state; needs a workspace admin's key.
+  - name: Comment added
+    body: Starts the work when someone comments on a team's issue; needs a workspace admin's key.
+  actions:
+  - group: Issues
+    items:
+    - name: Create an issue
+      body: Creates an issue in a team's first backlog state, with a description and a priority.
+    - name: Update an issue
+      body: Changes its title, description, priority or state; what is left empty stays as it is.
+    - name: Read an issue
+      body: One issue, found by its identifier such as ENG-123.
+    - name: List the issues
+      body: Most recently changed first, of one team or all of them.
+    - name: Comment on an issue
+      body: Adds a comment to an issue.
+hub:
+  source:
+    kind: form
+    app: false
+    side: On your site
+    title: Your form
+    fields:
+    - Email
+    - What happened?
+    button: Send
+    caption: A customer reports a bug
+    sub: Through your support form.
+  trigger:
+    label: Webhook
+    sub: from your form
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: writes the issue
+  exits:
+  - label: Create the issue
+    icon: code
+    tool: Linear
+    logos:
+    - self
+    note: Title, steps, expected result, priority.
 example:
   title: One example
   body: A bug report that becomes a ready issue.

@@ -3,6 +3,8 @@ title: 'Pennylane AI Agents: Invoices and Customers | Agentivity'
 description: A Pennylane AI agent drafts customer invoices, adds customers, reads supplier invoices and bank transactions, and starts work on each e-invoice.
 h1: Pennylane
 h1_accent: AI agents
+promise: Every supplier invoice,
+promise_accent: checked before it is paid.
 lead: 'A Pennylane AI agent takes the bookkeeping chores off your desk: it drafts the customer invoice, adds the new customer, and reacts when a supplier''s e-invoice arrives. You keep the last word before anything is final.'
 does:
   title: What your agents do in Pennylane
@@ -15,6 +17,67 @@ does:
     body: It lists customer invoices, supplier invoices, customers and bank transactions with Pennylane's filters, and reads an invoice with its lines.
   - title: Start on an e-invoice
     body: 'A supplier''s e-invoice received, or a customer e-invoice that changes status (delivered, refused, collected): each can start an agent, a team or a workflow.'
+ops:
+  trigger:
+  - name: Supplier e-invoice received
+    body: Starts the work when a supplier's electronic invoice reaches the company.
+  - name: E-invoice status changed
+    body: Starts the work when an e-invoice sent to a customer changes status, such as delivered, refused or collected.
+  actions:
+  - group: Customer invoices
+    items:
+    - name: List the customer invoices
+      body: Newest first, with number, customer, amounts, status and PDF link, filtered if asked.
+    - name: Read a customer invoice
+      body: Its lines, amounts, status, what remains to be paid, and its PDF link for 30 minutes.
+    - name: Create a draft invoice
+      body: One line per item, prices before tax; finalize it to number and send it.
+    - name: Finalize an invoice
+      body: The draft gets its number and can no longer be changed.
+    - name: Mark an invoice as paid
+      body: For a finalized invoice whose payment was not seen.
+  - group: Customers
+    items:
+    - name: List the customers
+      body: Companies and people, with their name, emails and address.
+    - name: Create a company customer
+      body: Adds a company with its billing address, registration and VAT numbers.
+    - name: Create a person customer
+      body: Adds a person with their billing address and the emails invoices go to.
+  - group: Supplier invoices
+    items:
+    - name: List the supplier invoices
+      body: Newest first, with the supplier, amounts, date and whether they are paid.
+  - group: Products
+    items:
+    - name: List the products
+      body: Their label, price before tax, VAT rate and unit, for an invoice's lines.
+  - group: Bank transactions
+    items:
+    - name: List the bank transactions
+      body: Those received from the company's banks, with their date, label and amount.
+hub:
+  source:
+    kind: record
+    title: Supplier e-invoice
+    fields:
+    - Supplier
+    - Amount
+    - Lines
+    caption: An e-invoice arrives
+    sub: In your company in Pennylane.
+  trigger:
+    label: Supplier e-invoice received
+    sub: Pennylane trigger
+  agent:
+    label: AI agent
+    sub: compares with the order
+  exits:
+  - label: Tell the team
+    icon: mail
+    tool: Your team
+    logos: []
+    note: Once a person approves or refuses.
 example:
   title: One example
   body: A supplier e-invoice checked before it is paid.

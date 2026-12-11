@@ -3,6 +3,8 @@ title: 'Trello AI Agents: Cards From Every Request | Agentivity'
 description: A Trello AI agent adds cards to your boards, moves them between lists, sets due dates, comments, and reads what a list holds.
 h1: Trello
 h1_accent: AI agents
+promise: Meeting notes become
+promise_accent: Trello cards.
 lead: A Trello AI agent turns requests and meeting notes into clear Trello cards, in the right list of the right board. It moves cards along, marks them done, comments, and reads what a list holds.
 does:
   title: What your agents do in Trello
@@ -13,6 +15,45 @@ does:
     body: 'It changes a card, moves it to another list, marks its due date done, or archives it. What it is not given stays as it is.'
   - title: Read and comment
     body: It reads a card, lists the cards of a list, up to 1,000, and adds a comment to a card.
+ops:
+  trigger: []
+  actions:
+  - group: Cards
+    items:
+    - name: Create a card
+      body: Adds a card to a list, with a description and a due date, at the top or bottom.
+    - name: Update a card
+      body: Changes it, moves it to another list, marks it done or archives it.
+    - name: Read a card
+      body: One card, found by its ID.
+    - name: List the cards
+      body: The cards of a list, up to 1,000.
+    - name: Comment on a card
+      body: Adds a comment to a card.
+    - name: Delete a card
+      body: For good; archive it instead to keep it out of sight.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: Meeting notes, pasted on the Desk
+    sub: Right after the meeting.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: picks out each action
+  exits:
+  - label: Add the cards
+    icon: task
+    tool: Trello
+    logos:
+    - self
+    note: One per action, with its owner and date.
 example:
   title: One example
   body: Meeting notes that become cards.

@@ -3,6 +3,8 @@ title: 'monday.com AI Agents: Boards Kept Up to Date | Agentivity'
 description: A monday.com AI agent adds and updates items on your boards, moves them between groups, posts updates, and starts work when an item changes.
 h1: monday.com
 h1_accent: AI agents
+promise: Every request on your board,
+promise_accent: sorted as it comes in.
 lead: A monday.com AI agent keeps your boards up to date without anyone typing. It adds the item, fills its columns, moves it to the right group and posts an update, and starts as soon as an item is added, a value changes or someone comments.
 does:
   title: What your agents do in monday.com
@@ -17,6 +19,72 @@ does:
     body: It writes an update (a comment) on an item, and lists an item's updates, the newest first, with who wrote them.
   - title: Start the work from monday.com
     body: 'An item added, a value that changes (in any column, or in one), an update posted: each can start an agent, a team or a workflow, on the board you choose.'
+ops:
+  trigger:
+  - name: Item created
+    body: Starts the work when an item is added to the board you chose.
+  - name: Column value changed
+    body: Starts the work when an item's value changes on the board, or only in one chosen column.
+  - name: Update posted
+    body: Starts the work when someone posts an update, a comment, on an item of the board.
+  actions:
+  - group: Boards
+    items:
+    - name: List the boards
+      body: The active boards, most used first, with their name and number of items.
+    - name: List a board's columns
+      body: Its columns and groups, with their ID, title and type, which items use.
+  - group: Items
+    items:
+    - name: List the items
+      body: A board's items, with their group and every column's value as text.
+    - name: Read an item
+      body: Its name, group, board, every column's value and its link.
+    - name: Create an item
+      body: Adds an item to a board, in a chosen group or the first one, with column values.
+    - name: Update an item
+      body: Changes its column values, and its name if given; other columns stay as they are.
+    - name: Move an item to a group
+      body: Moves an item to another group of its board.
+    - name: Archive an item
+      body: Kept 30 days among the archived items, where it can be restored.
+    - name: Delete an item
+      body: Deletes an item, which stays 30 days in the trash.
+  - group: Updates
+    items:
+    - name: Add an update
+      body: Writes a comment on an item, seen by its subscribers, as the person who connected.
+    - name: List an item's updates
+      body: Newest first, with who wrote them.
+hub:
+  source:
+    kind: record
+    title: Intake board
+    fields:
+    - Item
+    - Columns
+    - Group
+    caption: A request is added
+    sub: As an item on your intake board.
+  trigger:
+    label: Item created
+    sub: monday.com trigger
+  agent:
+    label: AI agent
+    sub: reads the item
+  exits:
+  - label: Sort and move
+    icon: task
+    tool: monday.com
+    logos:
+    - self
+    note: Priority, due date, the right group.
+  - label: Post an update
+    icon: chat
+    tool: monday.com
+    logos:
+    - self
+    note: What it understood, what is missing.
 example:
   title: One example
   body: Requests sorted as they come in.

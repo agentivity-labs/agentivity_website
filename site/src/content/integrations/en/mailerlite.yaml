@@ -3,6 +3,8 @@ title: 'MailerLite AI Agents: Subscribers Kept Current | Agentivity'
 description: A MailerLite AI agent adds and updates your subscribers, puts them in the right groups and removes them, from your forms, orders and CRM.
 h1: MailerLite
 h1_accent: AI agents
+promise: Every buyer,
+promise_accent: in the right MailerLite group.
 lead: A MailerLite AI agent keeps your subscriber list right without anyone exporting a file. After a form, a purchase or a call, it adds the person or updates them, and puts them in the right groups.
 does:
   title: What your agents do in MailerLite
@@ -15,6 +17,73 @@ does:
     body: It reads a subscriber by ID or email address, and lists your subscribers, all or those with a status.
   - title: Remove or forget
     body: It removes a subscriber from the account, or deletes them and their data for good, as the GDPR requires.
+ops:
+  trigger: []
+  actions:
+  - group: Subscribers
+    items:
+    - name: Create or update a subscriber
+      body: By email address, with its fields, groups and status.
+    - name: Read a subscriber
+      body: Found by its ID or email address.
+    - name: List the subscribers
+      body: All of them, or those with one status.
+    - name: Delete a subscriber
+      body: Removes it from the account; its data is kept.
+    - name: Forget a subscriber
+      body: Deletes it and its data for good, within 30 days.
+  - group: Groups
+    items:
+    - name: Add a subscriber to a group
+      body: Puts a subscriber in a group.
+    - name: Remove a subscriber from a group
+      body: Takes a subscriber out of a group.
+  - group: Campaigns
+    items:
+    - name: List the campaigns
+      body: Drafts, scheduled or sent, with their numbers once sent.
+    - name: Read a campaign
+      body: Its status, schedule, groups, opens, clicks and unsubscribes.
+    - name: Create a campaign
+      body: A draft with subject, sender and content; nothing is sent.
+    - name: Send a campaign now
+      body: To its groups or segments; cannot be called back.
+    - name: Schedule a campaign
+      body: On a day and time of the account's time zone.
+    - name: Cancel a campaign
+      body: Takes a scheduled campaign back to draft before sending.
+    - name: Delete a campaign
+      body: Deletes it; one still sending is stopped first.
+  - group: Segments
+    items:
+    - name: List the segments
+      body: Their name and number of subscribers.
+hub:
+  source:
+    kind: record
+    app: false
+    side: In your shop
+    title: New order
+    fields:
+    - Buyer
+    - Email
+    - Product
+    caption: A new order arrives
+    sub: A webhook from your shop.
+  trigger:
+    label: Webhook
+    sub: from your shop
+    icon: webhook
+  agent:
+    label: AI agent
+    sub: reads the order
+  exits:
+  - label: Update the subscriber
+    icon: mail
+    tool: MailerLite
+    logos:
+    - self
+    note: In "Customers" and the product's group.
 example:
   title: One example
   body: Turning a buyer into a customer in your list.

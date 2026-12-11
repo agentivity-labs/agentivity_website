@@ -3,6 +3,8 @@ title: "Agents IA Crisp : chat et conversations | Agentivity"
 description: Un agent IA Crisp lit vos conversations, répond au visiteur comme un opérateur ou laisse une note à l'équipe, et résout la conversation.
 h1: Crisp
 h1_accent: agents IA
+promise: Les questions du chat
+promise_accent: traitées ou préparées.
 lead: "Un agent IA Crisp répond aux questions de votre chat : il lit la conversation, écrit au visiteur comme un opérateur ou laisse une note à l'équipe, et résout la conversation une fois la réponse donnée."
 does:
   title: Ce que vos agents font dans Crisp
@@ -15,6 +17,56 @@ does:
     body: Il résout une conversation, ou la remet en attente ou non résolue.
   - title: Profils
     body: "Il lit le profil d'une personne par son e-mail : nom, entreprise, segments et données. Il ajoute un profil avec un e-mail et un nom."
+ops:
+  trigger: []
+  actions:
+  - group: Conversations
+    items:
+    - name: Lister les conversations
+      body: Les plus récentes d'abord, non résolues ou contenant des mots, avec l'état, le dernier message et le visiteur.
+    - name: Lire une conversation
+      body: Son état, son visiteur, la personne assignée et ses données.
+    - name: Lire les messages
+      body: Les derniers messages d'une conversation, qui a écrit, quoi et quand.
+    - name: Envoyer un message
+      body: Écrit au visiteur dans le chat en tant qu'opérateur, ou une note vue par l'équipe seule.
+    - name: Changer l'état
+      body: Résout une conversation, ou la remet en attente ou non résolue.
+  - group: Personnes
+    items:
+    - name: Lire un profil
+      body: Trouvé par adresse e-mail ou identifiant, avec nom, société, segments et données.
+    - name: Créer un profil
+      body: Ajoute le profil d'une personne, avec son adresse e-mail et son nom.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: Planifié
+    title: Plusieurs fois par jour
+    caption: Plusieurs fois par jour
+    sub: les conversations non résolues
+  trigger:
+    label: Planification
+    sub: plusieurs fois par jour
+    icon: clock
+  agent:
+    label: Agent IA
+    sub: cherche la réponse
+  branch: Réponse trouvée ?
+  exits:
+  - label: Répondre et résoudre
+    icon: chat
+    tool: Crisp
+    logos:
+    - self
+    note: Le visiteur a sa réponse.
+  - label: Laisser une note
+    icon: doc
+    tool: Crisp
+    logos:
+    - self
+    note: Sinon, ce qu’il a trouvé, pour l’équipe.
 example:
   title: Un exemple
   body: Les questions simples du chat traitées, les autres préparées pour l'équipe.

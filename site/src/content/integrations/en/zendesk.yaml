@@ -3,6 +3,8 @@ title: 'Zendesk AI Agents: Tickets Answered and Sorted | Agentivity'
 description: A Zendesk AI agent reads, answers and updates tickets, adds private notes, and starts work when a ticket is opened, moves or gets a comment.
 h1: Zendesk
 h1_accent: AI agents
+promise: Every new Zendesk ticket,
+promise_accent: sorted before an agent opens it.
 lead: A Zendesk AI agent takes the first pass on your support tickets. It reads the ticket and its comments, sets the priority, the tags and the agent, writes a reply or a private note, and starts as soon as a ticket is opened or a customer answers.
 does:
   title: What your agents do in Zendesk
@@ -17,6 +19,70 @@ does:
     body: It finds people by name or email address, reads a person with their role and organization, and adds a customer.
   - title: Start the work from Zendesk
     body: 'A ticket opened, a ticket that changes status, a comment added: each can start an agent, a team or a workflow, with the ticket''s subject, description, tags and requester.'
+ops:
+  trigger:
+  - name: Ticket created
+    body: Starts the work when a ticket is opened, by email, form, chat or an agent.
+  - name: Ticket status changed
+    body: Starts the work when a ticket moves to another status, with its status before and now.
+  - name: Comment added
+    body: Starts the work when a customer's reply, an agent's reply or a private note is added.
+  actions:
+  - group: Tickets
+    items:
+    - name: List the tickets
+      body: Most recently changed first, with subject, status, priority, requester and assignee.
+    - name: Search the tickets
+      body: Finds tickets by status, priority, requester, tags or date, at most 1,000.
+    - name: Read a ticket
+      body: Its subject, description, status, priority, tags, requester and assignee.
+    - name: Create a ticket
+      body: Opens a ticket for a customer by email address, adding them as a person if new.
+    - name: Update a ticket
+      body: Changes its subject, status, priority, tags or agent; what is left empty stays as it is.
+    - name: Reply or add a note
+      body: A reply the customer gets by email, or a private note, with a status if given.
+    - name: List a ticket's comments
+      body: Oldest first, replies and private notes, with who wrote them.
+    - name: Delete a ticket
+      body: Kept 30 days among the deleted tickets, where it can be restored.
+  - group: People
+    items:
+    - name: Search the people
+      body: Finds customers and agents by name or email address.
+    - name: Read a person
+      body: Their name, email address, role and organization.
+    - name: Create a customer
+      body: Adds an end user with a name, email address and phone number.
+hub:
+  source:
+    kind: record
+    title: New ticket
+    fields:
+    - Subject
+    - Description
+    - Requester
+    caption: A ticket is opened
+    sub: By email, form, chat or an agent.
+  trigger:
+    label: Ticket created
+    sub: Zendesk trigger
+  agent:
+    label: AI agent
+    sub: reads their history
+  exits:
+  - label: Sort and assign
+    icon: support
+    tool: Zendesk
+    logos:
+    - self
+    note: Priority, tags and the right agent.
+  - label: Add a draft reply
+    icon: doc
+    tool: Zendesk
+    logos:
+    - self
+    note: A private note to start from.
 example:
   title: One example
   body: Every new ticket sorted before an agent opens it.

@@ -285,11 +285,11 @@ const integrations = defineCollection({
     // The example drawn as the pair at work (ConnectionHub, 2026-12-11): the app on the left, the workflow in Agentivity, the
     // customer's tools on the right (one or two ways out, each with the marks of src/data/brand-logos.ts).
     hub: z.object({
-      source: z.object({ title: z.string(), fields: z.array(z.string()).optional(), button: z.string().optional(), caption: z.string(), sub: z.string() }),
-      trigger: z.object({ label: z.string(), sub: z.string() }),
+      source: z.object({ kind: z.enum(['form', 'record', 'schedule', 'desk']).optional(), app: z.boolean().optional(), side: z.string().optional(), title: z.string(), fields: z.array(z.string()).optional(), button: z.string().optional(), caption: z.string(), sub: z.string() }),
+      trigger: z.object({ label: z.string(), sub: z.string(), icon: z.enum(['bolt', 'clock', 'chat', 'webhook']).optional() }),
       agent: z.object({ label: z.string(), sub: z.string() }),
       branch: z.string().optional(),
-      exits: z.array(z.object({ label: z.string(), icon: z.enum(['crm', 'support', 'mail', 'doc', 'chat', 'table']), tool: z.string(), logos: z.array(z.string()), note: z.string() })).min(1).max(2),
+      exits: z.array(z.object({ label: z.string(), icon: z.enum(['crm', 'support', 'mail', 'doc', 'chat', 'table', 'task', 'calendar', 'cart', 'money', 'code']), tool: z.string(), logos: z.array(z.string()), note: z.string() })).min(1).max(2),
     }).optional(),
     example: z.object({
       title: z.string(),

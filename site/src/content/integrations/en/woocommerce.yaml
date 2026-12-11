@@ -3,6 +3,8 @@ title: 'WooCommerce AI Agents: Orders and Products | Agentivity'
 description: A WooCommerce AI agent reads orders, notes them, updates products, adds customers, and starts work when an order is placed or changes.
 h1: WooCommerce
 h1_accent: AI agents
+promise: Special requests seen
+promise_accent: before the order is packed.
 lead: A WooCommerce AI agent takes the routine work of your store off your hands. It reads an order with its lines and addresses, adds a note or moves it to another status, keeps your products current, and starts the next step when an order is placed or changes.
 does:
   title: What your agents do in WooCommerce
@@ -17,6 +19,67 @@ does:
     body: It lists the customers with an account, finds one by email address, reads a customer with their addresses and number of orders, and makes a customer account.
   - title: Start the work from WooCommerce
     body: 'An order placed, an order that changes, a customer account made: each can start an agent, a team or a workflow, with the order''s number, status, total, lines, shipping address and what the customer wrote, or the new customer''s details.'
+ops:
+  trigger:
+  - name: Order created
+    body: Starts the work when an order is placed in the store, paid or not yet.
+  - name: Order updated
+    body: Starts the work when an order's status, lines or addresses change, such as paid, completed or refunded.
+  - name: Customer created
+    body: Starts the work when a customer account is made in the store.
+  actions:
+  - group: Orders
+    items:
+    - name: List the orders
+      body: Newest first, by status, date, customer or words, with their total, lines and addresses.
+    - name: Read an order
+      body: Its customer, lines, totals, addresses, payment and status.
+    - name: Change an order's status
+      body: Moves it to completed, on hold, cancelled or another status; refunds are not made here.
+    - name: Add a note to an order
+      body: A note private to the shop, or sent to the customer by email.
+  - group: Products
+    items:
+    - name: List the products
+      body: Their name, SKU, price, stock and status, found by words, SKU or status.
+    - name: Read a product
+      body: Its descriptions, prices, stock, categories and images.
+    - name: Create a product
+      body: Adds a simple product, a draft unless another status is set, with prices and stock.
+    - name: Update a product
+      body: Changes its name, prices, SKU, descriptions, stock or status; what is left empty stays as it is.
+  - group: Customers
+    items:
+    - name: List the customers
+      body: Customers with an account, or the one with a given email address.
+    - name: Read a customer
+      body: Their name, email address, addresses and number of orders.
+    - name: Create a customer
+      body: Makes a customer account; an email address already used is refused.
+hub:
+  source:
+    kind: record
+    title: New order
+    fields:
+    - Lines
+    - Shipping
+    - Customer note
+    caption: An order is placed
+    sub: With what the customer wrote.
+  trigger:
+    label: Order created
+    sub: WooCommerce trigger
+  agent:
+    label: AI agent
+    sub: reads the note
+  branch: Something to handle?
+  exits:
+  - label: Note and hold
+    icon: cart
+    tool: WooCommerce
+    logos:
+    - self
+    note: A private note says what to do.
 example:
   title: One example
   body: Special requests seen before the order is packed.
