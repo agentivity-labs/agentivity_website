@@ -1,7 +1,8 @@
 ---
-title: "Agents IA pour une petite entreprise : la pire journée d'une boulangerie"
-description: "Commandes, questions d'allergènes, fournisseurs, hausses de prix, plan de cuisson, invendus, planning, chiffres. Voici l'équipe de six agents IA qui en décharge une boulangère, et la règle qui lui laisse la main."
+title: "Agents IA : comment une équipe orchestrée gère l'administratif"
+description: "Agents IA orchestrés : six agents gèrent commandes, fournisseurs, prix, plan de cuisson et planning d'une boulangerie, et la patronne garde le oui."
 pubDate: 2026-11-30
+updated: 2026-12-11
 author: "Agentivity Team"
 tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/ai-agents-small-business-bakery.jpg"
@@ -21,7 +22,7 @@ faq:
     a: "Winston, l'assistant intégré à Agentivity, à partir d'un brief d'une page : les problèmes à régler, une semaine type de demandes, les règles qui comptent et ce qui existe déjà dans l'espace. Vous pouvez ensuite modifier chaque agent dans le Studio."
 ---
 
-Il est 2 h 40 du matin. Le boulanger de nuit écrit qu'il a de la fièvre. La livraison de farine est incomplète. Le fournisseur de beurre annonce une hausse. Et dans l'après-midi, un bureau voudra 40 viennoiseries livrées le lendemain à 8 h. Tout patron de petite entreprise connaît ce genre de matin.
+Il est 2 h 40 du matin. Le boulanger de nuit écrit qu'il a de la fièvre. La livraison de farine est incomplète. Le fournisseur de beurre annonce une hausse. Et dans l'après-midi, un bureau voudra 40 viennoiseries livrées le lendemain à 8 h. Tout patron de petite entreprise connaît ce genre de matin, et c'est là que des agents IA orchestrés font la différence : un assistant lit chaque demande et la confie au bon agent, et la patronne n'a plus qu'à décider. L'exemple ici est une boulangerie.
 
 Voici la même boulangerie le lendemain, à 5 h 30.
 

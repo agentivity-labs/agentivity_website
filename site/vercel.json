@@ -121,6 +121,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/ai-agents-small-business-bakery{/}?",
+      "destination": "/blog/ai-agent-orchestration-in-practice/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/ai-agents-small-business-bakery{/}?",
+      "destination": "/fr/blog/ai-agent-orchestration-in-practice/",
+      "permanent": true
+    },
+    {
       "source": "/solutions/builders-and-agencies{/}?",
       "destination": "/solutions/freelancers-and-agencies",
       "permanent": true

@@ -1,7 +1,8 @@
 ---
-title: "AI agents for a small business: a bakery's worst day, handled"
-description: "Orders, allergen questions, suppliers, price increases, the bake plan, leftovers, the staff schedule, the figures. Here is the team of six AI agents that takes it off a baker's hands, and the rule that keeps her in charge."
+title: "AI agent orchestration in practice: a team runs the admin"
+description: "AI agent orchestration in practice: six AI agents handle a bakery's orders, suppliers, prices, bake plan and schedule, and the owner keeps the yes."
 pubDate: 2026-11-30
+updated: 2026-12-11
 author: "Agentivity Team"
 tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/ai-agents-small-business-bakery.jpg"
@@ -21,7 +22,7 @@ faq:
     a: "Winston, the assistant built into Agentivity, from a one-page brief: the problems to solve, a typical week of requests, the rules that matter and what exists in the space. You can change any agent afterwards in the Studio."
 ---
 
-It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning.
+It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning, and it is where AI agent orchestration earns its place: one assistant reads every request and hands it to the right agent, and the owner only decides. The example here is a bakery.
 
 Here is the same bakery at 5:30 the next morning.
 
