@@ -102,6 +102,6 @@ Momentum is about fitness, but yours can be about your client's business.
 
 Picture a client telling you: *"I want an app that adapts to my customers' real lives."* You describe their business to the Assistant, the team takes shape, and you follow it and improve it from Agentivity. You build the app on top, in your client's colours, while the team runs in your workspace, under your control.
 
-The easiest way to start is from Momentum: import [the Momentum Coaches template](https://synergi.agentivity.io/templates/momentum-coaches) into your workspace, see [how we designed it, step by step](/services/work/momentum/), and grab [the app's code](https://github.com/agentivity-labs/agentivity_sdk_showcase_coach), public under the MIT licence.
+The easiest way to start is from Momentum: import [the Momentum Coaches template](https://synergi.agentivity.io/templates/momentum-coaches) into your workspace, see [how we designed it, step by step](/services/work/momentum/), and grab [the app's code](https://github.com/agentivity-labs/awesome-ai-vibe-apps/tree/main/health_and_fitness/momentum), public under the MIT licence. The app has [its own page](/apps/momentum/), too: the coaches, the 3D moves and what is under the hood.
 
 *Momentum is a demonstration, not a medical service or professional coaching.*

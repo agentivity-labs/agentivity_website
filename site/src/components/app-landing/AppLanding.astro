@@ -1,0 +1,54 @@
+---
+// The frame of an app's product page: the app's own look (theme, font), a slim "Built on Agentivity" bar instead of the
+// site menu, the page, then a short footer. The sections come in the slot, in the order the page chooses.
+import Base from '../../layouts/Base.astro';
+import './app-landing.css';
+import { icons } from './icons';
+import type { AppPage } from './types';
+
+interface Props { app: AppPage; schema?: object[] }
+const { app, schema } = Astro.props;
+const t = app.theme;
+const vars = [
+  ['bg', t.bg], ['bg2', t.bg2], ['card', t.card], ['card2', t.card2], ['line', t.line], ['text', t.text],
+  ['muted', t.muted], ['accent', t.accent], ['accent2', t.accent2], ['hot', t.hot], ['hot2', t.hot2], ['ok', t.ok],
+  ['font', t.font],
+].map(([k, v]) => `--al-${k}:${v}`).join(';');
+---
+<Base title={app.title} description={app.description} ogImage={app.ogImage} schema={schema} alternates={false}
+  fontsHref={t.fontsHref} bodyClass="al-body">
+  <Fragment set:html={`<style>body.al-body{${vars};color-scheme:dark}</style>`} />
+  <div class="al">
+    <header class="al-bar">
+      <div class="al-wrap">
+        <a class="al-logo" href={`/apps/${app.slug}/`} aria-label={app.name}><i set:html={icons.sparkFill} />{app.name}</a>
+        <a class="al-built" href={app.bar.href}>
+          <span class="al-built-s">{app.bar.built}</span><span class="al-built-l">{app.bar.builtLong}</span>
+          <Fragment set:html={icons.arrow} />
+        </a>
+        <a class="al-bar-cta" href={app.links.start}>{app.bar.cta}</a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="al-foot">
+      <div class="al-wrap">
+        <p>{app.footer.disclaimer}</p>
+        <nav aria-label="More about this app">
+          {app.footer.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={app.bar.href}>{app.bar.built}</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <script>
+    import './player';
+  </script>
+</Base>
+
+<style is:global>
+  .al-built-l{display:none}
+  .al-bar .al-built{margin-left:auto}
+  .al-bar-cta{display:none;padding:7px 14px;border-radius:99px;background:var(--al-text);color:var(--al-bg);font-size:13px;font-weight:700}
+  @media (min-width:700px){.al-bar-cta{display:inline-flex}}
+  @media (min-width:700px){.al-built-s{display:none}.al-built-l{display:inline}}
+</style>

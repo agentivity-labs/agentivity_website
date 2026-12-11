@@ -1,0 +1,21 @@
+---
+// Screens of the app, side by side in phones, with the points they prove.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const w = Astro.props.app.week!;
+---
+<section class="al-sec" id="week">
+  <div class="al-wrap al-split rev">
+    <div data-rv>
+      <span class="al-eyebrow">{w.eyebrow}</span>
+      <h2 class="al-h2">{w.h2}</h2>
+      <p class="al-lead">{w.lead}</p>
+      <ul class="al-points">{w.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+    <div class="al-devices" data-rv>
+      {w.shots.map((s) => (
+        <div class="al-device"><img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" /></div>
+      ))}
+    </div>
+  </div>
+</section>

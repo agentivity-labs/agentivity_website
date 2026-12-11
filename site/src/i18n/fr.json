@@ -9086,7 +9086,7 @@
             "more": [
               {
                 "link": "Le code de l'application sur GitHub",
-                "href": "https://github.com/agentivity-labs/agentivity_sdk_showcase_coach"
+                "href": "https://github.com/agentivity-labs/awesome-ai-vibe-apps/tree/main/health_and_fitness/momentum"
               }
             ],
             "note": "Une démonstration, pas un service de coaching ni un service médical."
@@ -9502,7 +9502,7 @@
         "get": {
           "body": "Le code de l'application est public, sous licence MIT. Parcourez d'abord l'application pour voir ce qu'elle fait.",
           "link": "Le code de l'application sur GitHub",
-          "href": "https://github.com/agentivity-labs/agentivity_sdk_showcase_coach",
+          "href": "https://github.com/agentivity-labs/awesome-ai-vibe-apps/tree/main/health_and_fitness/momentum",
           "external": true,
           "more": [
             {

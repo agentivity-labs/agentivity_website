@@ -1,0 +1,7 @@
+---
+// A member's round badge: their portrait when the app has one, else their initials in their colour.
+import type { Member } from './types';
+interface Props { m: Member }
+const { m } = Astro.props;
+---
+<span class="al-av" style={`background:${m.color}`}>{m.img ? <img src={m.img} alt="" width="512" height="512" loading="lazy" decoding="async" /> : m.initials}</span>

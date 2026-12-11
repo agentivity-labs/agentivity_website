@@ -1,0 +1,101 @@
+---
+import Av from './Av.astro';
+// The plan that adapts: the person says what changed, the team answers with a change card (what was there, what
+// replaces it, why) and nothing moves until Approve. Scenes taken from what the app really answered.
+import Phone from './Phone.astro';
+import { icons } from './icons';
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const { app } = Astro.props;
+const a = app.adapt!;
+const c = app.cast!;
+const team = [c.lead_member, ...c.members];
+const lead = c.lead_member;
+---
+<section class="al-sec" id="adapts" data-play data-hold="3400">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{a.eyebrow}</span>
+      <h2 class="al-h2">{a.h2}</h2>
+      <p class="al-lead">{a.lead}</p>
+    </div>
+    {a.versus && (
+      <figure class="al-vs">
+        <div class="al-vs-row">
+          {[a.versus.before, a.versus.after].map((v, i) => (
+            <div class:list={['al-vs-card', i ? 'after' : 'before']} data-rv style={`transition-delay:${i * 140}ms`}>
+              <span class="al-vs-tag">{v.label}</span>
+              <img src={v.img} alt={v.alt} width="1024" height="1024" loading="lazy" decoding="async" />
+              <p>{v.caption}</p>
+            </div>
+          ))}
+          <span class="al-vs-mid" aria-hidden="true">vs</span>
+        </div>
+        <figcaption>{a.versus.caption}</figcaption>
+      </figure>
+    )}
+  </div>
+  <div class="al-wrap al-split al-adapt-demo">
+    <div>
+      <div class="al-says al-says-wide" data-rv>
+        <h3 class="al-says-h">{a.saysTitle}</h3>
+        {a.says.map((s) => <div><b>{s.say}</b><span>{s.does}</span></div>)}
+      </div>
+    </div>
+    <div data-rv>
+      {a.scenes.length > 1 && (
+        <div class="al-tabs" role="tablist" aria-label={a.eyebrow}>
+          {a.scenes.map((s, i) => <button type="button" role="tab" data-tab aria-selected={String(i === 0)}>{s.tab}</button>)}
+        </div>
+      )}
+      <Phone team={team} label={a.alt}>
+        {a.scenes.map((s, i) => (
+          <div class="al-scn" data-scn hidden={i !== 0}>
+            <div class="al-u" data-step data-d="500">{s.user}</div>
+            <div class="al-typing" data-step data-transient data-d="500"><i /><i /><i /></div>
+            <div class="al-who" data-step data-d="1300"><Av m={lead} />{lead.name}</div>
+            {s.coach && <div class="al-c" data-step data-d="250">{s.coach}</div>}
+            <div class="al-card" data-step data-d="500">
+              <h4>{s.card}</h4>
+              {s.rows.map((r) => (
+                <div class="al-row" data-step data-d="650">
+                  {r.from && <><s>{r.from}</s> → </>}<b>{r.to}</b>
+                  <span>{r.why}</span>
+                </div>
+              ))}
+              <div class="al-acts" data-acts><span>Approve</span><span>Not this</span></div>
+            </div>
+            <div class="al-done" data-step data-press data-d="1500"><Fragment set:html={icons.check} />{s.done}</div>
+          </div>
+        ))}
+      </Phone>
+      <p class="al-after">{a.after}</p>
+    </div>
+    <div class="al-says al-says-narrow">
+      <h3 class="al-says-h">{a.saysTitle}</h3>
+      {a.says.map((s) => <div><b>{s.say}</b><span>{s.does}</span></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .al-vs{margin:40px 0 0}
+  .al-vs-row{position:relative;display:grid;gap:14px}
+  @media (min-width:700px){.al-vs-row{grid-template-columns:1fr 1fr;gap:22px}}
+  .al-vs-card{position:relative;margin:0;padding:10px 10px 16px;border-radius:30px;background:var(--al-card);border:1px solid var(--al-line)}
+  .al-vs-card img{width:100%;height:auto;border-radius:22px}
+  .al-vs-card p{margin:14px 8px 0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .al-vs-card.before img{filter:grayscale(.9) brightness(.62) contrast(.92)}
+  .al-vs-card.before p{color:var(--al-muted)}
+  .al-vs-card.after{border-color:color-mix(in srgb,var(--al-accent) 55%,var(--al-line));box-shadow:0 30px 80px -30px color-mix(in srgb,var(--al-accent) 70%,transparent)}
+  .al-vs-tag{display:inline-block;margin:4px 4px 12px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(14,13,20,.78);color:var(--al-muted);backdrop-filter:blur(6px)}
+  .after .al-vs-tag{background:var(--al-accent);color:#fff}
+  .al-vs-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--al-bg);border:1px solid var(--al-line);font-weight:800;font-size:14px;color:var(--al-muted);z-index:2}
+  .al-vs figcaption{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:18px}
+  .al-adapt-demo{margin-top:56px}
+  @media (min-width:900px){.al-adapt-demo{margin-top:80px}}
+  .al-after{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:16px}
+  .al-says-h{font-size:14px;font-weight:700;color:var(--al-muted);margin:0 0 2px;letter-spacing:0}
+  .al-says-wide{display:none}
+  @media (min-width:900px){.al-says-wide{display:grid}.al-says-narrow{display:none}}
+</style>

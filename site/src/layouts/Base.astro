@@ -19,6 +19,9 @@ export interface Props {
   alternates?: boolean;
   /** The title shared on social networks, when it differs from the title of the page. */
   ogTitle?: string;
+  /** A page with its own art direction (an app's product page): its own fonts and a class on the body. */
+  fontsHref?: string;
+  bodyClass?: string;
 }
 
 const {
@@ -31,9 +34,11 @@ const {
   look = 'classic',
   alternates = true,
   ogTitle = title,
+  fontsHref: ownFonts,
+  bodyClass,
 } = Astro.props;
 
-const fontsHref = look === 'editorial'
+const fontsHref = ownFonts ? ownFonts : look === 'editorial'
   ? 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap';
 
@@ -121,7 +126,7 @@ window.__gtmId = '${GTM_ID}';
 </script>`} />
   )}
 </head>
-<body class={look === 'editorial' ? 'ed' : undefined}>
+<body class={bodyClass ?? (look === 'editorial' ? 'ed' : undefined)}>
 
   <!-- No <noscript> fallback of Tag Manager on purpose: it would load Google without any consent. -->
 

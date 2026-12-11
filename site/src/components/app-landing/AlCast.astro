@@ -1,0 +1,64 @@
+---
+import Av from './Av.astro';
+// The team behind the app, as characters: the one who talks to the person, then the specialists behind.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const c = Astro.props.app.cast!;
+const team = [c.lead_member, ...c.members];
+---
+<section class="al-sec" id="coaches">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{c.eyebrow}</span>
+      <h2 class="al-h2">{c.h2}</h2>
+      <p class="al-lead">{c.lead}</p>
+    </div>
+    <div class="al-cast" data-busy>
+      <article class="al-coach lead" data-rv>
+        <div class="al-coach-row">
+          {c.lead_member.img
+            ? <img class="al-face" src={c.lead_member.img} alt="" width="512" height="512" loading="lazy" style={`--c:${c.lead_member.color}`} />
+            : <span class="al-av" style={`background:${c.lead_member.color}`}>{c.lead_member.initials}</span>}
+          <h3>{c.lead_member.name}</h3>
+        </div>
+        <span class="al-talk">{c.lead_member.tag}</span>
+        <p>{c.lead_member.role}</p>
+        <div class="al-team-line" aria-hidden="true">
+          {team.map((m) => <Av m={m} />)}
+        </div>
+      </article>
+      {c.members.map((m, i) => (
+        <article class="al-coach" data-rv style={`transition-delay:${(i + 1) * 90}ms`}>
+          <div class="al-coach-row">
+            {m.img
+              ? <img class="al-face" src={m.img} alt="" width="512" height="512" loading="lazy" style={`--c:${m.color}`} />
+              : <span class="al-av" style={`background:${m.color}`}>{m.initials}</span>}
+            <div><h3>{m.name}</h3><span class="al-role-tag">{m.tag}</span></div>
+          </div>
+          <p>{m.role}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .al-face{flex:none;width:84px;height:84px;border-radius:26px;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent),0 14px 30px -12px var(--c)}
+  .al-coach.lead .al-face{width:120px;height:120px;border-radius:32px}
+  .al-role-tag{display:block;font-size:13px;font-weight:700;color:var(--al-accent2);margin-top:2px}
+</style>
+
+<script>
+  // The coaches light up one after another while the block is in view, as they do in the app's header.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of document.querySelectorAll<HTMLElement>('[data-busy]')) {
+    const cards = [...box.querySelectorAll<HTMLElement>('.al-coach')];
+    if (still) { cards.forEach((c) => c.classList.add('busy')); continue; }
+    let i = 0, timer = 0;
+    const tick = () => { cards.forEach((c, k) => c.classList.toggle('busy', k === 0 || k === i)); i = i % (cards.length - 1) + 1; };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) { tick(); timer = window.setInterval(tick, 1100); }
+    }, { threshold: .25 }).observe(box);
+  }
+</script>

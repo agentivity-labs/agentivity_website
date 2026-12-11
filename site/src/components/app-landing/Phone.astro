@@ -1,0 +1,14 @@
+---
+import Av from './Av.astro';
+// A phone showing the app's chat (light, as in the app), with the team in its header. The scenes come in the slot.
+import type { Member } from './types';
+interface Props { team: Member[]; title?: string; label: string; tall?: boolean }
+const { team, title = 'Your team', label, tall = false } = Astro.props;
+---
+<div class:list={['al-phone', { tall }]} role="img" aria-label={label}>
+  <div class="al-phone-top" aria-hidden="true">
+    <b>{title}</b>
+    <span class="al-heads">{team.map((m) => <Av m={m} />)}</span>
+  </div>
+  <div class="al-chat" aria-hidden="true"><slot /></div>
+</div>

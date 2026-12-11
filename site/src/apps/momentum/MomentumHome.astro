@@ -1,0 +1,84 @@
+---
+// Momentum's home screen, as the app draws it (its real home: docs/screenshots/home.png), for the hero's phone.
+// The figure in the session card is the app's live 3D figure, going through the moves of that session.
+import { icons } from '../../components/app-landing/icons';
+interface Props { moves: string[]; alt: string }
+const { moves, alt } = Astro.props;
+const days = [['M', 2, 'ok'], ['T', 3], ['W', 4, 'now'], ['T', 5], ['F', 6, 'plan'], ['S', 7], ['S', 8]] as const;
+const nav = {
+  home: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+  food: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11"/>',
+  prog: '<path d="M4 19h16M5 15l4-5 4 3 6-7"/>',
+};
+const stroke = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+---
+<div class="mh" role="img" aria-label={alt}>
+  <div class="mh-sb" aria-hidden="true"><span>9:41</span><span class="mh-sb-r"><i></i><i></i><i></i></span></div>
+  <div class="mh-in" aria-hidden="true">
+    <div class="mh-top">
+      <div><small>Sam’s fat-loss plan: 3 sessions, about 30 min</small><b>Hi, Sam</b></div>
+      <span class="mh-me">S</span>
+    </div>
+    <div class="mh-hero" data-fig-wrap data-cycle={JSON.stringify(moves.map((key) => ({ key, name: '', muscles: '' })))}>
+      <span class="mh-tag">Today · 30 min</span>
+      <strong>Back and shoulder focus</strong>
+      <div class="mh-go"><small>6 exercises</small><span>Start</span></div>
+      <canvas data-fig={moves[0]}></canvas>
+    </div>
+    <div class="mh-ask"><Fragment set:html={icons.sparkFill} />Ask, change, show me…</div>
+    <div class="mh-wk">{days.map(([d, n, s]) => <span class={s ?? ''}><small>{d}</small>{n}</span>)}</div>
+    <div class="mh-tiles">
+      <div class="t1"><i class="ring"></i><b>This week</b><small>1 of 3 sessions</small></div>
+      <div class="t2"><i set:html={stroke('<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/>')} /><b>My plans</b><small>Review or build</small></div>
+      <div class="t3"><i set:html={stroke(nav.cal)} /><b>Planning</b><small>Next: Wed 4</small></div>
+      <div class="t4"><i set:html={stroke(nav.prog)} /><b>Progression</b><small>1 session done</small></div>
+    </div>
+  </div>
+  <div class="mh-nav" aria-hidden="true">
+    <span class="on" set:html={stroke(nav.home)} /><span set:html={stroke(nav.cal)} /><span class="fab" set:html={icons.sparkFill} /><span set:html={stroke(nav.food)} /><span set:html={stroke(nav.prog)} />
+  </div>
+</div>
+
+<style>
+  .mh{position:relative;width:100%;height:100%;background:#0E0D14;color:#F3F2F8;overflow:hidden;font-size:13px}
+  .mh-sb{display:flex;justify-content:space-between;padding:12px 24px 0;font-size:12px;font-weight:700}
+  .mh-sb-r{display:flex;gap:3px;align-items:flex-end}.mh-sb-r i{width:3px;background:#F3F2F8;border-radius:1px}
+  .mh-sb-r i:nth-child(1){height:5px}.mh-sb-r i:nth-child(2){height:7px}.mh-sb-r i:nth-child(3){height:9px}
+  .mh-in{padding:10px 16px 90px;display:flex;flex-direction:column;gap:12px}
+  .mh-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mh-top small{display:block;color:#9C9BAE;font-size:11px;font-weight:500}
+  .mh-top b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+  .mh-me{flex:none;width:38px;height:38px;border-radius:50%;background:#28224A;color:#8B70FF;display:grid;place-items:center;font-weight:800}
+  .mh-hero{position:relative;border-radius:24px;overflow:hidden;height:196px;background:linear-gradient(135deg,#9076FF,#6A4BF6);padding:14px}
+  .mh-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.22);position:relative;z-index:2}
+  .mh-hero strong{position:relative;z-index:2;display:block;width:58%;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:8px}
+  .mh-go{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .mh-go small{color:#E9E3FF;font-size:11px}
+  .mh-go span{background:#fff;color:#8B70FF;padding:8px 20px;border-radius:99px;font-weight:700;font-size:12.5px}
+  .mh-hero canvas{position:absolute;right:-18px;bottom:-4px;width:190px;height:204px;opacity:0;transition:opacity .4s}
+  .mh-hero.is-ready canvas{opacity:1}
+  .mh-hero canvas.swap{opacity:0;transition:opacity .22s}
+  .mh-ask{display:flex;align-items:center;gap:9px;padding:4px 8px;color:#9C9BAE;font-size:13px}
+  .mh-ask :global(svg){width:15px;height:15px;color:#8B70FF}
+  .mh-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .mh-wk span{position:relative;border-radius:99px;background:#1A1924;border:1px solid #2C2B39;padding:6px 0 9px;text-align:center;font-weight:800;font-size:14px}
+  .mh-wk small{display:block;font-size:9px;color:#9C9BAE;font-weight:600}
+  .mh-wk .now{background:#8B70FF;border-color:#8B70FF}.mh-wk .now small{color:#fff}
+  .mh-wk .ok::after,.mh-wk .now::after,.mh-wk .plan::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2BC48A}
+  .mh-wk .now::after{background:#fff}.mh-wk .plan::after{background:#8B70FF}
+  .mh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mh-tiles div{border-radius:20px;padding:12px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}
+  .mh-tiles b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .mh-tiles small{font-size:10.5px;color:rgba(243,242,248,.7)}
+  .mh-tiles i{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-bottom:auto}
+  .mh-tiles i :global(svg){width:16px;height:16px}
+  .mh-tiles i.ring{background:none;border-radius:50%;border:4px solid #2E4A3E;border-top-color:#2BC48A}
+  .t1{background:#16382C}.t2{background:#28224A}.t3{background:#33204D}.t4{background:#16304A}
+  .mh-nav{position:absolute;left:12px;right:12px;bottom:12px;height:54px;border-radius:99px;background:#1A1924;border:1px solid #2C2B39;display:grid;grid-template-columns:1fr 1fr 50px 1fr 1fr;align-items:center;padding:0 5px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  .mh-nav span{display:grid;place-items:center;height:44px;border-radius:99px;color:#6F6E82}
+  .mh-nav span :global(svg){width:19px;height:19px}
+  .mh-nav .on{background:#8B70FF;color:#fff}
+  .mh-nav .fab{width:42px;height:42px;margin:0 auto;border-radius:50%;background:linear-gradient(145deg,#FFB48E,#FF7F7F);color:#fff;box-shadow:0 6px 16px rgba(255,127,127,.4)}
+  .mh-nav .fab :global(svg){width:17px;height:17px}
+</style>

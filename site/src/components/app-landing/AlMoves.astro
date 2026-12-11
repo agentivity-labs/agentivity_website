@@ -1,0 +1,29 @@
+---
+// A gallery of the app's moves, each one alive (drawn by the app's own 3D figure while it is on screen).
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const m = Astro.props.app.moves!;
+---
+<section class="al-sec" id="moves">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{m.eyebrow}</span>
+      <h2 class="al-h2">{m.h2}</h2>
+      <p class="al-lead">{m.lead}</p>
+    </div>
+    <div class="al-moves">
+      {m.items.map((x, i) => (
+        <figure class="al-move" data-fig-wrap data-rv style={`background:radial-gradient(80% 70% at 50% 35%,rgba(255,255,255,.08),transparent 70%),${x.tint};transition-delay:${(i % 4) * 70}ms`}>
+          <canvas data-fig={x.key} role="img" aria-label={`${x.name}, shown in 3D`}></canvas>
+          <figcaption><b>{x.name}</b><span>{x.muscles}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="al-count" data-rv>{m.count}</p>
+  </div>
+</section>
+
+<style>
+  .al-move{margin:0}
+  .al-move figcaption{position:absolute;left:14px;right:14px;bottom:12px}
+</style>

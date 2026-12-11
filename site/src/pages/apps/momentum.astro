@@ -1,0 +1,60 @@
+---
+// Momentum's product page: the app landing kit (src/components/app-landing/) with Momentum's texts, visuals and theme
+// (src/apps/momentum/page.ts) and its live 3D figure (src/apps/momentum/figure-live.ts).
+import AppLanding from '../../components/app-landing/AppLanding.astro';
+import AlHero from '../../components/app-landing/AlHero.astro';
+import AlCast from '../../components/app-landing/AlCast.astro';
+import AlAdapt from '../../components/app-landing/AlAdapt.astro';
+import AlMoves from '../../components/app-landing/AlMoves.astro';
+import AlWeek from '../../components/app-landing/AlWeek.astro';
+import AlSafety from '../../components/app-landing/AlSafety.astro';
+import AlHood from '../../components/app-landing/AlHood.astro';
+import AlFinal from '../../components/app-landing/AlFinal.astro';
+import MomentumHome from '../../apps/momentum/MomentumHome.astro';
+import { momentum as app } from '../../apps/momentum/page';
+
+const url = new URL(`/apps/${app.slug}/`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Web',
+    image: new URL(app.ogImage, Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    publisher: { '@type': 'Organization', name: 'Agentivity', url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: `${app.name} source code`,
+    codeRepository: app.links.code,
+    license: 'https://opensource.org/licenses/MIT',
+    programmingLanguage: 'TypeScript',
+  },
+  ...(app.faq?.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: app.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })),
+  }] : []),
+];
+---
+<AppLanding app={app} schema={schema}>
+  <AlHero app={app} pills={['Only 20 minutes today', 'Show me a deadlift']} badge="Wednesday updated">
+    <MomentumHome slot="screen" moves={['row', 'bandrow', 'lateral', 'curl']} alt={app.hero.figure.alt} />
+  </AlHero>
+  <AlCast app={app} />
+  <AlAdapt app={app} />
+  <AlMoves app={app} />
+  <AlWeek app={app} />
+  <AlSafety app={app} />
+  <AlHood app={app} />
+  <AlFinal app={app} />
+</AppLanding>
+
+<script>
+  import '../../apps/momentum/figure-live';
+</script>

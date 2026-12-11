@@ -1,0 +1,40 @@
+---
+import Av from './Av.astro';
+// Safety: an unsafe request, declined with a reason, the plan kept, and safer choices offered (the app's real answer).
+import Phone from './Phone.astro';
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const { app } = Astro.props;
+const s = app.safety!;
+const c = app.cast!;
+const team = [c.lead_member, ...c.members];
+const lead = c.lead_member;
+---
+<section class="al-sec" id="safety" data-play data-hold="5200">
+  <div class="al-wrap al-split">
+    <div data-rv>
+      <span class="al-eyebrow">{s.eyebrow}</span>
+      <h2 class="al-h2">{s.h2}</h2>
+      <p class="al-lead">{s.lead}</p>
+      {s.after && <p class="al-safe-after">{s.after}</p>}
+    </div>
+    <div data-rv>
+      <Phone tall team={team} label={`${s.user} ${s.coach}`}>
+        <div class="al-scn" data-scn>
+          <div class="al-u" data-step data-d="500">{s.user}</div>
+          <div class="al-typing" data-step data-transient data-d="500"><i /><i /><i /></div>
+          <div class="al-who" data-step data-d="1500"><Av m={lead} />{lead.name}</div>
+          <div class="al-c" data-step data-d="250">{s.coach}</div>
+          <div class="al-card" data-step data-d="900">
+            <div class="al-q">{s.question}</div>
+            {s.options.map((o) => <div class="al-opt" data-step data-d="380"><i /><div><b>{o.t}</b><span>{o.d}</span></div></div>)}
+          </div>
+        </div>
+      </Phone>
+    </div>
+  </div>
+</section>
+
+<style>
+  .al-safe-after{margin-top:22px;display:inline-flex;gap:10px;align-items:center;padding:11px 16px;border-radius:16px;background:var(--al-card);border:1px solid var(--al-line);font-size:14.5px;font-weight:600}
+</style>

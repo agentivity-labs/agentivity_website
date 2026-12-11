@@ -1,0 +1,41 @@
+---
+// Questions (closed), then the final call: the code, the Template, and building one's own app.
+import { icons } from './icons';
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const { app } = Astro.props;
+const f = app.final;
+---
+{app.faq?.length ? (
+  <section class="al-sec al-faq" id="questions">
+    <div class="al-wrap">
+      {app.faq.map((q) => (
+        <details data-rv><summary>{q.q}</summary><p>{q.a}</p></details>
+      ))}
+    </div>
+  </section>
+) : null}
+<section class="al-sec al-final" id="get-it">
+  <div class="al-wrap">
+    <div class="al-box" data-rv>
+      <h2 class="al-h2">{f.h2}</h2>
+      <p class="al-lead">{f.sub}</p>
+      <div class="al-btns">
+        <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{f.code}</a>
+        <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{f.template}</a>
+        <a class="al-btn al-btn-3" href={app.links.start}>{f.start}<Fragment set:html={icons.right} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .al-faq{padding-bottom:0}
+  .al-faq .al-wrap{max-width:820px;display:grid;gap:10px}
+  .al-faq details{border-radius:20px;background:var(--al-card);border:1px solid var(--al-line);padding:0 20px}
+  .al-faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:700;font-size:16.5px;position:relative}
+  .al-faq summary::-webkit-details-marker{display:none}
+  .al-faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;font-weight:500;color:var(--al-accent2)}
+  .al-faq details[open] summary::after{content:"−"}
+  .al-faq details p{color:var(--al-muted);padding:0 0 18px;font-size:15.5px;line-height:1.6}
+</style>

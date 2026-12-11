@@ -1,0 +1,24 @@
+---
+// Under the hood, for developers: the app's team of agents runs on Agentivity, shown in the real Studio.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const h = Astro.props.app.hood!;
+---
+<section class="al-sec al-hood" id="under-the-hood">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{h.eyebrow}</span>
+      <h2 class="al-h2">{h.h2}</h2>
+      <p class="al-lead">{h.lead}</p>
+    </div>
+    <figure class="al-browser" data-rv>
+      <div class="al-browser-bar" aria-hidden="true"><i /><i /><i /></div>
+      <img src={h.shot.src} alt={h.shot.alt} width={h.shot.width} height={h.shot.height} loading="lazy" decoding="async" />
+    </figure>
+    {h.caption && <p class="al-cap">{h.caption}</p>}
+    <div class="al-hood-grid">
+      {h.points.map((p, i) => <div data-rv style={`transition-delay:${i * 80}ms`}><b>{p.t}</b><span>{p.d}</span></div>)}
+    </div>
+    {h.model && <p class="al-model">{h.model}</p>}
+  </div>
+</section>
