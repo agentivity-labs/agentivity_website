@@ -401,6 +401,8 @@
     "youtube_label": "Agentivity on YouTube",
     "x_href": "https://x.com/agentivity_io",
     "x_label": "Agentivity on X",
+    "substack_href": "https://agentivityio.substack.com",
+    "substack_label": "Agentivity on Substack",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
     "install_href": "/community",
     "footer_tagline": "Build your AI team. Yours to extend."
