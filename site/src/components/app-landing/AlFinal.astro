@@ -21,8 +21,8 @@ const f = app.final;
       <h2 class="al-h2">{f.h2}</h2>
       <p class="al-lead">{f.sub}</p>
       <div class="al-btns">
-        <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{f.code}</a>
-        <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{f.template}</a>
+        {app.links.code && <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{f.code}</a>}
+        <a class:list={['al-btn', app.links.code ? 'al-btn-2' : 'al-btn-1']} href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{f.template}</a>
         <a class="al-btn al-btn-3" href={app.links.start}>{f.start}<Fragment set:html={icons.right} /></a>
       </div>
     </div>

@@ -1,0 +1,41 @@
+---
+// Shopping Lab's product page: the app landing kit (src/components/app-landing/) with Shopping Lab's texts, the real app's
+// screens in its demo mode, and its light theme (src/apps/shopping-lab/page.ts). Not linked yet: it waits for the founder's yes.
+import AppLanding from '../../components/app-landing/AppLanding.astro';
+import AlHero from '../../components/app-landing/AlHero.astro';
+import AlSteps from '../../components/app-landing/AlSteps.astro';
+import AlCast from '../../components/app-landing/AlCast.astro';
+import AlPoints from '../../components/app-landing/AlPoints.astro';
+import AlFinal from '../../components/app-landing/AlFinal.astro';
+import { shoppingLab as app } from '../../apps/shopping-lab/page';
+
+const url = new URL(`/apps/${app.slug}/`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: 'ShoppingApplication',
+    operatingSystem: 'Web',
+    image: new URL(app.ogImage, Astro.site).href,
+    publisher: { '@type': 'Organization', name: 'Agentivity', url: new URL('/', Astro.site).href },
+  },
+];
+---
+<AppLanding app={app} schema={schema}>
+  <AlHero app={app} pills={['Quiet headphones under $250', 'Must have: 30 h battery']} badge="The team’s pick: 92">
+    <img slot="screen" class="sl-hero-screen" src="/media/apps/shopping-lab/screens/start.webp" width="750" height="1624"
+      alt="Shopping Lab’s welcome: Buy the right one, at the right price. Nine AI agents compare the stores, read the reviews and score every product for you." />
+  </AlHero>
+  <AlCast app={app} />
+  <AlSteps steps={app.journey!} />
+  <AlSteps steps={app.day!} />
+  <AlPoints app={app} />
+  <AlFinal app={app} />
+</AppLanding>
+
+<style>
+  .sl-hero-screen{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+</style>

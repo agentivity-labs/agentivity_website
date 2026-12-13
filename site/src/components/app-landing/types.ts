@@ -32,7 +32,8 @@ export interface AppPage {
   description: string;
   ogImage: string;
   theme: AppTheme;
-  links: { code: string; template: string; start: string };
+  /** `code`: the app's repository; without it (code not public yet) the page leads to the Template first. */
+  links: { code?: string; template: string; start: string };
   bar: { built: string; builtLong: string; href: string; cta: string };
   hero: {
     tag: string; h1: string; h1Accent: string; sub: string; primary: string; secondary: string; note?: string;

@@ -1,5 +1,6 @@
 ---
-// Hero: the promise, the two main buttons, and the app itself: its home screen in a phone (slot "screen", given by the
+// Hero: the promise, the two main buttons (the code and the Template; the Template and Agentivity while the code is not
+// public), and the app itself: its home screen in a phone (slot "screen", given by the
 // app), with a few things a person says floating around it. Without a screen, a stage with the app's figure in motion
 // (a live 3D canvas that cycles through moves; the app's own script draws it, see src/apps/<slug>/figure-live.ts).
 // Slot "stage": a wide picture of the app instead (its promo, desktop and phone side by side).
@@ -15,7 +16,7 @@ const first = h.figure?.cycle[0];
 <section class="al-hero">
   <div class="al-wrap al-hero-grid">
     <div class="al-hero-top">
-      <span class="al-tag"><Fragment set:html={icons.github} />{h.tag}</span>
+      <span class="al-tag"><Fragment set:html={app.links.code ? icons.github : icons.layers} />{h.tag}</span>
       <h1 class="al-h1">{h.h1} <em>{h.h1Accent}</em></h1>
     </div>
     {stage ? (
@@ -40,8 +41,17 @@ const first = h.figure?.cycle[0];
     <div class="al-hero-bot">
       <p class="al-lead">{h.sub}</p>
       <div class="al-btns">
-        <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{h.primary}</a>
-        <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{h.secondary}</a>
+        {app.links.code ? (
+          <>
+            <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{h.primary}</a>
+            <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{h.secondary}</a>
+          </>
+        ) : (
+          <>
+            <a class="al-btn al-btn-1" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{h.primary}</a>
+            <a class="al-btn al-btn-2" href={app.links.start}>{h.secondary}<Fragment set:html={icons.right} /></a>
+          </>
+        )}
       </div>
       {h.note && <p class="al-note">{h.note}</p>}
     </div>
