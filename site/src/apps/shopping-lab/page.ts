@@ -1,10 +1,10 @@
 // Shopping Lab's product page (/apps/shopping-lab/): every text and visual of the page, read by the sections of the app landing
-// kit (src/components/app-landing/). Facts come from the app (awesome-ai-vibe-apps/shopping/shopping_lab/shopper: its Team tab
+// kit (src/components/app-landing/). Facts come from the app (awesome-ai-vibe-apps/shopping_and_money/shopping_lab/shopper: its Team tab
 // and its screens) and the Solutions Designer's brief (2026-12-13). The screens are the real app's, in its demo mode: made-up
 // stores (Marlow, Brightcart), products and prices. How the agents are wired is not told: it is changing.
-// The code is not on GitHub yet: the page leads to the Template on Synergi.
 import type { AppPage, Member, Shot } from '../../components/app-landing/types';
 
+const repo = 'https://github.com/agentivity-labs/awesome-ai-vibe-apps/tree/main/shopping_and_money/shopping_lab';
 const template = 'https://synergi.agentivity.io/templates/shopping-lab';
 const comic = (key: string) => `/media/apps/shopping-lab/comics/${key}.webp`;
 const team = (key: string) => `/media/apps/shopping-lab/team/${key}.webp`;
@@ -37,15 +37,15 @@ export const shoppingLab: AppPage = {
     font: 'Inter, system-ui, sans-serif',
     fontsHref: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
   },
-  links: { template, start: '/start/' },
+  links: { code: repo, template, start: '/start/' },
   bar: { built: 'Built on Agentivity', builtLong: 'Built on Agentivity, the AI cloud of your app', href: '/', cta: 'Build yours' },
   hero: {
-    tag: 'A Template on Synergi',
+    tag: 'Code on GitHub · MIT licence',
     h1: 'Buy the right one,',
     h1Accent: 'with a team of 9 AI agents.',
     sub: 'The shopper says what they want in their own words. Nine agents ask what is missing, read the stores, match the same product across them, read the reviews and score every product. The shopper sees the pick, and why.',
-    primary: 'Import the Template',
-    secondary: 'Build yours on Agentivity',
+    primary: 'Get the code',
+    secondary: 'Import the Template',
     note: 'The Template: the 9 agents and the tables the app reads, ready to add to your Agentivity workspace.',
   },
   versus: {
@@ -175,6 +175,9 @@ export const shoppingLab: AppPage = {
   footer: {
     disclaimer: 'The screens show Shopping Lab’s demo mode: the stores (Marlow, Brightcart), the products and the prices are made up, and every price is an example.',
     credits: 'Product photos and agent avatars: generated for Agentivity with Recraft, owned by Agentivity.',
-    links: [{ label: 'The Template on Synergi', href: template }],
+    links: [
+      { label: 'The Template on Synergi', href: template },
+      { label: 'Shopping Lab on Synergi', href: 'https://synergi.agentivity.io/vibeapps/shopping-lab' },
+    ],
   },
 };
