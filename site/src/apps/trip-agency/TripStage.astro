@@ -1,0 +1,33 @@
+---
+// The hero's picture: the app itself, filmed with the real team (a loop of about 27 s, no sound). An adviser asks the team for a
+// trip, the Trip Manager files it, the team proposes the hotels. The team's faces and the clip's line float on it.
+import type { Member } from '../../components/app-landing/types';
+interface Props { team: Member[]; line: string; count: string; alt: string }
+const { team, line, count, alt } = Astro.props;
+---
+<div class="ts">
+  <figure class="ts-clip">
+    <video src="/media/apps/trip-agency/trip-agency.mp4" poster="/media/apps/trip-agency/trip-agency-poster.webp"
+      width="1024" height="768" autoplay muted loop playsinline preload="auto" aria-label={alt}></video>
+  </figure>
+  <span class="ts-line" aria-hidden="true">{line}</span>
+  <div class="ts-team" aria-hidden="true">
+    <span class="ts-faces">{team.map((m) => <img src={m.img} alt="" width="512" height="512" loading="lazy" />)}</span>
+    <b>{count}</b>
+  </div>
+</div>
+
+<style>
+  .ts{position:relative;margin:10px 0 34px;padding-bottom:22px}
+  .ts-clip{margin:0;padding:8px;border-radius:30px;background:#fff;box-shadow:0 40px 90px -40px rgba(14,20,32,.55),0 0 0 1px var(--al-line)}
+  .ts-clip video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:23px;background:var(--al-card2)}
+  .ts-line{position:absolute;right:-10px;top:-14px;max-width:70%;padding:11px 16px;border-radius:18px;background:var(--al-text);color:#fff;font-family:var(--al-serif);font-size:clamp(19px,2.1vw,25px);line-height:1.1;box-shadow:0 14px 30px -12px rgba(14,20,32,.6);animation:al-float 6s ease-in-out infinite}
+  .ts-team{position:absolute;left:18px;bottom:0;display:flex;align-items:center;gap:12px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -16px rgba(14,20,32,.5);animation:al-float 6s ease-in-out infinite;animation-delay:-2s}
+  .ts-faces{display:flex}
+  .ts-faces img{width:30px;height:30px;border-radius:50%;margin-right:-9px;border:2px solid #fff;background:#fff;object-fit:cover}
+  .ts-faces img:last-child{margin-right:0}
+  .ts-faces img:nth-child(n+8){display:none}
+  .ts-team b{font-size:13px;font-weight:700;color:var(--al-text);white-space:nowrap}
+  @media (max-width:520px){.ts-faces img:nth-child(n+6){display:none}.ts-line{right:-4px;top:-18px;font-size:17px}.ts-clip{padding:5px;border-radius:20px}.ts-clip video{border-radius:16px}}
+  @media (prefers-reduced-motion:reduce){.ts-line,.ts-team{animation:none}}
+</style>

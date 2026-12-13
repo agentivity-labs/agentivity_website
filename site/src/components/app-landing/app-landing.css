@@ -229,3 +229,95 @@ body.al-body ::selection{background:var(--al-accent);color:#fff}
 .al-foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .al-foot a{color:var(--al-text);font-weight:600}
 .al-foot a:hover{color:var(--al-accent2)}
+
+/* ---------- Wide hero: the app's promo, desktop and phone side by side ---------- */
+@media (min-width:900px){.al-hero-grid:has(.al-hwide){grid-template-columns:.82fr 1.18fr}.al-hwide{grid-area:stage;align-self:center}}
+.al-hwide>video,.al-hwide>img{display:block;width:100%;height:auto;border-radius:22px}
+
+/* ---------- A screen in its frame (AlShot) ---------- */
+.al-shot{margin:0;overflow:hidden;background:var(--al-card2)}
+.al-shot img{display:block;width:100%;height:auto}
+.al-shot-phone{border-radius:34px;border:7px solid #1C1F27;aspect-ratio:9/19.5;box-shadow:0 30px 60px -30px rgba(14,20,32,.45)}
+.al-shot-phone img{height:100%;object-fit:cover}
+.al-shot-desktop{border-radius:16px;box-shadow:0 40px 80px -40px rgba(14,20,32,.45),0 0 0 1px var(--al-line)}
+.al-shot-desktop .al-shot-wait{aspect-ratio:16/10}
+.al-shot-wait{height:100%;display:grid;place-items:center;padding:16px;text-align:center;background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--al-line) 45%,transparent) 12px 13px)}
+.al-shot-wait span{font-size:13px;color:var(--al-muted);max-width:28ch}
+.al-shot.empty{border:2px dashed color-mix(in srgb,var(--al-muted) 45%,transparent);box-shadow:none}
+
+/* ---------- Two apps ---------- */
+
+/* ---------- Steps (a journey, a day) ---------- */
+.al-steps-list{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+.al-step-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--al-text);color:var(--al-bg);font-weight:800;font-size:14px}
+.al-step-text h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:12px 0 0}
+.al-step-text p{font-size:14.5px;color:var(--al-muted);line-height:1.55;margin:6px 0 0}
+.al-steps-phone .al-steps-list{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.al-steps-phone li{scroll-snap-align:start;display:flex;flex-direction:column;gap:16px}
+.al-steps-phone .al-step-text{min-height:150px}
+.al-steps-desktop li{display:grid;gap:20px;align-items:center}
+@media (min-width:900px){.al-steps-desktop li{grid-template-columns:.42fr 1fr;gap:48px}.al-steps-desktop li:nth-child(even) .al-step-text{order:2}}
+
+/* ---------- Run it ---------- */
+.al-run-list{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:12px}
+@media (min-width:800px){.al-run-list{grid-template-columns:repeat(3,1fr);gap:16px}}
+.al-run-list li{padding:20px;border-radius:22px;background:var(--al-card);border:1px solid var(--al-line);display:flex;flex-direction:column;gap:6px}
+.al-run-list b{font-size:17px;font-weight:800;margin-top:8px}
+.al-run-list li>span:last-child{font-size:14.5px;color:var(--al-muted);line-height:1.55}
+.al-more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;color:var(--al-text)}
+.al-more svg{width:16px;height:16px}
+.al-credits{font-size:12.5px}
+
+/* ---------- Light apps (theme.scheme = 'light') ---------- */
+body.al-light .al-h1 em{font-family:var(--al-serif);font-weight:400;letter-spacing:-.02em;background:none;color:var(--al-accent)}
+body.al-light .al-btn-1{background:var(--al-text);color:#fff;box-shadow:0 12px 30px rgba(14,20,32,.25)}
+body.al-light .al-btn-1:hover{background:#2A3142}
+body.al-light .al-btn-2{background:#fff}
+body.al-light .al-btn-2:hover{background:var(--al-card2)}
+body.al-light .al-btn-3{color:#fff}
+body.al-light .al-hero::before{background:linear-gradient(180deg,var(--al-bg2),transparent 80%)}
+body.al-light .al-coach.lead{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--al-accent) 14%,transparent),transparent 60%),var(--al-card)}
+body.al-light .al-browser-bar{background:#E8ECF1}
+.al-team-line{flex-wrap:wrap;row-gap:6px}
+@media (min-width:900px){.al-steps-desktop li:nth-child(even){grid-template-columns:1fr .42fr}}
+
+/* ---------- What it shows ---------- */
+.al-points-grid{display:grid;gap:12px;margin-top:34px}
+@media (min-width:700px){.al-points-grid{grid-template-columns:1fr 1fr;gap:16px}}
+.al-points-grid div{padding:22px;border-radius:24px;background:var(--al-card);border:1px solid var(--al-line);display:flex;flex-direction:column;gap:6px}
+.al-points-grid b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.al-points-grid span{font-size:15px;color:var(--al-muted);line-height:1.55}
+
+/* ---------- A large team: the specialists as small tiles ---------- */
+@media (min-width:900px){.al-cast.al-cast-many{grid-template-columns:1.15fr 1fr 1fr 1fr;grid-template-rows:none}.al-cast-many .al-coach.lead{grid-row:span 4}}
+@media (min-width:600px) and (max-width:899px){.al-cast-many{grid-template-columns:1fr 1fr 1fr}.al-cast-many .al-coach.lead{grid-column:span 3}}
+.al-cast-many .al-coach:not(.lead){padding:14px;border-radius:22px;gap:8px}
+.al-cast-many .al-coach:not(.lead) .al-face{width:52px;height:52px;border-radius:16px}
+.al-cast-many .al-coach:not(.lead) h3{font-size:15.5px}
+.al-cast-many .al-coach:not(.lead) p{font-size:13.5px}
+
+/* ---------- Photo credits ---------- */
+.al-photos{font-size:12.5px}
+.al-photos summary{cursor:pointer;font-weight:600;color:var(--al-text)}
+.al-photos ul{list-style:none;padding:8px 0 0;margin:0;display:grid;gap:3px}
+.al-foot .al-photos a{font-weight:600}
+.al-foot-text{display:flex;flex-direction:column;gap:8px;max-width:680px}
+.al-foot-text p{margin:0}
+.al-cast-many .al-team-line{display:none}
+@media (max-width:599px){.al-cast-many{grid-template-columns:1fr 1fr}.al-cast-many .al-coach.lead{grid-column:span 2}.al-cast-many .al-coach:not(.lead) .al-coach-row{flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* A comparison: the same moment in a classic app and in this one, side by side (AlAdapt, AlVersus). */
+.al-vs{margin:40px 0 0}
+.al-vs-row{position:relative;display:grid;gap:14px}
+@media (min-width:700px){.al-vs-row{grid-template-columns:1fr 1fr;gap:22px}}
+.al-vs-card{position:relative;margin:0;padding:10px 10px 16px;border-radius:30px;background:var(--al-card);border:1px solid var(--al-line)}
+.al-vs-card img{width:100%;height:auto;border-radius:22px}
+.al-vs-card p{margin:14px 8px 0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.al-vs-card.before p{color:var(--al-muted)}
+.al-vs-card.after{border-color:color-mix(in srgb,var(--al-accent) 55%,var(--al-line));box-shadow:0 30px 80px -30px color-mix(in srgb,var(--al-accent) 70%,transparent)}
+.al-vs-tag{display:inline-block;margin:4px 4px 12px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(14,13,20,.78);color:var(--al-muted);backdrop-filter:blur(6px)}
+.after .al-vs-tag{background:var(--al-accent);color:#fff}
+.al-vs-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--al-bg);border:1px solid var(--al-line);font-weight:800;font-size:14px;color:var(--al-muted);z-index:2}
+.al-vs figcaption{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:18px}
+body.al-light .al-vs-tag{background:var(--al-card2);border:1px solid var(--al-line);backdrop-filter:none}
+body.al-light .after .al-vs-tag{background:var(--al-accent);border-color:var(--al-accent);color:#fff}

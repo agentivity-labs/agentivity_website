@@ -44,7 +44,7 @@ const schema = [
 ---
 <AppLanding app={app} schema={schema}>
   <AlHero app={app} pills={['Only 20 minutes today', 'Show me a deadlift']} badge="Wednesday updated">
-    <MomentumHome slot="screen" moves={['row', 'bandrow', 'lateral', 'curl']} alt={app.hero.figure.alt} />
+    <MomentumHome slot="screen" moves={['row', 'bandrow', 'lateral', 'curl']} alt={app.hero.figure!.alt} />
   </AlHero>
   <AlCast app={app} />
   <AlAdapt app={app} />

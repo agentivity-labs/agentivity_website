@@ -12,12 +12,12 @@ const t = app.theme;
 const vars = [
   ['bg', t.bg], ['bg2', t.bg2], ['card', t.card], ['card2', t.card2], ['line', t.line], ['text', t.text],
   ['muted', t.muted], ['accent', t.accent], ['accent2', t.accent2], ['hot', t.hot], ['hot2', t.hot2], ['ok', t.ok],
-  ['font', t.font],
+  ['font', t.font], ['serif', t.serif ?? t.font],
 ].map(([k, v]) => `--al-${k}:${v}`).join(';');
 ---
 <Base title={app.title} description={app.description} ogImage={app.ogImage} schema={schema} alternates={false}
-  fontsHref={t.fontsHref} bodyClass="al-body">
-  <Fragment set:html={`<style>body.al-body{${vars};color-scheme:dark}</style>`} />
+  fontsHref={t.fontsHref} bodyClass={t.scheme === 'light' ? 'al-body al-light' : 'al-body'}>
+  <Fragment set:html={`<style>body.al-body{${vars};color-scheme:${t.scheme ?? 'dark'}}</style>`} />
   <div class="al">
     <header class="al-bar">
       <div class="al-wrap">
@@ -32,7 +32,16 @@ const vars = [
     <main><slot /></main>
     <footer class="al-foot">
       <div class="al-wrap">
+        <div class="al-foot-text">
         <p>{app.footer.disclaimer}</p>
+        {app.footer.credits && <p class="al-credits">{app.footer.credits}</p>}
+        {app.footer.photos?.length ? (
+          <details class="al-photos">
+            <summary>Photo credits</summary>
+            <ul>{app.footer.photos.map((ph) => <li><a href={ph.page} rel="noopener">{ph.place}</a>: {ph.author}, {ph.licence}, Wikimedia Commons</li>)}</ul>
+          </details>
+        ) : null}
+        </div>
         <nav aria-label="More about this app">
           {app.footer.links.map((l) => <a href={l.href}>{l.label}</a>)}
           <a href={app.bar.href}>{app.bar.built}</a>

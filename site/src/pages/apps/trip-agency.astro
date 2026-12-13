@@ -1,0 +1,54 @@
+---
+// Trip Agency's product page: the app landing kit (src/components/app-landing/) with Trip Agency's texts, visuals and
+// light theme (src/apps/trip-agency/page.ts). Not linked yet: it waits for the founder's yes.
+import AppLanding from '../../components/app-landing/AppLanding.astro';
+import AlHero from '../../components/app-landing/AlHero.astro';
+import AlSteps from '../../components/app-landing/AlSteps.astro';
+import AlCast from '../../components/app-landing/AlCast.astro';
+import AlRun from '../../components/app-landing/AlRun.astro';
+import AlFinal from '../../components/app-landing/AlFinal.astro';
+import AlPoints from '../../components/app-landing/AlPoints.astro';
+import AlVersus from '../../components/app-landing/AlVersus.astro';
+import TripStage from '../../apps/trip-agency/TripStage.astro';
+import Destinations from '../../apps/trip-agency/Destinations.astro';
+import { tripAgency as app } from '../../apps/trip-agency/page';
+
+const url = new URL(`/apps/${app.slug}/`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'Web',
+    image: new URL(app.ogImage, Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    publisher: { '@type': 'Organization', name: 'Agentivity', url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: `${app.name} source code`,
+    codeRepository: app.links.code,
+    license: 'https://opensource.org/licenses/MIT',
+    programmingLanguage: 'TypeScript',
+  },
+];
+---
+<AppLanding app={app} schema={schema}>
+  <AlHero app={app}>
+    <TripStage slot="stage" team={[app.cast!.lead_member, ...app.cast!.members]}
+      line="One request. A team of 13. The trip, filed." count="13 agents on it"
+      alt="The adviser picks Léa and types a trip to Seville; the Trip Manager files it, the team proposes hotels and a dinner, then asks for the passports" />
+  </AlHero>
+  <AlVersus app={app} />
+  <AlCast app={app} />
+  <AlSteps steps={app.journey!} />
+  <AlPoints app={app} />
+  <Destinations caption="Lisbon, Kyoto or Zermatt: the client tells their adviser, the team plans it." />
+  <AlSteps steps={app.day!} />
+  <AlRun app={app} />
+  <AlFinal app={app} />
+</AppLanding>

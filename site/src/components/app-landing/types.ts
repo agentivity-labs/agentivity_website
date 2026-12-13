@@ -5,6 +5,10 @@ export interface AppTheme {
   bg: string; bg2: string; card: string; card2: string; line: string;
   text: string; muted: string; accent: string; accent2: string; hot: string; hot2: string; ok: string;
   font: string; fontsHref: string;
+  /** 'light' for an app in light colours (the kit is dark by default). */
+  scheme?: 'light' | 'dark';
+  /** A second font for names (places, titles), used by the app's own styles. */
+  serif?: string;
 }
 export interface Shot { src: string; alt: string; width: number; height: number }
 /** A member of the app's team. `img`: an illustrated portrait (square); without it, initials in the member's colour. */
@@ -13,7 +17,13 @@ export interface Member { initials: string; name: string; color: string; tag: st
 export interface ChangeRow { from?: string; to: string; why: string }
 export interface Scene { tab: string; user: string; coach?: string; card: string; rows: ChangeRow[]; done: string }
 export interface Versus { label: string; img: string; alt: string; caption: string }
+/** One scene told twice: with a classic tool (`before`) and with the app's team (`after`). */
+export interface VersusScene { tab: string; before: Versus; after: Versus; caption: string }
 export interface Move { key: string; name: string; muscles: string; tint?: string }
+
+/** A screen of the app. Without `shot`, its place waits for the real screenshot (never a mockup's). */
+export interface ScreenStep { t: string; d: string; shot?: Shot; alt: string }
+export interface Steps { id: string; eyebrow: string; h2: string; lead: string; device: 'phone' | 'desktop'; steps: ScreenStep[] }
 
 export interface AppPage {
   slug: string;
@@ -26,7 +36,7 @@ export interface AppPage {
   bar: { built: string; builtLong: string; href: string; cta: string };
   hero: {
     tag: string; h1: string; h1Accent: string; sub: string; primary: string; secondary: string; note?: string;
-    figure: { cycle: Move[]; alt: string };
+    figure?: { cycle: Move[]; alt: string };
   };
   cast?: { eyebrow: string; h2: string; lead: string; lead_member: Member; members: Member[] };
   adapt?: {
@@ -42,7 +52,20 @@ export interface AppPage {
     options: { t: string; d: string }[];
   };
   hood?: { eyebrow: string; h2: string; lead: string; points: { t: string; d: string }[]; shot: Shot; model?: string; caption?: string };
+  /** A path through the app, one step per screen: a request followed through, an adviser's day. */
+  journey?: Steps;
+  day?: Steps;
+  /** Two endings of the same moments, a classic tool against the app's team (one pair of pictures per scene). */
+  versus?: { eyebrow: string; h2: string; lead: string; scenes: VersusScene[] };
+  /** What the app shows, in a few points (for the developer who will take it). */
+  points?: { eyebrow: string; h2: string; lead: string; items: { t: string; d: string }[] };
+  /** How to run it, in a few numbered steps. */
+  run?: { eyebrow: string; h2: string; lead: string; steps: { t: string; d: string }[]; more: { label: string; href: string } };
   final: { h2: string; sub: string; code: string; template: string; start: string };
   faq?: { q: string; a: string }[];
-  footer: { disclaimer: string; links: { label: string; href: string }[] };
+  footer: {
+    disclaimer: string; credits?: string; links: { label: string; href: string }[];
+    /** The photos shown on the page, each with its author and licence (listed under the footer). */
+    photos?: { place: string; author: string; licence: string; page: string }[];
+  };
 }

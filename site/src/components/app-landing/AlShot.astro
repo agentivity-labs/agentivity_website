@@ -1,0 +1,13 @@
+---
+// A screen of the app in its frame: a phone, or a desktop window. Without the screenshot yet, an empty frame of the same
+// size marks its place (screenshots come only from the real app, never from a mockup).
+import type { Shot } from './types';
+interface Props { shot?: Shot; alt: string; device: 'phone' | 'desktop'; eager?: boolean }
+const { shot, alt, device, eager = false } = Astro.props;
+---
+<figure class:list={['al-shot', `al-shot-${device}`, { empty: !shot }]}>
+  {device === 'desktop' && <div class="al-browser-bar" aria-hidden="true"><i /><i /><i /></div>}
+  {shot
+    ? <img src={shot.src} alt={shot.alt || alt} width={shot.width} height={shot.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <div class="al-shot-wait" role="img" aria-label={alt}><span>{alt}</span></div>}
+</figure>

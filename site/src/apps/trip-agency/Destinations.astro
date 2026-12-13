@@ -1,0 +1,27 @@
+---
+// A slow strip of destinations under the hero: the places the apps' photos show, named in the apps' serif.
+import { strip, src } from './photos';
+interface Props { caption: string }
+const { caption } = Astro.props;
+const row = [...strip, ...strip];
+---
+<section class="dz" aria-label={caption}>
+  <div class="dz-track" aria-hidden="true">
+    {row.map((ph) => (
+      <figure><img src={src(ph, true)} alt="" width="560" height="373" loading="lazy" decoding="async" /><figcaption>{ph.place}</figcaption></figure>
+    ))}
+  </div>
+  <p class="dz-cap">{caption}</p>
+</section>
+
+<style>
+  .dz{padding:8px 0 20px;overflow:hidden}
+  .dz-track{display:flex;gap:14px;width:max-content;animation:dz-run 70s linear infinite}
+  .dz:hover .dz-track{animation-play-state:paused}
+  .dz figure{position:relative;margin:0;width:230px;flex:none}
+  .dz img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+  .dz figcaption{position:absolute;left:14px;bottom:10px;font-family:var(--al-serif);font-size:25px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+  .dz-cap{text-align:center;font-size:13.5px;color:var(--al-muted);margin:18px auto 0;padding-inline:20px}
+  @keyframes dz-run{to{transform:translateX(calc(-50% - 7px))}}
+  @media (prefers-reduced-motion:reduce){.dz-track{animation:none}}
+</style>

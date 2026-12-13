@@ -5,6 +5,8 @@ import type { AppPage } from './types';
 interface Props { app: AppPage }
 const c = Astro.props.app.cast!;
 const team = [c.lead_member, ...c.members];
+// A large team: the specialists as small tiles beside the lead.
+const many = c.members.length > 6;
 ---
 <section class="al-sec" id="coaches">
   <div class="al-wrap">
@@ -13,7 +15,7 @@ const team = [c.lead_member, ...c.members];
       <h2 class="al-h2">{c.h2}</h2>
       <p class="al-lead">{c.lead}</p>
     </div>
-    <div class="al-cast" data-busy>
+    <div class:list={['al-cast', { 'al-cast-many': many }]} data-busy>
       <article class="al-coach lead" data-rv>
         <div class="al-coach-row">
           {c.lead_member.img

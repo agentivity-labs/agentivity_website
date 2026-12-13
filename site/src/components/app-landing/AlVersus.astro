@@ -1,0 +1,52 @@
+---
+// Two endings: the same moment told twice, side by side, once with a classic tool and once with the app's team (an
+// illustration each, not a screen of the app). Several scenes: tabs pick one.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const v = Astro.props.app.versus!;
+---
+<section class="al-sec al-versus" id="two-endings">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{v.eyebrow}</span>
+      <h2 class="al-h2">{v.h2}</h2>
+      <p class="al-lead">{v.lead}</p>
+    </div>
+    {v.scenes.length > 1 && (
+      <div class="al-tabs" role="tablist" aria-label={v.eyebrow}>
+        {v.scenes.map((s, i) => <button type="button" role="tab" id={`vs-tab-${i}`} aria-controls={`vs-scn-${i}`} aria-selected={String(i === 0)} data-vs-tab={i}>{s.tab}</button>)}
+      </div>
+    )}
+    {v.scenes.map((s, i) => (
+      <figure class="al-vs" id={`vs-scn-${i}`} role={v.scenes.length > 1 ? 'tabpanel' : undefined} aria-labelledby={v.scenes.length > 1 ? `vs-tab-${i}` : undefined} hidden={i !== 0}>
+        <div class="al-vs-row">
+          {[s.before, s.after].map((side, j) => (
+            <div class:list={['al-vs-card', j ? 'after' : 'before']} data-rv style={`transition-delay:${j * 140}ms`}>
+              <span class="al-vs-tag">{side.label}</span>
+              <img src={side.img} alt={side.alt} width="1024" height="1024" loading="lazy" decoding="async" />
+              <p>{side.caption}</p>
+            </div>
+          ))}
+          <span class="al-vs-mid" aria-hidden="true">vs</span>
+        </div>
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.al-versus')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-vs-tab]')];
+    const scenes = [...root.querySelectorAll<HTMLElement>('.al-vs')];
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
+      scenes.forEach((s, j) => { s.hidden = i !== j; if (i === j) s.querySelectorAll('[data-rv]').forEach((el) => el.classList.add('in')); });
+    }));
+  }
+</script>
+
+<style>
+  .al-versus .al-tabs{margin:28px 0 0}
+  .al-versus .al-vs{margin-top:22px}
+</style>

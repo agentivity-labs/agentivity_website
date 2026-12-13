@@ -2,13 +2,15 @@
 // Hero: the promise, the two main buttons, and the app itself: its home screen in a phone (slot "screen", given by the
 // app), with a few things a person says floating around it. Without a screen, a stage with the app's figure in motion
 // (a live 3D canvas that cycles through moves; the app's own script draws it, see src/apps/<slug>/figure-live.ts).
+// Slot "stage": a wide picture of the app instead (its promo, desktop and phone side by side).
 import { icons } from './icons';
 import type { AppPage } from './types';
 interface Props { app: AppPage; pills?: string[]; badge?: string }
 const { app, pills = [], badge } = Astro.props;
 const screen = Astro.slots.has('screen');
+const stage = Astro.slots.has('stage');
 const h = app.hero;
-const first = h.figure.cycle[0];
+const first = h.figure?.cycle[0];
 ---
 <section class="al-hero">
   <div class="al-wrap al-hero-grid">
@@ -16,14 +18,16 @@ const first = h.figure.cycle[0];
       <span class="al-tag"><Fragment set:html={icons.github} />{h.tag}</span>
       <h1 class="al-h1">{h.h1} <em>{h.h1Accent}</em></h1>
     </div>
-    {screen ? (
+    {stage ? (
+      <div class="al-hwide"><slot name="stage" /></div>
+    ) : screen ? (
       <div class="al-hshow">
         <div class="al-hphone"><slot name="screen" /></div>
         {pills[0] && <span class="al-pill p1" aria-hidden="true">{pills[0]}</span>}
         {pills[1] && <span class="al-pill p2" aria-hidden="true">{pills[1]}</span>}
         {badge && <span class="al-hbadge" aria-hidden="true"><Fragment set:html={icons.check} />{badge}</span>}
       </div>
-    ) : (
+    ) : h.figure && first ? (
     <div class="al-stage" data-fig-wrap data-cycle={JSON.stringify(h.figure.cycle)}>
       <canvas data-fig={first.key} role="img" aria-label={h.figure.alt}></canvas>
       <div class="al-stage-load" aria-hidden="true"><span></span></div>
@@ -32,7 +36,7 @@ const first = h.figure.cycle[0];
       <div class="al-ex" data-fig-label aria-live="off"><small data-m>{first.muscles}</small><strong data-n>{first.name}</strong></div>
       <div class="al-dots" aria-hidden="true">{h.figure.cycle.map((_, i) => <i class={i === 0 ? 'on' : undefined} />)}</div>
     </div>
-    )}
+    ) : null}
     <div class="al-hero-bot">
       <p class="al-lead">{h.sub}</p>
       <div class="al-btns">

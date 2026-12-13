@@ -1,0 +1,28 @@
+---
+// A path through the app, one numbered step per screen: on a phone, the screens in a row; on a desktop, one per line.
+import AlShot from './AlShot.astro';
+import type { Steps } from './types';
+interface Props { steps: Steps }
+const s = Astro.props.steps;
+---
+<section class:list={['al-sec', 'al-steps', `al-steps-${s.device}`]} id={s.id}>
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{s.eyebrow}</span>
+      <h2 class="al-h2">{s.h2}</h2>
+      <p class="al-lead">{s.lead}</p>
+    </div>
+    <ol class="al-steps-list">
+      {s.steps.map((step, i) => (
+        <li data-rv style={`transition-delay:${(i % 3) * 80}ms`}>
+          <div class="al-step-text">
+            <span class="al-step-n">{i + 1}</span>
+            <h3>{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+          <AlShot shot={step.shot} alt={step.alt} device={s.device} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

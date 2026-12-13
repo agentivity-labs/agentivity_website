@@ -79,19 +79,8 @@ const lead = c.lead_member;
 </section>
 
 <style>
-  .al-vs{margin:40px 0 0}
-  .al-vs-row{position:relative;display:grid;gap:14px}
-  @media (min-width:700px){.al-vs-row{grid-template-columns:1fr 1fr;gap:22px}}
-  .al-vs-card{position:relative;margin:0;padding:10px 10px 16px;border-radius:30px;background:var(--al-card);border:1px solid var(--al-line)}
-  .al-vs-card img{width:100%;height:auto;border-radius:22px}
-  .al-vs-card p{margin:14px 8px 0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  /* Momentum's classic comic is drawn in colour: drained here. The shared look of a comparison is in app-landing.css. */
   .al-vs-card.before img{filter:grayscale(.9) brightness(.62) contrast(.92)}
-  .al-vs-card.before p{color:var(--al-muted)}
-  .al-vs-card.after{border-color:color-mix(in srgb,var(--al-accent) 55%,var(--al-line));box-shadow:0 30px 80px -30px color-mix(in srgb,var(--al-accent) 70%,transparent)}
-  .al-vs-tag{display:inline-block;margin:4px 4px 12px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(14,13,20,.78);color:var(--al-muted);backdrop-filter:blur(6px)}
-  .after .al-vs-tag{background:var(--al-accent);color:#fff}
-  .al-vs-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--al-bg);border:1px solid var(--al-line);font-weight:800;font-size:14px;color:var(--al-muted);z-index:2}
-  .al-vs figcaption{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:18px}
   .al-adapt-demo{margin-top:56px}
   @media (min-width:900px){.al-adapt-demo{margin-top:80px}}
   .al-after{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:16px}

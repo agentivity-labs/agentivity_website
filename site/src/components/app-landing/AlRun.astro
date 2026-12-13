@@ -1,0 +1,22 @@
+---
+// How to run the app, in a few numbered steps, with the full ones in the README.
+import { icons } from './icons';
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const r = Astro.props.app.run!;
+---
+<section class="al-sec al-run" id="run-it">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{r.eyebrow}</span>
+      <h2 class="al-h2">{r.h2}</h2>
+      <p class="al-lead">{r.lead}</p>
+    </div>
+    <ol class="al-run-list">
+      {r.steps.map((step, i) => (
+        <li data-rv style={`transition-delay:${i * 80}ms`}><span class="al-step-n">{i + 1}</span><b>{step.t}</b><span>{step.d}</span></li>
+      ))}
+    </ol>
+    <a class="al-more" href={r.more.href} rel="noopener">{r.more.label}<Fragment set:html={icons.right} /></a>
+  </div>
+</section>

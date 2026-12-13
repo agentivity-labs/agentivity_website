@@ -1,0 +1,18 @@
+---
+// What the app shows, in a few points: the ideas a developer takes away with the code.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const p = Astro.props.app.points!;
+---
+<section class="al-sec al-points" id="what-it-shows">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{p.eyebrow}</span>
+      <h2 class="al-h2">{p.h2}</h2>
+      <p class="al-lead">{p.lead}</p>
+    </div>
+    <div class="al-points-grid">
+      {p.items.map((it, i) => <div data-rv style={`transition-delay:${i * 80}ms`}><b>{it.t}</b><span>{it.d}</span></div>)}
+    </div>
+  </div>
+</section>
