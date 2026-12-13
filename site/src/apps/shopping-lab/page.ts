@@ -75,7 +75,7 @@ export const shoppingLab: AppPage = {
     eyebrow: 'The AI team',
     h2: 'Nine agents, one purchase.',
     lead: 'The shopper talks to one agent only. The others each do one job, from reading a store to writing the report.',
-    lead_member: member('needs-analyst', 'NA', 'Needs Analyst', '#5B4BDB', 'Talks to the shopper', 'Asks only what is missing: budget, must-haves, what to avoid. The only one who talks to the shopper.'),
+    lead_member: member('needs-analyst', 'NA', 'Needs Analyst', '#5B4BDB', 'Talks to the shopper', 'Asks only what is missing: budget, must-haves, what to avoid.'),
     members: [
       member('query-planner', 'QP', 'Query Planner', '#2F6BF0', 'The search', 'Turns the needs into the right search for each store.'),
       member('scout-1', 'MS', 'Marlow Scout', '#0F8F86', 'First store', 'Reads the first store: prices, stock, ratings, specs.'),
@@ -83,8 +83,8 @@ export const shoppingLab: AppPage = {
       member('product-matcher', 'PM', 'Product Matcher', '#7B61D9', 'Same product', 'Finds the same product sold in both stores, and checks the must-haves.'),
       member('spec-normalizer', 'SN', 'Spec Normalizer', '#F2A33A', 'Same units', 'Puts every spec in the same units, so they compare.'),
       member('reviews-analyst', 'RA', 'Customer Reviews Analyst', '#2BA36B', 'Reviews', 'Reads the reviews and keeps what comes back often.'),
-      member('scoring-analyst', 'SA', 'Scoring Analyst', '#5A6B85', 'The score', 'Scores each product with the shopper’s priorities, and shows how.'),
-      member('report-writer', 'RW', 'Report Writer', '#111114', 'The report', 'Writes the report: the pick, the others, and why.'),
+      member('scoring-analyst', 'SA', 'Scoring Analyst', '#5A6B85', 'The score', 'Scores each product with the shopper’s priorities, and shows how. Explains a score when the shopper asks.'),
+      member('report-writer', 'RW', 'Report Writer', '#111114', 'The report', 'Writes the report: the pick, the others, and why. Answers the shopper’s questions about it afterwards.'),
     ],
   },
   journey: {
