@@ -5,7 +5,7 @@ pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
 thumb: "/media/blog/thumbs/ai-agent-team-groups.jpg"
-template: "trip-manager-team"
+template: "trip-agency"
 image: "/media/blog/groups/after.jpg"
 imageAlt: "The Trip Manager Team drawn with its groups: a manager in the centre and twelve specialists in four colored zones named Booking, Advice, Money and Support."
 lang: en

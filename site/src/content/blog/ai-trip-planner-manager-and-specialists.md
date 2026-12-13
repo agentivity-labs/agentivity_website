@@ -5,7 +5,7 @@ pubDate: 2026-10-29
 author: "Agentivity Team"
 tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/ai-trip-planner-manager-and-specialists.jpg"
-template: "trip-manager-team"
+template: "trip-agency"
 image: "/media/blog/trip-manager/cover.jpg"
 imageAlt: "Demo of the Trip Planner app: the hotel specialist proposes a hotel in Lisbon with its photo and price, and the team of thirteen is shown beside the chat."
 lang: en

@@ -1936,7 +1936,7 @@
               },
               {
                 "link": "See it on Synergi",
-                "href": "https://synergi.agentivity.io/templates/trip-manager-team"
+                "href": "https://synergi.agentivity.io/templates/trip-agency"
               }
             ],
             "note": "14-day trial · no card · AI usage billed by your provider"
@@ -2477,7 +2477,7 @@
             },
             {
               "link": "See it on Synergi",
-              "href": "https://synergi.agentivity.io/templates/trip-manager-team",
+              "href": "https://synergi.agentivity.io/templates/trip-agency",
               "external": true
             }
           ]

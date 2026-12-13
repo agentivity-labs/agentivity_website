@@ -2046,7 +2046,7 @@
               },
               {
                 "link": "La voir sur Synergi",
-                "href": "https://synergi.agentivity.io/templates/trip-manager-team"
+                "href": "https://synergi.agentivity.io/templates/trip-agency"
               }
             ],
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur"
@@ -2587,7 +2587,7 @@
             },
             {
               "link": "La voir sur Synergi",
-              "href": "https://synergi.agentivity.io/templates/trip-manager-team",
+              "href": "https://synergi.agentivity.io/templates/trip-agency",
               "external": true
             }
           ]

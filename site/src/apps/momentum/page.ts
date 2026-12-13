@@ -180,6 +180,7 @@ export const momentum: AppPage = {
     links: [
       { label: 'The story behind it', href: '/blog/momentum-app-that-adapts/' },
       { label: 'How we designed it', href: '/services/work/momentum/' },
+      { label: 'Momentum on Synergi', href: 'https://synergi.agentivity.io/vibeapps/momentum' },
     ],
   },
 };

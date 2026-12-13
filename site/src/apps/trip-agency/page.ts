@@ -204,6 +204,6 @@ export const tripAgency: AppPage = {
     disclaimer: 'Trip Agency is a demo: flights, hotels, prices and bookings are made up by the agents, and no real airline, hotel or booking service is connected.',
     credits: 'Photos: Wikimedia Commons, credited below. Agent avatars: generated for Agentivity with Recraft, owned by Agentivity.',
     photos: credited,
-    links: [{ label: 'The README', href: `${repo}#readme` }],
+    links: [{ label: 'The README', href: `${repo}#readme` }, { label: 'Trip Agency on Synergi', href: 'https://synergi.agentivity.io/vibeapps/trip-agency' }],
   },
 };
