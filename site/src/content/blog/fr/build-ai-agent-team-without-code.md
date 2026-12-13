@@ -8,7 +8,7 @@ thumb: "/media/blog/thumbs/build-ai-agent-team-without-code.jpg"
 lang: fr
 faq:
   - q: "Dois-je savoir coder ?"
-    a: "Non. Vous construisez l'équipe dans le Studio d'Agentivity avec des noms, des descriptions en mots simples et du glisser-déposer. Installer l'édition Community sur un serveur demande en revanche quelqu'un à l'aise avec Docker."
+    a: "Non. Vous construisez l'équipe dans le Studio d'Agentivity avec des noms, des descriptions en mots simples et du glisser-déposer."
   - q: "Combien de temps prend une première équipe ?"
     a: "Une première version qui fonctionne, pour une petite équipe, prend un après-midi. L'essentiel de ce temps sert à décrire les rôles et à tester sur des cas réels, pas à manier l'outil."
   - q: "Combien d'agents doit compter une première équipe ?"
@@ -25,11 +25,9 @@ Ce guide suit ces six étapes dans le Studio d'Agentivity, avec un seul exemple 
 
 ## Ce dont vous avez besoin avant de commencer
 
-- **Agentivity.** L'édition Community est gratuite et tourne sur votre propre machine ou serveur. [L'installer](/fr/community) tient en une commande, sur une machine qui fait tourner Docker. Si ce n'est pas pour vous, les offres hébergées commencent par un essai de 14 jours : [créer votre première équipe](/fr/start).
+- **Agentivity.** Une offre hébergée commence par un essai de 14 jours, sans carte, avec l'usage de l'IA facturé par votre fournisseur : [créer votre première équipe](/fr/start).
 - **Un compte chez un fournisseur d'IA.** Agentivity se connecte à OpenAI, Anthropic, Gemini, DeepSeek, xAI et AWS Bedrock. Vous ajoutez votre clé une seule fois, dans le Studio.
 - **Un travail que vous connaissez bien.** C'est plus important que les deux points ci-dessus.
-
-Une précaution avec l'édition Community : elle n'a pas encore d'écran de connexion, donc toute personne qui peut joindre le serveur peut l'utiliser. Gardez-la sur un réseau de confiance, et ne l'exposez jamais directement sur Internet.
 
 ## Étape 1 : choisir un travail
 

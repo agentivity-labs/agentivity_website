@@ -17,7 +17,7 @@ faq:
   - q: "Puis-je voir cela dans une VibeApp ou par un SDK ?"
     a: "Non. L'Observation se trouve uniquement dans le Studio, dans les éditeurs d'équipes et de workflows."
   - q: "Quelles éditions ont l'Observation ?"
-    a: "Les offres Pro, Business et Enterprise. Elle n'est ni dans l'offre Personal ni dans l'édition Community."
+    a: "Les offres Pro, Business et Enterprise. Elle n'est pas dans l'offre Personal."
 ---
 
 Une entreprise agentique se dessine facilement et se suit difficilement. Dès qu'une équipe contient d'autres équipes, qui contiennent elles-mêmes des spécialistes et des workflows, une question simple devient compliquée : qui fait vraiment le travail, et où vont les tokens ?
@@ -123,7 +123,7 @@ Elle donne le groupe, les appels à un modèle, les erreurs, les tokens, le temp
 ## Ce que l'Observation n'est pas
 
 - **Elle n'est pas dans les applications que vous publiez.** L'Observation se trouve uniquement dans le Studio, ni dans les VibeApps ni dans les SDK. Elle s'adresse aux personnes qui construisent et suivent les équipes.
-- **Elle n'est pas dans toutes les éditions.** Elle est dans Pro, Business et Enterprise, pas dans Personal ni Community.
+- **Elle n'est pas dans toutes les éditions.** Elle est dans Pro, Business et Enterprise, pas dans Personal.
 - **Elle ne change rien.** Ici, vous lisez. Une équipe se modifie dans l'Editor.
 
 ## En bref

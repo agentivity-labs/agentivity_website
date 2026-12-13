@@ -17,7 +17,7 @@ faq:
   - q: "What files can I give it?"
     a: "A PDF or a Word file with text in it, or the text of the invoice pasted in the chat. A scanned image with no text cannot be read: the agent says so and asks again."
   - q: "Where does the invoice data go?"
-    a: "The table stays in your workspace: on your own server with the Community edition, or in your hosted workspace. The content of each invoice is sent to your AI model provider when the agent reads it."
+    a: "The table stays in your hosted workspace. The content of each invoice is sent to your AI model provider when the agent reads it."
   - q: "Why one agent and not a team?"
     a: "Because the job is one person's job done in the same order every time: read, extract, check, file, report. The exact parts are done by tools, not by more agents. A team helps when the work needs several specialities or decisions along the way."
 ---

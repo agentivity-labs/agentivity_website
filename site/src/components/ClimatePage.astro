@@ -78,7 +78,7 @@ const p = t.climate_page;
       <h2>{p.cta.h2} <em>{p.cta.h2_accent}</em></h2>
       <div class="cl-actions">
         <a class="ed-btn ed-btn--navy" href={p.cta.primary_href}>{p.cta.primary}</a>
-        <a class="ed-btn ed-btn--line" href={t.site.install_href}>{p.cta.secondary}</a>
+        <a class="ed-btn ed-btn--line" href={lang === 'fr' ? '/fr/start' : '/start'}>{p.cta.secondary}</a>
       </div>
     </div>
   </section>

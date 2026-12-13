@@ -15,7 +15,7 @@ faq:
   - q: "Puis-je changer les critères ?"
     a: "Oui. Le workflow est dessiné dans le Studio d'Agentivity, étape par étape, et les instructions de chaque étape sont écrites en mots simples. Vous les adaptez à vos postes et à votre façon d'évaluer les candidats."
   - q: "Où vont les données des candidats ?"
-    a: "Avec l'édition Community, le workflow tourne sur votre propre serveur. Le texte du CV est envoyé au fournisseur de modèle d'IA que vous avez connecté, pour l'évaluation. Vérifiez les conditions de ce fournisseur, et dites aux candidats comment leurs données sont utilisées."
+    a: "Le workflow tourne dans votre espace hébergé, stocké dans l'Union européenne. Le texte du CV est envoyé au fournisseur de modèle d'IA que vous avez connecté, pour l'évaluation. Vérifiez les conditions de ce fournisseur, et dites aux candidats comment leurs données sont utilisées."
   - q: "Le CV screening par l'IA est-il légal ?"
     a: "Il est encadré. Dans l'Union européenne, le règlement européen sur l'IA (AI Act) classe le recrutement parmi les usages de l'IA à haut risque, et le RGPD donne aux personnes des droits face aux décisions prises uniquement par des moyens automatisés. Gardez une personne dans la décision et demandez l'avis de votre conseiller juridique avant la mise en service."
 ---
@@ -124,11 +124,11 @@ Le Studio d'Agentivity affiche le temps gagné par chaque équipe et chaque work
 
 ## Comment l'essayer ?
 
-Le workflow CV Screening fait partie des exemples prêts à l'emploi de l'édition Community, gratuite, qui tourne sur votre propre serveur.
+CV Screening fait partie des solutions prêtes à l'emploi incluses dans l'essai.
 
-1. [Installez l'édition Community](/fr/community). Il faut une machine qui fait tourner Docker.
-2. Connectez le fournisseur de modèle d'IA de votre choix.
-3. Ouvrez le workflow CV Screening dans le Studio et lisez ses étapes.
+1. **[Démarrez un essai](/fr/start/)** : 14 jours, sans carte.
+2. Ajoutez **CV Screening** depuis le guide de bienvenue, puis ouvrez-le dans **Studio** > **Workflows**.
+3. Sélectionnez **Execution**, puis **Run**, et donnez un CV et une offre d'emploi quand le workflow les demande. Utilisez des documents fictifs.
 4. Lancez-le sur quelques CV pour un poste que vous connaissez bien, et comparez ses orientations avec votre propre jugement.
 5. Ajustez les instructions jusqu'à ce que les cas douteux qu'il vous envoie soient ceux que vous voudriez voir.
 

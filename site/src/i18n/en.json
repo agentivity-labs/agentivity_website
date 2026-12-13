@@ -98,8 +98,8 @@
           "href": "https://synergi.agentivity.io"
         },
         {
-          "label": "Install the free Community edition",
-          "href": "/community"
+          "label": "Start your 14-day trial",
+          "href": "/start"
         }
       ]
     },
@@ -402,7 +402,6 @@
     "x_href": "https://x.com/agentivity_io",
     "x_label": "Agentivity on X",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
-    "install": "Install Community",
     "install_href": "/community",
     "footer_tagline": "Build your AI team. Yours to extend."
   },
@@ -843,15 +842,8 @@
     },
     "start": {
       "eyebrow": "Your turn",
-      "h2": "Choose where it",
-      "h2_accent": "runs.",
-      "community": {
-        "name": "Install it yourself",
-        "badge": "Free forever",
-        "body": "The Community edition runs on your own server with Docker. For people comfortable with a command line.",
-        "install": "Install Community",
-        "github": "Star on GitHub"
-      },
+      "h2": "Build your first team",
+      "h2_accent": "today.",
       "cloud": {
         "name": "Use the cloud",
         "badge": "14-day trial",
@@ -870,7 +862,7 @@
         },
         {
           "q": "Do I need to know how to code?",
-          "a": "No. You describe what you need to the Assistant, or you build in the Studio with names, plain-word descriptions and drag and drop. Two things do need a technical colleague: installing the Community edition on a server, and building a VibeApp of your own."
+          "a": "No. You describe what you need to the Assistant, or you build in the Studio with names, plain-word descriptions and drag and drop. One thing does need a technical colleague: building a VibeApp of your own."
         },
         {
           "q": "Which AI model does it use?",
@@ -878,7 +870,7 @@
         },
         {
           "q": "Where does my data go?",
-          "a": "With the Community edition, nothing leaves your server unless you connect a service. When an AI step runs, what you send in that step goes to the model provider you chose, under its terms."
+          "a": "Hosted workspaces are stored in the European Union. When an AI step runs, what you send in that step goes to the model provider you chose, under its terms."
         },
         {
           "q": "Does it replace my team?",
@@ -895,7 +887,7 @@
       "eyebrow": "The fast way",
       "h2": "Tell the Assistant",
       "h2_accent": "what you need.",
-      "lead": "Describe it the way you would to a colleague. The Assistant asks what it needs to know, shows you a plan, then builds a draft you can look at, change and save. It is part of the Studio, in the Community edition.",
+      "lead": "Describe it the way you would to a colleague. The Assistant asks what it needs to know, shows you a plan, then builds a draft you can look at, change and save. It is part of the Studio, in every plan.",
       "clip": "assistant-create",
       "alt": "A recording of the Assistant: a sentence is typed, a question with choices is answered, a plan is approved, and a team of three appears on the right",
       "caption": "One sentence, one question, one plan, then the team. Recorded from the product, played faster.",
@@ -3437,7 +3429,7 @@
               },
               {
                 "title": "Where it lives.",
-                "body": "In a hosted workspace stored in the EU, or on your own server with the free Community edition."
+                "body": "In a hosted workspace stored in the EU."
               }
             ]
           },
@@ -3488,10 +3480,6 @@
               {
                 "link": "See it on Synergi",
                 "href": "https://synergi.agentivity.io/templates/cv-screening"
-              },
-              {
-                "link": "Install the free Community edition",
-                "href": "/community"
               }
             ],
             "note": "14-day trial · no card · AI usage billed by your provider"
@@ -3893,7 +3881,7 @@
           },
           {
             "q": "How can I try it?",
-            "a": "Start the 14-day trial (no card) and connect your AI model with your own key. Add CV Screening, the template of this solution, from the welcome guide, open it in Studio > Agents & Workflows and run it on a CV and a job description. It also comes with the ready-made examples of the Community edition."
+            "a": "Start the 14-day trial (no card) and connect your AI model with your own key. Add CV Screening, the template of this solution, from the welcome guide, open it in Studio > Agents & Workflows and run it on a CV and a job description."
           }
         ],
         "note": "A workflow follows the path you drew, the same way every time. A team decides its own path. You can mix both.",
@@ -3908,10 +3896,6 @@
               "link": "See it on Synergi",
               "href": "https://synergi.agentivity.io/templates/cv-screening",
               "external": true
-            },
-            {
-              "link": "Install the free Community edition",
-              "href": "/community"
             }
           ]
         },
@@ -9604,16 +9588,15 @@
   "assistant_page": {
     "meta": {
       "title": "AI Agent Builder: Describe a Team, the Assistant Builds It",
-      "description": "Tell the Assistant what you need. It asks, shows a plan, then builds a draft you can change and save. Included in the free Community edition."
+      "description": "Tell the Assistant what you need. It asks, shows a plan, then builds a draft you can change and save. Included in every plan."
     },
     "hero": {
       "eyebrow": "The Assistant",
       "h1": "Describe it.",
       "h1_accent": "The Assistant builds it.",
       "sub": "You say what you need, in your own words. The Assistant asks what it needs to know, shows a plan, then builds a draft you can look at, change and save. No technical knowledge needed.",
-      "cta": "Install the Community edition",
       "cta_secondary": "See how it works",
-      "note": "In every hosted plan, and in the Community edition, free forever.",
+      "note": "Included in every plan.",
       "alt": "The Assistant in the Agentivity Studio: a conversation in the middle, and on the right the team it has just built, a researcher, a writer, a reviewer and a translator",
       "caption": "A team built by the Assistant, drawn on the right as it is built."
     },
@@ -9731,8 +9714,8 @@
       "h2_accent": "you try it.",
       "items": [
         {
-          "q": "Is the Assistant part of the Community edition?",
-          "a": "Yes. It is in the Studio, in the free Community edition. It needs a connection to an AI model, which you set up once."
+          "q": "Is the Assistant in every plan?",
+          "a": "Yes. It is in the Studio, in every plan. It needs a connection to an AI model, which you set up once."
         },
         {
           "q": "Do I need to know how to code, or what a workflow is?",
@@ -9752,16 +9735,15 @@
         },
         {
           "q": "Is what I write sent to Agentivity?",
-          "a": "No. With the Community edition everything runs on your server. What you write goes only to the AI model provider you connected."
+          "a": "What you write stays in your own workspace, stored in the European Union. To answer, it goes only to the AI model provider you connected."
         }
       ]
     },
     "cta": {
       "h2": "Describe it.",
       "h2_accent": "The Assistant drafts your team.",
-      "sub": "The Community edition is free forever, and the Assistant is part of it.",
-      "trial": "Build your first team",
-      "community": "Or install the free Community edition on your own server"
+      "sub": "Start with a 14-day trial, no card. The Assistant is part of every plan.",
+      "trial": "Build your first team"
     }
   },
   "teams_page": {
@@ -9943,16 +9925,14 @@
         },
         {
           "q": "Is it free?",
-          "a": "The Community edition is free forever, on your own server."
+          "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
         }
       ]
     },
     "cta": {
       "h2": "Your next hire",
       "h2_accent": "is an AI team.",
-      "sub": "Try it in the cloud: nothing to install.",
-      "fine": "Hosting it yourself? The Community edition is free.",
-      "fine_link": "Install Community"
+      "sub": "Try it in the cloud: nothing to install."
     }
   },
   "product_pages": {
@@ -9964,9 +9944,7 @@
     "cta": {
       "h2": "Your next hire",
       "h2_accent": "is an AI team.",
-      "sub": "Try it in the cloud: nothing to install.",
-      "fine": "Hosting it yourself? The Community edition is free.",
-      "fine_link": "Install Community"
+      "sub": "Try it in the cloud: nothing to install."
     },
     "agents": {
       "meta": {
@@ -10131,7 +10109,7 @@
           },
           {
             "q": "Is it free?",
-            "a": "The Community edition is free forever, on your own server."
+            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
           }
         ]
       }
@@ -10313,11 +10291,11 @@
           },
           {
             "q": "Can a workflow start on a schedule?",
-            "a": "On the hosted plans and Enterprise, yes: choose its times in a schedule, and it starts on its own. In the Community edition, a person starts it in the Studio, or an application asks for it."
+            "a": "Yes: choose its times in a schedule, and it starts on its own."
           },
           {
             "q": "Is it free?",
-            "a": "The Community edition is free forever, on your own server."
+            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
           }
         ]
       }
@@ -10441,11 +10419,11 @@
           },
           {
             "q": "Are earlier versions kept?",
-            "a": "Keeping named versions of a prompt, and going back to one, is not in the Community edition."
+            "a": "Yes. You keep named versions of a prompt, and can go back to one."
           },
           {
             "q": "Is it free?",
-            "a": "The Community edition is free forever, on your own server."
+            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
           }
         ]
       }
@@ -10611,7 +10589,7 @@
           },
           {
             "q": "Is it free?",
-            "a": "The Community edition is free forever, on your own server."
+            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
           }
         ]
       }
@@ -11144,8 +11122,8 @@
               "body": "The team is built and changed in the Studio, in plain words. The application stays the same."
             },
             {
-              "title": "Your server and your keys",
-              "body": "The Community edition runs on your own server, with your own key from your AI model provider."
+              "title": "Your own AI model key",
+              "body": "The team runs with your own key from your AI model provider."
             }
           ]
         }
@@ -11296,8 +11274,8 @@
           "body": "Each agent runs on the model you connect: a smaller model for simple steps, a larger one where reasoning is needed."
         },
         {
-          "title": "Hosted in the EU, or on your machine",
-          "body": "Hosted workspaces run in the European Union. The Community edition runs on your own machine or server."
+          "title": "Hosted in the EU",
+          "body": "Hosted workspaces run in the European Union."
         }
       ]
     },
@@ -11332,7 +11310,7 @@
       "h2_accent": "without code.",
       "primary": "See the plans",
       "primary_href": "/pricing",
-      "secondary": "Install Community"
+      "secondary": "Start your trial"
     }
   },
   "featured_page": {
@@ -12076,8 +12054,8 @@
         "h1_accent": "and side projects.",
         "sub": "Automations, AI agents and teams of AI agents in one place, running on your schedule or whenever you start them, under your own rules.",
         "cta": "Start your trial",
-        "secondary": "Or run the Community edition on your own server",
-        "secondary_href": "/community"
+        "secondary": "See the plans",
+        "secondary_href": "/pricing"
       },
       "sections": [
         {
@@ -12181,7 +12159,7 @@
           },
           {
             "q": "Can I run it on my own server?",
-            "a": "Yes. The Community edition is free and runs on your own server: agents, teams, automations and the Studio, for one person. Schedules are on the hosted plans only."
+            "a": "Yes. The pricing page lists the editions. The hosted plans run in Frankfurt, with nothing to install."
           },
           {
             "q": "I build automations at work too.",
@@ -12192,11 +12170,7 @@
       "cta": {
         "h2": "Hand over the first job that keeps coming back.",
         "h2_accent": "",
-        "sub": "Try the hosted plans, or run the free Community edition on your own server.",
-        "second": {
-          "label": "Run it on your own server",
-          "href": "/community"
-        }
+        "sub": "Start your 14-day trial, no card."
       },
       "cross": {
         "text": "Building for clients too?",
@@ -12791,16 +12765,9 @@
       "eyebrow": "Pricing",
       "price": "0€",
       "rest": "to start.",
-      "sub": "Try the hosted plans for 14 days, no card. Or install the free Community edition on your own server.",
+      "sub": "Try the hosted plans for 14 days, no card.",
       "link": "See full pricing",
       "tiers": [
-        {
-          "name": "Community",
-          "badge": "Free forever",
-          "desc": "Agents, teams and the Studio, on your own server.",
-          "cta": "Install it",
-          "href": "/community"
-        },
         {
           "name": "Personal",
           "badge": "Cloud",
@@ -12855,7 +12822,7 @@
         },
         {
           "q": "Can I host it myself?",
-          "a": "Yes. The Community edition is free on your own server, for one person. The hosted plans run in Frankfurt."
+          "a": "Yes. The pricing page lists the editions. The hosted plans run in Frankfurt, with nothing to install."
         }
       ]
     },
@@ -12867,10 +12834,6 @@
         {
           "label": "Building for clients? White label comes with Enterprise.",
           "href": "/solutions/freelancers-and-agencies"
-        },
-        {
-          "label": "Self-hosting? The Community edition is free.",
-          "href": "/community"
         }
       ]
     }

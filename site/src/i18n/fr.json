@@ -113,8 +113,8 @@
           "href": "https://synergi.agentivity.io"
         },
         {
-          "label": "Installer l'édition Community gratuite",
-          "href": "/fr/community"
+          "label": "Démarrer l'essai de 14 jours",
+          "href": "/fr/start"
         }
       ]
     },
@@ -520,7 +520,6 @@
     "x_href": "https://x.com/agentivity_io",
     "x_label": "Agentivity sur X",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
-    "install": "Installer Community",
     "install_href": "/fr/community",
     "footer_tagline": "Construisez votre équipe IA. À vous de l'étendre."
   },
@@ -955,15 +954,8 @@
     },
     "start": {
       "eyebrow": "À vous",
-      "h2": "Choisissez où",
-      "h2_accent": "il tourne.",
-      "community": {
-        "name": "L'installer vous-même",
-        "badge": "Gratuit pour toujours",
-        "body": "L'édition Community tourne sur votre propre serveur avec Docker. Pour ceux qui sont à l'aise avec une ligne de commande.",
-        "install": "Installer Community",
-        "github": "Star on GitHub"
-      },
+      "h2": "Votre première équipe,",
+      "h2_accent": "dès aujourd'hui.",
       "cloud": {
         "name": "Utiliser le cloud",
         "badge": "Essai de 14 jours",
@@ -982,7 +974,7 @@
         },
         {
           "q": "Faut-il savoir coder ?",
-          "a": "Non. Vous décrivez ce qu'il vous faut à l'Assistant, ou vous construisez dans le Studio avec des noms, des descriptions écrites avec vos mots et du glisser-déposer. Deux choses demandent un collègue technique : installer l'édition Community sur un serveur, et développer votre propre VibeApp."
+          "a": "Non. Vous décrivez ce qu'il vous faut à l'Assistant, ou vous construisez dans le Studio avec des noms, des descriptions écrites avec vos mots et du glisser-déposer. Une seule chose demande un collègue technique : développer votre propre VibeApp."
         },
         {
           "q": "Quel modèle d'IA utilise-t-il ?",
@@ -990,7 +982,7 @@
         },
         {
           "q": "Où vont mes données ?",
-          "a": "Avec l'édition Community, rien ne quitte votre serveur tant que vous ne connectez pas un service. Quand une étape d'IA s'exécute, ce que vous envoyez dans cette étape part chez le fournisseur du modèle que vous avez choisi, selon ses conditions."
+          "a": "Les espaces hébergés sont stockés dans l'Union européenne. Quand une étape d'IA s'exécute, ce que vous envoyez dans cette étape part chez le fournisseur du modèle que vous avez choisi, selon ses conditions."
         },
         {
           "q": "Est-ce que ça remplace mon équipe ?",
@@ -1007,7 +999,7 @@
       "eyebrow": "La voie rapide",
       "h2": "Dites à l'Assistant",
       "h2_accent": "ce qu'il vous faut.",
-      "lead": "Décrivez-le comme vous le feriez à un collègue. L'Assistant demande ce qu'il doit savoir, vous présente un plan, puis construit un brouillon que vous regardez, modifiez et enregistrez. Il fait partie du Studio, dans l'édition Community.",
+      "lead": "Décrivez-le comme vous le feriez à un collègue. L'Assistant demande ce qu'il doit savoir, vous présente un plan, puis construit un brouillon que vous regardez, modifiez et enregistrez. Il fait partie du Studio, dans toutes les offres.",
       "clip": "assistant-create",
       "alt": "Un enregistrement de l'Assistant : une phrase est saisie, une question à choix est traitée, un plan est validé, et une équipe de trois apparaît à droite",
       "caption": "Une phrase, une question, un plan, puis l'équipe. Enregistré depuis le produit, accéléré.",
@@ -3547,7 +3539,7 @@
               },
               {
                 "title": "Où il vit.",
-                "body": "Dans un espace hébergé et stocké dans l'UE, ou sur votre propre serveur avec l'édition Community gratuite."
+                "body": "Dans un espace hébergé et stocké dans l'UE."
               }
             ]
           },
@@ -3598,10 +3590,6 @@
               {
                 "link": "Le voir sur Synergi",
                 "href": "https://synergi.agentivity.io/templates/cv-screening"
-              },
-              {
-                "link": "Installer l'édition Community gratuite",
-                "href": "/fr/community"
               }
             ],
             "note": "Essai de 14 jours · sans carte · consommation d'IA facturée par votre fournisseur"
@@ -4003,7 +3991,7 @@
           },
           {
             "q": "Comment l'essayer ?",
-            "a": "Démarrez l'essai de 14 jours (sans carte) et connectez votre modèle d'IA avec votre propre clé. Ajoutez CV Screening, le Template de cette solution, depuis le guide de bienvenue, ouvrez-le dans Studio > Agents & Workflows et lancez-le sur un CV et une offre d'emploi. Il fait aussi partie des exemples prêts à l'emploi de l'édition Community."
+            "a": "Démarrez l'essai de 14 jours (sans carte) et connectez votre modèle d'IA avec votre propre clé. Ajoutez CV Screening, le Template de cette solution, depuis le guide de bienvenue, ouvrez-le dans Studio > Agents & Workflows et lancez-le sur un CV et une offre d'emploi."
           }
         ],
         "note": "Un workflow suit le chemin que vous avez dessiné, de la même façon à chaque fois. Une équipe décide elle-même de son chemin. Vous pouvez mélanger les deux.",
@@ -4018,10 +4006,6 @@
               "link": "Le voir sur Synergi",
               "href": "https://synergi.agentivity.io/templates/cv-screening",
               "external": true
-            },
-            {
-              "link": "Installer l'édition Community gratuite",
-              "href": "/fr/community"
             }
           ]
         },
@@ -9714,16 +9698,15 @@
   "assistant_page": {
     "meta": {
       "title": "Assistant de création d'agents IA : décrivez, il construit",
-      "description": "Dites à l'Assistant ce dont vous avez besoin, avec vos mots. Il pose ses questions, présente un plan, puis construit un brouillon que vous modifiez et enregistrez. Inclus dans l'édition Community gratuite."
+      "description": "Dites à l'Assistant ce dont vous avez besoin, avec vos mots. Il pose ses questions, présente un plan, puis construit un brouillon que vous modifiez et enregistrez. Inclus dans toutes les offres."
     },
     "hero": {
       "eyebrow": "L'Assistant",
       "h1": "Décrivez-le.",
       "h1_accent": "L'Assistant le construit.",
       "sub": "Vous dites ce dont vous avez besoin, avec vos mots. L'Assistant demande ce qu'il doit savoir, présente un plan, puis construit un brouillon que vous regardez, modifiez et enregistrez. Aucune connaissance technique n'est nécessaire.",
-      "cta": "Installer l'édition Community",
       "cta_secondary": "Comment ça marche",
-      "note": "Dans toutes les offres hébergées, et dans l'édition Community, gratuite pour toujours.",
+      "note": "Inclus dans toutes les offres.",
       "alt": "L'Assistant dans le Studio Agentivity : une conversation au milieu, et à droite l'équipe qu'il vient de construire, un chercheur, un rédacteur, un relecteur et un traducteur",
       "caption": "Une équipe construite par l'Assistant, dessinée à droite au fur et à mesure."
     },
@@ -9842,8 +9825,8 @@
       "h2_accent": "de l'essayer.",
       "items": [
         {
-          "q": "L'Assistant fait-il partie de l'édition Community ?",
-          "a": "Oui. Il est dans le Studio, dans l'édition Community gratuite. Il lui faut une connexion à un modèle d'IA, que vous configurez une fois."
+          "q": "L'Assistant est-il dans toutes les offres ?",
+          "a": "Oui. Il est dans le Studio, dans toutes les offres. Il lui faut une connexion à un modèle d'IA, que vous configurez une fois."
         },
         {
           "q": "Faut-il savoir coder, ou savoir ce qu'est un workflow ?",
@@ -9863,16 +9846,15 @@
         },
         {
           "q": "Ce que j'écris est-il envoyé à Agentivity ?",
-          "a": "Non. Avec l'édition Community, tout tourne sur votre serveur. Ce que vous écrivez ne va qu'au fournisseur de modèle d'IA que vous avez connecté."
+          "a": "Ce que vous écrivez reste dans votre propre espace, stocké dans l'Union européenne. Pour répondre, il ne va qu'au fournisseur de modèle d'IA que vous avez connecté."
         }
       ]
     },
     "cta": {
       "h2": "Décrivez-le.",
       "h2_accent": "L'Assistant prépare votre équipe.",
-      "sub": "L'édition Community est gratuite pour toujours, et l'Assistant en fait partie.",
-      "trial": "Créer votre première équipe",
-      "community": "Ou installez l'édition Community gratuite sur votre serveur"
+      "sub": "Commencez par un essai de 14 jours, sans carte. L'Assistant fait partie de toutes les offres.",
+      "trial": "Créer votre première équipe"
     }
   },
   "teams_page": {
@@ -10054,16 +10036,14 @@
         },
         {
           "q": "Est-ce gratuit ?",
-          "a": "L'édition Community est gratuite pour toujours, sur votre propre serveur."
+          "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
         }
       ]
     },
     "cta": {
       "h2": "Votre prochaine recrue,",
       "h2_accent": "c'est une équipe IA.",
-      "sub": "Essayez dans le cloud : rien à installer.",
-      "fine": "Vous hébergez vous-même ? L'édition Community est gratuite.",
-      "fine_link": "Installer Community"
+      "sub": "Essayez dans le cloud : rien à installer."
     }
   },
   "product_pages": {
@@ -10075,9 +10055,7 @@
     "cta": {
       "h2": "Votre prochaine recrue,",
       "h2_accent": "c'est une équipe IA.",
-      "sub": "Essayez dans le cloud : rien à installer.",
-      "fine": "Vous hébergez vous-même ? L'édition Community est gratuite.",
-      "fine_link": "Installer Community"
+      "sub": "Essayez dans le cloud : rien à installer."
     },
     "agents": {
       "meta": {
@@ -10242,7 +10220,7 @@
           },
           {
             "q": "Est-ce gratuit ?",
-            "a": "L'édition Community est gratuite pour toujours, sur votre propre serveur."
+            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
           }
         ]
       }
@@ -10424,11 +10402,11 @@
           },
           {
             "q": "Un workflow peut-il démarrer à heure fixe ?",
-            "a": "Sur les offres hébergées et Enterprise, oui : choisissez ses heures dans une planification, et il démarre tout seul. Dans l'édition Community, une personne le lance dans le Studio, ou une application le demande."
+            "a": "Oui : choisissez ses heures dans une planification, et il démarre tout seul."
           },
           {
             "q": "Est-ce gratuit ?",
-            "a": "L'édition Community est gratuite pour toujours, sur votre propre serveur."
+            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
           }
         ]
       }
@@ -10552,11 +10530,11 @@
           },
           {
             "q": "Les versions précédentes sont-elles gardées ?",
-            "a": "Garder des versions nommées d'un prompt, et revenir à l'une d'elles, ne fait pas partie de l'édition Community."
+            "a": "Oui. Vous gardez des versions nommées d'un prompt, et vous pouvez revenir à l'une d'elles."
           },
           {
             "q": "Est-ce gratuit ?",
-            "a": "L'édition Community est gratuite pour toujours, sur votre propre serveur."
+            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
           }
         ]
       }
@@ -10722,7 +10700,7 @@
           },
           {
             "q": "Est-ce gratuit ?",
-            "a": "L'édition Community est gratuite pour toujours, sur votre propre serveur."
+            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
           }
         ]
       }
@@ -11255,8 +11233,8 @@
               "body": "L'équipe se construit et se modifie dans le Studio, avec vos mots. L'application reste la même."
             },
             {
-              "title": "Votre serveur et vos clés",
-              "body": "L'édition Community tourne sur votre propre serveur, avec votre propre clé chez votre fournisseur de modèle d'IA."
+              "title": "Votre propre clé d'IA",
+              "body": "L'équipe tourne avec votre propre clé chez votre fournisseur de modèle d'IA."
             }
           ]
         }
@@ -11407,8 +11385,8 @@
           "body": "Chaque agent tourne sur le modèle que vous connectez : un modèle plus petit pour les étapes simples, un plus grand là où il faut raisonner."
         },
         {
-          "title": "Hébergé dans l'UE, ou sur votre machine",
-          "body": "Les espaces de travail hébergés tournent dans l'Union européenne. L'édition Community tourne sur votre propre machine ou serveur."
+          "title": "Hébergé dans l'UE",
+          "body": "Les espaces de travail hébergés tournent dans l'Union européenne."
         }
       ]
     },
@@ -11443,7 +11421,7 @@
       "h2_accent": "sans code.",
       "primary": "Voir les offres",
       "primary_href": "/fr/pricing",
-      "secondary": "Installer Community"
+      "secondary": "Démarrer l'essai"
     }
   },
   "featured_page": {
@@ -12046,16 +12024,9 @@
       "eyebrow": "Tarifs",
       "price": "0€",
       "rest": "pour commencer.",
-      "sub": "Essayez les offres hébergées pendant 14 jours, sans carte. Ou installez l'édition Community gratuite sur votre serveur.",
+      "sub": "Essayez les offres hébergées pendant 14 jours, sans carte.",
       "link": "Voir tous les tarifs",
       "tiers": [
-        {
-          "name": "Community",
-          "badge": "Gratuit pour toujours",
-          "desc": "Agents, équipes et Studio, sur votre propre serveur.",
-          "cta": "L'installer",
-          "href": "/fr/community"
-        },
         {
           "name": "Personal",
           "badge": "Cloud",
@@ -12110,7 +12081,7 @@
         },
         {
           "q": "Puis-je l'héberger moi-même ?",
-          "a": "Oui. L'édition Community est gratuite sur votre propre serveur, pour une personne. Les offres hébergées tournent à Francfort."
+          "a": "Oui. La page des tarifs présente les éditions. Les offres hébergées tournent à Francfort, sans rien à installer."
         }
       ]
     },
@@ -12122,10 +12093,6 @@
         {
           "label": "Vous construisez pour des clients ? La marque blanche est comprise dans Enterprise.",
           "href": "/fr/solutions/freelancers-and-agencies"
-        },
-        {
-          "label": "Vous hébergez vous-même ? L'édition Community est gratuite.",
-          "href": "/fr/community"
         }
       ]
     }
@@ -12857,8 +12824,8 @@
         "h1_accent": "et vos projets perso.",
         "sub": "Automatisations, agents IA et équipes d'agents IA au même endroit, qui tournent selon votre planning ou quand vous les lancez, avec vos propres règles.",
         "cta": "Démarrer l'essai",
-        "secondary": "Ou faites tourner l'édition Community sur votre propre serveur",
-        "secondary_href": "/fr/community"
+        "secondary": "Voir les offres",
+        "secondary_href": "/fr/pricing"
       },
       "sections": [
         {
@@ -12962,7 +12929,7 @@
           },
           {
             "q": "Puis-je le faire tourner sur mon propre serveur ?",
-            "a": "Oui. L'édition Community est gratuite et tourne sur votre propre serveur : agents, équipes, automatisations et le Studio, pour une personne. Les plannings sont réservés aux offres hébergées."
+            "a": "Oui. La page des tarifs présente les éditions. Les offres hébergées tournent à Francfort, sans rien à installer."
           },
           {
             "q": "Je construis aussi des automatisations au travail.",
@@ -12973,11 +12940,7 @@
       "cta": {
         "h2": "Confiez la première tâche qui revient sans cesse.",
         "h2_accent": "",
-        "sub": "Essayez les offres hébergées, ou faites tourner l'édition Community gratuite sur votre propre serveur.",
-        "second": {
-          "label": "Faites-le tourner sur votre serveur",
-          "href": "/fr/community"
-        }
+        "sub": "Démarrez votre essai de 14 jours, sans carte."
       },
       "cross": {
         "text": "Vous construisez aussi pour des clients ?",

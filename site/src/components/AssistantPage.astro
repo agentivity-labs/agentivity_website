@@ -40,7 +40,6 @@ const schema = {
     <p class="as-hero-sub">{p.hero.sub}</p>
     <div class="as-hero-cta">
       <a class="ed-btn ed-btn--navy" href={prefix + '/start'}>{t.start_cta.label}</a>
-      <a class="ed-btn ed-btn--line" href={t.site.install_href}>{p.hero.cta}</a>
       <a class="ed-btn ed-btn--line" href={prefix + '/how-it-works'}>{p.hero.cta_secondary}</a>
     </div>
     <TrialNote lang={lang} />
@@ -175,7 +174,6 @@ const schema = {
       <h2>{p.cta.h2} <em>{p.cta.h2_accent}</em></h2>
       <p class="ed-final-sub">{p.cta.sub}</p>
       <StartFree lang={lang} label={p.cta.trial} />
-      <p class="ed-final-fine"><a class="as-fine-link" href={t.site.install_href}>{p.cta.community}</a></p>
     </div>
   </section>
 
@@ -240,7 +238,6 @@ const schema = {
 .as-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
 
 /* ---------- final call ---------- */
-.as-fine-link { font-weight: 700; border-bottom: 1.5px solid currentColor; }
 
 #cta, #asks, #by-hand, #control, #know, #faq, #ask-1, #ask-2, #ask-3 { scroll-margin-top: 78px; }
 

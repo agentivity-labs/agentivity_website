@@ -11,7 +11,7 @@ faq:
   - q: "What is an AI agent builder?"
     a: "An AI agent builder is a tool where you create an AI agent without writing code: you give it a role and instructions in plain words, connect its tools and knowledge, and choose the AI model it uses. Agentivity's Studio is one, and it also lets you put several agents together in a team."
   - q: "Do I need to code to build an AI agent?"
-    a: "No. In a no-code AI agent builder you write the agent's instructions in plain words and connect its tools by drag and drop. Code is needed only if you choose a developer framework, or if you install the Community edition yourself, which needs someone comfortable with Docker."
+    a: "No. In a no-code AI agent builder you write the agent's instructions in plain words and connect its tools by drag and drop. Code is needed only if you choose a developer framework."
   - q: "How many agents should a first team have?"
     a: "Start with one agent that does its job well. When the work clearly has separate parts, such as gathering, writing and checking, make it a team of two or three. Add a member only when a task deserves its own specialist."
   - q: "Which AI model should I choose?"
@@ -44,11 +44,9 @@ A developer calls an AI model directly and writes everything else: the loop, the
 
 ## What you need before you start
 
-- **Agentivity.** A hosted plan starts with a 14-day trial, no card, and AI usage billed by your provider: [build your first team](/start). Or install the [Community edition](/community) on your own server with one command, on a machine that runs Docker.
+- **Agentivity.** A hosted plan starts with a 14-day trial, no card, and AI usage billed by your provider: [build your first team](/start).
 - **An account with an AI provider.** Agentivity connects to the main providers, for example OpenAI, Anthropic or Google Gemini. You add your connection once, in the Studio.
 - **A job you know well.** This matters more than the two points above.
-
-One caution with the Community edition: it has no sign-in yet, so anyone who can reach the server can use it. Keep it on a network you trust, and never expose it directly to the internet.
 
 ## Step 1: Pick one job
 

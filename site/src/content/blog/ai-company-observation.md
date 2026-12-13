@@ -17,7 +17,7 @@ faq:
   - q: "Can I see this in a VibeApp or through an SDK?"
     a: "No. Observation is in the Studio only, in the team and workflow editors."
   - q: "Which editions have Observation?"
-    a: "The Pro, Business and Enterprise plans. It is not in the Personal plan or the Community edition."
+    a: "The Pro, Business and Enterprise plans. It is not in the Personal plan."
 ---
 
 An AI company is easy to draw and hard to follow. Once a team holds other teams, and those teams hold specialists and workflows, a simple question becomes difficult: who actually does the work, and where do the tokens go?
@@ -123,7 +123,7 @@ It gives the group, the calls to a model, the errors, the tokens, the usual time
 ## What Observation is not
 
 - **It is not in the apps you publish.** Observation is in the Studio only, not in VibeApps or SDKs. It is for the people who build and follow the teams.
-- **It is not in every edition.** It comes with Pro, Business and Enterprise. It is not in Personal or Community.
+- **It is not in every edition.** It comes with Pro, Business and Enterprise. It is not in Personal.
 - **It does not change anything.** You read here. You change a team in the Editor.
 
 ## In short

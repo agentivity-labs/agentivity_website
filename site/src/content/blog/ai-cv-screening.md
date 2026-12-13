@@ -16,7 +16,7 @@ faq:
   - q: "Can I change the criteria?"
     a: "Yes. The workflow is drawn in the Agentivity Studio, step by step. The instructions of the AI steps are written in plain words, and the two thresholds that choose the route are in steps you can read and change."
   - q: "Where does the candidate data go?"
-    a: "The workflow runs in your workspace: on your own server with the Community edition, or in a hosted workspace stored in the European Union. The text of the CV is sent to the AI model provider used for the assessment. Check that provider's terms, and tell candidates how their data is used."
+    a: "The workflow runs in your hosted workspace, stored in the European Union. The text of the CV is sent to the AI model provider used for the assessment. Check that provider's terms, and tell candidates how their data is used."
   - q: "Is AI CV screening legal?"
     a: "It is regulated. In the European Union, the AI Act lists recruitment among high-risk uses of AI, and the GDPR gives people rights over decisions made only by automated means. Keep a person in the decision and ask your legal adviser before you go live."
 ---
@@ -156,5 +156,3 @@ CV Screening is one of the ready-made solutions included in the trial.
 5. Change the thresholds and the instructions until the cases it sends you are the ones you would want to see.
 
 Start with a role you have hired for before. You already know what a good candidate looks like, which makes it easy to tell whether the screening agrees with you, and to correct it when it does not.
-
-Prefer your own server? The same workflow comes with the free [Community edition](/community).

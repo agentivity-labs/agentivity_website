@@ -27,16 +27,16 @@ export type ComparePage = {
 const ctaEn = {
   h2: 'Build your first',
   accent: 'agent team.',
-  sub: 'Try the hosted version for 14 days, no card. Or install the Community edition on your own server.',
+  sub: 'Try the hosted version for 14 days, no card.',
   primary: { label: 'Start your trial', href: '/start?plan=pro' },
-  secondary: { label: 'Install it yourself', href: '/community/' },
+  secondary: { label: 'See the plans', href: '/pricing/' },
 };
 const ctaFr = {
   h2: 'Construisez votre première',
   accent: "équipe d'agents.",
-  sub: "Essayez la version hébergée pendant 14 jours, sans carte. Ou installez l'édition Community sur votre propre serveur.",
+  sub: "Essayez la version hébergée pendant 14 jours, sans carte.",
   primary: { label: 'Démarrer votre essai', href: '/fr/start?plan=pro' },
-  secondary: { label: "L'installer vous-même", href: '/fr/community/' },
+  secondary: { label: 'Voir les offres', href: '/fr/pricing/' },
 };
 
 export const compare: Record<string, { en: ComparePage; fr: ComparePage }> = {

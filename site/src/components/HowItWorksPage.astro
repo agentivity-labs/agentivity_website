@@ -196,17 +196,6 @@ const schema = {
       <h2 class="ed-h2">{p.start.h2} <em>{p.start.h2_accent}</em></h2>
     </header>
     <div class="hw-start">
-      <article class="hw-path hw-path--community">
-        <div class="hw-path-head">
-          <h3>{p.start.community.name}</h3>
-          <span class="hw-path-badge">{p.start.community.badge}</span>
-        </div>
-        <p>{p.start.community.body}</p>
-        <div class="hw-path-actions">
-          <a class="ed-btn ed-btn--sm ed-btn--yellow" href={t.site.install_href}>{p.start.community.install}</a>
-          <a class="hw-path-link" href={t.site.github_href} target="_blank" rel="noopener noreferrer"><GitHubIcon size={17} />{p.start.community.github}</a>
-        </div>
-      </article>
       <article class="hw-path">
         <div class="hw-path-head">
           <h3>{p.start.cloud.name}</h3>
@@ -356,10 +345,6 @@ const schema = {
 .hw-path-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .hw-path-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700; border-bottom: 1.5px solid currentColor; }
 .hw-path-link:hover { opacity: .7; }
-.hw-path--community { background: var(--ed-navy); border-color: var(--ed-navy); color: var(--ed-on-navy); }
-.hw-path--community h3 { color: #fff; }
-.hw-path--community .hw-path-badge { background: var(--ed-yellow); }
-.hw-path--community .hw-path-link { color: #fff; }
 
 /* ---------- questions ---------- */
 .hw-faq { max-width: 900px; border-top: 2px solid var(--ed-ink); }
