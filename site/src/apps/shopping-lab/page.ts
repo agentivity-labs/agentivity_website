@@ -6,6 +6,7 @@
 import type { AppPage, Member, Shot } from '../../components/app-landing/types';
 
 const template = 'https://synergi.agentivity.io/templates/shopping-lab';
+const comic = (key: string) => `/media/apps/shopping-lab/comics/${key}.webp`;
 const team = (key: string) => `/media/apps/shopping-lab/team/${key}.webp`;
 const screen = (key: string, alt: string): Shot => ({ src: `/media/apps/shopping-lab/screens/${key}.webp`, alt, width: 750, height: 1624 });
 
@@ -46,6 +47,29 @@ export const shoppingLab: AppPage = {
     primary: 'Import the Template',
     secondary: 'Build yours on Agentivity',
     note: 'The Template: the 9 agents and the tables the app reads, ready to add to your Agentivity workspace.',
+  },
+  versus: {
+    eyebrow: 'Why a team of agents',
+    h2: 'Say what you want. The team does the legwork.',
+    lead: 'Alone, a shopper reads the stores one tab at a time, then the reviews, late into the night. Here the shopper says it in one sentence, and the agents ask, read, match, compare and score at once. The shopper decides.',
+    scenes: [
+      {
+        tab: 'Quiet headphones',
+        before: {
+          label: 'Alone, with the store pages',
+          img: comic('shop-classic'),
+          alt: 'Alone: on a noisy train, Maya wants quiet headphones; she opens tab after tab, reads reviews late into the night, and ends up with the wrong pair.',
+          caption: 'Tab after tab… and the wrong pair.',
+        },
+        after: {
+          label: 'Shopping Lab',
+          img: comic('shop-team'),
+          alt: 'Shopping Lab: on the same train, Maya types one line; the Needs Analyst asks for her budget and must-haves, the agents read the stores, match and score the headphones, and she has the right pair.',
+          caption: 'One sentence: the team compares, the shopper picks.',
+        },
+        caption: 'Same shopper, same headphones, two endings.',
+      },
+    ],
   },
   cast: {
     eyebrow: 'The AI team',

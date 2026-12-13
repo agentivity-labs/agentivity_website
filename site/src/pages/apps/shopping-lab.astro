@@ -3,6 +3,7 @@
 // screens in its demo mode, and its light theme (src/apps/shopping-lab/page.ts). Not linked yet: it waits for the founder's yes.
 import AppLanding from '../../components/app-landing/AppLanding.astro';
 import AlHero from '../../components/app-landing/AlHero.astro';
+import AlVersus from '../../components/app-landing/AlVersus.astro';
 import AlSteps from '../../components/app-landing/AlSteps.astro';
 import AlCast from '../../components/app-landing/AlCast.astro';
 import AlPoints from '../../components/app-landing/AlPoints.astro';
@@ -29,6 +30,7 @@ const schema = [
     <img slot="screen" class="sl-hero-screen" src="/media/apps/shopping-lab/screens/start.webp" width="750" height="1624"
       alt="Shopping Lab’s welcome: Buy the right one, at the right price. Nine AI agents compare the stores, read the reviews and score every product for you." />
   </AlHero>
+  <AlVersus app={app} />
   <AlCast app={app} />
   <AlSteps steps={app.journey!} />
   <AlSteps steps={app.day!} />
