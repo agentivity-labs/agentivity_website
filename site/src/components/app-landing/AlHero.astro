@@ -44,7 +44,7 @@ const first = h.figure?.cycle[0];
         {app.links.code ? (
           <>
             <a class="al-btn al-btn-1" href={app.links.code} rel="noopener"><Fragment set:html={icons.github} />{h.primary}</a>
-            <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{h.secondary}</a>
+            {app.links.template && <a class="al-btn al-btn-2" href={app.links.template} rel="noopener"><Fragment set:html={icons.layers} />{h.secondary}</a>}
           </>
         ) : (
           <>

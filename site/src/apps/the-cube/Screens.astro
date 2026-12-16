@@ -1,0 +1,20 @@
+---
+// The app's real screens around the team (its queries, its Library, the Data Model and the Data Sources), one at a time with
+// arrows (Slides.astro), from the journey of page.ts.
+import Slides, { type Slide } from './Slides.astro';
+import { theCube } from './page';
+const j = theCube.journey!;
+const slides: Slide[] = j.steps.map((s) => ({
+  tab: s.t.replace(/^The (.)/, (_, c) => c.toUpperCase()), img: s.shot!.src, width: s.shot!.width, height: s.shot!.height, alt: s.alt, tag: s.t, caption: s.d,
+}));
+---
+<section class="al-sec tc-screens" id={j.id}>
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{j.eyebrow}</span>
+      <h2 class="al-h2">{j.h2}</h2>
+      <p class="al-lead">{j.lead}</p>
+    </div>
+    <div data-rv><Slides id="sc" label="Screens of the app" slides={slides} /></div>
+  </div>
+</section>

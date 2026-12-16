@@ -1,0 +1,74 @@
+---
+// theCube's product page: the app landing kit (src/components/app-landing/) with theCube's texts, the real app's screens and
+// its light theme (src/apps/the-cube/page.ts). The hero is the app filmed with its real team (a loop of about 25 s, no sound,
+// made with the website agent's capture tool, scenario the-cube). One story: a team of agents builds a new analysis for each question, instead of
+// dashboards built in advance. The hero, four questions and the four analyses the team built (Boards.astro), the team, how it
+// works (Sql.astro), the app's screens (Screens.astro), then what changes (points).
+import AppLanding from '../../components/app-landing/AppLanding.astro';
+import AlHero from '../../components/app-landing/AlHero.astro';
+import AlCast from '../../components/app-landing/AlCast.astro';
+import AlPoints from '../../components/app-landing/AlPoints.astro';
+import AlFinal from '../../components/app-landing/AlFinal.astro';
+import Boards from '../../apps/the-cube/Boards.astro';
+import Sql from '../../apps/the-cube/Sql.astro';
+import Screens from '../../apps/the-cube/Screens.astro';
+import { theCube as app } from '../../apps/the-cube/page';
+
+const url = new URL(`/apps/${app.slug}/`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    image: new URL(app.ogImage, Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    publisher: { '@type': 'Organization', name: 'Agentivity', url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: `${app.name} source code`,
+    codeRepository: app.links.code,
+    license: 'https://opensource.org/licenses/MIT',
+    programmingLanguage: 'TypeScript',
+  },
+];
+---
+<AppLanding app={app} schema={schema}>
+  <AlHero app={app}>
+    <div slot="stage" class="tc-stage">
+      <div class="tc-shot">
+        <video class="tc-hero-screen" src="/media/apps/the-cube/the-cube.mp4" poster="/media/apps/the-cube/the-cube-poster.webp"
+          width="1440" height="900" autoplay muted loop playsinline preload="auto"
+          aria-label="theCube filmed with its real team: the question Compare churn rates across customer segments is asked, the Planner, the Data Analyst, the Insight Analyst and the Board Designer light up in turn while the board is built, then the finished board arrives with its KPIs and a radar of the four segments"></video>
+      </div>
+      <div class="tc-tags" aria-hidden="true">
+        <span class="tc-tag"><i>1</i>Ask in plain words</span>
+        <span class="tc-tag"><i>2</i>The team builds the analysis</span>
+        <span class="tc-tag"><i>3</i>Every number from a query</span>
+      </div>
+    </div>
+  </AlHero>
+  <Boards />
+  <AlCast app={app} />
+  <Sql />
+  <Screens />
+  <AlPoints app={app} />
+  <AlFinal app={app} />
+</AppLanding>
+
+<style is:global>
+  body.al-body .al-h1 em{background:linear-gradient(100deg,#FF3D81 0%,#F25C54 50%,#F59E3B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tc-stage{position:relative;padding:22px 0}
+  .tc-shot{position:relative}
+  .tc-hero-screen{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#fff;border-radius:18px;border:1px solid var(--al-line);box-shadow:0 40px 80px -40px rgba(60,20,40,.45)}
+  .tc-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+  .tc-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:99px;font-weight:800;font-size:12.5px;color:#fff;white-space:nowrap;background:linear-gradient(100deg,#FF3D81,#F59E3B);box-shadow:0 12px 28px -8px rgba(200,40,90,.55)}
+  .tc-tag i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#E8366B;font-style:normal;font-size:12px}
+  @media (min-width:900px){.tc-tag{font-size:13.5px;padding:8px 15px 8px 8px}.tc-tag i{width:24px;height:24px;font-size:12.5px}}
+  @media (max-width:640px){.tc-tag{font-size:11px;padding:5px 10px 5px 5px}.tc-tag i{width:18px;height:18px;font-size:10px}}
+</style>

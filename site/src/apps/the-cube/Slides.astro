@@ -1,0 +1,84 @@
+---
+// One picture at a time, with tabs above and arrows on each side, so a section of several screens fits one screen.
+// Keyboard: the arrow keys move between tabs; touch: swipe the picture. Each slide may show the question asked above it.
+export interface Slide { tab: string; q?: string; img: string; width: number; height: number; alt: string; caption?: string; tag?: string; color?: string }
+interface Props { id: string; label: string; slides: Slide[]; ratio?: string }
+const { id, label, slides, ratio } = Astro.props;
+---
+<div class="tc-sl" data-sl>
+  <div class="al-tabs tc-sl-tabs" role="tablist" aria-label={label}>
+    {slides.map((s, i) => (
+      <button type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-p-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-sl-tab={i}>{s.tab}</button>
+    ))}
+  </div>
+  <div class="tc-sl-stage">
+    <button type="button" class="tc-sl-arrow prev" aria-label="Previous" data-sl-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" /></svg></button>
+    {slides.map((s, i) => (
+      <figure class="tc-sl-card" id={`${id}-p-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={i !== 0} style={s.color ? `--c:${s.color}` : undefined}>
+        {s.q && <p class="tc-sl-q"><span aria-hidden="true">You</span>{s.q}</p>}
+        <div class="tc-sl-img" style={`aspect-ratio:${ratio ?? `${s.width}/${s.height}`}`}>
+          <img src={s.img} width={s.width} height={s.height} loading="lazy" decoding="async" alt={s.alt} />
+        </div>
+        {(s.tag || s.caption) && <figcaption>{s.tag && <b>{s.tag}</b>}{s.caption}</figcaption>}
+      </figure>
+    ))}
+    <button type="button" class="tc-sl-arrow next" aria-label="Next" data-sl-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" /></svg></button>
+  </div>
+  <p class="tc-sl-count" aria-hidden="true"><span data-sl-n>1</span> / {slides.length}</p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sl]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-sl-tab]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.tc-sl-card')];
+    const n = root.querySelector<HTMLElement>('[data-sl-n]');
+    let cur = 0;
+    const show = (i: number, focus = false) => {
+      cur = (i + cards.length) % cards.length;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === cur)); t.tabIndex = j === cur ? 0 : -1; });
+      cards.forEach((c, j) => { c.hidden = j !== cur; });
+      if (n) n.textContent = String(cur + 1);
+      if (focus) tabs[cur].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-sl-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.slStep))));
+    let x0: number | null = null;
+    const stage = root.querySelector<HTMLElement>('.tc-sl-stage')!;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .tc-sl-tabs{justify-content:center}
+  .tc-sl-stage{position:relative;max-width:780px;margin:0 auto}
+  .tc-sl-card{margin:0;padding:16px;border-radius:22px;background:var(--al-card);border:1px solid var(--al-line);box-shadow:0 24px 48px -36px rgba(40,20,30,.35);display:flex;flex-direction:column;gap:14px;animation:tc-sl-in .35s ease}
+  .tc-sl-card[hidden]{display:none}
+  @keyframes tc-sl-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.tc-sl-card{animation:none}}
+  .tc-sl-q{margin:0;display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:600;line-height:1.4}
+  .tc-sl-q span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#E8366B);color:#fff;font-size:10.5px;font-weight:800}
+  .tc-sl-img{border-radius:14px;overflow:hidden;border:1px solid var(--al-line)}
+  .tc-sl-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+  .tc-sl-card figcaption{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--al-muted)}
+  .tc-sl-card figcaption b{padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--al-accent)) 14%,transparent);color:var(--c,var(--al-accent));font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .tc-sl-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid var(--al-line);background:var(--al-card);color:var(--al-text);cursor:pointer;box-shadow:0 12px 28px -14px rgba(40,20,30,.45);transition:transform .15s,background .15s}
+  .tc-sl-arrow:hover{transform:scale(1.06);background:var(--al-text);color:var(--al-bg)}
+  .tc-sl-arrow:focus-visible,.tc-sl-tabs button:focus-visible{outline:3px solid var(--al-accent);outline-offset:3px}
+  .tc-sl-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tc-sl-arrow.prev{left:-24px}
+  .tc-sl-arrow.next{right:-24px}
+  @media (max-width:1060px){.tc-sl-arrow.prev{left:-10px}.tc-sl-arrow.next{right:-10px}}
+  @media (max-width:640px){.tc-sl-arrow{width:40px;height:40px;margin-top:-20px}.tc-sl-arrow.prev{left:-6px}.tc-sl-arrow.next{right:-6px}.tc-sl-tabs button{font-size:13px;padding:8px 12px}}
+  .tc-sl-count{margin:12px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--al-muted)}
+</style>

@@ -1,0 +1,42 @@
+---
+// How the team works: every number on a board comes from a read-only SQL query, and the Insight Analyst checks the claims.
+// A drawn pair: a number of the churn board, then the query that gave it, as the app shows it (the app's real screen with the
+// queries open is a slide of the Screens section).
+---
+<section class="al-sec tc-sql" id="sql">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">How the team works</span>
+      <h2 class="al-h2">Every number comes from a query.</h2>
+      <p class="al-lead">The Data Analyst gets each number with read-only SQL, and the Insight Analyst keeps only what the numbers show. One click on the board shows the queries behind it.</p>
+    </div>
+    <div class="tc-pair" data-rv>
+      <div class="tc-kpi">
+        <small>Highest churned MRR</small>
+        <strong>€43,752</strong>
+        <span>Enterprise</span>
+      </div>
+      <svg class="tc-link" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 12 H66" /><path d="M60 4 L74 12 L60 20" /></svg>
+      <div class="tc-code">
+        <p><b>Overall and per-segment churn, counts, and MRR</b> · customers <em>read-only</em></p>
+        <code>SELECT segment, COUNT(*) AS total, SUM(CASE WHEN churned THEN 1 ELSE 0 END) AS churned, SUM(CASE WHEN churned THEN mrr ELSE 0 END) AS churned_mrr, SUM(mrr) AS total_mrr FROM customers GROUP BY segment;</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tc-pair{display:grid;gap:14px;align-items:center;margin-top:32px}
+  @media (min-width:900px){.tc-pair{grid-template-columns:240px 80px 1fr}}
+  .tc-kpi{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;background:var(--al-card);border:1px solid var(--al-line);box-shadow:0 20px 40px -32px rgba(40,20,30,.4)}
+  .tc-kpi small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--al-muted)}
+  .tc-kpi strong{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .tc-kpi span{font-size:13.5px;color:var(--al-muted)}
+  .tc-link{width:80px;height:24px;margin:auto;fill:none;stroke:var(--al-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:899px){.tc-link{transform:rotate(90deg)}}
+  .tc-code{padding:18px 20px;border-radius:20px;background:#17141A;color:#EDE8F0;box-shadow:0 20px 40px -28px rgba(40,20,30,.6)}
+  .tc-code p{margin:0 0 10px;font-size:13.5px;color:#B9B2BE}
+  .tc-code p b{color:#fff}
+  .tc-code em{margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(22,163,74,.18);color:#7EE2A0;font-style:normal;font-size:11.5px;font-weight:700}
+  .tc-code code{display:block;font:500 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#FFC7D8}
+</style>

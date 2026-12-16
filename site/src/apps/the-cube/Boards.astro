@@ -1,0 +1,32 @@
+---
+// The proof of the agentic approach, as pictures: four questions, four analyses the team built on the spot, each with a
+// shape the Planner chose for that question (radar, waterfall, heatmap, stacked bars). One board at a time, with arrows
+// (Slides.astro). Each board is the right pane of the app's Analyze screen, sample data of a fictitious company.
+import Slides, { type Slide } from './Slides.astro';
+const board = (tab: string, key: string, color: string, q: string, caption: string, alt: string): Slide =>
+  ({ tab, q, img: `/media/apps/the-cube/boards/${key}.webp`, width: 950, height: 650, alt, tag: tab, caption, color });
+const slides = [
+  board('Compare', 'analyze', '#8B5CF6', 'Compare churn rates across customer segments.',
+    'The team chose KPIs, a radar of the segments and a ranking.',
+    'A comparison board: churn at 8.33% overall, New customers highest at 18.92%, Enterprise lowest at 4.05%, and a radar of churn rate, customer share and MRR share for the four segments'),
+  board('Trend', 'trend', '#0EA5E9', 'How is our monthly recurring revenue trending?',
+    'The team chose KPIs, a waterfall from June to December and a line.',
+    'A trend board: MRR at 1,610,522 EUR in December, up 3.58% since June, and the bridge from June to December: expansion, contraction and churned revenue'),
+  board('Anomaly', 'anomaly', '#E8366B', 'Detect any anomalies in support ticket volume.',
+    'The team chose KPIs, a heatmap by category and weekday, and the odd days.',
+    'An anomaly board: 5,475 tickets, 26.07 a day on average, a peak of 92 on Dec 12, and a heatmap of tickets by category and weekday where payment issues peak on Monday and Saturday'),
+  board('Split', 'marketing', '#F07F2A', 'How is our marketing spend split across campaigns?',
+    'The team chose KPIs, stacked bars by month and a ranking.',
+    'A marketing board: 763,795 EUR across five campaigns, Referral highest and Email lowest, and stacked bars of the monthly spend of each campaign from June to November'),
+];
+---
+<section class="al-sec tc-boards" id="boards">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">Built for each question</span>
+      <h2 class="al-h2">Four questions. Four analyses.</h2>
+      <p class="al-lead">Nothing is drawn in advance. For each question, the Planner decides what to measure and which chart shows it best, and the team builds the board in a few minutes.</p>
+    </div>
+    <div data-rv><Slides id="bd" label="Example analyses" slides={slides} /></div>
+  </div>
+</section>
