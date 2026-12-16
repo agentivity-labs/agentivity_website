@@ -1,0 +1,96 @@
+---
+// Market Copilot's product page: the app landing kit (src/components/app-landing/) with Market Copilot's texts, the real
+// app's screens and its dark theme (src/apps/market-copilot/page.ts). A concept, not a tool to trade with: it says so at the
+// top, under the hero and in the questions (src/apps/market-copilot/Concept.astro).
+import AppLanding from '../../components/app-landing/AppLanding.astro';
+import AlHero from '../../components/app-landing/AlHero.astro';
+import AlSteps from '../../components/app-landing/AlSteps.astro';
+import AlCast from '../../components/app-landing/AlCast.astro';
+import AlPoints from '../../components/app-landing/AlPoints.astro';
+import AlFinal from '../../components/app-landing/AlFinal.astro';
+import Concept from '../../apps/market-copilot/Concept.astro';
+import Analysis from '../../apps/market-copilot/Analysis.astro';
+import { marketCopilot as app } from '../../apps/market-copilot/page';
+
+// A drawn arrow, as a charting tool draws one: a body that widens from the tail, a wide head, a handle at each end.
+// In the hero screen's own pixels (1600 x 1000).
+function arrow(ax: number, ay: number, bx: number, by: number) {
+  const len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, px = -uy, py = ux;
+  const head = 150, neck = 24, half = 72, tail = 5;
+  const nx = bx - ux * head, ny = by - uy * head;
+  const pt = (x: number, y: number) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  return {
+    body: [pt(ax + px * tail, ay + py * tail), pt(nx + px * neck, ny + py * neck), pt(nx + px * half, ny + py * half), pt(bx, by),
+      pt(nx - px * half, ny - py * half), pt(nx - px * neck, ny - py * neck), pt(ax - px * tail, ay - py * tail)].join(' '),
+    a: [ax, ay], b: [bx, by],
+  };
+}
+const arrows = [arrow(600, 400, 916, 604), arrow(740, 890, 970, 712)];
+const url = new URL(`/apps/${app.slug}/`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web',
+    image: new URL(app.ogImage, Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    publisher: { '@type': 'Organization', name: 'Agentivity', url: new URL('/', Astro.site).href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: `${app.name} source code`,
+    codeRepository: app.links.code,
+    license: 'https://opensource.org/licenses/MIT',
+    programmingLanguage: 'TypeScript',
+  },
+];
+---
+<AppLanding app={app} schema={schema}>
+  <Concept strip />
+  <AlHero app={app}>
+    <div slot="stage" class="mc-stage">
+      <div class="mc-shot">
+        <img class="mc-hero-screen" src="/media/apps/market-copilot/screens/copilot.webp" width="1600" height="1000" fetchpriority="high"
+          alt="Market Copilot: the Bitcoin daily chart with the copilot’s short position drawn on it: sell in the zone, the stop above, the target below; the desk’s answer in the chat on the right" />
+        <svg class="mc-arrows" viewBox="0 0 1600 1000" aria-hidden="true">
+          {arrows.map((ar) => (
+            <g>
+              <polygon points={ar.body} />
+              <circle cx={ar.a[0]} cy={ar.a[1]} r="15" /><circle cx={ar.b[0]} cy={ar.b[1]} r="15" />
+            </g>
+          ))}
+        </svg>
+        <span class="mc-tag mc-sell" aria-hidden="true">▼ Sell here</span>
+        <span class="mc-tag mc-tgt" aria-hidden="true">Target</span>
+      </div>
+      <span class="mc-paper" aria-hidden="true">Paper trade · no order placed</span>
+    </div>
+  </AlHero>
+  <Concept />
+  <Analysis />
+  <AlCast app={app} />
+  <AlSteps steps={app.journey!} />
+  <AlPoints app={app} />
+  <AlFinal app={app} />
+</AppLanding>
+
+<style is:global>
+  body.al-body .al-h1 em{background:linear-gradient(100deg,var(--al-accent) 0%,#F3B37E 50%,var(--al-hot2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mc-stage{position:relative;padding:22px 0}
+  .mc-hero-screen{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+  .mc-shot{position:relative}
+  .mc-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .mc-arrows polygon{fill:#2D6BF0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+  .mc-arrows circle{fill:#fff;stroke:#2D6BF0;stroke-width:7}
+  .mc-tag{position:absolute;z-index:2;margin-top:-17px;padding:8px 14px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:al-float 6s ease-in-out infinite}
+  .mc-sell{right:63.5%;top:40%;background:#D4533F}
+  .mc-tgt{right:54.5%;top:89%;background:#2E9E6A;animation-delay:-3s}
+  .mc-paper{position:absolute;z-index:2;top:-2px;right:3%;padding:6px 11px;border-radius:99px;background:#1B1B1B;border:1px solid var(--al-accent);color:var(--al-accent2);font-size:11.5px;font-weight:700;white-space:nowrap}
+  @media (min-width:900px){.mc-tag{font-size:16px;padding:10px 18px}.mc-paper{font-size:13px;padding:9px 14px;top:-6px;right:-6px}}
+  @media (prefers-reduced-motion:reduce){.mc-tag{animation:none}}
+</style>

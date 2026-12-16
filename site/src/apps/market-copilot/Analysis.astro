@@ -1,0 +1,112 @@
+---
+// What the analysis does, as pictures rather than text (the founder, 2026-12-16): the four things the agents read, then the
+// two positions the copilot can set up, long or short, drawn the way the app draws them (zone, stop, target, the path it
+// expects). Drawn here in SVG from made-up candles: no real price, no result.
+interface Candle { o: number; c: number; h: number; l: number }
+
+// Made-up candles in SVG units (a lower y is a higher price): a fall into a support (long), a rise into a resistance (short).
+const wobble = [0, 5, -3, 6, -2, 4, -4, 3, -1, 5, -3, 2];
+function series(from: number, to: number, n: number): Candle[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = from + ((to - from) * i) / n + wobble[i % wobble.length];
+    const b = from + ((to - from) * (i + 1)) / n + wobble[(i + 3) % wobble.length] * 0.6;
+    const [o, c] = i % 3 === 2 ? [b, a] : [a, b];
+    return { o, c, h: Math.min(o, c) - 4 - (i % 2) * 3, l: Math.max(o, c) + 3 + ((i + 1) % 2) * 3 };
+  });
+}
+const long = { candles: series(34, 112, 12), zone: [108, 122], stop: [122, 142], target: [44, 108], from: [200, 115], to: [290, 62] };
+const short = { candles: series(146, 66, 12), zone: [58, 72], stop: [38, 58], target: [72, 136], from: [200, 65], to: [290, 120] };
+const cards = [
+  { key: 'long', label: 'Long', verb: 'buy', arrow: '▲', when: 'When the trend goes up', d: 'Waits for the price to come down to a support, then aims higher.', ...long },
+  { key: 'short', label: 'Short', verb: 'sell', arrow: '▼', when: 'When the trend goes down', d: 'Waits for the price to climb back to a resistance, then aims lower.', ...short },
+];
+const x = (i: number) => 14 + i * 14;
+const reads = [
+  { t: 'The trend', d: '1W · 1D · 4H', icon: 'trend' },
+  { t: 'The levels', d: 'Support · resistance', icon: 'levels' },
+  { t: 'The gauges', d: 'RSI · MACD · ATR', icon: 'gauges' },
+  { t: 'The position', d: 'Long or short', icon: 'position' },
+];
+---
+<section class="al-sec mc-an" id="analysis">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">The technical analysis</span>
+      <h2 class="al-h2">Four readings. One position.</h2>
+    </div>
+    <ol class="mc-reads">
+      {reads.map((r, i) => (
+        <li data-rv style={`transition-delay:${i * 80}ms`}>
+          <svg viewBox="0 0 48 32" aria-hidden="true">
+            {r.icon === 'trend' && <><path d="M2 26 L14 18 L22 22 L34 9 L46 4" /><path class="mc-dim" d="M2 29 L46 13" /></>}
+            {r.icon === 'levels' && <><rect class="mc-res" x="2" y="5" width="44" height="6" rx="1.5" /><rect class="mc-sup" x="2" y="21" width="44" height="6" rx="1.5" /><path d="M6 24 L14 10 L22 22 L30 8 L40 23" /></>}
+            {r.icon === 'gauges' && <><path class="mc-dim" d="M6 26 A18 18 0 0 1 42 26" /><path d="M6 26 A18 18 0 0 1 32 10" /><path d="M24 26 L33 13" /></>}
+            {r.icon === 'position' && <><rect class="mc-tgt" x="16" y="3" width="30" height="13" rx="1.5" /><rect class="mc-stp" x="16" y="19" width="30" height="8" rx="1.5" /><path d="M2 22 L10 18 L16 18" /><path class="mc-dash" d="M18 17 L42 6" /></>}
+          </svg>
+          <b>{r.t}</b><span>{r.d}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="mc-pos">
+      {cards.map((c, n) => (
+        <figure class:list={['mc-card', `mc-${c.key}`]} data-rv style={`transition-delay:${n * 120}ms`}>
+          <span class="mc-badge"><i aria-hidden="true">{c.arrow}</i>{c.label} <small>· {c.verb}</small></span>
+          <svg viewBox="0 0 320 170" role="img" aria-label={`${c.label} position: ${c.d} The zone in orange, the stop in red, the target in green.`}>
+            <rect class="mc-tgt" x="186" y={c.target[0]} width="124" height={c.target[1] - c.target[0]} rx="3" />
+            <rect class="mc-stp" x="186" y={c.stop[0]} width="124" height={c.stop[1] - c.stop[0]} rx="3" />
+            <rect class="mc-zone" x="150" y={c.zone[0]} width="160" height={c.zone[1] - c.zone[0]} rx="3" />
+            {c.candles.map((k, i) => (
+              <g class={k.c < k.o ? 'mc-up' : 'mc-down'}>
+                <line x1={x(i)} x2={x(i)} y1={k.h} y2={k.l} />
+                <rect x={x(i) - 4} y={Math.min(k.o, k.c)} width="8" height={Math.max(2, Math.abs(k.c - k.o))} rx="1" />
+              </g>
+            ))}
+            <path class="mc-path" d={`M${c.from[0]} ${c.from[1]} L${c.to[0]} ${c.to[1]}`} marker-end={`url(#mc-head-${c.key})`} />
+            <defs><marker id={`mc-head-${c.key}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker></defs>
+            <text x="194" y={c.target[0] + (c.key === 'long' ? 15 : c.target[1] - c.target[0] - 7)} class="mc-t-tgt">Target</text>
+            <text x="194" y={c.stop[0] + (c.key === 'long' ? c.stop[1] - c.stop[0] - 6 : 14)} class="mc-t-stp">Stop</text>
+            <text x="304" y={c.zone[0] + 11} text-anchor="end" class="mc-t-zone">Zone</text>
+          </svg>
+          <figcaption><b>{c.when}</b>{c.d}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mc-an-note">A paper trade: nothing is bought or sold.</p>
+  </div>
+</section>
+
+<style>
+  .mc-reads{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:900px){.mc-reads{grid-template-columns:repeat(4,1fr)}}
+  .mc-reads li{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;background:var(--al-card);border:1px solid var(--al-line)}
+  .mc-reads svg{width:56px;height:38px;margin-bottom:8px;fill:none;stroke:var(--al-accent2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .mc-reads b{font-size:16px}
+  .mc-reads span{font-size:13.5px;color:var(--al-muted)}
+  .mc-pos{display:grid;gap:16px;margin-top:16px}
+  @media (min-width:900px){.mc-pos{grid-template-columns:1fr 1fr}}
+  .mc-card{position:relative;margin:0;padding:18px 18px 16px;border-radius:22px;background:var(--al-card);border:1px solid var(--al-line)}
+  .mc-card svg{display:block;width:100%;height:auto;margin-top:12px}
+  .mc-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-weight:800;font-size:15px;color:#fff}
+  .mc-badge i{font-style:normal;font-size:13px}
+  .mc-badge small{font-weight:600;opacity:.85;font-size:13px}
+  .mc-long .mc-badge{background:#2E9E6A}
+  .mc-short .mc-badge{background:#D4533F}
+  .mc-card figcaption{margin-top:10px;font-size:14px;color:var(--al-muted);line-height:1.5}
+  .mc-card figcaption b{display:block;color:var(--al-text);font-size:15.5px}
+  .mc-up rect{fill:#ECEBE8}.mc-up line{stroke:#ECEBE8}
+  .mc-down rect{fill:#D9773F}.mc-down line{stroke:#D9773F}
+  .mc-card line{stroke-width:1.4}
+  .mc-zone{fill:color-mix(in srgb,#D9773F 30%,transparent);stroke:#D9773F;stroke-width:1.5}
+  .mc-tgt{fill:color-mix(in srgb,#9FD3AE 20%,transparent);stroke:#9FD3AE;stroke-width:1}
+  .mc-stp{fill:color-mix(in srgb,#EF9A8C 22%,transparent);stroke:#EF9A8C;stroke-width:1}
+  .mc-reads .mc-tgt,.mc-reads .mc-stp,.mc-reads .mc-res,.mc-reads .mc-sup{stroke-width:1.2}
+  .mc-reads .mc-res{fill:color-mix(in srgb,#EF9A8C 22%,transparent);stroke:#EF9A8C}
+  .mc-reads .mc-sup{fill:color-mix(in srgb,#9FD3AE 20%,transparent);stroke:#9FD3AE}
+  .mc-dim{stroke:var(--al-line)!important}
+  .mc-dash{stroke-dasharray:3 3}
+  .mc-path{fill:none;stroke:var(--al-text);stroke-width:1.6;stroke-dasharray:5 4}
+  .mc-card marker path{fill:var(--al-text)}
+  .mc-card text{font-family:var(--al-font);font-size:11px;font-weight:700}
+  .mc-t-tgt{fill:#9FD3AE}.mc-t-stp{fill:#EF9A8C}.mc-t-zone{fill:#E8894F}
+  .mc-an-note{margin-top:14px;font-size:13.5px;color:var(--al-muted);text-align:center}
+</style>

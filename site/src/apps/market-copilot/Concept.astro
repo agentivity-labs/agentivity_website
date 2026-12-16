@@ -1,0 +1,41 @@
+---
+// Market Copilot is a concept, not a tool to trade with (the founder's rule): a strip at the very top of the page, and right
+// after the hero the warning the app itself shows before anything else, with its screen.
+import AlShot from '../../components/app-landing/AlShot.astro';
+import { screen } from './page';
+interface Props { strip?: boolean }
+const { strip = false } = Astro.props;
+const shot = screen('warning', 'Before you start: Market Copilot is a concept. Do not use it to trade. Then why, and the button I understand: this is a concept, not a trading tool');
+---
+{strip ? (
+  <div class="mc-strip" role="note">
+    <div class="al-wrap"><b>Concept only, not for trading.</b> Analysis only · not financial advice · paper trades only · no orders, no exchange connection</div>
+  </div>
+) : (
+  <section class="al-sec mc-concept" id="concept">
+    <div class="al-wrap mc-concept-grid">
+      <div data-rv>
+        <span class="al-eyebrow">Before you start</span>
+        <h2 class="al-h2">A concept. Not a tool to trade with.</h2>
+        <ul class="mc-rules">
+          <li><b>Not financial advice</b><span>No advice to buy, sell or hold anything.</span></li>
+          <li><b>Paper trades only</b><span>No order placed. No exchange or bank connected.</span></li>
+          <li><b>Plans can be wrong</b><span>Made automatically. AI agents make mistakes.</span></li>
+          <li><b>Crypto is very volatile</b><span>Traders can lose all the money they put in.</span></li>
+        </ul>
+      </div>
+      <div data-rv><AlShot shot={shot} alt={shot.alt} device="desktop" /></div>
+    </div>
+  </section>
+)}
+
+<style>
+  .mc-strip{background:color-mix(in srgb,var(--al-accent) 16%,var(--al-bg));border-bottom:1px solid color-mix(in srgb,var(--al-accent) 40%,transparent);font-size:13.5px;line-height:1.45;color:var(--al-text);padding:9px 0;text-align:center}
+  .mc-strip b{color:var(--al-accent2)}
+  .mc-concept-grid{display:grid;gap:32px;align-items:center}
+  @media (min-width:900px){.mc-concept-grid{grid-template-columns:.9fr 1.1fr;gap:48px}}
+  .mc-rules{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mc-rules li{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:16px;background:var(--al-card);border:1px solid color-mix(in srgb,var(--al-accent) 35%,var(--al-line))}
+  .mc-rules b{color:var(--al-accent2);font-size:15px}
+  .mc-rules span{color:var(--al-muted);font-size:13.5px;line-height:1.45}
+</style>
