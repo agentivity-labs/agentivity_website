@@ -5,6 +5,7 @@
 import type { AppPage, Member, Shot } from '../../components/app-landing/types';
 
 const repo = 'https://github.com/agentivity-labs/awesome-ai-vibe-apps/tree/main/productivity/the_cube';
+const template = 'https://synergi.agentivity.io/templates/the-cube';
 export const screen = (key: string, alt: string, height = 1000): Shot =>
   ({ src: `/media/apps/the-cube/screens/${key}.webp`, alt, width: 1600, height });
 
@@ -35,8 +36,7 @@ export const theCube: AppPage = {
     font: 'Inter, system-ui, sans-serif',
     fontsHref: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
   },
-  // The Template is not on Synergi yet: no Template button until it is.
-  links: { code: repo, start: '/start/' },
+  links: { code: repo, template, start: '/start/' },
   bar: { built: 'Built on Agentivity', builtLong: 'Built on Agentivity, the AI cloud of your app', href: '/', cta: 'Build yours' },
   hero: {
     tag: 'Code on GitHub · MIT licence',
@@ -118,10 +118,12 @@ export const theCube: AppPage = {
     { q: 'How long does an answer take?', a: 'A few minutes: five agents plan, query, check and draw each analysis in turn, and the board appears when they are done.' },
     { q: 'Is the sample data real?', a: 'No. It is a fictitious subscription company: 900 customers, seven months of revenue, 5,475 support tickets and 350 rows of campaign spend. The companies and people in it are invented.' },
     { q: 'Do I need an account?', a: 'No. Each browser is an anonymous visitor with its own Library.' },
-    { q: 'Does it need the AI team to work?', a: 'Yes. The team runs in an Agentivity workspace, imported with its data tables (see the code’s README).' },
+    { q: 'Does it need the AI team to work?', a: 'Yes. The team runs in an Agentivity workspace, imported from the Template with its data tables.' },
   ],
   footer: {
     disclaimer: 'The data on the screens is sample data from a fictitious subscription company: its customers, figures and campaigns are invented.',
-    links: [],
+    links: [
+      { label: 'The Template on Synergi', href: template },
+    ],
   },
 };
