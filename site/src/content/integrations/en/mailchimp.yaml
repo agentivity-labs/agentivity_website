@@ -17,6 +17,8 @@ does:
     body: It reads a contact of an audience by email address, and lists the contacts of an audience, all or those with a status. It also lists your campaigns, with their subject, status and when they were sent.
   - title: Archive or delete
     body: It archives a contact, who leaves the audience and can be added back, or deletes them and their personal data for good.
+  - title: Make and send campaigns
+    body: It drafts a campaign for an audience, a segment or a tag, with its subject, sender and HTML, checks that it is ready, sends a test to a few addresses, then sends it or schedules it on a quarter-hour.
 ops:
   trigger: []
   actions:
@@ -107,6 +109,7 @@ limits:
   - 'The key acts for the person who made it and does not expire: delete it in Mailchimp to take the access back.'
   - '"Delete for good" erases the contact''s personal data, and Mailchimp will not let them be imported again.'
   - 'An agent reads by default: adding, tagging, archiving or deleting a contact works only once you allow it on its Mailchimp tool.'
+  - 'Creating, testing, sending and scheduling a campaign are allowed the same way, one by one. A campaign sent cannot be called back: put an approval before the send so a person reads the test first.'
 faq:
   title: Questions
   items:
@@ -116,3 +119,5 @@ faq:
     a: Only if they are added as pending. Otherwise they are added as subscribed, or with the status your automation sets.
   - q: Can an agent choose the tags?
     a: Yes. From the form, the order or the conversation, the agent decides which tags fit, following your instructions.
+  - q: Can it send a campaign?
+    a: 'Yes, once you allow it. It drafts the campaign, checks it and sends a test; then it sends it now or at the time you set. Until then, the campaign stays a draft in Mailchimp.'

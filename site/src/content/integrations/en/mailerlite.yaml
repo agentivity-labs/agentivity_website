@@ -17,6 +17,8 @@ does:
     body: It reads a subscriber by ID or email address, and lists your subscribers, all or those with a status.
   - title: Remove or forget
     body: It removes a subscriber from the account, or deletes them and their data for good, as the GDPR requires.
+  - title: Make and send campaigns
+    body: It drafts a campaign for your groups or segments, then sends it now or schedules it; a scheduled one can be cancelled back to draft.
 ops:
   trigger: []
   actions:
@@ -105,7 +107,7 @@ connect:
 limits:
   title: Good to know
   items:
-  - 'It works on subscribers and groups. It does not write or send your campaigns: you do that in MailerLite.'
+  - 'It works on subscribers and groups, and on campaigns: creating, sending, scheduling and deleting one are allowed one by one on its MailerLite tool. MailerLite sends no test email this way: put an approval before the send so a person reads the campaign first.'
   - 'MailerLite accepts 120 calls a minute: a step that goes through many subscribers waits when it needs to.'
   - '"Forget" deletes the subscriber''s data for good, within 30 days.'
 faq:
@@ -116,4 +118,4 @@ faq:
   - q: Will it create duplicates?
     a: No. "Create or update" finds the subscriber by email address and updates them when they exist.
   - q: Can it send a campaign?
-    a: No. It keeps the list up to date; the campaigns are sent from MailerLite.
+    a: 'Yes, once you allow it. It drafts the campaign for your groups or segments, then sends it now or at the time you set. A campaign sent cannot be called back.'

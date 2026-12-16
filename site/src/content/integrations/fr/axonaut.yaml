@@ -14,9 +14,9 @@ does:
   - title: Créer des devis
     body: Il crée un devis pour une entreprise avec ses lignes (« 2 x Journée de conseil @ 600 (20%) »), sa date de validité et un commentaire. Le devis reste en attente jusqu'à la réponse du client.
   - title: Suivre la réponse
-    body: "Une étape d'automatisation note la réponse du client : accepté (Axonaut crée alors le contrat) ou refusé. Un agent liste les devis par statut, par entreprise ou depuis une date, avec l'adresse de leur PDF."
+    body: "Une étape d'automatisation note la réponse du client : accepté (Axonaut crée alors le contrat) ou refusé. Un agent liste les devis par statut, par entreprise ou depuis une date, avec l'adresse de leur PDF, et note aussi la réponse si vous l'y autorisez."
   - title: Factures et paiements
-    body: Une étape d'automatisation crée une facture pour une entreprise avec ses lignes, son échéance et le numéro de commande du client. Un agent liste les factures non payées, lit une facture avec ses paiements, et liste les paiements reçus.
+    body: Une étape d'automatisation crée une facture pour une entreprise avec ses lignes, son échéance et le numéro de commande du client. Un agent liste les factures non payées, lit une facture avec ses paiements, et liste les paiements reçus ; il crée aussi une facture si vous l'y autorisez.
 ops:
   trigger: []
   actions:
@@ -109,7 +109,7 @@ limits:
   title: Bon à savoir
   items:
   - La clé donne accès à tout le compte Axonaut.
-  - "Un agent lit par défaut : ajouter une entreprise ou un contact, créer un devis, chaque droit est à activer sur son outil Axonaut."
+  - "Un agent lit par défaut : ajouter une entreprise ou un contact, créer un devis, créer une facture, noter la réponse du client, chaque droit est à activer sur son outil Axonaut."
   - Marquer un devis comme accepté fait créer son contrat par Axonaut.
 faq:
   title: Questions
@@ -117,7 +117,7 @@ faq:
   - q: Envoie-t-il le devis au client ?
     a: Non. L'agent crée le devis dans Axonaut ; l'envoi reste à vous.
   - q: Les factures sont-elles créées sans moi ?
-    a: "C'est une étape d'automatisation qui crée la facture. Placez une validation avant elle : une personne vérifie d'abord."
+    a: "Une étape d'automatisation crée la facture, ou un agent si vous lui en donnez le droit. Placez une validation avant : une personne vérifie d'abord."
   - q: D'où viennent les prix ?
     a: "De ce que vous lui donnez : une table de tarifs dans Agentivity, la demande elle-même, ou vos instructions."
   - q: Faut-il savoir coder ?
