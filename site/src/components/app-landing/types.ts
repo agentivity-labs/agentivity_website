@@ -58,6 +58,8 @@ export interface AppPage {
   day?: Steps;
   /** Two endings of the same moments, a classic tool against the app's team (one pair of pictures per scene). */
   versus?: { eyebrow: string; h2: string; lead: string; scenes: VersusScene[] };
+  /** A comic: the same moment in a classic app (top row) and in this app with its team (bottom row), one picture. */
+  comic?: { eyebrow: string; h2: string; lead: string; img: Shot };
   /** What the app shows, in a few points (for the developer who will take it). */
   points?: { eyebrow: string; h2: string; lead: string; items: { t: string; d: string }[] };
   /** How to run it, in a few numbered steps. */

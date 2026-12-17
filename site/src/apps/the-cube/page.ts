@@ -92,6 +92,17 @@ export const theCube: AppPage = {
       },
     ],
   },
+  comic: {
+    eyebrow: 'A classic app, or an agentic app',
+    h2: 'The question changes. The board follows.',
+    lead: 'A dashboard answers the questions it was built for. A team of agents builds the board for the question you ask today.',
+    img: {
+      src: '/media/apps/the-cube/comic.webp',
+      alt: "A comic in two rows. The classic app: the old dashboard does not answer, the ticket waits in the data team's queue, and weeks later the question has changed. The agentic app: the manager asks why churn went up, the Planner picks what to measure, the Data Analyst gets every number with read-only SQL, the Insight Analyst rejects a claim the numbers do not back, and a new board arrives in minutes.",
+      width: 1600,
+      height: 1318,
+    },
+  },
   points: {
     eyebrow: 'Agentic, on Agentivity',
     h2: 'A team instead of a dashboard.',

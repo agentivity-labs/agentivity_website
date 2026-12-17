@@ -7,6 +7,7 @@
 import AppLanding from '../../components/app-landing/AppLanding.astro';
 import AlHero from '../../components/app-landing/AlHero.astro';
 import AlCast from '../../components/app-landing/AlCast.astro';
+import AlComic from '../../components/app-landing/AlComic.astro';
 import AlPoints from '../../components/app-landing/AlPoints.astro';
 import AlFinal from '../../components/app-landing/AlFinal.astro';
 import Boards from '../../apps/the-cube/Boards.astro';
@@ -53,6 +54,7 @@ const schema = [
       </div>
     </div>
   </AlHero>
+  <AlComic app={app} />
   <Boards />
   <AlCast app={app} />
   <Sql />

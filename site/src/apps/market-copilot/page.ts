@@ -87,6 +87,17 @@ export const marketCopilot: AppPage = {
       },
     ],
   },
+  comic: {
+    eyebrow: 'A classic app, or an agentic app',
+    h2: 'Not alone with the chart.',
+    lead: 'A classic charting app gives you the indicators and leaves you with them. Here, a team reads the chart, checks itself and explains it in plain words. A concept, not financial advice.',
+    img: {
+      src: '/media/apps/market-copilot/comic.webp',
+      alt: 'A comic in two rows. The classic app: a beginner alone with RSI and MACD jargon ends up guessing. The agentic app: the Market Reader reads three timeframes, the Setup Builder sets a zone, a stop and a target, the Skeptic rejects a claim the numbers do not back, and the Copilot explains the plan in plain words. A concept, not financial advice.',
+      width: 1600,
+      height: 1360,
+    },
+  },
   points: {
     eyebrow: 'Agentic, on Agentivity',
     h2: 'Numbers from a script. Words from the agents.',

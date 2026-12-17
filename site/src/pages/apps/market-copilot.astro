@@ -6,6 +6,7 @@ import AppLanding from '../../components/app-landing/AppLanding.astro';
 import AlHero from '../../components/app-landing/AlHero.astro';
 import AlSteps from '../../components/app-landing/AlSteps.astro';
 import AlCast from '../../components/app-landing/AlCast.astro';
+import AlComic from '../../components/app-landing/AlComic.astro';
 import AlPoints from '../../components/app-landing/AlPoints.astro';
 import AlFinal from '../../components/app-landing/AlFinal.astro';
 import Concept from '../../apps/market-copilot/Concept.astro';
@@ -71,6 +72,7 @@ const schema = [
       <span class="mc-paper" aria-hidden="true">Paper trade · no order placed</span>
     </div>
   </AlHero>
+  <AlComic app={app} />
   <Concept />
   <Analysis />
   <AlCast app={app} />

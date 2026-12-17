@@ -1,0 +1,24 @@
+---
+// A comic: the same moment in a classic app and in the app with its team of agents (one illustrated strip, the classic app
+// on top, the agentic app below). It puts the agentic side first, right after the hero.
+import type { AppPage } from './types';
+interface Props { app: AppPage }
+const c = Astro.props.app.comic!;
+---
+<section class="al-sec al-comic" id="classic-or-agentic">
+  <div class="al-wrap">
+    <div data-rv>
+      <span class="al-eyebrow">{c.eyebrow}</span>
+      <h2 class="al-h2">{c.h2}</h2>
+      <p class="al-lead">{c.lead}</p>
+    </div>
+    <figure class="al-comic-fig" data-rv>
+      <img src={c.img.src} alt={c.img.alt} width={c.img.width} height={c.img.height} loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .al-comic-fig{margin:36px auto 0;max-width:1000px}
+  .al-comic-fig img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--al-line);box-shadow:0 40px 80px -48px rgba(0,0,0,.45)}
+</style>
