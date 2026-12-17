@@ -93,7 +93,7 @@ Also in this section: [how a person stays in control](/docs/introduction/how-a-p
 - [The four showcases and what each one teaches](/docs/showcases/the-four-showcases/)
 - [Invoice Clerk](/docs/showcases/invoice-clerk/): one agent with tools and a table
 - [Shopping Lab](/docs/showcases/shopping-lab/): nine agents one after another
-- [Trip Manager Team](/docs/showcases/trip-manager-team/): a manager and its specialists
+- [Trip Agency](/docs/showcases/trip-manager-team/): a manager and its specialists
 - [CV Screening](/docs/showcases/cv-screening/): a workflow with AI steps
 
 ## Give it to other people
@@ -109,7 +109,7 @@ Also in this section: [how a person stays in control](/docs/introduction/how-a-p
 - [Find your way around the Studio](/docs/studio/find-your-way-in-the-studio/), then each screen: [agents, teams and workflows](/docs/studio/lists-of-agents-teams-and-workflows/), [an editor](/docs/studio/editor/), [the Observation tab](/docs/studio/observation/), [Executions](/docs/studio/executions/), [Templates](/docs/studio/templates/), [settings, theme and small controls](/docs/studio/settings-theme-and-controls/)
 - [Connect with OpenRouter](/docs/guides/connect-with-openrouter/), one account and no key to copy
 - [Connect an AI model](/docs/guides/connect-a-model/), with a key of your own
-- [Add, change or remove credentials](/docs/guides/manage-credentials/)
+- [Manage and rotate credentials](/docs/guides/manage-credentials/)
 - [Share your work as a Template](/docs/guides/share-a-template/)
 - [Organise your work in folders](/docs/guides/organise-with-folders/)
 - Reference: [every node of the Nodes catalog](/docs/reference/nodes/), [the routes of the API](/docs/reference/api/), and [the settings of the server](/docs/reference/configuration/)

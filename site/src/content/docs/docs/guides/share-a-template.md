@@ -115,9 +115,9 @@ On the other side:
 3. The window **Import a Template** shows what the Template is and what it will create.
 4. Select **Import**.
 
-![The window Import a Template: the picture, the name, the version and the author of the Template, its description, "What you get" with one tile per kind of thing (here 1 team, 13 agents, 2 data tables), "Where it goes" with the folder Top level, and the buttons Choose another file, Cancel and Import.](images/import-a-template-window.jpg)
+![The window Import a Template: the picture, the name, the version and the author of the Template, its description, "What you get" with one tile per kind of thing (here 1 team, 13 agents, 6 data tables), "Where it goes" with the folder Top level, and the buttons Choose another file, Cancel and Import.](images/import-a-template-window.jpg)
 
-The window counts what you get, one tile per kind of thing, for example "1 Team", "13 Agents" and "2 Data tables". The Knowledge Bases go in the folder you chose under **Where it goes**, like the rest.
+The window counts what you get, one tile per kind of thing, for example "1 Team", "13 Agents" and "6 Data tables". The Knowledge Bases go in the folder you chose under **Where it goes**, like the rest.
 
 ![The window Template imported: what was created, the model connection the agent now uses, and the list To set up before it reads its documents, with the base Product manuals, its Path to fill in and a button Set up.](images/template-imported-with-a-base-to-set-up.jpg)
 

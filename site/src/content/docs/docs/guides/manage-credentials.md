@@ -1,6 +1,6 @@
 ---
-title: "Add, change or remove credentials"
-description: "Manage the keys and accounts your agents, teams and workflows connect with. Add a connection, replace a key, copy a connection or delete it."
+title: "Manage and rotate credentials"
+description: "Add, copy or delete the keys your agents use. To rotate a key, type the new one and save: agents use it at their next execution, unchanged."
 sidebar:
   order: 5
 editUrl: false

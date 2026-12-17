@@ -31,7 +31,7 @@ When you create a team, the Studio asks **How will this team work?** The pattern
 
 **Group Chat**: the members must react to each other. Example: a writer and a critic improve a text over a few turns.
 
-**Manager-led**: the work has many parts, and someone must decide what to do next. Example: the **Trip Manager Team** showcase, where a manager sends the flight, the hotel and the transfers to different specialists.
+**Manager-led**: the work has many parts, and someone must decide what to do next. Example: the **Trip Agency** showcase, where a manager sends the flight, the hotel and the transfers to different specialists.
 
 ## What each pattern needs
 

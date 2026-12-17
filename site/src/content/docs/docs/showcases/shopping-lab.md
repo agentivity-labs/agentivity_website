@@ -66,4 +66,4 @@ An execution uses the AI model many times: nine agents work, and several of them
 
 ## Next step
 
-[Trip Manager Team](/docs/showcases/trip-manager-team/).
+[Trip Agency](/docs/showcases/trip-manager-team/).

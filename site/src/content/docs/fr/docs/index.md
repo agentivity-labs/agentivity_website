@@ -90,7 +90,7 @@ Dans cette section aussi : [comment une personne garde la main](/fr/docs/introdu
 - [Les quatre démonstrations et ce que chacune enseigne](/fr/docs/showcases/the-four-showcases/)
 - [Invoice Clerk](/fr/docs/showcases/invoice-clerk/) : un agent avec des outils et une table
 - [Shopping Lab](/fr/docs/showcases/shopping-lab/) : neuf agents l'un après l'autre
-- [Trip Manager Team](/fr/docs/showcases/trip-manager-team/) : un manager et ses spécialistes
+- [Trip Agency](/fr/docs/showcases/trip-manager-team/) : un manager et ses spécialistes
 - [CV Screening](/fr/docs/showcases/cv-screening/) : un workflow avec des étapes d'IA
 
 ## Le mettre à disposition d'autres personnes

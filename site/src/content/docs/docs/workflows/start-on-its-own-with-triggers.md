@@ -139,6 +139,11 @@ An agent or a team reads one sentence about the event, for example "Calendly mee
 | **Facebook Pages** | New lead, New comment (checked at a regular pace) | A lead: someone sent a lead ads form of the Page, chosen by its ID. It gives the answers by question, with the e-mail, name and phone when the form asks them. A comment: someone commented on one of the 10 latest posts of the Page. |
 | **Instagram** | New comment, New post (checked at a regular pace) | A comment on one of the 10 latest posts of the account. A post or a reel the account published, from Instagram or from elsewhere. |
 | **Bluesky** | Notification (checked at a regular pace) | The account is mentioned, answered or quoted; and, if you choose, followed, liked or reposted. |
+| **Outlook** | New e-mail (checked at a regular pace) | The e-mail arrives in a folder (the Inbox when you choose none), from anyone or only from some senders, addresses or domains. It gives the body as text, the sender, the recipients, and whether it has attachments. |
+| **Outlook Calendar** | Event created, Event changed (checked at a regular pace) | Changed covers a move, a new name, a cancellation and the answers of the attendees. |
+| **OneDrive and SharePoint** | File added or changed (checked at a regular pace) | Watches a folder and its subfolders, or the whole drive when you choose none, in OneDrive or in a SharePoint document library. |
+| **Excel** | New row in a table (checked at a regular pace) | Rows added at the end of an Excel table. Each row comes keyed by the headers of the table, for example `row.Name` and `row.Email`. |
+| **Microsoft Teams** | New chat message (checked at a regular pace) | A chat chosen by its ID (the **Chat** operation, **List**). What the account wrote itself starts nothing. |
 | **Mastodon** | Notification (checked at a regular pace) | The account is mentioned or answered; and, if you choose, followed, favourited or boosted. |
 | **PrestaShop** | New order (checked at a regular pace) | An order placed in the shop. |
 | **Telegram** | Message received | The text, the chat, who sent it. |
@@ -149,7 +154,7 @@ The triggers **Email opened** and **Link clicked** work only when the open or li
 
 ### Events checked at a regular pace
 
-Facebook Pages, Instagram, Bluesky, Mastodon and PrestaShop call no address for their events. For these, Agentivity asks the application what is new. You choose and make them like the others, in the same list; their sentence ends with "Checked every 5 minutes, or as often as the plan starts a schedule."
+Facebook Pages, Instagram, Bluesky, Mastodon, PrestaShop and the five Microsoft 365 steps call no address for their events. For these, Agentivity asks the application what is new. You choose and make them like the others, in the same list; their sentence ends with "Checked every 5 minutes, or as often as the plan starts a schedule."
 
 - **The pace.** Every 5 minutes, but never more often than your plan lets a schedule start. Like a schedule, it keeps a hosted workspace awake.
 - **The first check only notes where things stand.** What existed before you made the trigger starts nothing.

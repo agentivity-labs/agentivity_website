@@ -62,7 +62,7 @@ Open the portal through the shared address.
 
 The welcome screen lists your solutions, one card each. Select a card: the conversation opens, and for a team, the team is drawn on the right.
 
-![The portal: a welcome screen with one card for the solution Trip Manager Team](images/portal-solutions.jpg)
+![The portal: a welcome screen with one card for the solution Trip Agency](images/portal-solutions.jpg)
 
 ## Make it yours
 

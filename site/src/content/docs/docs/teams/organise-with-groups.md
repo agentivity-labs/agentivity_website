@@ -26,7 +26,7 @@ The name says the meaning. The colour makes it visible. A colour alone means not
 
 ## Example: a team
 
-Trip Manager Team has a manager and twelve specialists. Its groups follow what the traveller needs:
+Trip Agency has a manager and twelve specialists. Its groups follow what the traveller needs:
 
 | Group | Members |
 |---|---|
@@ -35,7 +35,7 @@ Trip Manager Team has a manager and twelve specialists. Its groups follow what t
 | **Money** | Payment, Reservation |
 | **Support** | On-Trip Assistant |
 
-![The team Trip Manager Team: the manager in the centre, and around it four coloured zones with their names and sizes: Booking 6, Advice 3, Money 2 and Support 1](images/groups-trip-manager.jpg)
+![The team Trip Agency: the manager in the centre, and around it four coloured zones with their names and sizes: Booking 6, Advice 3, Money 2 and Support 1](images/groups-trip-manager.jpg)
 
 At a glance, you see that this team is mostly about booking, and where to look for a member.
 

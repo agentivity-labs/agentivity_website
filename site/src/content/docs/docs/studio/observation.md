@@ -26,7 +26,7 @@ You read all this on the drawing you already know. There is no table to learn an
 
 The bar below the switch has four readings: **Groups**, **Errors**, **Tokens** and **Latency**. The drawing does not move between them, so your eye stays on the same place when you change reading.
 
-![The Observation tab of the team Trip Manager Team, reading Groups: the members in their coloured zones around the manager, with the names Money, Booking, Advice and Support](images/observation-groups.png)
+![The Observation tab of the team Trip Agency, reading Groups: the members in their coloured zones around the manager, with the names Money, Booking, Advice and Support](images/observation-groups.png)
 
 ## The four readings
 

@@ -25,7 +25,7 @@ Start with the first one. Move to the next only when the people who use the solu
 
 The portal is a ready-made web application. It shows a welcome screen with one card per solution.
 
-![The portal: a welcome screen titled What can we help you with, and one card for the solution Trip Manager Team](images/portal-solutions.jpg)
+![The portal: a welcome screen titled What can we help you with, and one card for the solution Trip Agency](images/portal-solutions.jpg)
 
 A person selects a card and writes a request. The conversation is on the left. When the solution is a team, the team is drawn on the right.
 
@@ -41,7 +41,7 @@ The portal is an example application, published with its source. A developer ins
 
 When a job deserves its own application, a developer builds it with the SDK. The application decides which solution it talks to, and adds its own screens around the conversation: a list of trips, a detail page, a payment step.
 
-Trip Planner is published as an example, with its source. It talks to one team, the **Trip Manager Team** showcase, and reads two data tables to list the trips.
+Trip Planner is published as an example, with its source. It talks to one team, the **Trip Agency** showcase, and reads two data tables to list the trips.
 
 ## How to choose
 

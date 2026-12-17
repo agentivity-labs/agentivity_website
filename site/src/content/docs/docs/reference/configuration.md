@@ -11,7 +11,7 @@ lastUpdated: false
 
 An Agentivity server works without any setting. This page is for the day you need to change one: limit who can call it, send telemetry to your own collector, accept larger files.
 
-Connections to AI models and other services are not here. You manage them in the Studio: see [Add, change or remove credentials](/docs/guides/manage-credentials/).
+Connections to AI models and other services are not here. You manage them in the Studio: see [Manage and rotate credentials](/docs/guides/manage-credentials/).
 
 ## How to change a setting
 

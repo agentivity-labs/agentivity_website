@@ -11,7 +11,7 @@ lastUpdated: false
 
 The fastest way to understand Agentivity is to open a solution that is already built. Agentivity offers showcase solutions as Templates. A Template is one file that holds a solution and everything it needs: its agents, its team or its workflow, and its data tables.
 
-<video controls muted playsinline preload="metadata" src="/docs-media/en/getting-started/images/import-a-showcase.mp4" aria-label="A recording of the Studio: in Templates, the card Trip Manager Team is selected, Import is selected, Import is confirmed in the window, and Open shows the team in its editor"></video>
+<video controls muted playsinline preload="metadata" src="/docs-media/en/getting-started/images/import-a-showcase.mp4" aria-label="A recording of the Studio: in Templates, the card Trip Agency is selected, Import is selected, Import is confirmed in the window, and Open shows the team in its editor"></video>
 
 Recorded from the product, played faster.
 
@@ -25,7 +25,7 @@ Recorded from the product, played faster.
 
 | Solution | What it contains | What it does |
 |---|---|---|
-| **Trip Manager Team** | 1 team, 13 agents, 2 data tables | A manager and its specialists plan a full trip: flight, hotel, car, dining, transport. The bookings are simulated. |
+| **Trip Agency** | 1 team, 13 agents, 6 data tables | A manager and its specialists plan a full trip: flight, hotel, car, dining, transport. The bookings are simulated. |
 | **Shopping Lab** | 1 team, 9 agents, 5 data tables | Compares a product across stores and writes a recommendation. |
 | **Invoice Clerk** | 1 agent, 1 data table | Reads the supplier invoices you upload, files each one and checks its figures. |
 | **CV Screening** | 1 workflow | Compares a CV with a job description and proposes what to do with it. |
@@ -37,13 +37,13 @@ From the Studio:
 1. In the menu on the left, select **Templates**. At the end of the [welcome guide](/docs/getting-started/welcome-guide/), **Start from a Template** opens the same section.
 2. Select the card of the solution, then **Import**. The window **Import a Template** opens. It shows the name of the Template, its version and author, what you get, and where it goes.
 
-![The window Import a Template for Trip Manager Team: its picture, its version and author, its description, "What you get" (1 team, 13 agents, 2 data tables), "Where it goes" with the folder Top level, and the buttons Choose another file, Cancel and Import](images/import-a-template.jpg)
+![The window Import a Template for Trip Agency: its picture, its version and author, its description, "What you get" (1 team, 13 agents, 6 data tables), "Where it goes" with the folder Top level, and the buttons Choose another file, Cancel and Import](images/import-a-template.jpg)
 
 3. Select **Import**.
-4. Wait for the message **Template imported**. It says "is in your library" and counts what was created, for example "16 new items, ready to use": 1 team, 13 agents and 2 data tables.
-5. Select **Open Trip Manager Team**, the button of the message, to open it in its editor.
+4. Wait for the message **Template imported**. It says "is in your library" and counts what was created, for example "20 new items, ready to use": 1 team, 13 agents and 6 data tables.
+5. Select **Open Trip Agency**, the button of the message, to open it in its editor.
 
-![The message Template imported: Trip Manager Team is in your library, 16 new items, with 1 team, 13 agents and 2 data tables, a green line that says which model credentials the agents now use, and the buttons Close and Open Trip Manager Team](images/template-imported.jpg)
+![The message Template imported: Trip Agency is in your library, 20 new items, with 1 team, 13 agents and 6 data tables, a green line that says which model credentials the agents now use, and the buttons Close and Open Trip Agency](images/template-imported.jpg)
 
 The import always creates new copies. Nothing you already have is changed.
 
@@ -60,9 +60,9 @@ The agents of a Template were set up with the model connection of their author. 
 
 The solution opens in its editor and you see it drawn on the canvas.
 
-![The team Trip Manager Team in its editor: the dark hexagon of the manager at the top, its specialists below in tinted groups, the pill Manager-led beside the name, and the panel Info on the right](images/showcase-opened.jpg)
+![The team Trip Agency in its editor: the dark hexagon of the manager at the top, its specialists below in tinted groups, the pill Manager-led beside the name, and the panel Info on the right](images/showcase-opened.jpg)
 
-For **Trip Manager Team**, you see the manager, a larger dark hexagon, at the top and its specialists below, gathered in groups. The imported agents and the team are also in **Studio** > **Agents & Workflows**.
+For **Trip Agency**, you see the manager, a larger dark hexagon, at the top and its specialists below, gathered in groups. The imported agents and the team are also in **Studio** > **Agents & Workflows**.
 
 ## If it does not work
 

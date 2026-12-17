@@ -1,6 +1,6 @@
 ---
-title: "Trip Manager Team, a manager and its specialists"
-description: "The Trip Manager Team showcase plans a trip with the traveller. A Manager-led team of thirteen agents, with simulated bookings and payment."
+title: "Trip Agency, a manager and its specialists"
+description: "The Trip Agency showcase plans a trip with the traveller. A Manager-led team of thirteen agents, with simulated bookings and payment."
 sidebar:
   order: 4
 editUrl: false
@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/showcases/trip-manager-team.md. Do not edit here: edit the source and publish again. -->
 
-Trip Manager Team plans a complete trip with the traveller: flights, hotel, car, dining, transfers, insurance, activities. It is a **Manager-led** team: a manager decides which specialist works next.
+Trip Agency plans a complete trip with the traveller: flights, hotel, car, dining, transfers, insurance, activities. It is a **Manager-led** team: a manager decides which specialist works next.
 
 Everything is simulated. No real booking is made and no real payment is taken: each specialist plays the part of a booking service.
 
@@ -17,12 +17,16 @@ Everything is simulated. No real booking is made and no real payment is taken: e
 
 | Element | What it is |
 |---|---|
-| The team **Trip Manager Team** | A Manager-led team of thirteen members. |
+| The team **Trip Agency** | A Manager-led team of thirteen members. |
 | Thirteen agents | The manager and twelve specialists. |
-| The table `trips` | One row per trip: destination, dates, travellers, budget, itinerary. |
-| The table `trip_bookings` | One row per booking of a trip: its kind, its label, its status. |
+| The table `clients` | One file per traveller: profile, documents and their expiry dates. |
+| The table `trips` | One row per trip: its plan, its status as it moves, and a link back to the client. |
+| The table `trip_travellers` | One row per traveller on a trip, with passport details, written before a flight is booked. |
+| The table `trip_bookings` | One row per finalised reservation, one row per service. |
+| The table `trip_payments` | One row per payment of a trip, from awaiting payment to paid or refused. |
+| The table `approvals` | Decisions waiting for an adviser: over-budget choices, refused payments, questions the team cannot answer. |
 
-![The team Trip Manager Team in its editor: the manager, a dark hexagon, at the top, the twelve specialists below in tinted groups, and the pill Manager-led beside the name](images/trip-manager-team.jpg)
+![The team Trip Agency in its editor: the manager, a dark hexagon, at the top, the twelve specialists below in tinted groups, and the pill Manager-led beside the name](images/trip-manager-team.jpg)
 
 ## The members
 
@@ -45,7 +49,7 @@ Everything is simulated. No real booking is made and no real payment is taken: e
 
 ## Try it
 
-1. Open **Studio** > **Agents & Workflows** and open **Trip Manager Team**.
+1. Open **Studio** > **Agents & Workflows** and open **Trip Agency**.
 2. In the switch at the top, select **Execution**.
 3. Ask for a trip in one sentence: a city, the dates, the number of travellers and a budget.
 4. Answer when a specialist shows options.

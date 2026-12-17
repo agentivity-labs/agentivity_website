@@ -36,7 +36,7 @@ The table appears in the list.
 The details of each setting of a column are in [Look at a Data Table and change its columns](/docs/data-tables/view-and-change-a-table/).
 
 A table can also come ready-made: a Template that carries tables adds them to your workspace when you import it. For
-example, **Trip Manager Team** adds two tables. See [Try a ready-made solution](/docs/getting-started/try-a-ready-made-solution/).
+example, **Trip Agency** adds six tables. See [Try a ready-made solution](/docs/getting-started/try-a-ready-made-solution/).
 
 ## Name tables and columns well
 
