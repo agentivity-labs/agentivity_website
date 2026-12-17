@@ -48,45 +48,47 @@ const lead = c.lead_member;
           {a.scenes.map((s, i) => <button type="button" role="tab" data-tab aria-selected={String(i === 0)}>{s.tab}</button>)}
         </div>
       )}
-      <Phone team={team} label={a.alt}>
+      <Phone team={team} label={a.alt} about={a.about}>
         {a.scenes.map((s, i) => (
           <div class="al-scn" data-scn hidden={i !== 0}>
             <div class="al-u" data-step data-d="500">{s.user}</div>
-            <div class="al-typing" data-step data-transient data-d="500"><i /><i /><i /></div>
-            <div class="al-who" data-step data-d="1300"><Av m={lead} />{lead.name}</div>
+            <div class="al-team" data-step data-transient data-d="500">
+              <div><span class="al-spin" />Your coaches are on it<em>1 of 4 done</em></div>
+              <div><Av m={lead} />{lead.name}<em>Coordinating your coaches</em></div>
+            </div>
+            <div class="al-team" data-step data-d="1800"><div><span class="al-ok" />Your coaches are on it<em>4 of 4 done</em></div></div>
+            <div class="al-who" data-step data-d="250"><Av m={lead} />{lead.name}</div>
             {s.coach && <div class="al-c" data-step data-d="250">{s.coach}</div>}
             {s.choice && (
               <>
                 <div class="al-card al-choice" data-step data-choice data-d="500">
                   <h4>{s.choice.question}</h4>
-                  <div class="al-xs">
+                  <div class="al-xr">
                     {s.choice.options.map((o, k) => (
-                      <div class="al-x" data-fig-wrap>
-                        <div class="al-xfig" style={o.tint ? `background:${o.tint}` : undefined}><canvas data-fig={o.key}></canvas></div>
+                      <div class="al-xc" data-fig-wrap data-pick={k === s.choice!.pick ? '' : undefined}>
+                        <div class="al-xs" style={o.tint ? `background:${o.tint}` : undefined}><canvas data-fig={o.key}></canvas></div>
                         <b>{o.name}</b>
                         <em>{o.muscles}</em>
                         <span>{o.why}</span>
-                        <i class="al-xb" data-pick={k === s.choice!.pick ? '' : undefined}>This one</i>
+                        <i class="al-xb" />
                       </div>
                     ))}
                   </div>
                 </div>
-                <div class="al-u" data-step data-press="pick" data-d="2600">{s.choice.answer}</div>
-                <div class="al-typing" data-step data-transient data-d="400"><i /><i /><i /></div>
+                <div class="al-u" data-step data-press="pick" data-d="2800">{s.choice.answer}</div>
+                <div class="al-team" data-step data-transient data-d="500"><div><span class="al-spin" />Your coaches are on it<em>2 of 4 done</em></div></div>
+                <div class="al-who" data-step data-d="1600"><Av m={lead} />{lead.name}</div>
               </>
             )}
-            <div class="al-card" data-step data-d="500">
+            <div class="al-card" data-step data-d="400">
               <h4>{s.card}</h4>
               {s.rows.map((r) => (
-                <div class:list={['al-row', { 'has-fig': r.fig }]} data-step data-d="650" data-fig-wrap={r.fig ? '' : undefined}>
-                  {r.fig && <div class="al-rfig"><canvas data-fig={r.fig}></canvas></div>}
-                  <div>
-                    {r.from && <><s>{r.from}</s> → </>}<b>{r.to}</b>
-                    <span>{r.why}</span>
-                  </div>
+                <div class="al-row" data-step data-d="650">
+                  {r.from && <><s>{r.from}</s> → </>}<b>{r.to}</b>
+                  <span>{r.why}</span>
                 </div>
               ))}
-              <div class="al-acts" data-acts><span>Approve</span><span>Not this</span></div>
+              <div class="al-acts" data-acts><span /><span>Not this</span></div>
             </div>
             <div class="al-done" data-step data-press data-d="1500"><Fragment set:html={icons.check} />{s.done}</div>
           </div>
@@ -108,18 +110,20 @@ const lead = c.lead_member;
   @media (min-width:900px){.al-adapt-demo{margin-top:80px}}
   .al-after{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:16px}
   .al-says-h{font-size:14px;font-weight:700;color:var(--al-muted);margin:0 0 2px;letter-spacing:0}
-  /* The app's widgets in the chat: a choice of moves, each drawn in 3D, and change lines with their move beside them. */
-  .al-xs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-  .al-x{display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.35;color:#8C8A9C}
-  .al-xfig{position:relative;aspect-ratio:1/1;border-radius:18px;background:#2C2560;overflow:hidden;margin-bottom:6px}
-  .al-xfig canvas,.al-rfig canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
-  .al-x.is-ready canvas,.al-row.is-ready canvas{opacity:1}
-  .al-x b{color:#14131C;font-size:14px;font-weight:800}
-  .al-x em{font-style:normal;color:#FF8A5C;font-weight:600}
-  .al-xb{margin-top:6px;display:grid;place-items:center;height:36px;border-radius:99px;background:#F1F0F6;color:#14131C;font-style:normal;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
-  .al-choice.press .al-xb[data-pick]{background:#7B5CF5;color:#fff;transform:scale(.94);box-shadow:0 0 0 6px rgba(123,92,245,.25)}
-  .al-row.has-fig{display:flex;gap:10px;align-items:center}
-  .al-rfig{position:relative;flex:none;width:52px;height:52px;border-radius:14px;background:#2C2560;overflow:hidden}
+  /* The app's choice of moves: cards side by side, each move in 3D on its tint, as its ExerciseChoice widget. */
+  .al-xr{display:flex;gap:10px;margin:10px -14px 0;padding:0 14px 4px;overflow:hidden}
+  .al-xc{flex:none;width:176px;background:#0E0D14;border-radius:22px;padding:7px;display:flex;flex-direction:column;gap:3px;transition:opacity .4s}
+  .al-xs{position:relative;height:158px;border-radius:17px;overflow:hidden;background:#2C2560}
+  .al-xs canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+  .al-xc.is-ready canvas{opacity:1}
+  .al-xc b{font-size:13.5px;font-weight:700;padding:3px 5px 0;color:#F3F2F8}
+  .al-xc em,.al-xc span{font-size:12px;line-height:1.3;padding:0 5px;font-style:normal;color:#9C9BAE}
+  .al-xc em{color:#FF8A5C}
+  .al-xb{margin-top:4px;padding:8px;border-radius:99px;background:#1A1924;font-size:12.5px;font-weight:700;color:#8B70FF;font-style:normal;text-align:center;transition:transform .2s,background .3s,color .3s}
+  .al-xb::after{content:"This one"}
+  .al-choice.press .al-xc:not([data-pick]){opacity:.45}
+  .al-choice.press [data-pick] .al-xb{background:#8B70FF;color:#fff;transform:scale(.96)}
+  .al-choice.press [data-pick] .al-xb::after{content:"Chosen"}
   .al-says-wide{display:none}
   @media (min-width:900px){.al-says-wide{display:grid}.al-says-narrow{display:none}}
 </style>

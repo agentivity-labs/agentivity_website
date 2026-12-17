@@ -95,7 +95,7 @@ export const momentum: AppPage = {
         },
         card: 'What changes today',
         rows: [
-          { from: 'Lat pulldown, 3 × 10', to: 'Band row, 3 × 10 each arm', why: 'Same back work, no machine needed.', fig: 'bandrow' },
+          { from: 'Lat pulldown, 3 × 10', to: 'Band row, 3 × 10 each arm', why: 'Same back work, no machine needed.' },
           { from: 'The rest of the session', to: 'Unchanged', why: 'Only the lat pulldown changes.' },
         ],
         done: 'Today updated',
@@ -106,8 +106,8 @@ export const momentum: AppPage = {
         card: 'What changes on Wednesday',
         rows: [
           { from: 'Standing calf raise', to: 'Removed', why: 'Makes room for back and shoulder work.' },
-          { to: 'New: Band row, 2 × 10 each arm', why: 'The gentlest pull for the shoulder.', fig: 'bandrow' },
-          { to: 'New: Lateral raise, 2 × 10, light', why: 'Kept light for the shoulder.', fig: 'lateral' },
+          { to: 'New: Band row, 2 × 10 each arm', why: 'The gentlest pull for the shoulder.' },
+          { to: 'New: Lateral raise, 2 × 10, light', why: 'Kept light for the shoulder.' },
         ],
         done: 'Wednesday updated',
       },
@@ -123,7 +123,7 @@ export const momentum: AppPage = {
         done: 'Saturday updated',
       },
     ],
-    alt: 'The coaches answer in the chat with the app’s own widgets: a choice of two moves, each shown in 3D, then a change card. In one scene, the standing calf raise removed from Wednesday, a band row and a light lateral raise added, each with its reason, and the buttons Approve and Not this.',
+    alt: 'The coaches answer in the chat with the app’s own widgets: a choice of two moves side by side, each shown in 3D, then a change card to approve. In one scene, the standing calf raise removed from Wednesday, a band row and a light lateral raise added, each with its reason, and the buttons Approve and Not this.',
   },
   moves: {
     eyebrow: 'Exercises in 3D',

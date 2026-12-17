@@ -13,9 +13,8 @@ export interface AppTheme {
 export interface Shot { src: string; alt: string; width: number; height: number }
 /** A member of the app's team. `img`: an illustrated portrait (square); without it, initials in the member's colour. */
 export interface Member { initials: string; name: string; color: string; tag: string; role: string; img?: string }
-/** One line of a change card: what was there (none for an addition), what replaces it, and why. `fig`: the move's key,
- * drawn in 3D beside the line (apps with a 3D figure). */
-export interface ChangeRow { from?: string; to: string; why: string; fig?: string }
+/** One line of a change card: what was there (none for an addition), what replaces it, and why. */
+export interface ChangeRow { from?: string; to: string; why: string }
 /** A choice the team offers in the chat, as the app's widget does: one card per option, its move in 3D, and the person
  * picks one (`pick`: the index picked in the scene; `answer`: what the person's reply bubble says). */
 export interface SceneChoice { question: string; options: (Move & { why: string })[]; pick: number; answer: string }
@@ -47,7 +46,7 @@ export interface AppPage {
   };
   cast?: { eyebrow: string; h2: string; lead: string; lead_member: Member; members: Member[] };
   adapt?: {
-    eyebrow: string; h2: string; lead: string; after: string; saysTitle: string; says: { say: string; does: string }[];
+    eyebrow: string; h2: string; lead: string; after: string; saysTitle: string; about?: string; says: { say: string; does: string }[];
     scenes: Scene[]; alt: string;
     /** A before / after: the same moment in a classic app and in this one (a picture each). */
     versus?: { before: Versus; after: Versus; caption: string };

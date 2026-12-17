@@ -122,43 +122,65 @@ body.al-body ::selection{background:var(--al-accent);color:#fff}
 
 /* ---------- Phone chat replica (light, as in the app) ---------- */
 .al-phone.tall{height:680px}
-.al-phone{position:relative;width:100%;max-width:390px;margin:0 auto;border-radius:44px;border:9px solid #23222D;background:#F4F3F9;color:#16151F;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;height:600px;font-size:15px}
-.al-phone-top{display:flex;align-items:center;gap:12px;padding:20px 18px 12px;background:#F4F3F9;position:relative;z-index:2;box-shadow:0 10px 16px -8px #F4F3F9}
-.al-phone-top b{font-size:17px;font-weight:800;letter-spacing:-.02em}
-.al-phone-top .al-heads{display:flex;gap:4px}
-.al-phone-top .al-av{width:30px;height:30px;font-size:11px;box-shadow:none}
-.al-phone-top .al-av::after{display:none}
-.al-chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:8px 16px 18px;overflow:hidden}
-.al-scn{display:flex;flex-direction:column;gap:10px}
+/* A phone showing the app's coach chat, in the app's own look (its colours and sizes, from the app's styles). */
+.al-phone{position:relative;width:100%;max-width:386px;margin:0 auto;border-radius:54px;border:10px solid #22212C;background:#0E0D14;color:#F3F2F8;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;height:640px;font-size:14.5px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.al-phone-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 18px 8px;background:#0E0D14;position:relative;z-index:2;box-shadow:0 12px 16px -6px #0E0D14}
+.al-phone-top>div{display:flex;align-items:center;gap:10px}
+.al-bk{width:44px;height:44px;border-radius:50%;background:#24232F;border:1px solid #2C2B39;display:grid;place-items:center;color:#F3F2F8}
+.al-bk svg{width:18px;height:18px}
+.al-phone-top b{display:block;font-size:15.5px;font-weight:700;margin-bottom:4px}
+.al-phone-top .al-heads{display:flex;gap:5px}
+.al-phone-top .al-av{width:28px;height:28px;font-size:10px;box-shadow:none}
+.al-phone-top .al-av::after{right:-1px;bottom:-1px;width:9px;height:9px;border:2px solid #0E0D14;transform:none;opacity:1}
+.al-ctx{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:#28224A;color:#8B70FF;white-space:nowrap}
+.al-chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:11px;padding:8px 12px 10px;overflow:hidden}
+.al-say{margin:0 12px 14px;padding:15px 18px;border-radius:26px;background:#1A1924;color:#9C9BAE;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.45);display:flex;justify-content:space-between;align-items:center}
+.al-say i{width:30px;height:30px;border-radius:10px;background:#8B70FF;opacity:.45}
+.al-scn{display:flex;flex-direction:column;gap:11px}
 .al-scn[hidden]{display:none}
-.al-u{align-self:flex-end;max-width:84%;padding:11px 15px;border-radius:22px 22px 6px 22px;background:#7B5CF5;color:#fff;font-weight:500;line-height:1.4}
-.al-who{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#7B5CF5}
-.al-who .al-av{width:26px;height:26px;font-size:10px;box-shadow:none}
+.al-u{align-self:flex-end;max-width:82%;padding:11px 14px;border-radius:22px 22px 6px 22px;background:#8B70FF;color:#fff;font-size:14px;line-height:1.4}
+.al-who{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#8B70FF}
+.al-who .al-av{width:22px;height:22px;font-size:9px;box-shadow:none}
 .al-who .al-av::after{display:none}
-.al-c{line-height:1.5;color:#1D1C27}
-.al-typing{display:flex;gap:5px;padding:12px 16px;border-radius:18px;background:#fff;align-self:flex-start}
-.al-typing i{width:7px;height:7px;border-radius:50%;background:#B9B4CF;animation:al-dot 1s infinite}
+.al-c{line-height:1.5;color:#F3F2F8;font-size:14.5px}
+.al-typing{display:flex;gap:5px;padding:12px 16px;border-radius:18px;background:#1A1924;align-self:flex-start}
+.al-typing i{width:7px;height:7px;border-radius:50%;background:#8B70FF;animation:al-dot 1s infinite}
 .al-typing i:nth-child(2){animation-delay:.15s}.al-typing i:nth-child(3){animation-delay:.3s}
 @keyframes al-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.al-card{background:#fff;border-radius:24px;padding:16px 16px 14px;box-shadow:0 2px 0 rgba(20,10,60,.04)}
-.al-card h4{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;color:#14131C}
-.al-row{padding:9px 0;border-top:1px solid #ECEAF3;font-size:13.5px;line-height:1.42}
-.al-card h4+.al-row{border-top:0}
-.al-row s{text-decoration:none;color:#8C8A9C;background:linear-gradient(#8C8A9C,#8C8A9C) 0 55%/0% 1.5px no-repeat;transition:background-size .6s .15s ease}
+/* The team at work, as the app's chat shows it: who is on it, then how many are done. */
+.al-team{border:1px solid #2C2B39;border-radius:18px;font-size:12.5px;color:#F3F2F8;overflow:hidden}
+.al-team>div{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.al-team>div+div{border-top:1px solid #2C2B39;color:#9C9BAE}
+.al-team em{margin-left:auto;font-style:normal;color:#9C9BAE}
+.al-team .al-av{width:22px;height:22px;font-size:9px;box-shadow:none}
+.al-team .al-av::after{display:none}
+.al-spin{width:12px;height:12px;border-radius:50%;border:2px solid #8B70FF;border-right-color:transparent;animation:al-spin .8s linear infinite;flex:none}
+.al-ok{width:14px;height:14px;border-radius:50%;background:#2BC48A;flex:none;position:relative}
+.al-ok::after{content:"";position:absolute;left:4.5px;top:2.5px;width:3px;height:6px;border:solid #0E0D14;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes al-spin{to{transform:rotate(1turn)}}
+/* The app's widgets: a card on the chat, its title, lines, and its buttons. */
+.al-card{background:#1A1924;border-radius:26px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.al-card h4{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0 0 8px;color:#F3F2F8}
+.al-row{padding:8px 0;border-bottom:1px solid #2C2B39;font-size:13.5px;line-height:1.42}
+.al-row:last-of-type{border-bottom:0}
+.al-row s{text-decoration:none;color:#9C9BAE;background:linear-gradient(#9C9BAE,#9C9BAE) 0 55%/0% 1.5px no-repeat;transition:background-size .6s .15s ease}
 .al-row.on s{background-size:100% 1.5px}
-.al-row b{color:#14131C;font-weight:800}
-.al-row span{display:block;color:#8C8A9C;font-size:12.5px;margin-top:2px}
-.al-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.al-acts span{display:grid;place-items:center;height:44px;border-radius:99px;font-weight:700;font-size:14.5px;background:#F1F0F6;color:#14131C;transition:transform .2s,box-shadow .2s,background .2s}
-.al-acts span:first-child{background:#7B5CF5;color:#fff}
-.al-acts.press span:first-child{transform:scale(.94);box-shadow:0 0 0 6px rgba(123,92,245,.25)}
-.al-done{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#16382C;color:#7FE6B9;font-weight:700;font-size:14px}
+.al-row b{color:#F3F2F8;font-weight:700}
+.al-row span{display:block;color:#9C9BAE;font-size:12px;margin-top:2px}
+.al-acts{display:flex;gap:7px;margin-top:11px}
+.al-acts span{flex:1;display:grid;place-items:center;padding:13px 8px;border-radius:99px;font-weight:700;font-size:13.5px;background:#0E0D14;color:#F3F2F8;transition:transform .2s,box-shadow .2s,background .3s,color .3s}
+.al-acts span:first-child{background:#8B70FF;color:#fff}
+.al-acts span:first-child::after{content:"Approve"}
+.al-acts.press span:first-child{background:#16382C;color:#7FE6B9}
+.al-acts.press span:first-child::after{content:"Approved"}
+.al-acts.press span+span{display:none}
+.al-done{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#16382C;color:#7FE6B9;font-weight:700;font-size:13.5px}
 .al-done svg{width:16px;height:16px}
-.al-opt{display:flex;gap:10px;padding:11px 12px;border:1px solid #E4E2EC;border-radius:14px;background:#F6F5FA;margin-top:8px;font-size:13.5px;line-height:1.35}
-.al-opt i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #9C99AE;margin-top:2px}
-.al-opt b{display:block;font-weight:700;color:#14131C;font-size:14.5px}
-.al-opt span{color:#8C8A9C}
-.al-q{font-weight:700;color:#14131C;font-size:15px}
+.al-opt{display:flex;gap:10px;padding:11px 12px;border:1px solid #2C2B39;border-radius:14px;background:#0E0D14;margin-top:8px;font-size:13.5px;line-height:1.35}
+.al-opt i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #9C9BAE;margin-top:2px}
+.al-opt b{display:block;font-weight:700;color:#F3F2F8;font-size:14px}
+.al-opt span{color:#9C9BAE}
+.al-q{font-weight:800;color:#F3F2F8;font-size:17px;letter-spacing:-.02em}
 /* Steps of a scripted chat: hidden until the player shows them; shown at once without motion. */
 [data-step]{opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;transition:opacity .45s,transform .45s,max-height .5s;margin-top:-10px}
 [data-step].on{opacity:1;transform:none;max-height:640px;margin-top:0;overflow:visible}
