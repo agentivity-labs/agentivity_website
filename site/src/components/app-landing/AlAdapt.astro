@@ -110,10 +110,11 @@ const lead = c.lead_member;
   @media (min-width:900px){.al-adapt-demo{margin-top:80px}}
   .al-after{text-align:center;color:var(--al-muted);font-size:14.5px;margin-top:16px}
   .al-says-h{font-size:14px;font-weight:700;color:var(--al-muted);margin:0 0 2px;letter-spacing:0}
-  /* The app's choice of moves: cards side by side, each move in 3D on its tint, as its ExerciseChoice widget. */
-  .al-xr{display:flex;gap:10px;margin:10px -14px 0;padding:0 14px 4px;overflow:hidden}
-  .al-xc{flex:none;width:176px;background:#0E0D14;border-radius:22px;padding:7px;display:flex;flex-direction:column;gap:3px;transition:opacity .4s}
-  .al-xs{position:relative;height:158px;border-radius:17px;overflow:hidden;background:#2C2560}
+  /* The app's choice of moves, as its ExerciseChoice widget: each move in 3D on its tint. Both cards fit the phone's width
+     (the app scrolls them sideways; a demo nobody can swipe must show them whole). */
+  .al-xr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .al-xc{min-width:0;background:#0E0D14;border-radius:22px;padding:7px;display:flex;flex-direction:column;gap:3px;transition:opacity .4s}
+  .al-xs{position:relative;aspect-ratio:1/1.05;border-radius:17px;overflow:hidden;background:#2C2560}
   .al-xs canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
   .al-xc.is-ready canvas{opacity:1}
   .al-xc b{font-size:13.5px;font-weight:700;padding:3px 5px 0;color:#F3F2F8}
