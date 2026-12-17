@@ -95,6 +95,16 @@
   ],
   "redirects": [
     {
+      "source": "/connections/sharepoint{/}?",
+      "destination": "/connections/onedrive/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/connections/sharepoint{/}?",
+      "destination": "/fr/connections/onedrive/",
+      "permanent": true
+    },
+    {
       "source": "/use-cases{/}?",
       "destination": "/solutions",
       "permanent": true

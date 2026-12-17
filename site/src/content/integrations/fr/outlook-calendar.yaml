@@ -1,0 +1,108 @@
+app: Outlook Calendar
+title: "Agents IA Outlook Calendar : réunions calées | Agentivity"
+description: Un agent IA Outlook Calendar trouve quand vos collègues sont libres, planifie la réunion avec un lien Teams, répond aux invitations et déplace vos événements.
+h1: Outlook Calendar
+h1_accent: agents IA
+promise: Une réunion où tout le monde peut venir,
+promise_accent: calée en une demande.
+lead: "Un agent IA Outlook Calendar lit ce qui est prévu, trouve quand vos collègues sont libres et planifie la réunion avec un lien Microsoft Teams. Il répond aux invitations, et déplace ou annule les événements quand les plans changent."
+does:
+  title: Ce que vos agents font dans Outlook Calendar
+  items:
+  - title: Voir ce qui est prévu
+    body: Il liste les événements entre deux moments, les 7 prochains jours par défaut, chaque répétition à part, avec leurs participants et leur lien de réunion.
+  - title: Trouver un créneau commun
+    body: Il lit les disponibilités de collègues de la même organisation entre deux moments, pour trouver quand ils peuvent tous se voir.
+  - title: Planifier des réunions
+    body: Il crée un événement avec son objet, ses horaires, son lieu, sa description et ses participants, qui reçoivent une invitation, et un lien de réunion Teams si demandé.
+  - title: Déplacer, annuler, répondre
+    body: "Il modifie un événement et ses participants sont prévenus ; il annule un événement que le compte organise, ou décline celui auquel il est invité ; il accepte, accepte provisoirement ou décline une invitation, avec un mot."
+ops:
+  trigger:
+  - name: Événement créé
+    body: Lance le travail quand un événement arrive dans le calendrier du compte, créé là ou reçu en invitation.
+  - name: Événement modifié
+    body: Lance le travail quand un événement change, déplacé, renommé ou annulé, ou quand ses participants répondent.
+  actions:
+  - group: Événements
+    items:
+    - name: Lister
+      body: Les événements entre deux moments, dans l'ordre, chaque répétition à part.
+    - name: Lire
+      body: Un événement en entier, ses participants et leurs réponses, son lien de réunion et sa description.
+    - name: Créer
+      body: Invite ses participants, avec un lien de réunion Teams si demandé ; à une heure ou sur la journée.
+    - name: Modifier
+      body: Change son objet, ses horaires, ses participants, son lieu ou sa description ; les participants sont prévenus.
+    - name: Annuler
+      body: Annule un événement que le compte organise, avec un mot ; celui auquel il est invité est décliné.
+    - name: Répondre
+      body: Accepte, accepte provisoirement ou décline une invitation, avec un mot à l'organisateur.
+  - group: Disponibilités
+    items:
+    - name: Disponibilités
+      body: Celles de collègues de la même organisation, entre deux moments.
+  - group: Calendriers
+    items:
+    - name: Lister
+      body: Les calendriers du compte, et s'il peut les modifier.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: Un collègue demande
+    title: Sur le Desk
+    caption: Un collègue demande une réunion
+    sub: Une heure la semaine prochaine, à trois.
+  trigger:
+    label: Demande sur le Desk
+    sub: un collègue demande
+    icon: chat
+  agent:
+    label: Agent IA
+    sub: trouve une heure commune
+  exits:
+  - label: Planifier la réunion
+    icon: calendar
+    tool: Outlook Calendar
+    logos:
+    - self
+    note: Avec un lien Teams ; invitations envoyées.
+example:
+  title: Un exemple
+  body: Une réunion avec trois personnes très prises, calée en une demande.
+  steps:
+  - "Votre collègue demande sur le Desk : une heure la semaine prochaine avec le responsable commercial et le chargé de compte, pour revoir une proposition."
+  - Un agent lit les disponibilités des trois pour la semaine prochaine et trouve une heure où tous sont libres.
+  - Il propose le créneau, et votre collègue le valide.
+  - Il crée l'événement avec son objet, les participants et un lien de réunion Teams. Outlook envoie les invitations.
+  result: La réunion est dans le calendrier de chacun avec son lien Teams, sans fil d'e-mails pour trouver une date.
+connect:
+  title: Connecter Outlook Calendar
+  steps:
+  - Dans Administration, Credentials, choisissez New credentials puis Microsoft.
+  - Cliquez sur Connect with Microsoft, choisissez votre compte Microsoft professionnel, scolaire ou personnel, et acceptez ce qu'Agentivity demande.
+  - La même connexion sert pour Outlook, Outlook Calendar, OneDrive et SharePoint, Excel et Microsoft Teams.
+  docs:
+    label: Lire le guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Bon à savoir
+  items:
+  - "Vous vous connectez avec votre compte Microsoft : aucune clé à coller, et Agentivity ne voit jamais votre mot de passe."
+  - Les événements et les invitations fonctionnent avec les comptes professionnels, scolaires et personnels. Les liens Teams et les disponibilités des collègues demandent un compte professionnel ou scolaire.
+  - Les heures sont lues dans le fuseau que vous donnez, en UTC sinon.
+  - Un agent lit par défaut. Créer, modifier, annuler et répondre s'autorisent un par un sur son outil Outlook Calendar.
+  - Les déclencheurs regardent les événements nouveaux et modifiés toutes les 5 minutes, ou au rythme des planifications de votre offre.
+trademark: Microsoft, Outlook et Microsoft Teams sont des marques du groupe Microsoft. Agentivity n'est ni affilié à Microsoft, ni parrainé ou approuvé par Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Ajoute-t-il un lien Teams ?
+    a: Oui, si demandé, avec un compte professionnel ou scolaire. Le lien figure dans l'invitation que reçoivent les participants.
+  - q: Voit-il quand mes collègues sont libres ?
+    a: Oui, pour les collègues de la même organisation, avec un compte professionnel ou scolaire. Il voit les créneaux libres et occupés, pas le sujet de leurs événements.
+  - q: Que se passe-t-il quand un participant décline ?
+    a: Le déclencheur Événement modifié lance votre automatisation avec l'événement tel qu'il est, pour qu'un agent propose une autre heure.
+  - q: Fonctionne-t-il avec un compte Outlook personnel ?
+    a: Oui, pour le calendrier et ses événements. Les liens Teams et les disponibilités des collègues demandent un compte professionnel ou scolaire.

@@ -1,0 +1,111 @@
+app: Microsoft Excel
+title: "Agents IA Excel : tableaux tenus à jour | Agentivity"
+description: Un agent IA Excel lit vos tableaux et vos plages, ajoute des lignes par leurs en-têtes et lance une automatisation à chaque nouvelle ligne d'un tableau.
+h1: Excel
+h1_accent: agents IA
+promise: Chaque nouvelle ligne,
+promise_accent: suivie.
+lead: "Un agent IA Excel tient vos classeurs Microsoft Excel à jour. Il lit une grille tarifaire ou un tableau de prospects, ajoute des lignes par leurs en-têtes, écrit des valeurs dans une plage, et lance une automatisation à chaque ligne ajoutée à un tableau."
+does:
+  title: Ce que vos agents font dans Excel
+  items:
+  - title: Lire vos tableaux
+    body: Il lit les lignes d'un tableau, chacune avec les en-têtes du tableau, ou seulement celles dont une colonne contient une valeur, comme un produit dans une grille tarifaire.
+  - title: Ajouter des lignes par leurs en-têtes
+    body: "Il ajoute des lignes à la fin d'un tableau, données par nom d'en-tête, {\"Nom\": \"Anna\", \"Montant\": 120}, ou en valeurs dans l'ordre des colonnes."
+  - title: Lire et écrire des plages
+    body: Il lit une plage d'une feuille, sa partie utilisée si aucune adresse n'est donnée, et écrit des valeurs dans une plage, ligne par ligne.
+  - title: Démarrer à chaque nouvelle ligne
+    body: Une ligne ajoutée à un tableau lance votre automatisation, avec ses valeurs sous les en-têtes du tableau.
+ops:
+  trigger:
+  - name: Nouvelle ligne dans un tableau
+    body: Lance le travail quand des lignes sont ajoutées à la fin d'un tableau, chacune avec ses en-têtes, comme row.Nom et row.Email.
+  actions:
+  - group: Feuilles
+    items:
+    - name: Lister
+      body: Les feuilles d'un classeur, leur position et leur visibilité.
+  - group: Plages
+    items:
+    - name: Lire
+      body: Les valeurs d'une plage, en lignes ; la partie utilisée de la feuille si aucune adresse n'est donnée.
+    - name: Écrire
+      body: Des valeurs dans une plage, autant de lignes qu'elle en contient.
+  - group: Tableaux
+    items:
+    - name: Lister
+      body: Les tableaux d'un classeur, leur feuille et s'ils ont des en-têtes.
+    - name: Lire les lignes
+      body: Chaque ligne avec ses en-têtes, ou seulement celles dont une colonne contient une valeur.
+    - name: Ajouter des lignes
+      body: À la fin d'un tableau, par nom d'en-tête ou dans l'ordre des colonnes.
+hub:
+  source:
+    kind: record
+    app: true
+    title: Prospects
+    fields:
+    - Nom
+    - Email
+    - Société
+    - Message
+    caption: Un prospect est ajouté
+    sub: Une ligne à la fin du tableau Prospects.
+  trigger:
+    label: Nouvelle ligne
+    sub: déclencheur Excel
+  agent:
+    label: Agent IA
+    sub: écrit le premier e-mail
+  exits:
+  - label: Préparer l'e-mail
+    icon: mail
+    tool: Outlook
+    logos:
+    - microsoftoutlook
+    note: Dans les Brouillons, pour le commercial.
+  - label: Prévenir les ventes
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: Le prospect et son premier e-mail.
+example:
+  title: Un exemple
+  body: Des prospects suivis dès qu'ils arrivent dans votre tableau.
+  steps:
+  - "Un prospect est ajouté à la fin du tableau Prospects de votre classeur : la nouvelle ligne lance l'automatisation, avec son Nom, son Email, sa Société et son Message."
+  - Un agent lit le message, trouve le bon produit dans le tableau Grille tarifaire du même classeur, et écrit un premier e-mail.
+  - L'e-mail est écrit dans les Brouillons d'Outlook, pour que le commercial le relise et l'envoie.
+  - Le prospect et le brouillon sont publiés dans le canal des ventes de Microsoft Teams.
+  result: Chaque nouveau prospect a un premier e-mail prêt en quelques minutes, et les ventes le voient dans Teams.
+connect:
+  title: Connecter Excel
+  steps:
+  - Dans Administration, Credentials, choisissez New credentials puis Microsoft.
+  - Cliquez sur Connect with Microsoft, choisissez votre compte Microsoft professionnel ou scolaire, et acceptez ce qu'Agentivity demande.
+  - La même connexion sert pour Outlook, Outlook Calendar, OneDrive et SharePoint, Excel et Microsoft Teams.
+  docs:
+    label: Lire le guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Bon à savoir
+  items:
+  - "Vous vous connectez avec votre compte Microsoft : aucune clé à coller, et Agentivity ne voit jamais votre mot de passe."
+  - Fonctionne avec les classeurs de OneDrive professionnel ou scolaire et de SharePoint. Les classeurs d'un OneDrive personnel ne s'ouvrent pas ainsi.
+  - Un classeur se donne par son chemin, comme Rapports/Ventes.xlsx, ou par son identifiant.
+  - Le déclencheur regarde les lignes ajoutées à la fin d'un tableau, toutes les 5 minutes ou au rythme des planifications de votre offre.
+  - Un agent lit par défaut. Écrire et ajouter des lignes s'autorisent un par un sur son outil Excel.
+trademark: Microsoft, Excel, Outlook et Microsoft Teams sont des marques du groupe Microsoft. Agentivity n'est ni affilié à Microsoft, ni parrainé ou approuvé par Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Faut-il connaître l'ordre des colonnes ?
+    a: "Non. Donnez les lignes par nom d'en-tête, {\"Nom\": \"Anna\", \"Montant\": 120} ; une colonne que vous laissez de côté reste vide."
+  - q: Fonctionne-t-il avec un classeur de mon OneDrive personnel ?
+    a: Non. Microsoft n'ouvre les classeurs ainsi que dans OneDrive professionnel ou scolaire et dans SharePoint.
+  - q: Le déclencheur voit-il une ligne saisie au milieu d'un tableau ?
+    a: Non. Il voit les lignes ajoutées à la fin d'un tableau, comme les ajoute un formulaire ou une autre automatisation.
+  - q: Faut-il savoir coder ?
+    a: Non. Vous construisez l'automatisation dans le Studio visuel, ou vous la décrivez à Winston, qui en fait une première version.

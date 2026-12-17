@@ -1,0 +1,118 @@
+app: Outlook
+title: 'Outlook AI Agents: Emails Sorted and Answered | Agentivity'
+description: An Outlook AI agent finds, reads and sorts your emails, drafts the replies a person sends, and sends emails with the files your automations make.
+h1: Outlook
+h1_accent: AI agents
+promise: Every email read,
+promise_accent: its reply ready.
+lead: An Outlook AI agent reads what arrives in your Microsoft Outlook mailbox, sorts it, and answers. It drafts the replies a person checks and sends, or sends them itself when you allow it, with the files your automations make attached.
+does:
+  title: What your agents do in Outlook
+  items:
+  - title: Find and read emails
+    body: It finds emails in a folder, with words, from a sender, unread only or since a moment, newest first, and reads an email whole, its body as text.
+  - title: Draft, reply and send
+    body: It writes a reply into Drafts for a person to send from Outlook, or answers the sender or everyone on the email, or sends a new email. A copy stays in Sent Items.
+  - title: Sort the inbox
+    body: It moves an email to Archive or one of your folders, marks it read or unread, and flags it for follow-up.
+  - title: Attachments both ways
+    body: It keeps an email's attachment as a file of the workspace for the next step, and attaches the files your automations make, a PDF or photos, to the emails it sends.
+ops:
+  trigger:
+  - name: New email
+    body: Starts the work when an email arrives in a folder (the Inbox when none is chosen), from anyone or only from the senders or domains you give, with its body as text.
+  actions:
+  - group: Emails
+    items:
+    - name: Find
+      body: In a folder, with words, from a sender, unread only, or since a moment; newest first.
+    - name: Read
+      body: An email whole, its body as text, with its recipients and its attachments' names.
+    - name: Send
+      body: From this account, with files of the workspace attached (3 MB together at most).
+    - name: Draft
+      body: Writes an email into Drafts without sending it, for a person to send from Outlook.
+    - name: Reply
+      body: To the sender or to everyone on it, quoting the email as Outlook does.
+    - name: Forward
+      body: Forwards an email, with a note above it.
+    - name: Move
+      body: To Archive, Deleted Items or another folder of the account.
+    - name: Mark
+      body: Read or unread, flagged for follow-up, done, or no flag.
+  - group: Attachments
+    items:
+    - name: Download
+      body: Keeps an attachment as a file of the workspace, for a step after it.
+  - group: Folders
+    items:
+    - name: List
+      body: The mail folders, with their unread and total counts.
+hub:
+  source:
+    kind: record
+    title: Inbox
+    fields:
+    - From
+    - Subject
+    - Message
+    caption: A customer writes
+    sub: To your support mailbox.
+  trigger:
+    label: New email
+    sub: Outlook trigger
+  agent:
+    label: AI agent
+    sub: reads and drafts
+  branch: Urgent?
+  exits:
+  - label: Draft the reply
+    icon: mail
+    tool: Outlook
+    logos:
+    - self
+    note: In Drafts, for a person to send.
+  - label: Tell the team
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: Only when it is urgent.
+example:
+  title: One example
+  body: A support mailbox where every email gets a reply ready.
+  steps:
+  - 'A customer writes to your support address: the new email starts the automation, with its sender, its subject and its body as text.'
+  - An agent reads it, finds the answer in your knowledge base, and decides whether it is urgent.
+  - It writes the reply into Drafts and flags the email for follow-up. A person reads the draft and sends it from Outlook.
+  - When the email is urgent, a message goes to your support channel in Microsoft Teams.
+  result: Each email has a reply waiting in Drafts, and the urgent ones reach the team at once.
+connect:
+  title: Connect Outlook
+  steps:
+  - In Administration, Credentials, select New credentials and choose Microsoft.
+  - Select Connect with Microsoft, choose your work, school or personal Microsoft account, and allow what Agentivity asks.
+  - The same connection serves Outlook, Outlook Calendar, OneDrive and SharePoint, Excel and Microsoft Teams.
+  docs:
+    label: Read the guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Good to know
+  items:
+  - 'You connect by signing in with Microsoft: there is no key to paste, and Agentivity never sees your password.'
+  - It works with work and school accounts and with personal ones (outlook.com, hotmail.com).
+  - An agent reads by default. Sending, replying, moving and marking are allowed one by one on its Outlook tool.
+  - Attachments sent at once weigh 3 MB together at most.
+  - The trigger checks for new emails every 5 minutes, or as often as your plan starts a schedule.
+trademark: Microsoft and Outlook are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Does it send emails without my OK?
+    a: 'Only if you allow it. An agent reads by default; sending is a right you turn on for its Outlook tool. With Draft, a person reads each reply and sends it from Outlook.'
+  - q: Can it watch only some senders?
+    a: Yes. The New email trigger takes addresses or domains, such as acme.com, and a folder other than the Inbox.
+  - q: Does it work with a personal Outlook account?
+    a: Yes. Mail works with work, school and personal Microsoft accounts.
+  - q: Does my company's admin have to approve it?
+    a: Agentivity asks for nothing that needs an admin by Microsoft's default. Some organizations still ask their admin to allow an app once, for everyone.

@@ -1,0 +1,118 @@
+app: OneDrive
+title: "Agents IA OneDrive et SharePoint : fichiers | Agentivity"
+description: Un agent IA OneDrive et SharePoint récupère un fichier pour qu'un agent le lise, range ce que vos automatisations produisent et le partage par un lien.
+h1: OneDrive et SharePoint
+h1_accent: agents IA
+promise: Chaque nouveau contrat lu,
+promise_accent: l'équipe prévenue.
+lead: "Un agent IA OneDrive et SharePoint travaille avec les fichiers de votre Microsoft OneDrive et de vos bibliothèques de documents SharePoint. Il récupère un fichier pour qu'un agent le lise, range ce que vos automatisations produisent dans le bon dossier, et le partage par un lien."
+does:
+  title: Ce que vos agents font dans OneDrive et SharePoint
+  items:
+  - title: Trouver et récupérer des fichiers
+    body: Il liste un dossier, cherche des fichiers par des mots de leur nom ou de leur contenu, et garde un fichier comme fichier de l'espace, pour qu'un agent le lise ou qu'une étape l'envoie.
+  - title: Ranger ce que votre travail produit
+    body: "Il dépose un fichier de l'espace dans un dossier, un rapport ou un PDF signé, crée des dossiers, déplace et renomme des fichiers. Un fichier du même nom est gardé ; le nouveau est renommé."
+  - title: Partager par un lien
+    body: Il crée un lien vers un fichier ou un dossier, pour voir ou pour modifier, pour toute personne qui l'a ou seulement les personnes de votre organisation.
+  - title: Les sites SharePoint aussi
+    body: Il trouve des sites SharePoint par leur nom et liste leurs bibliothèques de documents, puis travaille dans une bibliothèque comme dans OneDrive.
+ops:
+  trigger:
+  - name: Fichier ajouté ou modifié
+    body: Lance le travail quand un fichier est ajouté à un dossier ou y est modifié, sous-dossiers compris, dans votre OneDrive ou une bibliothèque de documents SharePoint.
+  actions:
+  - group: Fichiers
+    items:
+    - name: Lister un dossier
+      body: Ses fichiers et dossiers, avec leur taille, leur type, leur adresse et leur dernière modification.
+    - name: Chercher
+      body: Des fichiers et dossiers par des mots de leur nom ou de leur contenu.
+    - name: Lire
+      body: Les détails d'un fichier, qui l'a modifié en dernier et quand.
+    - name: Télécharger
+      body: Garde un fichier comme fichier de l'espace, pour une étape suivante.
+    - name: Déposer
+      body: Met un fichier de l'espace dans un dossier.
+    - name: Créer un dossier
+      body: Un nouveau dossier, dans un dossier ou à la racine.
+    - name: Déplacer ou renommer
+      body: Vers un autre dossier du même espace de stockage, ou sous un nouveau nom.
+    - name: Partager par un lien
+      body: Pour voir ou pour modifier, pour tous ou pour les personnes de l'organisation.
+    - name: Supprimer
+      body: Envoie un fichier ou un dossier dans la corbeille, d'où il peut être restauré.
+  - group: Sites SharePoint
+    items:
+    - name: Trouver
+      body: Des sites par des mots de leur nom.
+    - name: Bibliothèques de documents
+      body: Les bibliothèques d'un site, pour y travailler.
+hub:
+  source:
+    kind: record
+    title: Contrats à relire
+    fields:
+    - Nom
+    - Ajouté par
+    - Modifié
+    caption: Un contrat est ajouté
+    sub: Dans un dossier SharePoint.
+  trigger:
+    label: Fichier ajouté
+    sub: déclencheur OneDrive
+  agent:
+    label: Agent IA
+    sub: lit le contrat
+  exits:
+  - label: Partager par un lien
+    icon: doc
+    tool: SharePoint
+    logos:
+    - microsoftsharepoint
+    note: En lecture, pour votre organisation.
+  - label: Publier le résumé
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: Dans le canal juridique, avec le lien.
+example:
+  title: Un exemple
+  body: Chaque nouveau contrat résumé pour l'équipe.
+  steps:
+  - "Un contrat est ajouté au dossier « Contrats à relire » de votre bibliothèque SharePoint : l'automatisation démarre, avec son nom et qui l'a ajouté."
+  - Une étape le télécharge, et un agent le lit et relève les parties, la durée, le préavis et ce qui sort de l'ordinaire.
+  - Une étape crée un lien en lecture seule vers le contrat, pour les personnes de votre organisation.
+  - Le résumé et le lien sont publiés dans le canal juridique de Microsoft Teams.
+  result: L'équipe lit les points clés de chaque nouveau contrat dans Teams, à un clic du fichier.
+connect:
+  title: Connecter OneDrive et SharePoint
+  steps:
+  - Dans Administration, Credentials, choisissez New credentials puis Microsoft.
+  - Cliquez sur Connect with Microsoft, choisissez votre compte Microsoft professionnel, scolaire ou personnel, et acceptez ce qu'Agentivity demande.
+  - La même connexion sert pour Outlook, Outlook Calendar, OneDrive et SharePoint, Excel et Microsoft Teams.
+  docs:
+    label: Lire le guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Bon à savoir
+  items:
+  - "Vous vous connectez avec votre compte Microsoft : aucune clé à coller, et Agentivity ne voit jamais votre mot de passe."
+  - OneDrive fonctionne avec les comptes professionnels, scolaires et personnels. SharePoint demande un compte professionnel ou scolaire.
+  - "Un OneDrive personnel tout neuf n'existe qu'après sa première utilisation : ouvrez OneDrive une fois sur le web avant votre première automatisation."
+  - Il travaille sur les fichiers auxquels le compte a accès. Une bibliothèque SharePoint se choisit par son identifiant, que donne Bibliothèques de documents.
+  - Un agent lit par défaut. Déposer, déplacer, partager et supprimer s'autorisent un par un sur son outil.
+  - Le déclencheur regarde les fichiers nouveaux et modifiés toutes les 5 minutes, ou au rythme des planifications de votre offre.
+trademark: Microsoft, OneDrive, SharePoint et Microsoft Teams sont des marques du groupe Microsoft. Agentivity n'est ni affilié à Microsoft, ni parrainé ou approuvé par Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Un agent peut-il lire un document rangé dans OneDrive ?
+    a: Oui. Une étape Télécharger garde le fichier dans l'espace, et l'agent qui suit le lit.
+  - q: Peut-il ne surveiller qu'un dossier ?
+    a: Oui. Le déclencheur prend le chemin d'un dossier, comme Factures/2026, sous-dossiers compris ; tout l'espace si aucun n'est donné. Vous pouvez ne garder que les fichiers ajoutés, ou que les modifiés.
+  - q: Supprimer efface-t-il un fichier pour de bon ?
+    a: Non. Il va dans la corbeille, d'où il peut être restauré.
+  - q: Fonctionne-t-il avec un OneDrive personnel ?
+    a: Oui. SharePoint demande un compte professionnel ou scolaire.

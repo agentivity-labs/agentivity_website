@@ -1,0 +1,109 @@
+app: Microsoft Teams
+title: "Agents IA Microsoft Teams : publier, répondre | Agentivity"
+description: Un agent IA Microsoft Teams publie ce que vos automatisations produisent dans un canal, répond dans les fils et aux questions posées dans une conversation.
+h1: Microsoft Teams
+h1_accent: agents IA
+promise: Une question dans la conversation,
+promise_accent: une réponse tout de suite.
+lead: "Un agent IA Microsoft Teams publie ce que votre travail produit dans le bon canal et répond dans vos conversations. Quand quelqu'un écrit dans une conversation qu'il surveille, il lit la question, trouve la réponse et répond dans la même conversation."
+does:
+  title: Ce que vos agents font dans Microsoft Teams
+  items:
+  - title: Publier dans un canal
+    body: Il publie un message dans le canal d'une équipe, avec un objet si donné, et répond dans le fil d'un message.
+  - title: Répondre dans une conversation
+    body: Il lit les messages d'une conversation, les plus récents d'abord, et écrit dans une conversation à deux, de groupe ou de réunion.
+  - title: Démarrer sur un nouveau message
+    body: Un message écrit dans une conversation lance votre automatisation, avec qui l'a écrit et ce qu'il dit. Les messages du compte lui-même ne lancent rien.
+  - title: Connaître vos équipes
+    body: Il liste les équipes dont le compte est membre et leurs canaux, et les conversations du compte avec leurs membres.
+ops:
+  trigger:
+  - name: Nouveau message de conversation
+    body: Lance le travail quand quelqu'un écrit dans la conversation choisie, à deux, de groupe ou de réunion ; pas les messages du compte lui-même.
+  actions:
+  - group: Équipes et canaux
+    items:
+    - name: Lister les équipes
+      body: Les équipes dont le compte est membre.
+    - name: Lister les canaux
+      body: Les canaux d'une équipe, avec leur nom et leur adresse.
+  - group: Messages de canal
+    items:
+    - name: Publier
+      body: Un message dans le canal d'une équipe, au nom du compte, avec un objet si donné.
+    - name: Répondre
+      body: Dans le fil d'un message de canal.
+  - group: Conversations
+    items:
+    - name: Lister
+      body: Les conversations du compte, les plus récentes d'abord, avec leurs membres.
+    - name: Lire les messages
+      body: Les messages d'une conversation, les plus récents d'abord, qui les a écrits et quand.
+    - name: Envoyer
+      body: Un message dans une conversation, au nom du compte.
+hub:
+  source:
+    kind: desk
+    app: true
+    title: Questions IT
+    caption: Un collègue pose sa question
+    sub: Comment réinitialiser mon accès VPN ?
+  trigger:
+    label: Nouveau message
+    sub: déclencheur Teams
+    icon: chat
+  agent:
+    label: Agent IA
+    sub: trouve la réponse
+  exits:
+  - label: Répondre dans la conversation
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - self
+    note: À partir de votre base de connaissances.
+  - label: Noter la question
+    icon: table
+    tool: Excel
+    logos:
+    - microsoftexcel
+    note: Une ligne du tableau Questions.
+example:
+  title: Un exemple
+  body: Une conversation d'aide informatique qui répond toute seule.
+  steps:
+  - "Un collègue écrit dans votre conversation de groupe « Questions IT » : le nouveau message lance l'automatisation, avec qui l'a écrit et ce qu'il dit."
+  - Un agent trouve la réponse dans votre base de connaissances IT.
+  - Il répond dans la même conversation, au nom du compte connecté.
+  - La question et la réponse sont ajoutées en ligne du tableau Questions dans Excel, pour voir ce qui revient le plus.
+  result: Les questions courantes ont leur réponse dans la conversation en quelques minutes, et l'IT sait lesquelles documenter.
+connect:
+  title: Connecter Microsoft Teams
+  steps:
+  - Dans Administration, Credentials, choisissez New credentials puis Microsoft.
+  - Cliquez sur Connect with Microsoft, choisissez votre compte Microsoft professionnel ou scolaire, et acceptez ce qu'Agentivity demande.
+  - La même connexion sert pour Outlook, Outlook Calendar, OneDrive et SharePoint, Excel et Microsoft Teams.
+  docs:
+    label: Lire le guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Bon à savoir
+  items:
+  - "Vous vous connectez avec votre compte Microsoft : aucune clé à coller, et Agentivity ne voit jamais votre mot de passe."
+  - Microsoft Teams demande un compte professionnel ou scolaire.
+  - Il publie dans les canaux et répond dans leurs fils, mais ne lit pas les messages d'un canal, ce qui demanderait l'accord de votre administrateur. Il lit et écrit dans les conversations.
+  - Les messages sont publiés au nom du compte connecté.
+  - Le déclencheur regarde les nouveaux messages de la conversation toutes les 5 minutes, ou au rythme des planifications de votre offre.
+trademark: Microsoft, Microsoft Teams et Excel sont des marques du groupe Microsoft. Agentivity n'est ni affilié à Microsoft, ni parrainé ou approuvé par Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Publie-t-il comme un bot ?
+    a: Non. Il publie au nom du compte Microsoft connecté ; choisissez le compte dont votre équipe attend les messages.
+  - q: Peut-il lire la discussion d'un canal ?
+    a: Pas encore. Lire les messages d'un canal demande l'accord d'un administrateur Microsoft 365. Il lit les conversations, et publie et répond dans les canaux.
+  - q: Fonctionne-t-il avec un compte Teams personnel ?
+    a: Non. Microsoft n'ouvre Teams aux applications qu'avec les comptes professionnels et scolaires.
+  - q: Répond-il sans mon accord ?
+    a: "Seulement si vous l'autorisez. Un agent lit par défaut ; envoyer et publier sont des droits à activer sur son outil Teams."

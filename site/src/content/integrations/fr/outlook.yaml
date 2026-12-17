@@ -1,0 +1,118 @@
+app: Outlook
+title: "Agents IA Outlook : e-mails triés et répondus | Agentivity"
+description: Un agent IA Outlook trouve, lit et trie vos e-mails, prépare les réponses qu'une personne envoie, et envoie les fichiers de vos automatisations.
+h1: Outlook
+h1_accent: agents IA
+promise: Chaque e-mail lu,
+promise_accent: sa réponse prête.
+lead: "Un agent IA Outlook lit ce qui arrive dans votre boîte Microsoft Outlook, le trie et répond. Il prépare les réponses qu'une personne relit et envoie, ou les envoie lui-même si vous l'autorisez, avec en pièce jointe les fichiers que vos automatisations produisent."
+does:
+  title: Ce que vos agents font dans Outlook
+  items:
+  - title: Trouver et lire les e-mails
+    body: Il cherche les e-mails d'un dossier, par mots, par expéditeur, non lus seulement ou depuis un moment, les plus récents d'abord, et lit un e-mail en entier, son texte compris.
+  - title: Préparer, répondre, envoyer
+    body: "Il écrit une réponse dans les Brouillons pour qu'une personne l'envoie depuis Outlook, répond à l'expéditeur ou à tous, ou envoie un nouvel e-mail. Une copie reste dans les Éléments envoyés."
+  - title: Trier la boîte
+    body: Il range un e-mail dans Archive ou l'un de vos dossiers, le marque lu ou non lu, et l'indique pour suivi.
+  - title: Les pièces jointes, dans les deux sens
+    body: Il garde la pièce jointe d'un e-mail comme fichier de l'espace pour l'étape suivante, et joint aux e-mails qu'il envoie les fichiers de vos automatisations, un PDF ou des photos.
+ops:
+  trigger:
+  - name: Nouvel e-mail
+    body: "Lance le travail quand un e-mail arrive dans un dossier (la Boîte de réception si aucun n'est choisi), de n'importe qui ou seulement des expéditeurs ou domaines indiqués, avec son texte."
+  actions:
+  - group: E-mails
+    items:
+    - name: Trouver
+      body: Dans un dossier, par mots, par expéditeur, non lus seulement ou depuis un moment ; les plus récents d'abord.
+    - name: Lire
+      body: Un e-mail en entier, son texte, ses destinataires et le nom de ses pièces jointes.
+    - name: Envoyer
+      body: Depuis ce compte, avec des fichiers de l'espace en pièce jointe (3 Mo au total au plus).
+    - name: Brouillon
+      body: Écrit un e-mail dans les Brouillons sans l'envoyer, pour qu'une personne l'envoie depuis Outlook.
+    - name: Répondre
+      body: À l'expéditeur ou à tous, en citant l'e-mail comme le fait Outlook.
+    - name: Transférer
+      body: Transfère un e-mail, avec un mot au-dessus.
+    - name: Déplacer
+      body: Vers Archive, les Éléments supprimés ou un autre dossier du compte.
+    - name: Marquer
+      body: Lu ou non lu, indiqué pour suivi, terminé, ou sans indicateur.
+  - group: Pièces jointes
+    items:
+    - name: Télécharger
+      body: Garde une pièce jointe comme fichier de l'espace, pour une étape suivante.
+  - group: Dossiers
+    items:
+    - name: Lister
+      body: Les dossiers de la boîte, avec leur nombre d'e-mails lus et non lus.
+hub:
+  source:
+    kind: record
+    title: Boîte de réception
+    fields:
+    - De
+    - Objet
+    - Message
+    caption: Un client écrit
+    sub: À votre adresse de support.
+  trigger:
+    label: Nouvel e-mail
+    sub: déclencheur Outlook
+  agent:
+    label: Agent IA
+    sub: lit et prépare
+  branch: Urgent ?
+  exits:
+  - label: Préparer la réponse
+    icon: mail
+    tool: Outlook
+    logos:
+    - self
+    note: Dans les Brouillons, à envoyer.
+  - label: Prévenir l'équipe
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: Seulement quand c'est urgent.
+example:
+  title: Un exemple
+  body: Une boîte de support où chaque e-mail a sa réponse prête.
+  steps:
+  - "Un client écrit à votre adresse de support : le nouvel e-mail lance l'automatisation, avec son expéditeur, son objet et son texte."
+  - Un agent le lit, trouve la réponse dans votre base de connaissances et décide si c'est urgent.
+  - Il écrit la réponse dans les Brouillons et indique l'e-mail pour suivi. Une personne relit le brouillon et l'envoie depuis Outlook.
+  - Quand l'e-mail est urgent, un message part dans votre canal support de Microsoft Teams.
+  result: Chaque e-mail a sa réponse qui attend dans les Brouillons, et les urgences arrivent tout de suite à l'équipe.
+connect:
+  title: Connecter Outlook
+  steps:
+  - Dans Administration, Credentials, choisissez New credentials puis Microsoft.
+  - Cliquez sur Connect with Microsoft, choisissez votre compte Microsoft professionnel, scolaire ou personnel, et acceptez ce qu'Agentivity demande.
+  - La même connexion sert pour Outlook, Outlook Calendar, OneDrive et SharePoint, Excel et Microsoft Teams.
+  docs:
+    label: Lire le guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Bon à savoir
+  items:
+  - "Vous vous connectez avec votre compte Microsoft : aucune clé à coller, et Agentivity ne voit jamais votre mot de passe."
+  - Fonctionne avec les comptes professionnels et scolaires comme avec les comptes personnels (outlook.com, hotmail.com).
+  - Un agent lit par défaut. Envoyer, répondre, déplacer et marquer s'autorisent un par un sur son outil Outlook.
+  - Les pièces jointes envoyées en une fois pèsent 3 Mo au total au plus.
+  - Le déclencheur regarde les nouveaux e-mails toutes les 5 minutes, ou au rythme des planifications de votre offre.
+trademark: Microsoft et Outlook sont des marques du groupe Microsoft. Agentivity n'est ni affilié à Microsoft, ni parrainé ou approuvé par Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Envoie-t-il des e-mails sans mon accord ?
+    a: "Seulement si vous l'autorisez. Un agent lit par défaut ; l'envoi est un droit à activer sur son outil Outlook. Avec Brouillon, une personne relit chaque réponse et l'envoie depuis Outlook."
+  - q: Peut-il ne surveiller que certains expéditeurs ?
+    a: Oui. Le déclencheur Nouvel e-mail prend des adresses ou des domaines, comme acme.fr, et un autre dossier que la Boîte de réception.
+  - q: Fonctionne-t-il avec un compte Outlook personnel ?
+    a: Oui. La messagerie fonctionne avec les comptes Microsoft professionnels, scolaires et personnels.
+  - q: L'administrateur de mon entreprise doit-il donner son accord ?
+    a: "Agentivity ne demande rien qui exige un administrateur avec les réglages par défaut de Microsoft. Certaines organisations demandent tout de même à leur administrateur d'autoriser une application une fois, pour tous."

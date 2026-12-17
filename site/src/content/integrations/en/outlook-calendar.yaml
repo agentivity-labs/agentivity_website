@@ -1,0 +1,108 @@
+app: Outlook Calendar
+title: 'Outlook Calendar AI Agents: Meetings Booked | Agentivity'
+description: An Outlook Calendar AI agent finds when colleagues are free, books meetings with a Teams link, answers invitations and moves or cancels events.
+h1: Outlook Calendar
+h1_accent: AI agents
+promise: A meeting everyone can make,
+promise_accent: booked from one request.
+lead: An Outlook Calendar AI agent reads what is planned, finds when your colleagues are free, and books the meeting with a Microsoft Teams link. It answers invitations, and moves or cancels events when plans change.
+does:
+  title: What your agents do in Outlook Calendar
+  items:
+  - title: See what is planned
+    body: It lists the events between two moments, the next 7 days when none are given, each repeat on its own, with their attendees and meeting link.
+  - title: Find a time that suits everyone
+    body: It reads the free and busy times of colleagues of the same organization between two moments, to find when they can all meet.
+  - title: Book meetings
+    body: It creates an event with its subject, times, place, description and attendees, who get an invitation, and a Teams meeting link when asked.
+  - title: Move, cancel or answer
+    body: It changes an event and its attendees are told; it cancels an event the account organizes, or declines one it was invited to; it accepts, tentatively accepts or declines an invitation, with a note.
+ops:
+  trigger:
+  - name: Event created
+    body: Starts the work when an event is added to the account's calendar, made there or an invitation received.
+  - name: Event changed
+    body: Starts the work when an event changes, moved, renamed or cancelled, or when its attendees answer.
+  actions:
+  - group: Events
+    items:
+    - name: List
+      body: The events between two moments, in time order, each repeat on its own.
+    - name: Read
+      body: An event whole, with its attendees and their answers, meeting link and description.
+    - name: Create
+      body: Invites its attendees, with a Teams meeting link when asked; timed or all day.
+    - name: Update
+      body: Changes its subject, times, attendees, place or description; the attendees are told.
+    - name: Cancel
+      body: Cancels an event the account organizes, with a note; one it was invited to is declined.
+    - name: Answer
+      body: Accepts, tentatively accepts or declines an invitation, with a note to the organizer.
+  - group: Free and busy
+    items:
+    - name: Free and busy times
+      body: Of colleagues of the same organization, between two moments.
+  - group: Calendars
+    items:
+    - name: List
+      body: The account's calendars, and whether it may change them.
+hub:
+  source:
+    kind: desk
+    app: false
+    side: A colleague asks
+    title: On the Desk
+    caption: A colleague asks for a meeting
+    sub: An hour next week, with three people.
+  trigger:
+    label: Desk request
+    sub: a colleague asks
+    icon: chat
+  agent:
+    label: AI agent
+    sub: finds a common hour
+  exits:
+  - label: Book the meeting
+    icon: calendar
+    tool: Outlook Calendar
+    logos:
+    - self
+    note: With a Teams link; invitations sent.
+example:
+  title: One example
+  body: A meeting with three busy people, booked from one request.
+  steps:
+  - 'Your colleague asks on the Desk: an hour next week with the sales lead and the account manager to review a proposal.'
+  - An agent reads the free and busy times of the three of them for next week and finds an hour when all are free.
+  - It proposes the slot, and your colleague approves it.
+  - It creates the event with its subject, the attendees and a Teams meeting link. Outlook sends the invitations.
+  result: The meeting is in everyone's calendar with its Teams link, without an email thread to find a date.
+connect:
+  title: Connect Outlook Calendar
+  steps:
+  - In Administration, Credentials, select New credentials and choose Microsoft.
+  - Select Connect with Microsoft, choose your work, school or personal Microsoft account, and allow what Agentivity asks.
+  - The same connection serves Outlook, Outlook Calendar, OneDrive and SharePoint, Excel and Microsoft Teams.
+  docs:
+    label: Read the guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Good to know
+  items:
+  - 'You connect by signing in with Microsoft: there is no key to paste, and Agentivity never sees your password.'
+  - Events and invitations work with work, school and personal accounts. Teams meeting links and colleagues' free and busy times need a work or school account.
+  - Times are read in the time zone you give, in UTC otherwise.
+  - An agent reads by default. Creating, changing, cancelling and answering are allowed one by one on its Outlook Calendar tool.
+  - The triggers check for new and changed events every 5 minutes, or as often as your plan starts a schedule.
+trademark: Microsoft, Outlook and Microsoft Teams are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Does it add a Teams link?
+    a: Yes, when asked, on a work or school account. The link is in the invitation the attendees receive.
+  - q: Can it see when my colleagues are free?
+    a: Yes, for colleagues of the same organization, with a work or school account. It sees free and busy times, not what their events are about.
+  - q: What happens when an attendee declines?
+    a: The Event changed trigger starts your automation with the event as it is now, so an agent can propose another time.
+  - q: Does it work with a personal Outlook account?
+    a: Yes, for the calendar and its events. Teams links and colleagues' free and busy times need a work or school account.

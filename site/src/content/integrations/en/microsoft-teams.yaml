@@ -1,0 +1,109 @@
+app: Microsoft Teams
+title: 'Microsoft Teams AI Agents: Post and Answer | Agentivity'
+description: A Microsoft Teams AI agent posts what your automations produce in a channel, replies in threads, and answers the questions written in a chat.
+h1: Microsoft Teams
+h1_accent: AI agents
+promise: A question in the chat,
+promise_accent: answered at once.
+lead: A Microsoft Teams AI agent posts what your work produces in the right channel and answers in your chats. When someone writes in a chat it watches, it reads the question, finds the answer, and replies in the same chat.
+does:
+  title: What your agents do in Microsoft Teams
+  items:
+  - title: Post in a channel
+    body: It posts a message in a team's channel, with a subject when given, and replies in a message's thread.
+  - title: Answer in a chat
+    body: It reads a chat's messages, latest first, and writes in a one-on-one, group or meeting chat.
+  - title: Start on a new message
+    body: A message written in a chat starts your automation, with who wrote it and what it says. The account's own messages start nothing.
+  - title: Know your teams
+    body: It lists the teams the account belongs to and their channels, and the account's chats with their members.
+ops:
+  trigger:
+  - name: New chat message
+    body: Starts the work when someone writes in a chat you choose, one on one, group or meeting; the account's own messages do not.
+  actions:
+  - group: Teams and channels
+    items:
+    - name: List the teams
+      body: The teams the account belongs to.
+    - name: List the channels
+      body: A team's channels, with their name and address.
+  - group: Channel messages
+    items:
+    - name: Post
+      body: A message in a team's channel, as the account, with a subject when given.
+    - name: Reply
+      body: In a channel message's thread.
+  - group: Chats
+    items:
+    - name: List
+      body: The account's chats, latest first, with their members.
+    - name: Read messages
+      body: A chat's messages, latest first, who wrote them and when.
+    - name: Send
+      body: A message in a chat, as the account.
+hub:
+  source:
+    kind: desk
+    app: true
+    title: IT questions
+    caption: A colleague asks in the chat
+    sub: How do I reset my VPN access?
+  trigger:
+    label: New chat message
+    sub: Teams trigger
+    icon: chat
+  agent:
+    label: AI agent
+    sub: finds the answer
+  exits:
+  - label: Answer in the chat
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - self
+    note: From your knowledge base.
+  - label: Log the question
+    icon: table
+    tool: Excel
+    logos:
+    - microsoftexcel
+    note: A row in the Questions table.
+example:
+  title: One example
+  body: An IT help chat that answers itself.
+  steps:
+  - 'A colleague writes in your "IT questions" group chat: the new message starts the automation, with who wrote it and what it says.'
+  - An agent finds the answer in your IT knowledge base.
+  - It replies in the same chat, as the account that is connected.
+  - The question and the answer are added as a row of the Questions table in Excel, to see what comes back most.
+  result: Common questions are answered in the chat within minutes, and IT knows which ones to write up.
+connect:
+  title: Connect Microsoft Teams
+  steps:
+  - In Administration, Credentials, select New credentials and choose Microsoft.
+  - Select Connect with Microsoft, choose your work or school Microsoft account, and allow what Agentivity asks.
+  - The same connection serves Outlook, Outlook Calendar, OneDrive and SharePoint, Excel and Microsoft Teams.
+  docs:
+    label: Read the guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Good to know
+  items:
+  - 'You connect by signing in with Microsoft: there is no key to paste, and Agentivity never sees your password.'
+  - Microsoft Teams needs a work or school account.
+  - It posts in channels and replies in their threads, but does not read a channel's messages, which would need your admin's consent. It reads and writes in chats.
+  - Messages are posted as the account that is connected.
+  - The trigger checks the chat for new messages every 5 minutes, or as often as your plan starts a schedule.
+trademark: Microsoft, Microsoft Teams and Excel are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Does it post as a bot?
+    a: No. It posts as the Microsoft account that is connected, so pick the account your team expects to hear from.
+  - q: Can it read a channel's conversation?
+    a: Not yet. Reading a channel's messages needs an admin's consent in Microsoft 365. It reads chats, and it posts and replies in channels.
+  - q: Does it work with a personal Teams account?
+    a: No. Microsoft offers Teams to apps only with work and school accounts.
+  - q: Does it answer without my OK?
+    a: 'Only if you allow it. An agent reads by default; sending and posting are rights you turn on for its Teams tool.'

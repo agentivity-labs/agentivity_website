@@ -1,0 +1,109 @@
+app: Microsoft Excel
+title: 'Excel AI Agents: Tables Kept Up to Date | Agentivity'
+description: An Excel AI agent reads your tables and ranges, adds rows by their headers, and starts an automation on each new row of a table.
+h1: Excel
+h1_accent: AI agents
+promise: Each new row,
+promise_accent: followed up.
+lead: An Excel AI agent keeps your Microsoft Excel workbooks up to date. It reads a price list or a table of leads, adds rows by their headers, writes values into a range, and starts an automation on each row added to a table.
+does:
+  title: What your agents do in Excel
+  items:
+  - title: Read your tables
+    body: It reads a table's rows, each keyed by the table's headers, or only the rows whose column holds a value, such as a product in a price list.
+  - title: Add rows by their headers
+    body: 'It adds rows at the end of a table, given by header name, {"Name": "Anna", "Amount": 120}, or as values in the columns'' order.'
+  - title: Read and write ranges
+    body: It reads a range of a sheet, its used part when no address is given, and writes values into a range, row by row.
+  - title: Start on each new row
+    body: A row added to a table starts your automation, with its values keyed by the table's headers.
+ops:
+  trigger:
+  - name: New row in a table
+    body: Starts the work when rows are added at the end of a table, each keyed by its headers, such as row.Name and row.Email.
+  actions:
+  - group: Sheets
+    items:
+    - name: List
+      body: A workbook's sheets, their position and visibility.
+  - group: Ranges
+    items:
+    - name: Read
+      body: A range's values as rows; the used part of the sheet when no address is given.
+    - name: Write
+      body: Values into a range, as many rows as the range holds.
+  - group: Tables
+    items:
+    - name: List
+      body: A workbook's tables, their sheet and whether they have headers.
+    - name: Read rows
+      body: Each row keyed by the headers, or only those whose column holds a value.
+    - name: Add rows
+      body: At the end of a table, by header name or in the columns' order.
+hub:
+  source:
+    kind: record
+    app: true
+    title: Leads
+    fields:
+    - Name
+    - Email
+    - Company
+    - Message
+    caption: A lead is added
+    sub: A row at the end of the Leads table.
+  trigger:
+    label: New row
+    sub: Excel trigger
+  agent:
+    label: AI agent
+    sub: writes the first email
+  exits:
+  - label: Draft the email
+    icon: mail
+    tool: Outlook
+    logos:
+    - microsoftoutlook
+    note: In Drafts, for the salesperson.
+  - label: Tell sales
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: The lead and its first email.
+example:
+  title: One example
+  body: Leads followed up as soon as they reach your table.
+  steps:
+  - 'A lead is added at the end of the Leads table of your workbook: the new row starts the automation, with its Name, Email, Company and Message.'
+  - An agent reads the message, finds the right product in the Price list table of the same workbook, and writes a first email.
+  - The email is written into Drafts in Outlook, for the salesperson to read and send.
+  - The lead and the draft are posted in the sales channel of Microsoft Teams.
+  result: Each new lead has a first email ready within minutes, and sales sees it in Teams.
+connect:
+  title: Connect Excel
+  steps:
+  - In Administration, Credentials, select New credentials and choose Microsoft.
+  - Select Connect with Microsoft, choose your work or school Microsoft account, and allow what Agentivity asks.
+  - The same connection serves Outlook, Outlook Calendar, OneDrive and SharePoint, Excel and Microsoft Teams.
+  docs:
+    label: Read the guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Good to know
+  items:
+  - 'You connect by signing in with Microsoft: there is no key to paste, and Agentivity never sees your password.'
+  - It works with workbooks in OneDrive for work or school and in SharePoint. Workbooks of a personal OneDrive cannot be opened this way.
+  - A workbook is given by its path, such as Reports/Sales.xlsx, or its ID.
+  - The trigger watches rows added at the end of a table, every 5 minutes or as often as your plan starts a schedule.
+  - An agent reads by default. Writing and adding rows are allowed one by one on its Excel tool.
+trademark: Microsoft, Excel, Outlook and Microsoft Teams are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Do I need to know the column order?
+    a: 'No. Give rows by header name, {"Name": "Anna", "Amount": 120}; a column you leave out stays empty.'
+  - q: Does it work with a workbook in my personal OneDrive?
+    a: No. Microsoft opens workbooks this way only in OneDrive for work or school and in SharePoint.
+  - q: Does the trigger see a row typed in the middle of a table?
+    a: No. It sees rows added at the end of a table, as a form or another automation adds them.

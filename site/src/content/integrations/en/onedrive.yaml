@@ -1,0 +1,118 @@
+app: OneDrive
+title: OneDrive and SharePoint AI Agents for Files | Agentivity
+description: A OneDrive and SharePoint AI agent fetches a file for an agent to read, files what your automations make, and shares it by a link.
+h1: OneDrive and SharePoint
+h1_accent: AI agents
+promise: Every new contract read,
+promise_accent: the team told.
+lead: A OneDrive and SharePoint AI agent works with the files of your Microsoft OneDrive and of your SharePoint document libraries. It fetches a file for an agent to read, files what your automations make in the right folder, and shares it by a link.
+does:
+  title: What your agents do in OneDrive and SharePoint
+  items:
+  - title: Find and fetch files
+    body: It lists a folder, finds files by words in their name or content, and keeps a file as a file of the workspace, for an agent to read it or a step to send it.
+  - title: File what your work makes
+    body: It puts a file of the workspace in a folder, a report or a signed PDF, makes folders, and moves or renames files. A file of the same name is kept; the new one is renamed.
+  - title: Share by a link
+    body: It makes a link to a file or folder, to view or to edit, for anyone with it or only the people of your organization.
+  - title: SharePoint sites too
+    body: It finds SharePoint sites by their name and lists their document libraries, then works in a library as in OneDrive.
+ops:
+  trigger:
+  - name: File added or changed
+    body: Starts the work when a file is added to a folder or changed there, its subfolders too, in your OneDrive or a SharePoint document library.
+  actions:
+  - group: Files
+    items:
+    - name: List a folder
+      body: Its files and folders, with their size, kind, address and last change.
+    - name: Search
+      body: Files and folders by words in their name or content.
+    - name: Read
+      body: A file's details, who changed it last and when.
+    - name: Download
+      body: Keeps a file as a file of the workspace, for a step after it.
+    - name: Upload
+      body: Puts a file of the workspace in a folder.
+    - name: Make a folder
+      body: A new folder, in a folder or at the root.
+    - name: Move or rename
+      body: To another folder of the same drive, or a new name.
+    - name: Share by a link
+      body: To view or to edit, for anyone or the organization's people.
+    - name: Delete
+      body: Sends a file or folder to the recycle bin, from where it can be restored.
+  - group: SharePoint sites
+    items:
+    - name: Find
+      body: Sites by words in their name.
+    - name: Document libraries
+      body: A site's libraries, to work in them.
+hub:
+  source:
+    kind: record
+    title: Contracts to review
+    fields:
+    - Name
+    - Added by
+    - Modified
+    caption: A contract is added
+    sub: To a SharePoint folder.
+  trigger:
+    label: File added
+    sub: OneDrive trigger
+  agent:
+    label: AI agent
+    sub: reads the contract
+  exits:
+  - label: Share by a link
+    icon: doc
+    tool: SharePoint
+    logos:
+    - microsoftsharepoint
+    note: To view, for your organization.
+  - label: Post the summary
+    icon: chat
+    tool: Microsoft Teams
+    logos:
+    - microsoftteams
+    note: In the legal channel, with the link.
+example:
+  title: One example
+  body: Each new contract summed up for the team.
+  steps:
+  - 'A contract is added to the "Contracts to review" folder of your SharePoint library: this starts the automation, with its name and who added it.'
+  - A step downloads it, and an agent reads it and notes the parties, the term, the notice period and anything unusual.
+  - A step makes a view-only link to the contract for the people of your organization.
+  - The summary and the link are posted in the legal channel of Microsoft Teams.
+  result: The team reads the key terms of each new contract in Teams, one click from the file.
+connect:
+  title: Connect OneDrive and SharePoint
+  steps:
+  - In Administration, Credentials, select New credentials and choose Microsoft.
+  - Select Connect with Microsoft, choose your work, school or personal Microsoft account, and allow what Agentivity asks.
+  - The same connection serves Outlook, Outlook Calendar, OneDrive and SharePoint, Excel and Microsoft Teams.
+  docs:
+    label: Read the guide
+    href: /docs/guides/connect-microsoft/
+limits:
+  title: Good to know
+  items:
+  - 'You connect by signing in with Microsoft: there is no key to paste, and Agentivity never sees your password.'
+  - OneDrive works with work, school and personal accounts. SharePoint needs a work or school account.
+  - 'A brand-new personal OneDrive exists only once it has been used: open OneDrive once on the web before your first automation.'
+  - It works on the files the account can reach. A SharePoint library is chosen by its drive ID, given by Document libraries.
+  - An agent reads by default. Uploading, moving, sharing and deleting are allowed one by one on its tool.
+  - The trigger checks for new and changed files every 5 minutes, or as often as your plan starts a schedule.
+trademark: Microsoft, OneDrive, SharePoint and Microsoft Teams are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+faq:
+  title: Questions
+  items:
+  - q: Can an agent read a document stored in OneDrive?
+    a: Yes. A Download step keeps the file in the workspace, and the agent after it reads it.
+  - q: Can it watch one folder only?
+    a: Yes. The trigger takes a folder's path, such as Invoices/2026, and watches its subfolders too; the whole drive when none is given. You can keep only added files, or only changed ones.
+  - q: Does deleting remove a file for good?
+    a: No. It goes to the recycle bin, from where it can be restored.
+  - q: Does it work with a personal OneDrive?
+    a: Yes. SharePoint needs a work or school account.
