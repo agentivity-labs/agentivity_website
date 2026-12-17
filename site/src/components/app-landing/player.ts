@@ -2,7 +2,8 @@
 // - [data-rv] elements fade in when they come into view;
 // - [data-play] blocks play a scripted chat: each [data-scn] scene shows its [data-step] elements one after another
 //   (data-d = the pause before that step, in ms; data-transient = gone when the next step shows; data-press = the
-//   scene's [data-acts] buttons are pressed just before that step shows). With several scenes, [data-tab] buttons pick one and the scenes follow each other in a loop.
+//   scene's [data-acts] buttons are pressed just before that step shows; data-press="pick" presses the option picked in
+//   the scene's [data-choice] widget instead). With several scenes, [data-tab] buttons pick one and the scenes follow each other in a loop.
 // Without motion (prefers-reduced-motion), everything is shown at once and nothing plays by itself.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -30,7 +31,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-play]')) {
   };
   const reset = (scene: HTMLElement) => {
     scene.querySelectorAll('[data-step]').forEach((el) => el.classList.remove('on', 'gone'));
-    scene.querySelectorAll('[data-acts]').forEach((el) => el.classList.remove('press'));
+    scene.querySelectorAll('[data-acts],[data-choice]').forEach((el) => el.classList.remove('press'));
   };
   const all = (scene: HTMLElement) => {
     scene.querySelectorAll('[data-step]').forEach((el) => el.classList.add(el.hasAttribute('data-transient') ? 'gone' : 'on'));
@@ -48,7 +49,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-play]')) {
       if (me !== run) return;
       if (last?.hasAttribute('data-transient')) last.classList.add('gone');
       if (el.hasAttribute('data-press')) {
-        scene.querySelector('[data-acts]')?.classList.add('press');
+        scene.querySelector(el.dataset.press === 'pick' ? '[data-choice]' : '[data-acts]')?.classList.add('press');
         await wait(420);
         if (me !== run) return;
       }

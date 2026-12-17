@@ -81,13 +81,33 @@ export const momentum: AppPage = {
     ],
     scenes: [
       {
+        tab: 'The machine is taken',
+        user: 'The lat pulldown is taken.',
+        coach: 'No problem. These two work the same muscles, each shown in 3D. Pick the one you prefer.',
+        choice: {
+          question: 'Instead of the lat pulldown',
+          options: [
+            { key: 'bandrow', name: 'Band row', muscles: 'Lats, biceps', why: 'A band at chest height.', tint: '#1E2B55' },
+            { key: 'row', name: 'Dumbbell row', muscles: 'Back', why: 'One dumbbell and a bench.', tint: '#2C2560' },
+          ],
+          pick: 0,
+          answer: 'Band row',
+        },
+        card: 'What changes today',
+        rows: [
+          { from: 'Lat pulldown, 3 × 10', to: 'Band row, 3 × 10 each arm', why: 'Same back work, no machine needed.', fig: 'bandrow' },
+          { from: 'The rest of the session', to: 'Unchanged', why: 'Only the lat pulldown changes.' },
+        ],
+        done: 'Today updated',
+      },
+      {
         tab: 'More back and shoulders',
         user: 'More back and shoulder work, please.',
         card: 'What changes on Wednesday',
         rows: [
           { from: 'Standing calf raise', to: 'Removed', why: 'Makes room for back and shoulder work.' },
-          { to: 'New: Band row, 2 × 10 each arm', why: 'The gentlest pull for the shoulder.' },
-          { to: 'New: Lateral raise, 2 × 10, light', why: 'Kept light for the shoulder.' },
+          { to: 'New: Band row, 2 × 10 each arm', why: 'The gentlest pull for the shoulder.', fig: 'bandrow' },
+          { to: 'New: Lateral raise, 2 × 10, light', why: 'Kept light for the shoulder.', fig: 'lateral' },
         ],
         done: 'Wednesday updated',
       },
@@ -103,7 +123,7 @@ export const momentum: AppPage = {
         done: 'Saturday updated',
       },
     ],
-    alt: 'A change card from the coaches: the standing calf raise removed from Wednesday, a band row and a light lateral raise added, each with its reason, and the buttons Approve and Not this.',
+    alt: 'The coaches answer in the chat with the app’s own widgets: a choice of two moves, each shown in 3D, then a change card. In one scene, the standing calf raise removed from Wednesday, a band row and a light lateral raise added, each with its reason, and the buttons Approve and Not this.',
   },
   moves: {
     eyebrow: 'Exercises in 3D',
