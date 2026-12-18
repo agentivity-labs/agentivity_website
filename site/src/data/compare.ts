@@ -20,6 +20,8 @@ export type ComparePage = {
   checked: string;
   changes: { title: string; body: string }[];
   honest: string;
+  /** A link under the honest note, to the list of all the alternatives to this tool (English pages only). */
+  more?: { label: string; href: string };
   faq: { q: string; a: string }[];
   cta: { h2: string; accent: string; sub: string; primary: { label: string; href: string }; secondary: { label: string; href: string } };
 };
@@ -82,6 +84,7 @@ export const compare: Record<string, { en: ComparePage; fr: ComparePage }> = {
         { title: 'Your apps, and the events that start the work.', body: 'Workflows and agents work in Google Sheets, Drive and Calendar, Pipedrive, Jira, GitHub, Mailchimp, Telegram and more. A schedule, a webhook or an app event, such as a Stripe payment, can start an agent, a team or a workflow.' },
       ],
       honest: "If most of your work is moving data between many apps, n8n's library is larger than ours today, and it is the better choice. If the work is AI agents deciding, and people approving, Agentivity is built for that. Some teams use both: n8n for the app plumbing, Agentivity for the agents.",
+      more: { label: 'Looking at more tools? See all n8n alternatives', href: '/alternatives/n8n/' },
       faq: [
         { q: 'Is Agentivity a good n8n alternative?', a: 'For AI work, yes: teams of agents, a Desk for your colleagues, approvals and a readable history are built in. For pure app-to-app automation with many integrations, n8n has more.' },
         { q: 'Can I self-host it, like n8n?', a: 'Yes. The Community edition runs on your own server with Docker. The hosted version needs no installation.' },
@@ -184,6 +187,7 @@ export const compare: Record<string, { en: ComparePage; fr: ComparePage }> = {
         { title: 'Your apps.', body: 'Google Sheets, Drive and Calendar, Pipedrive, Jira, GitHub, Mailchimp, Telegram and more, as steps and as tools for your agents. An app event, such as a Stripe payment, can start the work.' },
       ],
       honest: "Make's library of apps is far larger than ours, and if you want a cloud tool to connect many apps with a little AI, it is the better choice. Agentivity is for work where AI agents decide and people approve, in the cloud or on your own server.",
+      more: { label: 'Looking at more tools? See all Make alternatives', href: '/alternatives/make/' },
       faq: [
         { q: 'Is Agentivity a good Make alternative?', a: 'For AI agents and teams, yes, and it can run on your own server, which Make cannot. For connecting many apps without AI, Make has more ready-made.' },
         { q: 'Can I self-host Agentivity?', a: 'Yes: the Community edition, with Docker. The hosted version needs no installation.' },

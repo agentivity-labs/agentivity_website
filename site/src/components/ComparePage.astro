@@ -114,6 +114,7 @@ const schema = [
         <span class="cmp-honest-label">{L.honest}</span>
         <p class="cmp-honest-text">{page.honest}</p>
       </div>
+      {page.more && <p class="cmp-more"><a href={page.more.href}>{page.more.label} →</a></p>}
     </div>
   </section>
 
@@ -144,6 +145,8 @@ const schema = [
 </Base>
 
 <style>
+.cmp-more { margin-top: 18px; font-size: 17px; font-weight: 600; }
+.cmp-more a { color: var(--ed-ink); text-decoration: underline; text-underline-offset: 3px; }
 .cmp-faq-section { padding-block: clamp(56px, 7vw, 96px); }
 .cmp-faq { display: flex; flex-direction: column; gap: 10px; max-width: 900px; margin-top: 28px; }
 .cmp-faq details { padding: 18px 22px; border-radius: 14px; background: #fff; border: 1px solid var(--ed-line); }

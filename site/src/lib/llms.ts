@@ -80,6 +80,8 @@ const optional = [
   ['Agentivity vs n8n', '/compare/agentivity-vs-n8n/'],
   ['Agentivity vs Dify', '/compare/agentivity-vs-dify/'],
   ['Agentivity vs Make', '/compare/agentivity-vs-make/'],
+  ['n8n alternatives for AI agents', '/alternatives/n8n/'],
+  ['Make.com alternatives for AI agents', '/alternatives/make/'],
   ['Source code on GitHub', 'https://github.com/agentivity-labs/agentivity'],
   ['Docker image', 'https://hub.docker.com/r/agentivitylabs/agentivity'],
   ['Ready-made Templates on Synergi', 'https://synergi.agentivity.io'],

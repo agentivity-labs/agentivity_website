@@ -379,7 +379,9 @@
         "links": [
           { "label": "vs n8n",         "href": "/compare/agentivity-vs-n8n" },
           { "label": "vs Dify",        "href": "/compare/agentivity-vs-dify" },
-          { "label": "vs Make",        "href": "/compare/agentivity-vs-make" }
+          { "label": "vs Make",        "href": "/compare/agentivity-vs-make" },
+          { "label": "n8n alternatives",  "href": "/alternatives/n8n/" },
+          { "label": "Make alternatives", "href": "/alternatives/make/" }
         ]
       }
     ],

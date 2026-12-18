@@ -1,0 +1,420 @@
+---
+// An "alternatives" page (/alternatives/<tool>/), English only, drawn from its entry in src/data/alternatives.ts: a long-form
+// review in one readable column. The header (who writes, the date, the reading time), a cover, the contents, how to choose,
+// the eight at a glance, the comparison in checks and crosses, then one review per tool in the same shape: ours first as a
+// review like the others, then the seven others: what sets each apart, two or three screens, key features, where it
+// shines, what to watch for. Then the questions people search
+// for, which one to pick, the FAQ, and the links to the compare pages with a plain button (no trial line, KB-0355).
+// No prices (KB-0403), no Community edition (founder, 2026-12-18).
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import VideoAutoplay from './VideoAutoplay.astro';
+import { tools, capabilities, matrix, updated, tableNote, agentivity, type AlternativesPage } from '../data/alternatives';
+
+const { page } = Astro.props as { page: AlternativesPage };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const name = (k: string) => tools[k as keyof typeof tools].name;
+const tableTitle = `${name(page.tool)} and the alternatives compared`;
+const reviewsTitle = 'The 8 tools, reviewed';
+const toc = [
+  page.criteria.title,
+  page.glanceTitle,
+  tableTitle,
+  reviewsTitle,
+  ...page.questions.map((q) => q.h),
+  page.pick.title,
+  'Questions',
+].map((text) => ({ text, id: slug(text) }));
+const qId = (i: number) => toc[4 + i].id;
+
+// The eight: ours first, then the others in the page's order.
+const glance = [
+  { key: 'agentivity', bestFor: page.ours.bestFor },
+  ...page.sections.map((s) => ({ key: s.tool as string, bestFor: s.bestFor })),
+];
+
+// The eight reviews, in the same shape: ours first.
+const reviews = [
+  { us: true, name: 'Agentivity', tagline: agentivity.tagline, bestFor: page.ours.bestFor, apart: page.ours.opening, features: agentivity.features,
+    shots: agentivity.shots, site: '', shines: agentivity.shines, watch: page.ours.watch, link: page.ours.link },
+  ...page.sections.map((s) => ({ us: false, name: name(s.tool), tagline: s.tagline, bestFor: s.bestFor, apart: s.apart, features: s.features,
+    shots: s.shots, site: s.site, shines: s.shines, watch: s.watch, link: undefined as undefined | { label: string; href: string } })),
+];
+
+// A cell of the table: its mark and its note.
+const cell = (v: string) => {
+  if (v.startsWith('#')) return { kind: 'text', note: v.slice(1) };
+  const [k, ...rest] = v.split(':');
+  return { kind: ({ y: 'yes', p: 'part', n: 'no' } as Record<string, string>)[k] ?? 'na', note: rest.join(':') };
+};
+const label: Record<string, string> = { yes: 'Yes', part: 'Partly', no: 'No', na: 'Not said' };
+let row = 0;
+const groups = capabilities.map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, i: row++ })) }));
+
+const words = [
+  ...page.intro, page.criteria.intro, ...page.criteria.points.flatMap((p) => [p.q, p.a]),
+  ...reviews.flatMap((r) => [r.bestFor, r.apart, ...r.features.flatMap((f) => [f.title, f.body]), ...r.shines, ...r.watch]),
+  ...page.questions.flatMap((q) => q.body), page.pick.stay, ...page.faq.flatMap((f) => [f.q, f.a]),
+].join(' ').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 230));
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.h1,
+    description: page.description,
+    dateModified: updated.iso,
+    datePublished: updated.iso,
+    author: { '@type': 'Organization', name: 'Agentivity Team' },
+    publisher: { '@type': 'Organization', name: 'Agentivity' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: page.glanceTitle,
+    itemListElement: glance.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: name(g.key) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [...page.questions.map((q) => ({ q: q.h, a: q.body.join(' ') })), ...page.faq].map((f) => ({
+      '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base look="editorial" title={page.title} description={page.description} schema={schema} lang="en" alternates={false}>
+  <SiteHeader lang="en" />
+<main class="ed-page alt-page">
+
+  <header class="ed-wrap alt-hero">
+    <p class="alt-meta">
+      <span class="alt-tag">Alternatives</span>
+      <span>Updated <time datetime={updated.iso}>{updated.text}</time></span>
+      <span>· {minutes} min read</span>
+    </p>
+    <h1>{page.h1}</h1>
+    <p class="alt-dek">{page.dek}</p>
+    <p class="alt-author"><strong>Agentivity Team</strong> · We make one of the tools on this list, and say so where it matters.</p>
+  </header>
+
+  <div class="ed-wrap">
+    <div class="alt-cover" aria-hidden="true">
+      <div class="alt-cover-title">
+        <span class="alt-cover-big">{page.cover.big}</span>
+        <span class="alt-cover-small">{page.cover.small}</span>
+        <span class="alt-cover-year">2026</span>
+      </div>
+      <ol class="alt-cover-list">
+        {glance.map((g, i) => <li class:list={[{ 'is-us': g.key === 'agentivity' }]}><span>{i + 1}</span>{name(g.key)}</li>)}
+      </ol>
+    </div>
+  </div>
+
+  <div class="ed-wrap">
+  <article class="alt-body">
+
+    {page.intro.map((p, i) => <p class:list={['alt-p', { 'alt-lead': i === 0 }]}>{p}</p>)}
+
+    <nav class="alt-toc" aria-label="On this page">
+      <p class="alt-label">On this page</p>
+      <ol>{toc.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol>
+    </nav>
+
+    <!-- How to choose -->
+    <h2 id={toc[0].id}>{page.criteria.title}</h2>
+    <p class="alt-p">{page.criteria.intro}</p>
+    <ol class="alt-criteria">
+      {page.criteria.points.map((p, i) => <li><span>{i + 1}</span><div><strong>{p.q}</strong><p>{p.a}</p></div></li>)}
+    </ol>
+
+    <!-- At a glance -->
+    <h2 id={toc[1].id}>{page.glanceTitle}</h2>
+    <ol class="alt-glance">
+      {glance.map((g, i) => (
+        <li class:list={[{ 'is-us': g.key === 'agentivity' }]}>
+          <a href={'#' + slug(name(g.key))}>
+            <span class="alt-glance-n">{i + 1}</span>
+            <strong>{name(g.key)}{g.key === 'agentivity' && <em> (ours)</em>}</strong>
+            <span class="alt-glance-best">Best for {g.bestFor}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <!-- The table of checks -->
+    <h2 id={toc[2].id}>{tableTitle}</h2>
+    <p class="alt-p">What each tool does, capability by capability. On a phone, scroll the table sideways.</p>
+    <ul class="alt-legend" aria-label="Legend">
+      <li><span class="alt-mark alt-mark--yes" aria-hidden="true"></span>Yes</li>
+      <li><span class="alt-mark alt-mark--part" aria-hidden="true"></span>Partly, or on some plans</li>
+      <li><span class="alt-mark alt-mark--no" aria-hidden="true"></span>No</li>
+      <li><span class="alt-mark alt-mark--na" aria-hidden="true"></span>Not said on its pages</li>
+    </ul>
+    <div class="alt-table-wrap" tabindex="0" role="region" aria-label={tableTitle}>
+      <table class="alt-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Capability</span></th>
+            {page.rows.map((k) => <th scope="col" class:list={[{ 'is-us': k === 'agentivity' }]}>{name(k)}{k === page.tool && <span class="alt-ref">for reference</span>}</th>)}
+          </tr>
+        </thead>
+        {groups.map((g) => (
+          <tbody>
+            <tr class="alt-group"><th scope="rowgroup" colspan={page.rows.length + 1}>{g.group}</th></tr>
+            {g.items.map((it) => (
+              <tr>
+                <th scope="row">{it.label}{it.help && <span class="alt-help">{it.help}</span>}</th>
+                {page.rows.map((k) => {
+                  const c = cell(matrix[k][it.i]);
+                  return (
+                    <td class:list={[{ 'is-us': k === 'agentivity' }]}>
+                      {c.kind === 'text'
+                        ? <span class="alt-cell-text">{c.note}</span>
+                        : <><span class:list={['alt-mark', 'alt-mark--' + c.kind]} role="img" aria-label={label[c.kind]}></span>{c.note && <span class="alt-note">{c.note}</span>}</>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+    <p class="alt-small">{tableNote}</p>
+
+    <!-- The reviews -->
+    <h2 id={toc[3].id}>{reviewsTitle}</h2>
+    <p class="alt-p">Each tool in the same shape: what sets it apart, two or three screens, its key features, where it shines and what to watch for. Ours comes first, so you know where we stand.</p>
+
+    {reviews.map((r, i) => (
+      <section class:list={['alt-review', { 'alt-review--us': r.us }]} id={slug(r.name)}>
+        <header class="alt-review-head">
+          <span class="alt-num">{i + 1}</span>
+          <div>
+            <h3>{r.name}{r.us && <span class="alt-ours">Ours</span>}</h3>
+            <p class="alt-tagline">{r.tagline}</p>
+          </div>
+        </header>
+        <p class="alt-best"><strong>Best for:</strong> {r.bestFor}</p>
+        <p class="alt-p">{r.apart}</p>
+        <div class:list={['alt-shots', 'alt-shots--' + r.shots.length]}>
+          {r.shots.map((f) => (
+            <a class="alt-shot" href={f.video ?? f.src} target="_blank" rel="noopener">
+              {f.video
+                ? <video muted loop playsinline preload="none" poster={f.src} width={f.width} height={f.height} aria-label={f.alt} data-autoplay><source src={f.video} type="video/mp4" /></video>
+                : <img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />}
+            </a>
+          ))}
+        </div>
+        {r.site && <p class="alt-credit">Screens of {r.name}, from {r.site}.</p>}
+        <h4>Key features</h4>
+        <ol class="alt-feats">
+          {r.features.map((f) => <li><strong>{f.title}</strong><p>{f.body}</p></li>)}
+        </ol>
+        <div class="alt-proscons">
+          <div class="alt-pros"><h4>Where it shines</h4><ul>{r.shines.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="alt-cons"><h4>What to watch for</h4><ul>{r.watch.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+        {r.link && <p class="alt-p"><a href={r.link.href}>{r.link.label} →</a></p>}
+      </section>
+    ))}
+
+    <!-- The questions people search for -->
+    {page.questions.map((q, i) => (
+      <>
+        <h2 id={qId(i)}>{q.h}</h2>
+        {q.body.map((p) => <p class="alt-p">{p}</p>)}
+      </>
+    ))}
+
+    <!-- Which one to pick -->
+    <h2 id={toc[4 + page.questions.length].id}>{page.pick.title}</h2>
+    <ul class="alt-pick">
+      {page.pick.short.map((s) => <li><span>{s.when}</span> <strong>{s.pick}</strong></li>)}
+    </ul>
+    <div class="alt-stay">
+      <p class="alt-label">{page.pick.stayTitle}</p>
+      <p>{page.pick.stay}</p>
+    </div>
+
+    <!-- FAQ -->
+    <h2 id={toc[toc.length - 1].id}>Questions</h2>
+    <div class="alt-faq">
+      {page.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+
+    <div class="alt-end">
+      <div class="alt-end-links">
+        {page.links.map((l) => <a href={l.href}>{l.label} →</a>)}
+      </div>
+      <a class="ed-btn ed-btn--navy" href="/">See how Agentivity works</a>
+    </div>
+
+  </article>
+  </div>
+</main>
+<SiteFooter lang="en" />
+<VideoAutoplay />
+</Base>
+
+<style>
+.ed-page.alt-page { overflow: clip; }
+
+/* ---------- header and cover ---------- */
+.alt-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-block: clamp(40px, 5vw, 72px) clamp(28px, 3.5vw, 40px); }
+.alt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14.5px; font-weight: 600; color: var(--ed-ink-3); }
+.alt-tag { padding: 3px 10px; border-radius: 999px; background: var(--ed-mist); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
+.alt-hero h1 { font-family: var(--ed-serif); font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; max-width: 18em; }
+.alt-dek { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; color: var(--ed-ink-2); max-width: 44em; }
+.alt-author { font-size: 15px; color: var(--ed-ink-3); }
+.alt-author strong { color: var(--ed-ink); }
+
+.alt-cover { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(24px, 4vw, 64px); overflow: hidden; margin-bottom: clamp(40px, 5vw, 64px); padding: clamp(32px, 5vw, 64px); border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, #1F3A63 0%, var(--ed-navy) 55%, #0E1D33 100%); color: #fff; }
+.alt-cover::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; background: var(--ed-yellow); opacity: .12; }
+.alt-cover-title { display: flex; flex-direction: column; gap: 6px; }
+.alt-cover-big { font-family: var(--ed-serif); font-size: clamp(72px, 11vw, 160px); line-height: .9; letter-spacing: -.03em; }
+.alt-cover-small { font-family: var(--ed-serif); font-style: italic; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.05; color: var(--ed-yellow); }
+.alt-cover-year { margin-top: 14px; align-self: flex-start; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--ed-navy-line); font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--ed-on-navy); }
+.alt-cover-list { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.alt-cover-list li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); font-size: 17px; font-weight: 600; }
+.alt-cover-list li span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 13px; font-weight: 700; }
+.alt-cover-list li.is-us { background: var(--ed-yellow); border-color: var(--ed-yellow); color: var(--ed-ink); }
+.alt-cover-list li.is-us span { background: rgba(16, 26, 46, .12); }
+
+/* ---------- the article: one column, read top to bottom ---------- */
+.alt-body { max-width: 1000px; margin: 0 auto; padding-bottom: clamp(64px, 8vw, 112px); font-size: 18.5px; line-height: 1.7; color: var(--ed-ink-2); }
+.alt-body strong { font-weight: 700; color: var(--ed-ink); }
+.alt-body a { font-weight: 600; color: var(--ed-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.alt-body a:hover { opacity: .75; }
+.alt-p { margin-bottom: 18px; }
+.alt-lead { font-size: 21px; color: var(--ed-ink); }
+.alt-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
+.alt-small { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ed-ink-3); }
+.alt-body h2 { scroll-margin-top: 104px; margin: clamp(56px, 6vw, 80px) 0 18px; font-family: var(--ed-serif); font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; color: var(--ed-ink); }
+
+.alt-toc { margin: 32px 0 0; padding: 22px 28px; border-radius: 20px; background: var(--ed-mist); }
+.alt-toc ol { columns: 2; column-gap: 40px; margin-top: 10px; padding-left: 20px; list-style: decimal; }
+.alt-toc li { break-inside: avoid; padding-block: 3px; font-size: 16.5px; }
+.alt-body .alt-toc a { text-decoration: none; }
+.alt-body .alt-toc a:hover { text-decoration: underline; }
+
+.alt-criteria { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+.alt-criteria li { display: flex; gap: 16px; }
+.alt-criteria li > span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-top: 2px; border-radius: 999px; background: var(--ed-yellow); font-size: 14px; font-weight: 800; color: var(--ed-ink); }
+.alt-criteria strong { display: block; font-size: 19px; }
+.alt-criteria p { margin-top: 2px; }
+
+.alt-glance { display: flex; flex-direction: column; border-top: 1px solid var(--ed-line-2); }
+.alt-body .alt-glance a { display: grid; grid-template-columns: 36px 190px 1fr; align-items: baseline; gap: 14px; padding: 14px 6px; border-bottom: 1px solid var(--ed-line-2); text-decoration: none; }
+.alt-body .alt-glance a:hover { opacity: 1; background: var(--ed-mist); }
+.alt-glance-n { font-size: 15px; font-weight: 800; color: var(--ed-ink-3); }
+.alt-glance strong { font-size: 19px; }
+.alt-glance strong em { font-style: normal; font-weight: 600; color: var(--ed-ink-3); }
+.alt-glance-best { font-size: 16.5px; line-height: 1.5; font-weight: 400; color: var(--ed-ink-2); }
+.alt-glance .is-us a { background: #FFF7DE; }
+
+/* ---------- the table of checks ---------- */
+.alt-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 14px; font-size: 15px; color: var(--ed-ink-2); }
+.alt-legend li { display: flex; align-items: center; gap: 8px; }
+.alt-table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--ed-line-2); }
+.alt-table { width: 100%; min-width: 980px; border-collapse: collapse; }
+.alt-table th, .alt-table td { padding: 10px 8px; vertical-align: middle; border-bottom: 1px solid var(--ed-line-2); }
+.alt-table thead th { padding-block: 14px; background: #fff; border-bottom: 2px solid var(--ed-ink); font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; color: var(--ed-ink); }
+.alt-table tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; width: 230px; padding-left: 16px; background: #fff; font-size: 15px; font-weight: 600; line-height: 1.35; text-align: left; color: var(--ed-ink); }
+.alt-table thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.alt-table td { text-align: center; }
+.alt-table td.is-us { background: #FFF7DE; }
+.alt-table thead th.is-us { background: var(--ed-yellow); }
+.alt-group th { padding: 16px 16px 8px; background: var(--ed-mist); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--ed-ink); }
+.alt-help { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--ed-ink-3); }
+.alt-ref { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; font-style: italic; color: var(--ed-ink-3); }
+.alt-note { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.25; color: var(--ed-ink-3); }
+.alt-cell-text { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ed-ink); }
+.alt-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; font-size: 13px; font-weight: 900; line-height: 1; vertical-align: middle; }
+.alt-mark--yes { background: #DDF2E4; color: #146C38; }
+.alt-mark--yes::before { content: "✓"; }
+.alt-mark--part { background: #FFF1CC; color: #8A5A00; }
+.alt-mark--part::before { content: "◐"; font-size: 14px; }
+.alt-mark--no { background: #FBE4E4; color: #A12C2C; }
+.alt-mark--no::before { content: "✕"; font-size: 12px; }
+.alt-mark--na { background: #EEF0F4; color: #8A93A6; }
+.alt-mark--na::before { content: "–"; }
+
+/* ---------- one review, the same shape for every tool ---------- */
+.alt-review { scroll-margin-top: 104px; margin-top: clamp(48px, 5vw, 72px); padding-top: clamp(32px, 3.5vw, 44px); border-top: 2px solid var(--ed-ink); }
+.alt-review-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.alt-num { flex: none; display: grid; place-items: center; width: 46px; height: 46px; margin-top: 4px; border-radius: 999px; background: var(--ed-mist); font-size: 18px; font-weight: 800; color: var(--ed-ink); }
+.alt-review--us .alt-num { background: var(--ed-yellow); }
+.alt-review h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: var(--ed-serif); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.02; color: var(--ed-ink); }
+.alt-ours { padding: 4px 11px; border-radius: 999px; background: var(--ed-navy); font-family: var(--ed-sans); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.alt-tagline { margin-top: 6px; font-size: 18px; color: var(--ed-ink-3); }
+.alt-best { margin-bottom: 18px; padding: 14px 18px; border-radius: 14px; background: var(--ed-mist); }
+.alt-review--us .alt-best { background: #FFF7DE; }
+.alt-review h4 { margin: 26px 0 12px; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
+
+.alt-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: feat; }
+.alt-feats li { counter-increment: feat; position: relative; padding: 18px 20px 18px 56px; border-radius: 16px; border: 1px solid var(--ed-line-2); }
+.alt-feats li::before { content: counter(feat); position: absolute; left: 18px; top: 19px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ed-mist); font-size: 13px; font-weight: 800; color: var(--ed-ink); }
+.alt-feats strong { display: block; margin-bottom: 4px; font-size: 17.5px; line-height: 1.35; }
+.alt-feats p { font-size: 16px; line-height: 1.55; }
+
+.alt-proscons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 16px; }
+.alt-proscons > div { padding: 4px 22px 20px; border-radius: 18px; border: 1px solid var(--ed-line-2); }
+.alt-pros { background: #F4FBF6; }
+.alt-review .alt-proscons h4 { margin-top: 18px; }
+.alt-proscons ul { display: flex; flex-direction: column; gap: 10px; }
+.alt-proscons li { position: relative; padding-left: 28px; font-size: 16.5px; line-height: 1.5; }
+.alt-proscons li::before { position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.alt-pros li::before { content: "✓"; background: #DDF2E4; color: #146C38; }
+.alt-cons li::before { content: "!"; background: #FFF1CC; color: #8A5A00; }
+
+/* Two or three screens per tool, small enough to read on, each opening full size */
+.alt-shots { display: grid; gap: 12px; margin: 4px 0 6px; }
+.alt-shots--1 { grid-template-columns: minmax(0, 640px); }
+.alt-shots--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.alt-shots--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.alt-body .alt-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
+.alt-body .alt-shot:hover { opacity: .9; }
+.alt-shot :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.alt-review--us .alt-shot { background: #0E1626; }
+.alt-credit { font-size: 13px; color: var(--ed-ink-3); }
+
+/* Pick, stay, FAQ, end */
+.alt-pick { display: flex; flex-direction: column; border-top: 1px solid var(--ed-line-2); }
+.alt-pick li { padding: 14px 4px; border-bottom: 1px solid var(--ed-line-2); font-size: 17.5px; line-height: 1.5; }
+.alt-stay { margin-top: 24px; padding: 22px 26px; border-radius: 20px; background: var(--ed-mist); border-left: 4px solid var(--ed-yellow); }
+.alt-stay .alt-label { margin-bottom: 8px; }
+.alt-faq details { border-bottom: 1px solid var(--ed-line-2); }
+.alt-faq details:first-of-type { border-top: 2px solid var(--ed-ink); }
+.alt-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: 19px; font-weight: 700; color: var(--ed-ink); }
+.alt-faq summary::-webkit-details-marker { display: none; }
+.alt-faq summary::after { content: "+"; flex: none; font-family: var(--ed-serif); font-size: 32px; line-height: 1; font-weight: 400; }
+.alt-faq details[open] summary::after { content: "–"; }
+.alt-faq details p { padding-bottom: 20px; }
+
+.alt-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 32px; margin-top: 64px; padding: 32px 36px; border-radius: 24px; background: var(--ed-navy); }
+.alt-end-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.alt-body .alt-end-links a { color: #fff; }
+.alt-body .alt-end .ed-btn { background: var(--ed-yellow); color: var(--ed-ink); text-decoration: none; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .alt-cover { grid-template-columns: minmax(0, 1fr); }
+  .alt-feats { grid-template-columns: minmax(0, 1fr); }
+  .alt-shots--2, .alt-shots--3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .alt-body { font-size: 17.5px; }
+  .alt-toc ol { columns: 1; }
+  .alt-proscons { grid-template-columns: minmax(0, 1fr); }
+  .alt-body .alt-glance a { grid-template-columns: 28px 1fr; }
+  .alt-glance-best { grid-column: 2; }
+  .alt-cover-list li { padding: 10px 12px; font-size: 15px; }
+  .alt-table tbody th[scope="row"] { width: 150px; font-size: 14px; }
+}
+</style>

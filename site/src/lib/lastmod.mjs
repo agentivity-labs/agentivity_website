@@ -1,7 +1,7 @@
 // The date each page of the sitemap last really changed (<lastmod>), so search engines can tell new or changed pages
 // apart. A date only when it is sure, never the build date (a date moving at every build teaches Google to ignore it):
 //   - an article: its "updated" date, else its publication date (front matter);
-//   - a connection, solution process, documentation page or app page: the date of the last commit of its source file;
+//   - a connection, solution process, documentation page, app page or alternatives page: the date of the last commit of its source file;
 //   - any other page: no date (its words live in shared files, so no file tells when that page changed).
 // Git history: when the clone is shallow (a host may build from the last commits only), the history is fetched first;
 // if it cannot be, a file whose last change is not within the history given gets no date rather than a wrong one.
@@ -40,7 +40,7 @@ const front = (text, key) => text.match(new RegExp(`^${key}:\\s*["']?([0-9]{4}-[
 /** Map of pathname (/blog/x/) to its lastmod. */
 export function lastmods(siteDir) {
   const out = new Map();
-  const dates = gitDates(siteDir, ['src/content/integrations', 'src/content/solutions', 'src/content/docs', 'src/apps', 'src/pages/apps']);
+  const dates = gitDates(siteDir, ['src/content/integrations', 'src/content/solutions', 'src/content/docs', 'src/apps', 'src/pages/apps', 'src/pages/alternatives', 'src/data/alternatives.ts', 'src/components/AlternativesPage.astro']);
   const newest = (...files) => files.map((f) => dates.get(f)).reduce((a, b) => (a === null || b === null ? null : !a ? b : !b ? a : a > b ? a : b), undefined);
   const set = (path, date) => { if (date) out.set(path, date); };
 
@@ -71,6 +71,10 @@ export function lastmods(siteDir) {
     const slug = f.replace(/\.astro$/, '');
     const own = [...dates.keys()].filter((k) => k.startsWith(`src/apps/${slug}/`));
     set(`/apps/${slug}/`, newest(`src/pages/apps/${f}`, ...own));
+  }
+  // Alternatives pages: the page, its data and its component.
+  for (const f of walk(join(siteDir, 'src/pages/alternatives')).filter((f) => f.endsWith('.astro'))) {
+    set(`/alternatives/${f.replace(/\.astro$/, '')}/`, newest(`src/pages/alternatives/${f}`, 'src/data/alternatives.ts', 'src/components/AlternativesPage.astro'));
   }
   return out;
 }
