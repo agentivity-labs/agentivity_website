@@ -382,7 +382,13 @@
           { "label": "vs Make",        "href": "/compare/agentivity-vs-make" },
           { "label": "n8n alternatives",  "href": "/alternatives/n8n/" },
           { "label": "Make alternatives", "href": "/alternatives/make/" },
-          { "label": "Zapier alternatives", "href": "/alternatives/zapier/" }
+          { "label": "Zapier alternatives", "href": "/alternatives/zapier/" },
+          { "label": "Dify alternatives", "href": "/alternatives/dify/" },
+          { "label": "Activepieces alternatives", "href": "/alternatives/activepieces/" },
+          { "label": "Gumloop alternatives", "href": "/alternatives/gumloop/" },
+          { "label": "Relevance AI alternatives", "href": "/alternatives/relevance-ai/" },
+          { "label": "Lindy alternatives", "href": "/alternatives/lindy/" },
+          { "label": "Node-RED alternatives", "href": "/alternatives/node-red/" }
         ]
       }
     ],
