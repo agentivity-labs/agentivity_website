@@ -105,7 +105,7 @@ export type AlternativesPage = {
   criteria: { title: string; intro: string; points: { q: string; a: string }[] };
   glanceTitle: string;
   /** Our own section, page by page: who it is for, the opening, what to watch for; the rest is `agentivity`. */
-  ours: { bestFor: string; opening: string; watch: string[]; link: { label: string; href: string } };
+  ours: { bestFor: string; opening: string; watch: string[]; link?: { label: string; href: string } };
   /** The other seven, in order. */
   sections: ToolSection[];
   /** The columns of the table, the reference tool first. */
@@ -479,6 +479,8 @@ export const alternatives: Record<string, AlternativesPage> = {
     links: [
       { label: 'Agentivity and n8n, side by side', href: '/compare/agentivity-vs-n8n/' },
       { label: 'Make alternatives', href: '/alternatives/make/' },
+      { label: 'Zapier alternatives', href: '/alternatives/zapier/' },
+      { label: 'Activepieces alternatives', href: '/alternatives/activepieces/' },
     ],
   },
   make: {
@@ -551,6 +553,498 @@ export const alternatives: Record<string, AlternativesPage> = {
     links: [
       { label: 'Agentivity and Make, side by side', href: '/compare/agentivity-vs-make/' },
       { label: 'n8n alternatives', href: '/alternatives/n8n/' },
+      { label: 'Zapier alternatives', href: '/alternatives/zapier/' },
+    ],
+  },
+  zapier: {
+    slug: 'zapier',
+    tool: 'zapier',
+    title: 'Zapier Alternatives for AI Agents in 2026: 8 Tools Compared',
+    description: 'Eight Zapier alternatives compared, self-hosted and open-source options included: what sets each one apart, where it shines, what to watch for, free plans, AI agents and approvals.',
+    h1: '8 best Zapier alternatives for AI agents in 2026',
+    dek: 'We compared eight Zapier alternatives, cloud services and tools you can host yourself: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Zapier', small: 'alternatives for AI agents' },
+    intro: [
+      'Zapier connects more apps than any other tool, 10,000+ by its own count, and it is often the first automation tool a team tries. It is quick to start, it has a lasting free plan, and it now lets the AI you already use build the Zaps.',
+      'People still look for something else, for three common reasons. They need the tool on their own server. They want AI agents that work as a team, not AI as one step in a Zap. Or they want to see and control what the AI does across many automations, and what it costs.',
+      'Below, we explain what to look for, then compare eight alternatives to Zapier side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Zapier alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'Is the work app-to-app, or does it need judgment?', a: 'For app-to-app, Zapier and Make have the most ready-made. For judgment, look at how the tool handles several agents, how you test them, and how a person approves.' },
+        { q: 'Where must it run?', a: 'On your own server: n8n, Activepieces or Dify. Zapier, Make, Gumloop, Relevance AI and Lindy are cloud services.' },
+        { q: 'How much do you need to see?', a: 'With many AI steps, you want every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Zapier alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Where Zapier puts AI in a step of a Zap or in one agent, Agentivity is built around the agents, with visual automations around them. It adds teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      watch: [
+        "Zapier's library of apps is far larger than ours. If you want to connect many apps with a little AI and nothing to set up, Zapier is the better choice.",
+        'No import of Zaps: you rebuild them, or describe them to the Assistant.',
+        'No lasting free plan.',
+      ],
+    },
+    sections: pick(['make', 'n8n', 'activepieces', 'gumloop', 'relevance', 'lindy', 'dify']),
+    rows: ['zapier', 'agentivity', 'make', 'n8n', 'activepieces', 'gumloop', 'relevance', 'lindy', 'dify'],
+    questions: [
+      {
+        h: 'Can Zapier be self-hosted?',
+        body: ['No. Zapier runs in its own cloud only. If you need the tool on your own server, look at n8n, Activepieces or Dify.'],
+      },
+      {
+        h: 'Is there a free alternative to Zapier?',
+        body: [
+          'Make, Activepieces and Dify have a lasting free plan for their hosted version, as Zapier does. n8n is free on your own server, and Node-RED is free software.',
+          'Gumloop and Relevance AI have no lasting free plan. Lindy gives $50 in credits to start.',
+        ],
+      },
+      {
+        h: 'Is there an open-source alternative to Zapier?',
+        body: ['Yes: Activepieces, whose core is under the MIT licence. n8n is source available under its own licence, which it calls "fair-code". Dify uses a modified Apache 2.0 with conditions.'],
+      },
+    ],
+    pick: {
+      title: 'Which Zapier alternative should you pick?',
+      short: [
+        { when: 'You want AI agents that work as a team, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want a visual builder close to Zapier, with a very large library of apps:', pick: 'Make.' },
+        { when: 'You need to self-host:', pick: 'n8n, Activepieces or Dify.' },
+        { when: 'You want an AI assistant your team shares, with little to build:', pick: 'Lindy.' },
+        { when: 'You want agents for sales and revenue work:', pick: 'Relevance AI.' },
+        { when: 'You want agents first, set up by business teams:', pick: 'Gumloop.' },
+      ],
+      stayTitle: 'When to stay with Zapier',
+      stay: 'Stay if you connect many apps, want nothing to install, and AI is one step in your automations. No other tool here has as many apps ready to use.',
+    },
+    faq: [
+      { q: 'What is the best Zapier alternative?', a: 'It depends on why you are leaving. For teams of AI agents and monitoring of every token, Agentivity. To self-host: n8n or Activepieces. For a visual builder in the cloud: Make.' },
+      { q: 'Which Zapier alternatives can I self-host?', a: 'n8n, Activepieces, Dify and Node-RED. Make, Gumloop, Relevance AI and Lindy are cloud services, like Zapier.' },
+      { q: 'Can I import my Zaps into another tool?', a: 'Agentivity has no import from Zapier. Plan to rebuild your most important Zaps first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'Make alternatives', href: '/alternatives/make/' },
+      { label: 'n8n alternatives', href: '/alternatives/n8n/' },
+      { label: 'Gumloop alternatives', href: '/alternatives/gumloop/' },
+    ],
+  },
+  activepieces: {
+    slug: 'activepieces',
+    tool: 'activepieces',
+    title: 'Activepieces Alternatives for AI Agents in 2026: 8 Tools Compared',
+    description: 'Eight Activepieces alternatives compared, open-source and cloud options: what sets each one apart, where it shines, what to watch for, self-hosting, AI agents and approvals.',
+    h1: '8 best Activepieces alternatives for AI agents in 2026',
+    dek: 'We compared eight Activepieces alternatives, tools you can host yourself and cloud services: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Activepieces', small: 'alternatives for AI agents' },
+    intro: [
+      'Activepieces is an open-source automation tool with an MIT core: chat, agents, flows and tables in one workspace, 770+ apps by its own count, and the choice of its cloud or your own servers.',
+      'People look for something else for three common reasons. They want a larger library of apps. They want AI agents that work as a team, not one agent at a time. Or they want to see and control what the AI does and what it costs, across many flows.',
+      'Below, we explain what to look for, then compare eight alternatives to Activepieces side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Activepieces alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Four questions sort the list quickly.',
+      points: [
+        { q: 'Is the work app-to-app, or does it need judgment?', a: 'For app-to-app, Zapier, Make and n8n have more ready-made. For judgment, look at how the tool handles several agents, how you test them, and how a person approves.' },
+        { q: 'Where must it run?', a: 'On your own server, as Activepieces: n8n, Dify or Node-RED. Make, Zapier, Gumloop and Relevance AI are cloud services.' },
+        { q: 'How much do you need to see?', a: 'With many AI steps, you want every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+        { q: 'Does the licence matter to you?', a: 'Node-RED (Apache 2.0) is open source in the strict sense, as the Activepieces core is. n8n is source available. Dify adds conditions to Apache 2.0.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Activepieces alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Like Activepieces, Agentivity has visual automations, agents and tables in one place. Where it goes further is the AI: teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      watch: [
+        'Agentivity is not open source. If an open-source licence matters to you, Activepieces is the better choice.',
+        'A smaller library of app connections than Activepieces.',
+        'No lasting free plan.',
+      ],
+    },
+    sections: pick(['n8n', 'make', 'zapier', 'dify', 'nodered', 'gumloop', 'relevance']),
+    rows: ['activepieces', 'agentivity', 'n8n', 'make', 'zapier', 'dify', 'nodered', 'gumloop', 'relevance'],
+    questions: [
+      {
+        h: 'Is Activepieces open source?',
+        body: ['Its core is, under the MIT licence. The enterprise features on your own server need a paid licence.'],
+      },
+      {
+        h: 'Which Activepieces alternatives can I self-host?',
+        body: [
+          'n8n, Dify and Node-RED run on your own server. n8n is source available under its own licence, which it calls "fair-code"; Node-RED is under Apache 2.0; Dify uses a modified Apache 2.0 with conditions.',
+          'Make, Zapier, Gumloop and Relevance AI are cloud services.',
+        ],
+      },
+    ],
+    pick: {
+      title: 'Which Activepieces alternative should you pick?',
+      short: [
+        { when: 'You want AI agents that work as a team, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want to self-host with a larger library of nodes:', pick: 'n8n.' },
+        { when: 'You want the most apps and nothing to install:', pick: 'Zapier or Make.' },
+        { when: 'You build an AI app on your documents:', pick: 'Dify.' },
+        { when: 'You connect machines, sensors and devices:', pick: 'Node-RED.' },
+        { when: 'You want agents for sales and revenue work:', pick: 'Relevance AI.' },
+      ],
+      stayTitle: 'When to stay with Activepieces',
+      stay: 'Stay if an open-source licence matters to you, if you want the same tool in the cloud and on your own servers, and if your flows move data between apps with AI in some steps.',
+    },
+    faq: [
+      { q: 'What is the best Activepieces alternative?', a: 'It depends on why you are leaving. For teams of AI agents and monitoring of every token, Agentivity. To self-host with more nodes, n8n. For the most apps in the cloud, Zapier or Make.' },
+      { q: 'Is there another open-source alternative?', a: 'Node-RED, under Apache 2.0, made for devices and real-time data. n8n and Dify can be self-hosted but add conditions to their licences.' },
+      { q: 'Can I import my Activepieces flows into another tool?', a: 'Agentivity has no import from Activepieces. Plan to rebuild your most important flows first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'n8n alternatives', href: '/alternatives/n8n/' },
+      { label: 'Zapier alternatives', href: '/alternatives/zapier/' },
+      { label: 'Dify alternatives', href: '/alternatives/dify/' },
+    ],
+  },
+  dify: {
+    slug: 'dify',
+    tool: 'dify',
+    title: 'Dify Alternatives for AI Agents in 2026: 8 Tools Compared',
+    description: 'Eight Dify alternatives compared, self-hosted and cloud options: what sets each one apart, where it shines, what to watch for, AI agents, teams of agents and approvals.',
+    h1: '8 best Dify alternatives for AI agents in 2026',
+    dek: 'We compared eight Dify alternatives, tools you can host yourself and cloud services: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Dify', small: 'alternatives for AI agents' },
+    intro: [
+      'Dify is a platform to build and run AI apps and agents. It is strong on knowledge: a pipeline that prepares your documents and lets you test retrieval before an agent uses them. You can use its cloud or run it on your own server.',
+      'People look for something else for three common reasons. They want business automations around the AI, with many apps ready to connect. They want agents that work as a team, not agents as steps of one workflow. Or they want to see and control what the AI does across many apps, and what it costs.',
+      'Below, we explain what to look for, then compare eight alternatives to Dify side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Dify alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'An AI app, or AI work inside your business?', a: 'For an AI app (a chatbot, a search on your documents), Dify is made for it. For AI work across your apps and your people, look at automations, approvals and how several agents work together.' },
+        { q: 'Where must it run?', a: 'On your own server, as Dify: n8n, Activepieces or Node-RED. Make, Zapier, Gumloop, Relevance AI and Lindy are cloud services.' },
+        { q: 'How much do you need to see?', a: 'With many agents, you want every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Dify alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Where Dify builds AI apps, Agentivity runs AI work: agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, automations around them, and an Assistant that builds them for you. Every step and every token stays in view.',
+      watch: [
+        "Dify's knowledge pipeline goes deeper than our Knowledge Bases. If your project is an AI app on your documents, Dify is the better choice.",
+        'Self-hosting is done with our Services team, where Dify has a Community edition you run yourself.',
+        'No lasting free plan.',
+      ],
+      link: { label: 'Agentivity and Dify, side by side', href: '/compare/agentivity-vs-dify/' },
+    },
+    sections: pick(['n8n', 'activepieces', 'gumloop', 'relevance', 'make', 'zapier', 'lindy']),
+    rows: ['dify', 'agentivity', 'n8n', 'activepieces', 'gumloop', 'relevance', 'make', 'zapier', 'lindy'],
+    questions: [
+      {
+        h: 'Is Dify open source?',
+        body: ['Its Community edition is on GitHub, under a modified Apache 2.0 licence with conditions. Activepieces (MIT core) and Node-RED (Apache 2.0) are open source in the strict sense.'],
+      },
+      {
+        h: 'Which Dify alternatives can I self-host?',
+        body: ['n8n, Activepieces and Node-RED run on your own server. Make, Zapier, Gumloop, Relevance AI and Lindy are cloud services.'],
+      },
+    ],
+    pick: {
+      title: 'Which Dify alternative should you pick?',
+      short: [
+        { when: 'You want AI agents that work as a team, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want automations with many apps, on your own server:', pick: 'n8n or Activepieces.' },
+        { when: 'You want the most apps and nothing to install:', pick: 'Zapier or Make.' },
+        { when: 'You want agents for sales and revenue work:', pick: 'Relevance AI.' },
+        { when: 'You want agents first, set up by business teams:', pick: 'Gumloop.' },
+        { when: 'You want an AI assistant your team shares, with little to build:', pick: 'Lindy.' },
+      ],
+      stayTitle: 'When to stay with Dify',
+      stay: 'Stay if you build an AI app (a chatbot, an assistant that searches your documents) and publish it as a web app, an API or an embed. Its knowledge pipeline is made for that.',
+    },
+    faq: [
+      { q: 'What is the best Dify alternative?', a: 'It depends on why you are leaving. For teams of AI agents and monitoring of every token, Agentivity. For automations on your own server, n8n or Activepieces. For the most apps in the cloud, Zapier or Make.' },
+      { q: 'Is there a Dify alternative with teams of agents?', a: 'Agentivity runs teams of agents that work five ways, up to a whole AI company. Relevance AI groups specialist agents in a Workforce. In Dify, agents can be steps of a workflow.' },
+      { q: 'Can I import my Dify apps into another tool?', a: 'Agentivity has no import from Dify. Plan to rebuild your most important apps first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'Agentivity and Dify, side by side', href: '/compare/agentivity-vs-dify/' },
+      { label: 'n8n alternatives', href: '/alternatives/n8n/' },
+      { label: 'Activepieces alternatives', href: '/alternatives/activepieces/' },
+    ],
+  },
+  nodered: {
+    slug: 'node-red',
+    tool: 'nodered',
+    title: 'Node-RED Alternatives for AI Agents in 2026: 8 Tools Compared',
+    description: 'Eight Node-RED alternatives compared for AI work: what sets each one apart, where it shines, what to watch for, self-hosting, open-source licences, AI agents and approvals.',
+    h1: '8 best Node-RED alternatives for AI agents in 2026',
+    dek: 'We compared eight Node-RED alternatives, tools you can host yourself and cloud services: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Node-RED', small: 'alternatives for AI agents' },
+    intro: [
+      'Node-RED is free, open-source software for event-driven flows, from home automation to industrial control. It runs on anything from a Raspberry Pi to a server, and its community has built over 5,000 nodes and flows.',
+      'People look for something else when the work moves from machines to business apps and AI. They want AI agents, approvals by a person and token tracking, which are not part of the Node-RED core. Or they want a hosted tool that people other than engineers can use.',
+      'Below, we explain what to look for, then compare eight alternatives to Node-RED side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Node-RED alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'Devices, or business apps and AI?', a: 'For devices, sensors and real-time data, Node-RED is hard to beat. For business apps and AI agents, look at the library of apps, how agents work, and how a person approves.' },
+        { q: 'Where must it run?', a: 'On your own server: n8n, Activepieces or Dify. Make, Zapier, Gumloop and Relevance AI are cloud services.' },
+        { q: 'Does the licence matter to you?', a: 'Activepieces has an MIT core. n8n is source available. Dify adds conditions to Apache 2.0.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Node-RED alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Node-RED wires devices and APIs together; Agentivity is built around AI agents, with visual automations around them. It adds agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      watch: [
+        'Agentivity is not made for devices, sensors or industrial protocols. For that work, Node-RED is the better choice.',
+        'Agentivity is not open source and not free.',
+        'Self-hosting is done with our Services team.',
+      ],
+    },
+    sections: pick(['n8n', 'activepieces', 'make', 'zapier', 'dify', 'gumloop', 'relevance']),
+    rows: ['nodered', 'agentivity', 'n8n', 'activepieces', 'make', 'zapier', 'dify', 'gumloop', 'relevance'],
+    questions: [
+      {
+        h: 'Can Node-RED run AI agents?',
+        body: ['AI agents, approvals and token tracking are not part of the Node-RED core. You can call a model from a flow, with community nodes or a function node, but agents that use tools, work in a team and wait for a person are what the tools below are made for.'],
+      },
+      {
+        h: 'Is there an open-source alternative to Node-RED?',
+        body: ['Activepieces, whose core is under the MIT licence. n8n is source available under its own licence, which it calls "fair-code". Dify uses a modified Apache 2.0 with conditions.'],
+      },
+    ],
+    pick: {
+      title: 'Which Node-RED alternative should you pick?',
+      short: [
+        { when: 'You want AI agents that work as a team, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want a self-hosted workflow tool for business apps:', pick: 'n8n or Activepieces.' },
+        { when: 'You want the most apps and nothing to install:', pick: 'Zapier or Make.' },
+        { when: 'You build an AI app on your documents:', pick: 'Dify.' },
+        { when: 'You want agents for sales and revenue work:', pick: 'Relevance AI.' },
+      ],
+      stayTitle: 'When to stay with Node-RED',
+      stay: 'Stay if you connect devices, sensors and machines, need real-time data at the edge of the network, or run on small hardware. Node-RED is free and made for that.',
+    },
+    faq: [
+      { q: 'What is the best Node-RED alternative?', a: 'It depends on the work. For teams of AI agents and monitoring of every token, Agentivity. For business automations on your own server, n8n or Activepieces. In the cloud, Zapier or Make.' },
+      { q: 'Which Node-RED alternatives can I self-host?', a: 'n8n, Activepieces and Dify. Make, Zapier, Gumloop and Relevance AI are cloud services.' },
+      { q: 'Can I import my Node-RED flows into another tool?', a: 'Agentivity has no import from Node-RED. Plan to rebuild your most important flows first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'n8n alternatives', href: '/alternatives/n8n/' },
+      { label: 'Activepieces alternatives', href: '/alternatives/activepieces/' },
+    ],
+  },
+  gumloop: {
+    slug: 'gumloop',
+    tool: 'gumloop',
+    title: 'Gumloop Alternatives for AI Agents in 2026: 8 Tools Compared',
+    description: 'Eight Gumloop alternatives compared: what sets each one apart, where it shines, what to watch for, free plans, self-hosting, teams of agents and monitoring.',
+    h1: '8 best Gumloop alternatives for AI agents in 2026',
+    dek: 'We compared eight Gumloop alternatives, cloud services and tools you can host yourself: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Gumloop', small: 'alternatives for AI agents' },
+    intro: [
+      'Gumloop is an AI agent platform for business teams. Each agent gets a model, instructions, connectors and skills, and a dashboard shows the AI spend by model and who uses the agents most.',
+      'People look for something else for three common reasons. They want a lasting free plan, or the tool on their own server. They want agents that work as a team, beyond subagents. Or they want automations, approvals and monitoring around the agents.',
+      'Below, we explain what to look for, then compare eight alternatives to Gumloop side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Gumloop alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'One agent at a time, or a team?', a: 'Look at how the tool lets several agents share a piece of work, and how a person steps in to approve.' },
+        { q: 'Where must it run?', a: 'On your own server: n8n, Activepieces or Dify. Gumloop, Make, Zapier, Relevance AI and Lindy are cloud services.' },
+        { q: 'How much do you need to see?', a: 'Beyond the spend by model: every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Gumloop alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Like Gumloop, Agentivity puts the agents first. It adds teams of agents that work five ways, a whole AI company you can watch at work, visual automations around them, an Assistant that builds them for you, and monitoring of every step and every token.',
+      watch: [
+        'Self-hosting is done with our Services team.',
+        'No lasting free plan, as Gumloop.',
+        'No import of Gumloop agents: you rebuild them, or describe them to the Assistant.',
+      ],
+    },
+    sections: pick(['relevance', 'lindy', 'n8n', 'make', 'zapier', 'activepieces', 'dify']),
+    rows: ['gumloop', 'agentivity', 'relevance', 'lindy', 'n8n', 'make', 'zapier', 'activepieces', 'dify'],
+    questions: [
+      {
+        h: 'Is there a free alternative to Gumloop?',
+        body: [
+          'Gumloop has a 14-day trial of Pro and no lasting free plan. Make, Zapier, Activepieces and Dify have a lasting free plan for their hosted version; n8n is free on your own server.',
+          'Lindy gives $50 in credits to start. Relevance AI says in its documentation that its Free plan is retired.',
+        ],
+      },
+      {
+        h: 'Can Gumloop be self-hosted?',
+        body: ['No; a Virtual Private Cloud option exists on its Enterprise plan. To run on your own server, look at n8n, Activepieces or Dify.'],
+      },
+    ],
+    pick: {
+      title: 'Which Gumloop alternative should you pick?',
+      short: [
+        { when: 'You want AI agents that work as a team, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want agents for sales and revenue work, measured on pipeline:', pick: 'Relevance AI.' },
+        { when: 'You want an AI assistant your team shares, with little to build:', pick: 'Lindy.' },
+        { when: 'You need to self-host:', pick: 'n8n, Activepieces or Dify.' },
+        { when: 'You want the most apps with a little AI:', pick: 'Zapier or Make.' },
+      ],
+      stayTitle: 'When to stay with Gumloop',
+      stay: 'Stay if business teams set up their own agents with ready skills, and the spend by model and the adoption by person are what you want to watch.',
+    },
+    faq: [
+      { q: 'What is the best Gumloop alternative?', a: 'It depends on why you are leaving. For teams of AI agents and monitoring of every token, Agentivity. For sales agents, Relevance AI. For a free plan or self-hosting, Activepieces or n8n.' },
+      { q: 'Which Gumloop alternatives have teams of agents?', a: 'Agentivity runs teams of agents that work five ways, up to a whole AI company. Relevance AI groups specialist agents in a Workforce.' },
+      { q: 'Can I import my Gumloop agents into another tool?', a: 'Agentivity has no import from Gumloop. Plan to rebuild your most important agents first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'Relevance AI alternatives', href: '/alternatives/relevance-ai/' },
+      { label: 'Lindy alternatives', href: '/alternatives/lindy/' },
+      { label: 'Zapier alternatives', href: '/alternatives/zapier/' },
+    ],
+  },
+  relevance: {
+    slug: 'relevance-ai',
+    tool: 'relevance',
+    title: 'Relevance AI Alternatives in 2026: 8 Tools Compared',
+    description: 'Eight Relevance AI alternatives compared: what sets each one apart, where it shines, what to watch for, free plans, self-hosting, teams of agents and monitoring.',
+    h1: '8 best Relevance AI alternatives in 2026',
+    dek: 'We compared eight Relevance AI alternatives, cloud services and tools you can host yourself: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Relevance AI', small: 'alternatives' },
+    intro: [
+      'Relevance AI builds teams of AI agents for go-to-market work. Its AI Factories bring specialist agents, tools and people together in one process, checked on every task and reported against pipeline.',
+      'People look for something else for three common reasons. They want agents for work beyond sales and marketing. They want a free plan, or the tool on their own server. Or they want automations, many apps and monitoring of every token around the agents.',
+      'Below, we explain what to look for, then compare eight alternatives to Relevance AI side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Relevance AI alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'Sales only, or every department?', a: 'Relevance AI is made for go-to-market. For finance, operations or support, look at how a tool lets you build any process with agents.' },
+        { q: 'Where must it run?', a: 'On your own server: n8n, Activepieces or Dify. Relevance AI, Gumloop, Lindy, Make and Zapier are cloud services.' },
+        { q: 'How much do you need to see?', a: 'Every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Relevance AI alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Like Relevance AI, Agentivity runs teams of agents with people who approve. It is made for any department, not only sales: teams of agents that work five ways, a whole AI company you can watch at work, visual automations around them, an Assistant that builds them for you, and monitoring of every step and every token.',
+      watch: [
+        'Fewer ready-made agents and reports for sales than Relevance AI. If your work is pipeline and meetings booked, Relevance AI is made for it.',
+        'No lasting free plan.',
+        'No import of Relevance AI agents: you rebuild them, or describe them to the Assistant.',
+      ],
+    },
+    sections: pick(['gumloop', 'lindy', 'n8n', 'make', 'zapier', 'dify', 'activepieces']),
+    rows: ['relevance', 'agentivity', 'gumloop', 'lindy', 'n8n', 'make', 'zapier', 'dify', 'activepieces'],
+    questions: [
+      {
+        h: 'Does Relevance AI have a free plan?',
+        body: [
+          'Its documentation says the Free plan is retired. Make, Zapier, Activepieces and Dify have a lasting free plan for their hosted version; n8n is free on your own server.',
+          'Lindy gives $50 in credits to start, and Gumloop has a 14-day trial of Pro.',
+        ],
+      },
+      {
+        h: 'Can Relevance AI be self-hosted?',
+        body: ['No. To run on your own server, look at n8n, Activepieces or Dify.'],
+      },
+    ],
+    pick: {
+      title: 'Which Relevance AI alternative should you pick?',
+      short: [
+        { when: 'You want teams of agents for any department, an Assistant that builds them, and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want agents first, set up by business teams:', pick: 'Gumloop.' },
+        { when: 'You want an AI assistant your team shares, with little to build:', pick: 'Lindy.' },
+        { when: 'You need to self-host:', pick: 'n8n, Activepieces or Dify.' },
+        { when: 'You want the most apps with a little AI:', pick: 'Zapier or Make.' },
+      ],
+      stayTitle: 'When to stay with Relevance AI',
+      stay: 'Stay if your agents do go-to-market work and you want them measured on quality and on revenue: qualified leads, meetings booked, pipeline created.',
+    },
+    faq: [
+      { q: 'What is the best Relevance AI alternative?', a: 'It depends on why you are leaving. For teams of agents in any department and monitoring of every token, Agentivity. For agents set up by business teams, Gumloop. For a free plan or self-hosting, Activepieces or n8n.' },
+      { q: 'Which alternatives run teams of agents?', a: 'Agentivity runs teams of agents that work five ways, up to a whole AI company. Gumloop has subagents. n8n lets an agent call another.' },
+      { q: 'Can I import my Relevance AI agents into another tool?', a: 'Agentivity has no import from Relevance AI. Plan to rebuild your most important agents first, or describe them to the Assistant.' },
+    ],
+    links: [
+      { label: 'Gumloop alternatives', href: '/alternatives/gumloop/' },
+      { label: 'Lindy alternatives', href: '/alternatives/lindy/' },
+    ],
+  },
+  lindy: {
+    slug: 'lindy',
+    tool: 'lindy',
+    title: 'Lindy AI Alternatives in 2026: 8 Tools Compared',
+    description: 'Eight Lindy alternatives compared: what sets each one apart, where it shines, what to watch for, free plans, self-hosting, automations, teams of agents and approvals.',
+    h1: '8 best Lindy AI alternatives in 2026',
+    dek: 'We compared eight Lindy alternatives, cloud services and tools you can host yourself: what sets each one apart, where it shines, and what to watch for.',
+    cover: { big: 'Lindy', small: 'alternatives' },
+    intro: [
+      'Lindy is sold as an AI employee: it works in your email, Slack, text and calendar, suggests the jobs it can take, and asks first before anything with outside impact.',
+      'People look for something else for three common reasons. They want to build their own automations step by step. They want several agents that work as a team. Or they want to see and control what the AI does and what it costs, across a whole company.',
+      'Below, we explain what to look for, then compare eight alternatives to Lindy side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
+    ],
+    criteria: {
+      title: 'What makes a good Lindy alternative?',
+      intro: 'There is no best tool in general, only the best tool for your work. Three questions sort the list quickly.',
+      points: [
+        { q: 'An assistant, or something you build?', a: 'Lindy finds its own jobs. If you want to design the process, look at a visual builder, agents you brief yourself, and approvals where you put them.' },
+        { q: 'Where must it run?', a: 'On your own server: n8n, Activepieces or Dify. Lindy, Gumloop, Relevance AI, Make and Zapier are cloud services.' },
+        { q: 'How much do you need to see?', a: 'Every execution, every call to a model and every token traced, and alerts before a budget runs out.' },
+      ],
+    },
+    glanceTitle: 'The 8 best Lindy alternatives in 2026',
+    ours: {
+      bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
+      opening: 'Where Lindy is one AI employee that finds its own jobs, Agentivity lets you build the whole team: agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, visual automations around them, and an Assistant that builds them for you. Every step and every token stays in view.',
+      watch: [
+        'More to set up than Lindy. If you want an assistant that starts working in minutes, with little to build, Lindy is the better choice.',
+        "Far fewer ready-made integrations than Lindy's 3,000+.",
+        'No lasting free plan.',
+      ],
+    },
+    sections: pick(['gumloop', 'relevance', 'zapier', 'make', 'n8n', 'activepieces', 'dify']),
+    rows: ['lindy', 'agentivity', 'gumloop', 'relevance', 'zapier', 'make', 'n8n', 'activepieces', 'dify'],
+    questions: [
+      {
+        h: 'Is there a free alternative to Lindy?',
+        body: [
+          'Lindy gives $50 in credits to start. Make, Zapier, Activepieces and Dify have a lasting free plan for their hosted version; n8n is free on your own server.',
+          'Gumloop has a 14-day trial of Pro, and Relevance AI says in its documentation that its Free plan is retired.',
+        ],
+      },
+      {
+        h: 'Can Lindy be self-hosted?',
+        body: ["Lindy's pages do not mention self-hosting. To run on your own server, look at n8n, Activepieces or Dify."],
+      },
+    ],
+    pick: {
+      title: 'Which Lindy alternative should you pick?',
+      short: [
+        { when: 'You want to build teams of AI agents, with an Assistant that builds them and every token in view:', pick: 'Agentivity.' },
+        { when: 'You want agents first, set up by business teams:', pick: 'Gumloop.' },
+        { when: 'You want agents for sales and revenue work:', pick: 'Relevance AI.' },
+        { when: 'You want the most apps with a little AI:', pick: 'Zapier or Make.' },
+        { when: 'You need to self-host:', pick: 'n8n, Activepieces or Dify.' },
+      ],
+      stayTitle: 'When to stay with Lindy',
+      stay: 'Stay if you want an assistant that works in your email, Slack and calendar from day one, finds its own jobs, and handles meetings and phone calls.',
+    },
+    faq: [
+      { q: 'What is the best Lindy alternative?', a: 'It depends on why you are leaving. To build teams of AI agents with monitoring of every token, Agentivity. For agents set up by business teams, Gumloop. For the most apps, Zapier or Make.' },
+      { q: 'Which Lindy alternatives let me build my own automations?', a: 'Agentivity, n8n, Make, Zapier and Activepieces have a visual builder. Dify has a Workflow Studio for AI apps.' },
+      { q: 'Can I import my Lindy jobs into another tool?', a: 'Agentivity has no import from Lindy. Describe the jobs to the Assistant, and it builds a first version.' },
+    ],
+    links: [
+      { label: 'Gumloop alternatives', href: '/alternatives/gumloop/' },
+      { label: 'Relevance AI alternatives', href: '/alternatives/relevance-ai/' },
+      { label: 'Zapier alternatives', href: '/alternatives/zapier/' },
     ],
   },
 };

@@ -382,6 +382,7 @@ export const compare: Record<string, { en: ComparePage; fr: ComparePage }> = {
         }
       ],
       "honest": "If you want an AI app you can share by a link or put on your site in a few clicks, or a knowledge base that reads PDFs, slides and online drives, Dify has more today, and it is the better choice. If the work is several AI agents deciding, and people in your company approving, Agentivity is built for that.",
+      more: { label: 'Looking at more tools? See all Dify alternatives', href: '/alternatives/dify/' },
       "faq": [
         {
           "q": "Is Agentivity a good Dify alternative?",
