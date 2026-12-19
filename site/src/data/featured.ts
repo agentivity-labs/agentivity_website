@@ -93,4 +93,18 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'TechTrendin',
     html: `<a href="https://www.techtrendin.com" target="_blank"><img src="https://www.techtrendin.com/badges/featured-dark.png" alt="Featured on TechTrendin" width="176" height="53" /></a>`,
   },
+  {
+    // Their snippet says 300x300 but the image is 470x130: shown at the same ratio.
+    name: 'Super Launch',
+    html: `<a href="https://www.superlaun.ch/products/6654" target="_blank" rel="noopener">
+  <img src="/media/badges/superlaunch-featured.png" alt="Featured on Super Launch" width="235" height="65" />
+</a>`,
+  },
+  {
+    // Their own image: they verify the badge before they list us, as SumoDir does.
+    name: 'SaaSGrow',
+    html: `<a href="https://saasgrow.app?ref=agentivity.io" target="_blank" rel="noopener">
+  <img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Agentivity on SaaSGrow" width="240" height="54" />
+</a>`,
+  },
 ];
