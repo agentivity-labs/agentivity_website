@@ -47,7 +47,8 @@ export const featuredBadges: { name: string; html: string }[] = [
   },
   {
     name: 'SumoDir',
-    html: `<a href="https://sumodir.com" target="_blank" rel="dofollow"><img src="/media/badges/sumodir-featured.png" alt="Featured on SumoDir" width="200" height="54" /></a>`,
+    // Their own image and our item page: their check reads the snippet as given (2026-12-19).
+    html: `<a href="https://sumodir.com/item/agentivity-wwwagentivityio-featured" target="_blank" rel="dofollow"><img src="https://sumodir.com/badge.png" alt="Featured on SumoDir" width="200" height="54" /></a>`,
   },
   {
     name: 'DodoDirectory',
@@ -71,5 +72,25 @@ export const featuredBadges: { name: string; html: string }[] = [
     html: `<a href="https://shipboost.io/tools/agentivity" data-shipboost-badge="free-launch" target="_blank" rel="noopener">
   <img src="https://shipboost.io/badge/cmxur3a9y0001t80t4e7edy2n?theme=light" alt="Featured on ShipBoost" width="244" height="56" style="width:244px;height:56px;" />
 </a>`,
+  },
+  {
+    name: 'AI Launch Space',
+    html: `<a href="https://ailaunch.space/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
+  <img src="/media/badges/ailaunchspace-featured.svg" alt="Featured on AILaunchSpace" width="225" height="61" style="display: block;" />
+</a>`,
+  },
+  {
+    name: 'Aijet',
+    html: `<a href="https://aijet.cc/item/agentivity" target="_blank" rel="noopener noreferrer"><img src="/media/badges/aijet-featured-light.svg" alt="Featured on AI Jet" width="200" height="55" loading="lazy" decoding="async" /></a>`,
+  },
+  {
+    // Their own image on purpose: it shows our upvote count.
+    name: 'Product Watch',
+    html: `<a href="https://productwatch.io/products/agentivity?utm_source=badge" target="_blank"><img src="https://productwatch.io/backend/api/v1/badge/featured?productId=3c5f2f32-7a2b-4f4d-b9db-8c588a61a7de&darkMode=false" alt="Agentivity" style="max-width: 250px;" /></a>`,
+  },
+  {
+    // Their own image: their check reads the snippet as given.
+    name: 'TechTrendin',
+    html: `<a href="https://www.techtrendin.com" target="_blank"><img src="https://www.techtrendin.com/badges/featured-dark.png" alt="Featured on TechTrendin" width="176" height="53" /></a>`,
   },
 ];
