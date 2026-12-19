@@ -15,8 +15,11 @@ import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { connections, nameOf } from '../data/connections';
 import { brandLogos, brandFiles } from '../data/brand-logos';
 
-// English by default; the French pages pass lang="fr" (2026-11-19).
-const lang: Lang = (Astro.props as { lang?: Lang }).lang ?? 'en';
+// English by default; the French pages pass lang="fr" (2026-11-19). /featured renders this same home with its badges in the
+// slot after the last section (2026-12-19): kept out of search (noindex 'follow') and without the FAQ schema, the home has them.
+interface Props { lang?: Lang; noindex?: 'follow'; }
+const { noindex } = Astro.props;
+const lang: Lang = Astro.props.lang ?? 'en';
 const t = useTranslations(lang);
 const h = t.home_v3;
 const steps = h.ladder.steps;
@@ -32,7 +35,7 @@ const schema = {
   mainEntity: h.faq.items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
 };
 ---
-<Base title={h.meta.title} ogTitle={h.meta.og_title} description={h.meta.description} lang={lang} schema={schema} look="editorial">
+<Base title={h.meta.title} ogTitle={h.meta.og_title} description={h.meta.description} lang={lang} schema={noindex ? undefined : schema} noindex={noindex} look="editorial">
 
 <SiteHeader lang={lang} ctaHref={h.trial.href} />
 
@@ -309,6 +312,8 @@ const schema = {
       <p class="h3-final-links">{h.final.links.map((link) => <a class="ed-link" href={link.href}>{link.label}</a>)}</p>
     </div>
   </section>
+
+  <slot />
 
 </main>
 

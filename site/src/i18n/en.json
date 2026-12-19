@@ -11325,10 +11325,6 @@
     }
   },
   "featured_page": {
-    "meta": {
-      "title": "Featured on | Agentivity",
-      "description": "Directories and lists where you can find Agentivity."
-    },
     "hero": {
       "h1": "Featured on",
       "sub": "Directories and lists where you can find Agentivity."

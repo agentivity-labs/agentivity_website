@@ -1,9 +1,9 @@
 ---
-// The directories and lists that feature Agentivity, shared by /featured and /fr/featured. Texts come from the
-// "featured_page" block of the translation files; the badges come from src/data/featured.ts and are rendered as given.
-import Base from '../layouts/Base.astro';
-import SiteHeader from './SiteHeader.astro';
-import SiteFooter from './SiteFooter.astro';
+// /featured and /fr/featured: the home itself, then the directories and lists that feature Agentivity (2026-12-19). The
+// directories check the page we give them, so it shows our real site; the home comes from HomeV3Page, never copied, and
+// stays in step with it. Texts of the badges block come from "featured_page" in the translation files; the badges come from
+// src/data/featured.ts and are rendered as given.
+import HomeV3Page from './HomeV3Page.astro';
 import { featuredBadges } from '../data/featured';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
@@ -13,19 +13,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = t.featured_page;
 ---
-<!-- Not for search (a list of badges), but the links stay followed: the directories check their link. -->
-<Base title={p.meta.title} description={p.meta.description} lang={lang} look="editorial" noindex="follow">
+<!-- Not for search (the home is), but the links stay followed: the directories check their link. -->
+<HomeV3Page lang={lang} noindex="follow">
 
-<SiteHeader lang={lang} />
-
-<main class="ed-page">
-
-  <section class="ed-wrap fe-hero">
-    <h1>{p.hero.h1}</h1>
-    <p class="fe-hero-sub">{p.hero.sub}</p>
-  </section>
-
-  <section class="ed-wrap fe-sec">
+  <section class="ed-wrap fe-sec" id="featured">
+    <h2>{p.hero.h1}</h2>
+    <p class="fe-sub">{p.hero.sub}</p>
     <ul class="fe-grid">
       {featuredBadges.map((badge) => (
         <li aria-label={badge.name} set:html={badge.html} />
@@ -33,19 +26,13 @@ const p = t.featured_page;
     </ul>
   </section>
 
-</main>
-
-<SiteFooter lang={lang} />
-
-</Base>
+</HomeV3Page>
 
 <style>
-.fe-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding-block: clamp(56px, 8vw, 104px) clamp(32px, 4vw, 48px); }
-.fe-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 7.4vw, 112px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
-.fe-hero-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 34em; }
-
-.fe-sec { padding-block: 0 clamp(64px, 8vw, 112px); }
-.fe-grid { display: grid; grid-template-columns: repeat(auto-fit, min(260px, 100%)); justify-content: center; gap: 20px; max-width: 1040px; margin-inline: auto; }
+.fe-sec { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-block: clamp(64px, 8vw, 112px); }
+.fe-sec h2 { font-family: var(--ed-serif); font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.02em; }
+.fe-sub { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--ed-ink-2); max-width: 34em; margin-bottom: 16px; }
+.fe-grid { display: grid; grid-template-columns: repeat(auto-fit, min(260px, 100%)); justify-content: center; gap: 20px; width: 100%; max-width: 1100px; }
 .fe-grid li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fff; }
 .fe-grid li :global(img) { display: block; max-width: 100%; height: auto; }
 </style>

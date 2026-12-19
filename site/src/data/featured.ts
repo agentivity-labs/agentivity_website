@@ -21,5 +21,19 @@ export const featuredBadges: { name: string; html: string }[] = [
   {
     name: 'tools.cafe',
     html: `<a href="https://tools.cafe/p/agentivity" target="_blank" rel="noopener"><img src="https://tools.cafe/b/light.svg" alt="Listed on tools.cafe" width="180" height="54" /></a>`,
+  },  {
+    name: 'Best-AI.org',
+    html: `<a href="https://best-ai.org" target="_blank" rel="noopener">
+  <img src="https://best-ai.org/images/badge-best-ai-org.png"
+       srcset="https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x"
+       alt="Listed on Best-AI.org"
+       width="200" height="48" />
+</a>`,
+  },
+  {
+    name: 'Turbo0',
+    html: `<a href="https://turbo0.com/item/agentivity" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
+</a>`,
   },
 ];
