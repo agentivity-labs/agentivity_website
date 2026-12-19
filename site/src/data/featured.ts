@@ -1,32 +1,34 @@
 // Badges of the directories and lists that feature Agentivity, shown on /featured and /fr/featured.
-// One entry = the snippet the directory gives, kept exactly as given: some directories check for their link, its target
-// and their image URL before they list us.
+// One entry = the snippet the directory gives, kept exactly as given (href, rel, alt): some directories check for their link
+// and its target before they list us. Since 2026-12-19 only the img src changes: it points to a copy in
+// public/media/badges (Listings downloads each image and sends it), so the page does not depend on their servers.
+// Except where an entry says why it keeps their image.
 export const featuredBadges: { name: string; html: string }[] = [
   {
     name: 'AI Agents Directory',
     html: `<a href="https://aiagentsdirectory.com/agent/agentivity" target="_blank" rel="noopener" title="Discover Agentivity on AI Agents Directory">
-  <img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="Agentivity - Featured on AI Agents Directory" width="200" height="50" />
+  <img src="/media/badges/aiagentsdirectory-featured.svg" alt="Agentivity - Featured on AI Agents Directory" width="200" height="50" />
 </a>`,
   },
   {
     name: 'LaunchNest',
     html: `<a href="https://launchnest.io/p/agentivity" target="_blank">
-  <img src="https://launchnest.io/badge/agentivity.svg?variant=featured" alt="Agentivity on LaunchNest" width="220" height="56" />
+  <img src="/media/badges/launchnest-agentivity-featured.svg" alt="Agentivity on LaunchNest" width="220" height="56" />
 </a>`,
   },
   {
     name: 'Dang.ai',
-    html: `<a href="https://dang.ai" target="_blank" rel="dofollow noopener" style="display:inline-block;text-decoration:none;"><img src="https://assets.dang.ai/badges/dang-verified-dark.png" alt="Verified on DANG!" width="260" height="94" style="display:block;width:260px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;" /></a>`,
+    html: `<a href="https://dang.ai" target="_blank" rel="dofollow noopener" style="display:inline-block;text-decoration:none;"><img src="/media/badges/dang-verified-dark.png" alt="Verified on DANG!" width="260" height="94" style="display:block;width:260px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;" /></a>`,
   },
   {
     name: 'tools.cafe',
-    html: `<a href="https://tools.cafe/p/agentivity" target="_blank" rel="noopener"><img src="https://tools.cafe/b/light.svg" alt="Listed on tools.cafe" width="180" height="54" /></a>`,
+    html: `<a href="https://tools.cafe/p/agentivity" target="_blank" rel="noopener"><img src="/media/badges/toolscafe-light.svg" alt="Listed on tools.cafe" width="180" height="54" /></a>`,
   },
   {
     name: 'Best-AI.org',
     html: `<a href="https://best-ai.org" target="_blank" rel="noopener">
-  <img src="https://best-ai.org/images/badge-best-ai-org.png"
-       srcset="https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x"
+  <img src="/media/badges/best-ai-org.png"
+       srcset="/media/badges/best-ai-org.png 1x, /media/badges/best-ai-org@2x.png 2x"
        alt="Listed on Best-AI.org"
        width="200" height="48" />
 </a>`,
@@ -34,13 +36,40 @@ export const featuredBadges: { name: string; html: string }[] = [
   {
     name: 'Turbo0',
     html: `<a href="https://turbo0.com/item/agentivity" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
+  <img src="/media/badges/turbo0-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
 </a>`,
   },
   {
     name: 'ToolPilot',
     html: `<a href="https://www.toolpilot.ai" target="_blank" rel="noopener">
-  <img src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png" alt="Featured on ToolPilot" width="230" height="50" />
+  <img src="/media/badges/toolpilot-featured-white.png" alt="Featured on ToolPilot" width="230" height="50" />
+</a>`,
+  },
+  {
+    name: 'SumoDir',
+    html: `<a href="https://sumodir.com" target="_blank" rel="dofollow"><img src="/media/badges/sumodir-featured.png" alt="Featured on SumoDir" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'DodoDirectory',
+    html: `<a href="https://dododirectory.com" target="_blank" rel="noopener"><img src="/media/badges/dododirectory-featured-light.png" alt="Featured on DodoDirectory" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'SaaSBison',
+    html: `<a href="https://saasbison.com" target="_blank" rel="dofollow"><img src="/media/badges/saasbison-featured.png" alt="Featured on SaaSBison" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'Postmake',
+    html: `<a href="https://postmake.io" target="_blank" rel="noopener"><img src="/media/badges/postmake-featured-light.png" alt="Featured on the Postmake directory" width="240" /></a>`,
+  },
+  {
+    name: 'neeed.directory',
+    html: `<a href="https://neeed.directory/products/agentivity?utm_source=agentivity" target="_blank"><img src="/media/badges/neeed-featured-light.svg" alt="Featured on neeed.directory" width="139" height="20"></a>`,
+  },
+  {
+    // Their own image on purpose: it shows our upvote count, and their check reads the snippet as given.
+    name: 'ShipBoost',
+    html: `<a href="https://shipboost.io/tools/agentivity" data-shipboost-badge="free-launch" target="_blank" rel="noopener">
+  <img src="https://shipboost.io/badge/cmxur3a9y0001t80t4e7edy2n?theme=light" alt="Featured on ShipBoost" width="244" height="56" style="width:244px;height:56px;" />
 </a>`,
   },
 ];
