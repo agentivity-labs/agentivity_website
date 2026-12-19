@@ -21,7 +21,8 @@ export const featuredBadges: { name: string; html: string }[] = [
   {
     name: 'tools.cafe',
     html: `<a href="https://tools.cafe/p/agentivity" target="_blank" rel="noopener"><img src="https://tools.cafe/b/light.svg" alt="Listed on tools.cafe" width="180" height="54" /></a>`,
-  },  {
+  },
+  {
     name: 'Best-AI.org',
     html: `<a href="https://best-ai.org" target="_blank" rel="noopener">
   <img src="https://best-ai.org/images/badge-best-ai-org.png"
@@ -34,6 +35,12 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'Turbo0',
     html: `<a href="https://turbo0.com/item/agentivity" target="_blank" rel="noopener noreferrer">
   <img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'ToolPilot',
+    html: `<a href="https://www.toolpilot.ai" target="_blank" rel="noopener">
+  <img src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png" alt="Featured on ToolPilot" width="230" height="50" />
 </a>`,
   },
 ];
