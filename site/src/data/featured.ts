@@ -112,4 +112,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'Toolcurio',
     html: `<a href="https://toolcurio.com" target="_blank" rel="dofollow"><img src="https://toolcurio.com/badge-light.png" alt="Featured on Toolcurio" width="200" height="54" /></a>`,
   },
+  {
+    // Their own image: they verify the badge before the launch.
+    name: 'Fazier',
+    html: `<a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light" width=250 alt="Fazier badge" /></a>`,
+  },
 ];
