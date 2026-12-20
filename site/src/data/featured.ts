@@ -117,4 +117,29 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'Fazier',
     html: `<a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light" width=250 alt="Fazier badge" /></a>`,
   },
+  {
+    // Their own image: they verify the badge before the launch.
+    name: 'Builtbyindies',
+    html: `<a href="https://builtbyindies.com/products/agentivity?utm_source=badge&utm_medium=embed&utm_campaign=live" target="_blank"><img src="https://builtbyindies.com/badge/78211a95-d6b6-4141-87d5-77feaf85bb34.svg" alt="BuiltByIndies" height="60" /></a>`,
+  },
+  {
+    // Their own image, as given: the badge keeps our launch at the front of their queue.
+    name: 'StartupBase',
+    html: `<a href="https://startupbase.io/products/agentivity?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light" target="_blank" rel="noopener noreferrer"><img src="https://statics.startupbase.io/site/badges/launched-on-sb.svg" alt="Launched on StartupBase" height="55" style="height:55px;width:auto;" /></a>`,
+  },
+  {
+    // Their own image: they verify the badge (a followed link, no nofollow).
+    name: 'SubmitHunt',
+    html: `<a href="https://www.submithunt.com" target="_blank"><img src="https://www.submithunt.com/badge-light.svg" alt="Featured on Submit Hunt" width="240" height="66" /></a>`,
+  },
+  {
+    // Their own image: they verify the badge before the launch.
+    name: 'Startups Lab',
+    html: `<a href="https://startupslab.site/product/agentivity" target="_blank"><img src="https://cdn.startupslab.site/site-images/logos/badges/badge-light.png" alt="Launched on Startups Lab" width="220" height="54" /></a>`,
+  },
+  {
+    // Their own image: they verify the badge before they list us.
+    name: 'StartupTrusted',
+    html: `<a href="https://startuptrusted.com?ref=agentivity.io" target="_blank" rel="noopener"><img src="https://startuptrusted.com/api/badge?type=featured&style=light" alt="Featured on StartupTrusted" width="240" height="54" /></a>`,
+  },
 ];
