@@ -142,4 +142,11 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'StartupTrusted',
     html: `<a href="https://startuptrusted.com?ref=agentivity.io" target="_blank" rel="noopener"><img src="https://startuptrusted.com/api/badge?type=featured&style=light" alt="Featured on StartupTrusted" width="240" height="54" /></a>`,
   },
+  {
+    // Their own image: they verify the badge before the launch week can be booked.
+    name: 'LaunchIgniter',
+    html: `<a href="https://launchigniter.com/product/agentivity?ref=badge-agentivity" target="_blank">
+  <img src="https://launchigniter.com/api/badge/agentivity?theme=light" alt="Featured on LaunchIgniter" width="212" height="55" />
+</a>`,
+  },
 ];
