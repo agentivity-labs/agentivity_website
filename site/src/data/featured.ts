@@ -107,4 +107,9 @@ export const featuredBadges: { name: string; html: string }[] = [
   <img src="https://saasgrow.app/api/badge?type=featured&style=light" alt="Agentivity on SaaSGrow" width="240" height="54" />
 </a>`,
   },
+  {
+    // Their own image: they verify the backlink before they list us.
+    name: 'Toolcurio',
+    html: `<a href="https://toolcurio.com" target="_blank" rel="dofollow"><img src="https://toolcurio.com/badge-light.png" alt="Featured on Toolcurio" width="200" height="54" /></a>`,
+  },
 ];
