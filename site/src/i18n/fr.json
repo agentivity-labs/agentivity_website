@@ -521,6 +521,8 @@
     "x_label": "Agentivity sur X",
     "substack_href": "https://agentivityio.substack.com",
     "substack_label": "Agentivity sur Substack",
+    "bluesky_href": "https://bsky.app/profile/agentivity.io",
+    "bluesky_label": "Agentivity sur Bluesky",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
     "install_href": "/fr/community",
     "footer_tagline": "Construisez votre équipe IA. À vous de l'étendre."
