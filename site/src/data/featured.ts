@@ -149,4 +149,14 @@ export const featuredBadges: { name: string; html: string }[] = [
   <img src="https://launchigniter.com/api/badge/agentivity?theme=light" alt="Featured on LaunchIgniter" width="212" height="55" />
 </a>`,
   },
+  {
+    // Their own image: they verify the badge on /featured, our product URL there.
+    name: 'Nick Launches',
+    html: `<a href="https://nicklaunches.com/products/agentivity/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Agentivity on Nick Launches" width="244" height="56" /></a>`,
+  },
+  {
+    // Their own image: they verify the badge.
+    name: 'LaunchVault',
+    html: `<a href="https://www.launchvault.dev" target="_blank" title="Featured on LaunchVault"><img src="https://www.launchvault.dev/images/badges/launch-vault-badge.svg" alt="Featured on LaunchVault" style="width: 195px; height: auto;" /></a>`,
+  },
 ];
