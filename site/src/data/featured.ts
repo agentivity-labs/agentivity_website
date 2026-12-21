@@ -159,4 +159,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'LaunchVault',
     html: `<a href="https://www.launchvault.dev" target="_blank" title="Featured on LaunchVault"><img src="https://www.launchvault.dev/images/badges/launch-vault-badge.svg" alt="Featured on LaunchVault" style="width: 195px; height: auto;" /></a>`,
   },
+  {
+    // Their own image: the listing and its link stay only while the badge is visible.
+    name: 'Startup Fame',
+    html: `<a href="https://startupfa.me/s/agentivity?utm_source=www.agentivity.io" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="Agentivity - Featured on Startup Fame" width="171" height="54" /></a>`,
+  },
 ];
