@@ -164,4 +164,14 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'Startup Fame',
     html: `<a href="https://startupfa.me/s/agentivity?utm_source=www.agentivity.io" target="_blank"><img src="https://startupfa.me/badge?t=classic&theme=default" alt="Agentivity - Featured on Startup Fame" width="171" height="54" /></a>`,
   },
+  {
+    // Their own image, without the extra text link they add under it: the link is followed only while the badge is found.
+    name: 'Launch Llama',
+    html: `<a href="https://tools.launchllama.co/products/agentivity" target="_blank" rel="noopener noreferrer"><img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52" style="display:block;border:0;" /></a>`,
+  },
+  {
+    // Their own image: the listing becomes followed once they verify the badge.
+    name: 'Built Here',
+    html: `<a href="https://builthere.eu/?ref=bh_7295daeabad20a9f8bef36ce" target="_blank" rel="noopener"><img src="https://builthere.eu/badges/built-here-light.svg" alt="Featured on Built Here" width="212" height="56" /></a>`,
+  },
 ];
