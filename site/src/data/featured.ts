@@ -174,4 +174,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'Built Here',
     html: `<a href="https://builthere.eu/?ref=bh_7295daeabad20a9f8bef36ce" target="_blank" rel="noopener"><img src="https://builthere.eu/badges/built-here-light.svg" alt="Featured on Built Here" width="212" height="56" /></a>`,
   },
+  {
+    // Their own image: they verify the badge before the launch week can be picked.
+    name: 'LetsLaunch',
+    html: `<a href="https://letslaunch.today/product/agentivity" target="_blank" rel="noopener"><img src="https://letslaunch.today/badge/agentivity.svg" alt="Agentivity on LetsLaunch" width="250" height="54" /></a>`,
+  },
 ];
