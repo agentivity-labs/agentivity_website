@@ -179,4 +179,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'LetsLaunch',
     html: `<a href="https://letslaunch.today/product/agentivity" target="_blank" rel="noopener"><img src="https://letslaunch.today/badge/agentivity.svg" alt="Agentivity on LetsLaunch" width="250" height="54" /></a>`,
   },
+  {
+    // Their own image, in their light variant (?theme=light) to suit the white cards; their check reads the link.
+    name: "What's New Today",
+    html: `<a href="https://whatisnew.today/p/agentivity?ref=badge"><img src="https://whatisnew.today/badge/agentivity.svg?theme=light" alt="Agentivity on What’s New Today" width="172" height="40"></a>`,
+  },
 ];
