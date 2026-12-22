@@ -1,11 +1,25 @@
 app: Zendesk
-title: 'Zendesk AI Agents: Tickets Answered and Sorted | Agentivity'
-description: A Zendesk AI agent reads, answers and updates tickets, adds private notes, and starts work when a ticket is opened, moves or gets a comment.
-h1: Zendesk
-h1_accent: AI agents
+title: "Zendesk AI Agent for Tickets: Triage, Replies | Agentivity"
+description: "A Zendesk AI agent reads each new ticket, finds what the customer wants, sets priority and tags, assigns it and drafts the reply."
+h1: "Zendesk"
+h1_accent: "AI agent for tickets"
 promise: Every new Zendesk ticket,
 promise_accent: sorted before an agent opens it.
-lead: A Zendesk AI agent takes the first pass on your support tickets. It reads the ticket and its comments, sets the priority, the tags and the agent, writes a reply or a private note, and starts as soon as a ticket is opened or a customer answers.
+lead: "A Zendesk AI agent takes the first pass on every ticket. It reads the ticket, finds what the customer wants, sets the priority, the tags and the agent, and drafts a reply. It can answer the customer itself, or leave the draft as a private note for your team to send."
+jobs:
+  items:
+  - name: "Ticket triage"
+    starts: "When a ticket is created (Zendesk trigger)."
+    does: "It reads the subject and the description, looks at the customer's other tickets, then sets the priority and assigns the ticket to the right agent."
+    approves: "Nothing; the ticket is only sorted."
+  - name: "Intent, written as tags"
+    starts: "When a ticket is created, or when a customer adds a comment (Zendesk triggers)."
+    does: "It decides what the customer wants (a refund, a delivery question, a bug, a cancellation) from your own list, and writes it as tags on the ticket, so your Zendesk views and reports can use it."
+    note: "Tags written on a ticket replace those it has; the agent reads the tags first and writes them back with the new one."
+  - name: "A draft reply"
+    starts: "When a ticket is created, or when the customer answers."
+    does: "It writes a reply from your rules and the ticket's history, and adds it as a private note."
+    approves: "Your support agent reads the note and sends the reply. If you let the AI agent reply itself, put an approval before the reply for the cases that matter."
 does:
   title: What your agents do in Zendesk
   items:
@@ -119,3 +133,7 @@ faq:
     a: Yes. Zendesk keeps a deleted ticket 30 days among the deleted tickets, where it can be restored.
   - q: Which events can start the work?
     a: A ticket created, a ticket status changed, with its status before and now, and a comment added, from the customer or an agent, public or private.
+  - q: "Can an AI agent sort Zendesk tickets?"
+    a: "Yes. A new ticket starts the agent, which sets priority, tags and the assigned agent before a person opens it."
+  - q: "Can it detect the intent of a ticket?"
+    a: "Yes. It reads the ticket and writes the intent as tags, from the list you give it."

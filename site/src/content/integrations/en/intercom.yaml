@@ -101,6 +101,9 @@ limits:
   - Everything written in a conversation is written as a teammate you choose.
   - 'The region must be your workspace''s: us (the default), eu or au.'
   - An agent's Intercom tool only reads until you allow it to reply, add notes, assign, close or change contacts.
+see_also:
+- label: Zendesk AI agent
+  href: /connections/zendesk/
 faq:
   title: Questions
   items:

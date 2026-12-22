@@ -2,7 +2,8 @@
 // The page of one connected application (/connections/<slug>/ and /fr/connections/<slug>/), from its YAML file in
 // src/content/integrations/<lang>/. Redone on 2026-12-11 (pilot Tally, ACT-245; founder: the pages were "très tristes", a wall
 // of text): the page now shows the pair at work more than it tells. In order: the two marks and the promise; the app in its
-// publisher's own words (about, when set); the example drawn as a workflow (ConnectionFlow), open to the app's publisher; the
+// publisher's own words (about, when set); two or three jobs and, for some apps, a comparison (jobs, compare: 2026-12-22, for
+// the searches Google already showed these pages for); the example drawn as a workflow (ConnectionFlow), open to the app's publisher; the
 // Studio at work (the app's own shot, else the workflow clip of /connections); what the connector really does as cards (ops,
 // else does.items); then, lighter, how to connect it, its limits and a FAQ; the last call of /connections. The app's mark
 // comes from src/data/connections.ts and src/data/brand-logos.ts. An app's publisher can link to this page: it is in the
@@ -125,8 +126,48 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
     </section>
   )}
 
+  <!-- 2b. Jobs the agent takes on with the app -->
+  {d.jobs && (
+    <section class="ed-wrap ed-sec ca-jobs-sec">
+      <header class="ed-sec-head"><h2 class="ed-h2 ed-h2--md">{fill(a.jobs_title)}</h2></header>
+      <ul class={`ca-jobs ca-jobs--${d.jobs.items.length}`}>
+        {d.jobs.items.map((j) => (
+          <li class="ca-job">
+            <h3>{j.name}</h3>
+            {j.example
+              ? <p class="ca-job-ex"><a class="ed-link" href="#example">{a.job_example}</a></p>
+              : <dl>
+                  {j.starts && <><dt>{a.job_starts}</dt><dd>{j.starts}</dd></>}
+                  {j.does && <><dt>{a.job_does}</dt><dd>{j.does}</dd></>}
+                  {j.approves && <><dt>{a.job_approves}</dt><dd>{j.approves}</dd></>}
+                  {j.note && <><dt>{a.job_note}</dt><dd>{j.note}</dd></>}
+                </dl>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- 2c. The app beside another service, when people weigh the two -->
+  {d.compare && (
+    <section class="ed-wrap ed-sec ca-cmp-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">{d.compare.title}</h2>
+        <p class="ed-sec-sub">{d.compare.intro}</p>
+      </header>
+      <div class="ca-cmp-wrap">
+        <table class="ca-cmp">
+          <thead><tr><td></td>{d.compare.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{d.compare.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="ca-result ca-cmp-sum">{d.compare.summary}</p>
+      <p class="ca-cmp-src">{d.compare.source}</p>
+    </section>
+  )}
+
   <!-- 3. One example, drawn as a workflow -->
-  <section class="ed-wrap ed-sec ca-example">
+  <section class="ed-wrap ed-sec ca-example" id="example">
     <header class="ed-sec-head">
       <h2 class="ed-h2 ed-h2--md">{d.example.title}</h2>
       {d.example.body && <p class="ed-sec-sub">{d.example.body}</p>}
@@ -216,10 +257,11 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
     </div>
   </section>
 
-  {related.length > 0 && (
+  {(related.length > 0 || d.see_also) && (
     <section class="ed-wrap ca-rel">
       <h2 class="ca-h3">{a.related}</h2>
-      <ul>{related.map((r) => <li><a href={r.href}><span class="ca-rel-mark">{r.mark ? <svg viewBox="0 0 24 24"><path d={r.mark.d} fill={r.mark.c} /></svg> : r.file ? <img src={r.file} alt="" width="22" height="22" /> : <b>{r.name.charAt(0)}</b>}</span>{r.name}</a></li>)}</ul>
+      {related.length > 0 && <ul>{related.map((r) => <li><a href={r.href}><span class="ca-rel-mark">{r.mark ? <svg viewBox="0 0 24 24"><path d={r.mark.d} fill={r.mark.c} /></svg> : r.file ? <img src={r.file} alt="" width="22" height="22" /> : <b>{r.name.charAt(0)}</b>}</span>{r.name}</a></li>)}</ul>}
+      {d.see_also && <p class="ca-see">{a.see_also}: {d.see_also.map((x, i) => <>{i > 0 && ', '}<a class="ed-link" href={x.href}>{x.label}</a></>)}</p>}
     </section>
   )}
 
@@ -277,6 +319,24 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 
 .ca-steps-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-steps-mini li { display: flex; gap: 10px; align-items: flex-start; }
+.ca-jobs-sec { padding-top: 0; }
+.ca-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ca-jobs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ca-job { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 10px 30px rgba(16, 32, 64, .05); }
+.ca-job h3 { margin: 0; font-family: var(--ed-serif); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--ed-ink); }
+.ca-job dl { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.ca-job dt { margin-top: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
+.ca-job dt:first-child { margin-top: 0; }
+.ca-job dd { margin: 0; }
+.ca-job-ex { margin: 0; font-size: 15.5px; }
+.ca-cmp-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--ed-line); background: #fff; }
+.ca-cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.ca-cmp th, .ca-cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--ed-line); }
+.ca-cmp thead th, .ca-cmp thead td { border-top: 0; font-size: 17px; color: var(--ed-ink); background: var(--ed-mist); }
+.ca-cmp tbody th { width: 22%; font-weight: 600; color: var(--ed-ink); }
+.ca-cmp-sum { margin-top: 20px; }
+.ca-cmp-src { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ed-ink-3); }
+.ca-see { margin: 16px 0 0; font-size: 15.5px; color: var(--ed-ink-2); }
 .ca-rel { padding-block: 0 clamp(32px, 4vw, 56px); }
 .ca-rel ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
 .ca-rel a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--ed-line); background: #fff; font-size: 15px; font-weight: 600; color: var(--ed-ink); text-decoration: none; }
@@ -323,6 +383,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-faq summary { cursor: pointer; font-size: 16.5px; font-weight: 600; color: var(--ed-ink); }
 .ca-faq p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--ed-ink-2); }
 @media (max-width: 820px) {
+  .ca-jobs, .ca-jobs--2 { grid-template-columns: minmax(0, 1fr); }
   .ca-two, .ca-ops, .ca-after { grid-template-columns: minmax(0, 1fr); }
   .ca-tile { width: 72px; height: 72px; border-radius: 20px; }
   .ca-tile svg, .ca-tile img { width: 38px; height: 38px; }

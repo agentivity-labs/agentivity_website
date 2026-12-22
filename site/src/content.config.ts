@@ -274,6 +274,20 @@ const integrations = defineCollection({
     // The app in its publisher's own words, quoted from its site (source: the page read), at most two short sentences.
     about: z.object({ text: z.string(), source: z.string().url() }).optional(),
     trademark: z.string().optional(),
+    // Two or three jobs the agent takes on with the app (2026-12-22, five pages Google already showed): what starts it, what
+    // it does, where a person approves or a thing to know. A job marked example is the page's example, drawn further down.
+    jobs: z.object({
+      items: z.array(z.object({ name: z.string(), starts: z.string().optional(), does: z.string().optional(), approves: z.string().optional(), note: z.string().optional(), example: z.boolean().optional() })).min(2).max(3),
+    }).optional(),
+    // The app beside another service people weigh it against for AI agents: a short text, a two-column table, the gist and
+    // where the facts were read, dated.
+    compare: z.object({
+      title: z.string(), intro: z.string(), cols: z.tuple([z.string(), z.string()]),
+      rows: z.array(z.object({ label: z.string(), cells: z.tuple([z.string(), z.string()]) })).min(1),
+      summary: z.string(), source: z.string(),
+    }).optional(),
+    // Pages of other apps named in words ("HubSpot AI agent"), beside the related connections.
+    see_also: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
     does: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), body: z.string() })).min(2) }),
     // What the connector really does, from its definition in agentivity_service (FormServices.cs, FormTriggers.cs…): its
     // triggers and its steps, grouped as in the Studio. When set, the cards show these instead of does.items.

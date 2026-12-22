@@ -116,6 +116,9 @@ limits:
   - 'A note goes on a deal, a person or an organization: it needs one of their IDs.'
   - 'It adds and changes records, and does not delete them.'
   - 'An agent reads by default: each change, such as adding a deal or marking it won, must be allowed on its Pipedrive tool.'
+see_also:
+- label: HubSpot AI agent
+  href: /connections/hubspot/
 faq:
   title: Questions
   items:

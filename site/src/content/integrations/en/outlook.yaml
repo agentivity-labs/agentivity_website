@@ -105,6 +105,9 @@ limits:
   - Attachments sent at once weigh 3 MB together at most.
   - The trigger checks for new emails every 5 minutes, or as often as your plan starts a schedule.
 trademark: Microsoft and Outlook are trademarks of the Microsoft group of companies. Agentivity is not affiliated with, sponsored or endorsed by Microsoft.
+see_also:
+- label: Resend AI email agent
+  href: /connections/resend/
 faq:
   title: Questions
   items:

@@ -81,6 +81,9 @@ limits:
   - The token acts for you, with your access to the projects.
   - 'Atlassian tokens last a year at most: when one expires, make a new one and paste it in the connection.'
   - Descriptions and comments are written as plain text, each line a paragraph.
+see_also:
+- label: Linear AI agent
+  href: /connections/linear/
 faq:
   title: Questions
   items:

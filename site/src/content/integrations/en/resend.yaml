@@ -1,14 +1,41 @@
 app: Resend
-title: 'Resend AI Agents: Send Emails From Automations | Agentivity'
-description: A Resend AI agent sends your emails, with files attached, checks what happened to each one and keeps your Resend contacts up to date.
-h1: Resend
-h1_accent: AI agents
+title: "Resend AI Email Agent: Send and Follow Up | Agentivity"
+description: "A Resend AI email agent writes and sends your emails from your own domain, with files attached, and checks whether each one was delivered."
+h1: "Resend"
+h1_accent: "AI email agent"
 promise: Every new customer gets
 promise_accent: their welcome pack.
-lead: 'A Resend AI agent sends the emails your work produces: a confirmation, a report, an invoice in PDF. It sends them from your own domain, and it can check later whether each one was delivered, opened or bounced.'
+lead: "A Resend AI email agent writes the email and sends it through Resend, from your own domain: a confirmation, a report, an invoice in PDF. It can check later whether the email was delivered, opened or bounced, and act on it. It sends only from a domain you verified in Resend, and you can make it wait for a yes before each send."
 about:
   text: Email for developers. The best way to reach humans instead of spam folders.
   source: https://resend.com/
+jobs:
+  items:
+  - name: "Write and send the email"
+    starts: "From a webhook, a schedule, or any earlier step."
+    does: "It writes the subject and the text from your instructions and the data of the case, attaches the files a step made, and sends now or at a set time."
+    approves: "The email, before the send, when a person should read it first."
+  - name: "Follow up what bounced"
+    starts: "On a schedule, for example every morning."
+    does: "It reads yesterday's sent emails, finds the ones that bounced, and tells the owner of the customer, or marks the contact."
+    approves: "Nothing; it informs."
+  - name: "A welcome pack for each new customer"
+    example: true
+compare:
+  title: "Resend or AgentMail for AI agents?"
+  intro: "They do two different jobs, so the choice depends on what your agent must do."
+  cols: ["Resend", "AgentMail"]
+  rows:
+  - label: "What it says it is"
+    cells: ["\"Email for developers\"", "\"The first email provider built for AI agents\""]
+  - label: "Main use"
+    cells: ["Your application sends emails from your domain", "Each agent gets its own inbox, created by API"]
+  - label: "Receiving emails"
+    cells: ["Yes: emails that arrive at your domain call a webhook, and you can reply in the same thread", "Yes: the inbox receives, keeps threads and sends"]
+  - label: "In Agentivity"
+    cells: ["A connection: an agent sends emails, reads their status and keeps contacts", "No connection today"]
+  summary: "In short: take Resend when your agent sends emails for your company from your own address. Look at AgentMail when each agent needs a mailbox of its own to hold conversations."
+  source: "Read on resend.com (home page and \"Receiving Emails\" in its documentation) and on agentmail.to (home page and documentation welcome page), 2026-12-22."
 does:
   title: What your agents do in Resend
   items:
@@ -99,3 +126,9 @@ faq:
     a: 'Yes: files made earlier in the automation, such as a PDF or photos.'
   - q: Does it send newsletters?
     a: It sends emails one by one, up to 50 recipients each. For campaigns to a whole list, use your email marketing tool.
+  - q: "Can an AI agent send email with Resend?"
+    a: "Yes. The agent writes the email and the Resend step sends it, from an address on your verified domain."
+  - q: "Can the agent answer emails that come in?"
+    a: "The Resend connection in Agentivity sends; it does not read an inbox. To answer incoming mail, start the automation with a mail connection that reads, such as Outlook."
+  - q: "Resend or AgentMail?"
+    a: "Resend to send your company's emails from your domain; AgentMail when each agent needs its own inbox. Agentivity connects to Resend today."

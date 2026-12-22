@@ -1,11 +1,25 @@
 app: Notion
-title: 'Notion AI Agents: Your Pages and Databases | Agentivity'
-description: A Notion AI agent reads and writes your Notion pages and databases, fills their fields, adds content and finds pages by title.
-h1: Notion
-h1_accent: AI agents
+title: "Notion AI Agent: Answers and Reports | Agentivity"
+description: "A Notion AI agent answers questions from your Notion pages, writes summary reports from your databases and fills them, step by step."
+h1: "Notion"
+h1_accent: "AI agent"
 promise: Your weekly report,
 promise_accent: written in Notion.
-lead: A Notion AI agent writes the results of your work where your team already reads them. It adds pages to a database with their fields, writes text into a page, and reads a database to know what is planned or done.
+lead: "A Notion AI agent reads your Notion pages and databases and works from them. It answers a question from the pages you shared with it, writes a summary report from a database, and fills the database as work gets done. It sees only what you share with it, and it never deletes for good."
+jobs:
+  items:
+  - name: "Answers from your knowledge base"
+    starts: "When a colleague asks, in the Desk or in a chat."
+    does: "It finds the pages by their title, reads their content, and answers with the page it used."
+    note: "Notion's search finds pages by title, not by the words inside them. Give your pages clear titles, or let the agent list a database of articles and read the right ones."
+  - name: "A summary report from a database"
+    starts: "On a schedule, for example every Monday."
+    does: "It lists the pages of a database with Notion's filters (status, date, owner), writes the summary, and creates the report as a new page."
+    approves: "Nothing; the report is a new page, and nothing else changes."
+  - name: "Several steps in a row"
+    starts: "From a webhook, a schedule or another step."
+    does: "It reads a request, adds a page to a database with its fields, updates the status when the work moves, and writes the result on the page. Each step is one action of the list below."
+    approves: "Where you put an approval, for example before a status becomes \"Done\"."
 does:
   title: What your agents do in Notion
   items:
@@ -104,3 +118,9 @@ faq:
     a: It moves a page to Notion's trash, where it can be restored. It does not delete anything for good.
   - q: Why can't it find my page?
     a: The page is not shared with the connection yet. Open it in Notion, choose •••, then Add connections.
+  - q: "How do I use an agent to answer from my Notion knowledge base?"
+    a: "Share the pages with the connection, and give the agent the Notion tools \"Search the pages\" and \"Read the content\". It finds a page by its title and answers from its text."
+  - q: "Can it write summary reports?"
+    a: "Yes. It lists a database with filters, writes the summary and creates the report page, on a schedule if you want."
+  - q: "How do I connect Notion to AI agents?"
+    a: "Create an integration in Notion, paste its token in a Notion connection, and share the pages and databases the agent may use."

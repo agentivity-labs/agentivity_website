@@ -101,6 +101,9 @@ limits:
   - 'The token expires on the date you chose: make a new one and paste it in the connection.'
   - A search gives 1,000 results at most.
   - Pull requests are listed and commented on, not changed or merged.
+see_also:
+- label: Linear AI agent
+  href: /connections/linear/
 faq:
   title: Questions
   items:

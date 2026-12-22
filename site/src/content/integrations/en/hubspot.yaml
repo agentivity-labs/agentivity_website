@@ -1,11 +1,23 @@
 app: HubSpot
-title: 'HubSpot AI Agents: Your CRM Kept Up to Date | Agentivity'
-description: A HubSpot AI agent finds, creates and updates contacts, companies, deals and tickets, and adds notes and tasks to them.
-h1: HubSpot
-h1_accent: AI agents
+title: "HubSpot AI Agents: Data and Deal-Loss Agents | Agentivity"
+description: "A HubSpot AI agent cleans and completes your contacts and companies, and reads your lost deals to write down why they were lost."
+h1: "HubSpot AI agents:"
+h1_accent: "a data agent and a deal-loss agent"
 promise: Every website request,
 promise_accent: filed in HubSpot.
-lead: A HubSpot AI agent keeps your CRM up to date without manual entry. It finds or adds the contact, the company, the deal or the ticket, changes their properties, and writes the note and the next task on the record.
+lead: "A HubSpot AI agent keeps your CRM data clean and tells you why deals are lost. It finds records with missing or wrong fields and corrects them, and it reads each lost deal and writes the reason on it. It changes only the properties you allow, and you can make it wait for a yes before it writes."
+jobs:
+  items:
+  - name: "A HubSpot data agent"
+    starts: "On a schedule, for example every night."
+    does: "It searches the contacts and companies with HubSpot filters (no owner, no company, an empty field), reads each record, and fills what it can from the record itself: the company from the e-mail domain, a name written properly, the owner by your rules. For a contact it updates the one with that e-mail address, so it makes no duplicate."
+    approves: "The list of changes, before they are written, if you put an approval there. A deleted record goes to HubSpot's recycling bin."
+  - name: "A HubSpot deal-loss agent"
+    starts: "On a schedule, for example every Monday."
+    does: "It searches the deals in your \"closed lost\" stage, reads each one with its properties, and writes a short note on the deal: what was asked, where it stopped, the likely reason. It can also fill the deal's \"Closed lost reason\" property, and write one summary of the week for the sales lead."
+    approves: "Nothing has to be approved to add a note; put an approval before the agent changes a property."
+  - name: "A request from your site, filed in HubSpot"
+    example: true
 does:
   title: What your agents do in HubSpot
   items:
@@ -155,3 +167,11 @@ faq:
     a: 'Yes. Any property, custom ones included, by its internal name: {"lifecyclestage": "lead"}.'
   - q: Does it delete records for good?
     a: No. A deleted record goes to HubSpot's recycling bin.
+  - q: "What is a HubSpot data agent?"
+    a: "An AI agent that keeps CRM records clean: it finds contacts, companies and deals with missing or wrong fields and corrects them by your rules."
+  - q: "Can an agent tell me why deals are lost?"
+    a: "Yes. It reads the deals of your lost stage and writes the reason on each one, as a note or in the \"Closed lost reason\" property. It works from what is on the record: the more your team writes there, the better the reason."
+  - q: "Can a new deal in HubSpot start an agent?"
+    a: "Not by itself today: the HubSpot connection has actions, no trigger. Start the agent on a schedule, or from a webhook."
+  - q: "Can it book meetings?"
+    a: "Not in HubSpot. An agent can create events with the Google Calendar or Outlook Calendar connection and write the note on the HubSpot contact."

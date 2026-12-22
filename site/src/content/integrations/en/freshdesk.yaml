@@ -101,6 +101,9 @@ limits:
   - The ticket list covers the last 30 days, unless a date is given.
   - A search gives 300 tickets at most.
   - 'A support agent is assigned by their Freshdesk ID, and a type by its name as set in Freshdesk.'
+see_also:
+- label: Zendesk AI agent
+  href: /connections/zendesk/
 faq:
   title: Questions
   items:

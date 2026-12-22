@@ -1,14 +1,26 @@
 app: Linear
-title: 'Linear AI Agents: Issues From Every Request | Agentivity'
-description: A Linear AI agent turns requests and bug reports into Linear issues, updates their state, comments, and starts work when an issue moves.
-h1: Linear
-h1_accent: AI agents
+title: "Linear AI Agent: Issue Triage and Clear Tasks | Agentivity"
+description: "A Linear AI agent sorts new issues, writes them as clear tasks, comments, and starts work when an issue is created or changes state."
+h1: "Linear"
+h1_accent: "AI agent"
 promise: A bug report becomes
 promise_accent: a ready Linear issue.
-lead: A Linear AI agent turns a request, a bug report or an agent's finding into a clear Linear issue, in the right team. When an issue is created, moves to another state or gets a comment, it can start the next step.
+lead: "A Linear AI agent sorts your issues and makes them ready to work on. When an issue is created, it reads it, sets the priority, writes the missing details and comments. It creates and updates issues; it does not write code in your repository."
 about:
   text: Where your teams plan, build, and review software
   source: https://linear.app/
+jobs:
+  items:
+  - name: "Triage of new issues"
+    starts: "When an issue is created in a team (Linear trigger)."
+    does: "It reads the issue, sets its priority, rewrites the description with the steps to reproduce and the expected result, and adds a comment that asks for what is missing."
+    approves: "Nothing by default; the issue stays in its state. Put an approval before a change of state."
+  - name: "An issue made ready for a coding agent or a developer"
+    starts: "When an issue moves to a state you choose, such as \"Todo\" (Linear trigger)."
+    does: "It writes the task so that it can be picked up without questions: what to change, where, how to check it is done. It adds this as a comment or in the description. With the GitHub connection, it can also open the matching GitHub issue."
+    approves: "Who takes the issue. The agent prepares the work; your developer or your coding tool does it."
+  - name: "A bug report that becomes a ready issue"
+    example: true
 does:
   title: What your agents do in Linear
   items:
@@ -100,3 +112,7 @@ faq:
     a: Only if your automation tells it to move an issue to a state. Put an approval before a step when a person should decide.
   - q: Which events can start the work?
     a: An issue created, an issue state changed, a comment added.
+  - q: "Is this a coding agent for Linear?"
+    a: "No. The agent works on the issues: it sorts them, writes them clearly, comments and changes their state. It does not write or merge code."
+  - q: "Can an AI agent triage Linear issues?"
+    a: "Yes. A new issue starts the agent, which sets the priority, completes the description and comments."
