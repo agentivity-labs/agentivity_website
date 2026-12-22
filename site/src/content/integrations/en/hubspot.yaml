@@ -3,8 +3,8 @@ title: "HubSpot AI Agents: Data and Deal-Loss Agents | Agentivity"
 description: "A HubSpot AI agent cleans and completes your contacts and companies, and reads your lost deals to write down why they were lost."
 h1: "HubSpot AI agents:"
 h1_accent: "a data agent and a deal-loss agent"
-promise: Every website request,
-promise_accent: filed in HubSpot.
+promise: Clean CRM data,
+promise_accent: and the reason for every lost deal.
 lead: "A HubSpot AI agent keeps your CRM data clean and tells you why deals are lost. It finds records with missing or wrong fields and corrects them, and it reads each lost deal and writes the reason on it. It changes only the properties you allow, and you can make it wait for a yes before it writes."
 jobs:
   items:
