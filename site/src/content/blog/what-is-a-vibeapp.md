@@ -2,6 +2,7 @@
 title: "What is a VibeApp? The app that adapts to each person"
 description: "A VibeApp is an application with a team of AI specialists behind it. You set the goal, it adapts and moves forward with you. Definition and examples."
 pubDate: 2026-10-10
+updated: 2026-12-23
 author: "Agentivity Team"
 tags: ["vibeapps"]
 thumb: "/media/blog/thumbs/what-is-a-vibeapp.jpg"
@@ -27,22 +28,20 @@ Three sentences sum it up:
 - **You explain, it adapts: the right skills, at the right moment.**
 - **Your need evolves, it moves forward with you.**
 
-The rest of this article explains what that means in practice, with a real example you can watch.
+The rest of this article explains what that means in practice, with a real example.
 
 ## What does a VibeApp look like in use?
 
-Take booking a trip. In most travel apps you fill in a search form, sort through dozens of results, then start again for the hotel, and again for the transfer from the airport.
+Take a travel agency. A client wants four days in Seville with her partner, in mid-April, for about 1,600 euros. With most tools, her adviser searches site after site: the flights, then the hotels, then a table for dinner, starting again each time.
 
-In a VibeApp you write one sentence: Lisbon for two, in May, with a budget. A manager reads the request and hands each part to a specialist. The flight specialist proposes flights. The hotel specialist comes back with a hotel that fits, shown as a card with a photo and a price. You choose, and the choice shapes what comes next: the dinner proposals fit what is left of the budget.
+In a VibeApp the adviser chooses the client and writes the trip in one sentence, the way the client said it. A manager reads the request, asks only what is missing, and hands each part to a specialist. The flight specialist proposes flights. The hotel specialist comes back with three hotels that fit, shown as cards with a short description and a price. The adviser picks one with the client, and the choice shapes what comes next: the dinner proposals fit what is left of the budget.
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/trip-planner.jpg" width="1024" height="768">
-<source src="/media/trip-planner.mp4" type="video/mp4" />
-</video>
-<figcaption>Trip Planner, a VibeApp built with Agentivity. Recorded from the product, played faster. Flights, hotels and payment are simulated in this demonstration.</figcaption>
+<img src="/media/apps/trip-agency/screens/hotel.webp" alt="Trip Agency: in the conversation with the team, the Trip Manager shows three hotels in Seville to choose from, each with a short description and a price." width="1600" height="1200" loading="lazy" decoding="async" />
+<figcaption>Trip Agency, a VibeApp built with Agentivity: three hotels in Seville to choose from, in the conversation with the team. Flights, hotels, prices and bookings are made up in this demo.</figcaption>
 </figure>
 
-You can read the full walk-through, member by member, on the [Trip Planner page](/solutions/trip-planner).
+You can see every screen of the app, and get its code, on the [Trip Agency page](https://synergi.agentivity.io/vibeapps/trip-agency).
 
 ## How is a VibeApp different from a classic app?
 
@@ -59,7 +58,7 @@ A VibeApp keeps what works in a classic app and adds a team that adapts.
 
 ## Does a VibeApp still have screens?
 
-Yes. In Trip Planner the hotel card, its photo, the "Choose" button and the payment step are ordinary screens. What changes is when they appear: at the moment they are useful, for this person and this request.
+Yes. In Trip Agency the hotel cards, the passport form, the list of clients and the trip file are ordinary screens. What changes is when they appear: at the moment they are useful, for this client and this request.
 
 This is worth stressing because it is often misunderstood. A VibeApp is not a chat window that replaces your interface. Most real VibeApps are a mix: classic screens where a screen is the clearest way to show something, and one or several teams where the work depends on the situation.
 
@@ -67,7 +66,7 @@ This is worth stressing because it is often misunderstood. A VibeApp is not a ch
 
 A team. Not one large AI model trying to do everything, but several AI specialists, each with a role, working together the way colleagues do.
 
-Trip Planner has thirteen members: a manager, and specialists for flights, hotels, ground transport, dining, activities, insurance, travel documents, budget, payment and reservations. The manager is the only one who talks to all the others. Each specialist does one thing and reports back.
+Trip Agency has a team of thirteen: the Trip Manager, and specialists for flights, hotels, rental cars, transfers, restaurants, insurance, activities, visas and documents, budget, payment and reservations, plus an assistant who helps clients while they travel. The Trip Manager is the only one who talks to the adviser. Each specialist does one thing and reports back.
 
 This is what lets a VibeApp bring "the right skills, at the right moment". A weekend close to home may not need the visa specialist. A trip to another continent does. The manager decides who is needed, request by request.
 
@@ -100,7 +99,7 @@ In two parts.
 **The app.** You have two options:
 
 1. **The ready-made portal.** One web page where people start the teams you have published, under your brand. There is nothing to develop.
-2. **An app of your own.** A developer connects your application to your team. The code of Trip Planner is public, so it can serve as a starting point.
+2. **An app of your own.** A developer connects your application to your team. The code of Trip Agency is open source, under the MIT licence, so it can serve as a starting point.
 
 You can begin with the portal and move to an app of your own once you know what your users need.
 
@@ -112,4 +111,4 @@ You can begin with the portal and move to an app of your own once you know what 
 
 ## In short
 
-A VibeApp is an app that behaves less like a tool and more like a capable team: you set the goal, it adapts to what you explain, and it moves forward with you as your need changes. The clearest way to understand it is to watch one: [see Trip Planner](/solutions/trip-planner), then [see how a team is built](/how-it-works).
+A VibeApp is an app that behaves less like a tool and more like a capable team: you set the goal, it adapts to what you explain, and it moves forward with you as your need changes. The clearest way to understand it is to watch one: [see Trip Agency](https://synergi.agentivity.io/vibeapps/trip-agency), then [see how a team is built](/how-it-works).
