@@ -2,7 +2,7 @@
 title: "5 ways AI agents work together, in plain words"
 description: "A team of AI experts works like a human team. Sequential, concurrent, handoff, group chat, manager-led: the five ways they work together, what each one is good at, and how to choose."
 pubDate: 2026-10-10
-updated: 2026-10-29
+updated: 2026-12-23
 author: "Agentivity Team"
 tags: ["basics", "teams"]
 thumb: "/media/blog/thumbs/how-ai-agents-work-together.jpg"
@@ -144,7 +144,7 @@ A manager supervises the work. It sends the request to one specialist at a time,
 
 **Watch out for:** everything rests on the manager's brief. If its role is vague, it will hand out work badly. Describe carefully what each specialist is for.
 
-**Example:** the [Trip Planner team](/solutions/trip-planner) has a manager and twelve specialists: flights, hotel, transfers and more. A weekend away and a month abroad do not call on the same ones.
+**Example:** the team behind [Trip Agency](/apps/trip-agency/) has a manager and twelve specialists: flights, hotel, transfers and more. A weekend away and a month abroad do not call on the same ones.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/team-manager.jpg" width="1000" height="950" style="max-width: 440px;">

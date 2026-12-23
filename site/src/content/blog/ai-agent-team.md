@@ -1,6 +1,7 @@
 ---
 title: "When one AI agent isn't enough: how AI agent teams work"
 description: "What an AI agent team is, why one agent with every tool plays a wrong note, how a manager leads specialists, the five reasons for a team and the five ways it can work."
+updated: 2026-12-23
 pubDate: 2026-12-07
 author: "Agentivity Team"
 tags: ["basics", "teams"]
@@ -132,7 +133,7 @@ A team of AI agents works the same way. **A manager reads the request, sends eac
 
 ## A real one: four days in Portugal
 
-Here is a real team at work, the [Trip Manager Team](/solutions/trip-planner/). The request: four days in Portugal, for two.
+Here is a real team at work, the team behind [Trip Agency](/apps/trip-agency/). The request: four days in Portugal, for two.
 
 The manager sends the flights, then the hotel in Lisbon, then the activities. The activity planner offers a wine day, and the best one is in the Douro valley.
 
@@ -263,7 +264,7 @@ The agents talk in one conversation, one after the other. Each one reads what th
 
 A manager gives the work to one expert at a time, looks at the result, and decides what to do next.
 
-**Use it for** big jobs with many parts. The plan can change on the way: if a flight is full, the manager finds another way. And at the end, you get one answer, checked by the manager. Like the Trip Manager Team in Portugal.
+**Use it for** big jobs with many parts. The plan can change on the way: if a flight is full, the manager finds another way. And at the end, you get one answer, checked by the manager. Like the Trip Agency team in Portugal.
 
 <figure>
 <img src="/media/blog/ai-agent-team/manager-led.jpg" alt="Manager-led: a manager and its experts. Use it for big jobs with many parts; the plan can change on the way, and if a flight is full, it finds another way." width="1280" height="720" loading="lazy" decoding="async" />

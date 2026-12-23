@@ -1,6 +1,7 @@
 ---
 title: "L'humain dans la boucle : là où une personne doit garder la main"
 description: "L'humain dans la boucle, c'est une IA qui s'arrête et demande à une personne avant certaines étapes. Où placer ces arrêts, comment bien demander, et les erreurs à éviter."
+updated: 2026-12-23
 pubDate: 2026-10-10
 author: "Agentivity Team"
 tags: ["features", "workflows"]
@@ -71,13 +72,13 @@ Un test utile : si la personne dirait oui sans regarder, quatre-vingt-dix-neuf f
 
 Trois exemples réels, du plus simple au plus strict.
 
-**Choisir, dans une application.** Dans l'[exemple Trip Planner](/fr/solutions/trip-planner), une équipe de spécialistes organise un voyage. Elle ne réserve jamais de sa propre initiative : l'application montre les vols, l'hôtel, les transferts et le dîner, et le voyageur choisit chacun d'eux.
+**Choisir, dans une application.** Dans [Trip Agency](/apps/trip-agency/), une équipe de spécialistes organise un voyage avec le conseiller d'une agence de voyages. Elle ne réserve jamais de sa propre initiative : l'application montre les vols, les hôtels et le dîner sous forme de fiches, et le conseiller choisit chacun d'eux avec le client.
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/trip-planner.jpg" width="1024" height="768">
-<source src="/media/trip-planner.mp4" type="video/mp4" />
+<video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1024" height="768">
+<source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
 </video>
-<figcaption>Trip Planner : l'équipe propose, le voyageur choisit. Enregistré depuis le produit, accéléré. Les réservations et le paiement sont simulés dans cette démonstration.</figcaption>
+<figcaption>Trip Agency : l'équipe propose, le conseiller et le client choisissent. Les vols, les hôtels, les prix et les réservations sont fictifs dans cette démo.</figcaption>
 </figure>
 
 **Confirmer avant que le travail commence.** Dans l'[exemple Shopping Lab](/fr/solutions/product-compare-team), un membre transforme un souhait vague en demande précise et la fait confirmer par l'acheteur avant que huit autres se mettent au travail. Une confirmation de deux lignes évite une longue recherche dans la mauvaise direction.

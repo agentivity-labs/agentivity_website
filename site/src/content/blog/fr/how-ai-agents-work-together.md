@@ -2,7 +2,7 @@
 title: "5 façons dont les agents d'IA travaillent ensemble, expliquées simplement"
 description: "Une équipe d'experts d'IA travaille comme une équipe humaine. L'un après l'autre, en parallèle, en se passant le cas, en discussion, sous un manager : les cinq façons dont ils collaborent, et comment choisir."
 pubDate: 2026-10-10
-updated: 2026-10-29
+updated: 2026-12-23
 author: "Agentivity Team"
 tags: ["basics", "teams"]
 thumb: "/media/blog/thumbs/fr-how-ai-agents-work-together.jpg"
@@ -144,7 +144,7 @@ Un manager supervise le travail. Il confie la demande à un spécialiste à la f
 
 **Attention à :** tout repose sur les consignes du manager. Si son rôle est flou, il répartira mal le travail. Décrivez avec soin à quoi sert chaque spécialiste.
 
-**Exemple :** l'[équipe Trip Planner](/fr/solutions/trip-planner) compte un manager et douze spécialistes : vols, hôtel, transferts et d'autres. Un week-end et un mois à l'étranger ne font pas appel aux mêmes.
+**Exemple :** l'équipe derrière [Trip Agency](/apps/trip-agency/) compte un manager et douze spécialistes : vols, hôtel, transferts et d'autres. Un week-end et un mois à l'étranger ne font pas appel aux mêmes.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/team-manager.jpg" width="1000" height="950" style="max-width: 440px;">

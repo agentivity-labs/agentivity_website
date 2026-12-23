@@ -1,13 +1,14 @@
 ---
 title: "AI trip planner: how a manager and twelve AI agents plan a whole trip with you"
 description: "A trip means flights, a hotel, transfers, a dinner and a budget that holds. Here is how a manager and twelve AI experts plan it together, while the traveller decides at each step."
+updated: 2026-12-23
 pubDate: 2026-10-29
 author: "Agentivity Team"
 tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/ai-trip-planner-manager-and-specialists.jpg"
 template: "trip-agency"
-image: "/media/blog/trip-manager/cover.jpg"
-imageAlt: "Demo of the Trip Planner app: the hotel specialist proposes a hotel in Lisbon with its photo and price, and the team of thirteen is shown beside the chat."
+image: "/media/apps/trip-agency/og.jpg"
+imageAlt: "Trip Agency, an app built on this team: the adviser has chosen a client and typed a trip to Seville in one sentence."
 lang: en
 faq:
   - q: "Are the bookings and the payment real?"
@@ -19,14 +20,14 @@ faq:
   - q: "Can I use the same team for something other than travel?"
     a: "Yes. Keep the shape: one manager, specialists with narrow roles, and a clear rule for what happens last. It fits any request with several parts and one person who decides: an event, an offer for a client, the arrival of a new employee."
   - q: "Can I put this team behind my own app?"
-    a: "Yes, with a developer. Trip Planner is an example app built on this team, and its code is public. Inside Agentivity, you use the team as it is, from the Studio."
+    a: "Yes, with a developer. Trip Agency is an example app built on this team, for the advisers of a travel agency, and its code is open source. Inside Agentivity, you use the team as it is, from the Studio."
 ---
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/blog/trip-manager/cover.jpg" width="1024" height="768">
-<source src="/media/trip-planner.mp4" type="video/mp4" />
+<video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1024" height="768">
+<source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
 </video>
-<figcaption>Demo: one request, a manager and its specialists, one trip. The specialists propose the flight, the hotel and the dinner, the traveller chooses each one, and the team lights up beside the chat as it works. Recorded from Trip Planner, an app built on this team. Bookings and payment are simulated.</figcaption>
+<figcaption>Demo: Trip Agency, an app built on this team. The adviser types the trip, the specialists propose the flights, the hotel and the dinner as cards, and the adviser chooses with the client. Flights, hotels, prices and bookings are made up.</figcaption>
 </figure>
 
 Three days in a city for two, in June, with a budget of 1,500 euros. That means flights at the right times, a hotel in the right district, a way from the airport, a dinner worth the trip, perhaps insurance. Five websites, a dozen tabs, and every new choice moves the total.
@@ -122,7 +123,7 @@ Keep the roles narrow and clear: the manager chooses who works from them, so a v
 - **Bookings and payment are simulated.** Each specialist plays the part of a booking service. No real flight, hotel or table is booked, no money is charged, and the confirmation codes are invented.
 - **It costs model calls.** The manager and each specialist that works use the AI model, so a trip uses more calls than one question to an assistant.
 - **It is an example.** Read its roles and instructions before you adapt it to real work.
-- **It can become an app.** Trip Planner is an example app built on this team, with a card for each choice. Its code is public for developers; see [what a VibeApp is](/blog/what-is-a-vibeapp).
+- **It can become an app.** [Trip Agency](/apps/trip-agency/) is an example app built on this team, for the advisers of a travel agency, with a card for each choice. Its code is open source for developers; see [what a VibeApp is](/blog/what-is-a-vibeapp).
 
 ## Try it
 

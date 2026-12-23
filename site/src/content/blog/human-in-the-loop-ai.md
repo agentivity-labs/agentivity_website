@@ -2,7 +2,7 @@
 title: "Human in the Loop for AI Agents: Where a Person Approves"
 description: "Human in the loop (HITL): an AI agent stops for a person to approve before it acts. Where the stops go, who approves, and how to avoid approval fatigue."
 pubDate: 2026-10-10
-updated: 2026-11-08
+updated: 2026-12-23
 author: "Agentivity Team"
 tags: ["features", "workflows"]
 thumb: "/media/blog/thumbs/human-in-the-loop-ai.jpg"
@@ -102,13 +102,13 @@ Four examples, from a single approval step to a whole app.
 <figcaption>An approval step in a workflow: Finance approves only the invoices above the set amount.</figcaption>
 </figure>
 
-**Choosing, in an app.** In the [Trip Planner example](/solutions/trip-planner), a team of specialists plans a trip. It never books on its own initiative: the app shows the flights, the hotel, the transfers and the dinner, and the traveller chooses each one.
+**Choosing, in an app.** In [Trip Agency](/apps/trip-agency/), a team of specialists plans a trip with a travel agency's adviser. It never books on its own initiative: the app shows the flights, the hotels and the dinner as cards, and the adviser chooses each one with the client.
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/trip-planner.jpg" width="1024" height="768">
-<source src="/media/trip-planner.mp4" type="video/mp4" />
+<video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1024" height="768">
+<source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
 </video>
-<figcaption>Trip Planner: the team proposes, the traveller chooses. Recorded from the product, played faster. Bookings and payment are simulated in this demonstration.</figcaption>
+<figcaption>Trip Agency: the team proposes, the adviser and the client choose. Flights, hotels, prices and bookings are made up in this demo.</figcaption>
 </figure>
 
 **Confirming before the work starts.** In the [Shopping Lab example](/solutions/product-compare-team), one member turns a vague wish into a precise brief and has the shopper confirm it before eight others start. A two-line confirmation avoids a long search in the wrong direction.

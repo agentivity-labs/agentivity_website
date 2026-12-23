@@ -1,6 +1,7 @@
 ---
 title: "Quand un seul agent d'IA ne suffit plus : comment fonctionne une équipe d'agents"
 description: "Ce qu'est une équipe d'agents d'IA, pourquoi un agent qui a tous les outils finit par jouer faux, comment un manager guide des spécialistes, cinq raisons et cinq façons de travailler."
+updated: 2026-12-23
 pubDate: 2026-12-07
 author: "Agentivity Team"
 tags: ["basics", "teams"]
@@ -132,7 +133,7 @@ Une équipe d'agents d'IA fonctionne de la même façon. **Un manager lit la dem
 
 ## Un vrai exemple : quatre jours au Portugal
 
-Voici une vraie équipe au travail, la [Trip Manager Team](/fr/solutions/trip-planner/). La demande : quatre jours au Portugal, pour deux.
+Voici une vraie équipe au travail, l'équipe derrière [Trip Agency](/apps/trip-agency/). La demande : quatre jours au Portugal, pour deux.
 
 Le manager envoie les vols, puis l'hôtel à Lisbonne, puis les activités. Le spécialiste des activités propose une journée dans les vignes, et la meilleure est dans la vallée du Douro.
 
@@ -263,7 +264,7 @@ Les agents parlent dans une même conversation, à tour de rôle. Chacun lit ce 
 
 Un manager confie le travail à un expert à la fois, regarde le résultat et décide de la suite.
 
-**À utiliser pour** les gros travaux en plusieurs parties. Le plan peut changer en route : si un vol est complet, le manager trouve une autre solution. Et à la fin, vous obtenez une seule réponse, vérifiée par le manager. Comme la Trip Manager Team au Portugal.
+**À utiliser pour** les gros travaux en plusieurs parties. Le plan peut changer en route : si un vol est complet, le manager trouve une autre solution. Et à la fin, vous obtenez une seule réponse, vérifiée par le manager. Comme l'équipe de Trip Agency au Portugal.
 
 <figure>
 <img src="/media/blog/ai-agent-team/manager-led.jpg" alt="Manager-led : un manager et ses experts. À utiliser pour les gros travaux en plusieurs parties ; le plan peut changer en route, et si un vol est complet, il trouve une autre solution." width="1280" height="720" loading="lazy" decoding="async" />

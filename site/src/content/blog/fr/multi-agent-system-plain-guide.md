@@ -1,6 +1,7 @@
 ---
 title: "Qu'est-ce qu'un système multi-agents ? Un guide en mots simples"
 description: "Un système multi-agents, c'est une équipe de spécialistes de l'IA qui se partagent un travail. Comment ça marche, les cinq façons de collaborer, et quand un seul agent suffit."
+updated: 2026-12-23
 pubDate: 2026-10-10
 author: "Agentivity Team"
 tags: ["basics"]
@@ -47,7 +48,7 @@ Prenez une équipe qui organise un voyage. Un agent seul devrait tout connaître
 <figcaption>Un manager qui confie le travail à des spécialistes et rassemble leurs réponses. Enregistré depuis le produit.</figcaption>
 </figure>
 
-C'est un exemple réel : l'[équipe Trip Planner](/fr/solutions/trip-planner) compte treize membres, et seul le manager parle à tous les autres.
+C'est un exemple réel : l'équipe derrière [Trip Agency](/apps/trip-agency/) compte treize membres, et seul le manager parle à tous les autres.
 
 ## Pourquoi plusieurs agents plutôt qu'un seul ?
 
@@ -90,7 +91,7 @@ Les agents parlent chacun leur tour, et chacun réagit à ce que les autres ont 
 
 ### Manager-led : un manager planifie le travail
 
-Un manager lit la demande, décide quels spécialistes il faut, répartit le travail et assemble le résultat. Utilisez-la quand deux demandes ne demandent jamais exactement les mêmes étapes. C'est ainsi que fonctionne Trip Planner : un week-end et un mois à l'étranger ne font pas appel aux mêmes spécialistes.
+Un manager lit la demande, décide quels spécialistes il faut, répartit le travail et assemble le résultat. Utilisez-la quand deux demandes ne demandent jamais exactement les mêmes étapes. C'est ainsi que fonctionne l'équipe de Trip Agency : un week-end et un mois à l'étranger ne font pas appel aux mêmes spécialistes.
 
 ## Et les personnes, dans tout ça ?
 
