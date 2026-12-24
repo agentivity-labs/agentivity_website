@@ -357,6 +357,7 @@
       {
         "title": "Company",
         "links": [
+          { "label": "About us",       "href": "/about" },
           { "label": "GitHub",         "href": "https://github.com/agentivity-labs/agentivity", "external": true },
           { "label": "Licence",        "href": "https://github.com/agentivity-labs/agentivity/blob/main/LICENCE.md", "external": true },
           { "label": "Blog",           "href": "/blog" },

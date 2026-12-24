@@ -466,6 +466,10 @@
             "href": "/fr/brand"
           },
           {
+            "label": "À propos",
+            "href": "/about"
+          },
+          {
             "label": "Presse",
             "href": "/press"
           },
