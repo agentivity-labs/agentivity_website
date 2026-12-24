@@ -22,9 +22,9 @@ This page is for the people who use the Desk. It follows one request, from the q
 
 | Part | What it is |
 |---|---|
-| **The field to ask** | Over it, the welcome line of your company, "What do you need today?". Describe what you need, or type **@** to choose whom to ask. You can also dictate, and add an image when you ask an agent. |
+| **The field to ask** | Over it, the welcome line of your company, "What do you need today?", in the serif of the Studio. The field sits in a grey frame whose band names the Solution asked; select the band to choose another one. Describe what you need, or type **@** to choose whom to ask. You can also dictate, and add an image when you ask an agent. |
 | **Recent** | Your latest conversations, those that wait for you first, each with where it stands. Above them, how many wait for you, are in progress and are done this week. **All conversations** opens the whole list. |
-| **Favorites** | The Solutions you starred. Choose one, and it is the one asked. |
+| **Favorites** | The Solutions you starred. Choose one, and it is the one asked. Each shows its look (its picture or its icon), in place of a coloured dot. |
 | **Popular in your company** | The Solutions most started this week by the people of your workspace, among those you can see, five at most. A star beside each one adds it to your favorites. |
 | **Time saved** | One line: the time your Solutions saved you this week and this year, and where most of it came from. It stays empty until they have done some work for you. |
 
@@ -38,6 +38,8 @@ This page is for the people who use the Desk. It follows one request, from the q
 ![A conversation: the Solution asks a question in the conversation, with a box to answer, and the reply field below.](images/desk-conversation.jpg)
 
 An agent can ask you with a card: a choice, a form, or a file to give. The Desk shows the card in the conversation, and takes the file you give it.
+In a team's conversation, each answer stands under the portrait and the name of the agent who gives it. On the buttons and the cards of the Solutions, the faces of who works in each one are shown.
+
 
 You can leave the conversation. The work goes on. When a Solution needs you, the conversation moves to **Waiting for you**.
 

@@ -30,9 +30,9 @@ A new account has no credit. The Studio says so and shows **Add credit**. Select
 
 ## Choose a model
 
-Agentivity starts with a balanced model, so you do not have to choose. To change it, open **Administration** > **Credentials**. On your OpenRouter account, use the list **Model your agents use**. Only models that work well with Agentivity are offered.
+Agentivity starts with a balanced model, so you do not have to choose. To change it, open **Administration** > **Credentials**. Select your OpenRouter account in the list, and use the list **Model your agents use** on its screen. Only models that work well with Agentivity are offered.
 
-The same card has **Add credit**, **Change account** (what uses the connection keeps working) and **Disconnect** (agents that used it stop working until you connect a model again).
+The same screen has **Add credit**, **Change account** (what uses the connection keeps working) and **Disconnect** (agents that used it stop working until you connect a model again).
 
 ## If credit runs out
 

@@ -64,11 +64,12 @@ The three blocks have the same two ways to choose their rows:
 - **Which way it went, over the dates in**: a small line under the figure, with **One point per** day, week, month, quarter or year.
 - **Say how it moved**, once a stretch of time is chosen: the same figure over the stretch just before, and the share it rose or fell by. **Which way is the good way** says whether a rise is good (more sales) or bad (more tickets waiting), and the movement takes that colour.
 - **How big** (**Small**, **Normal**, **Large**) and **In a card** or **Bare**. A small figure at a quarter of the width puts four of them on one row.
+- **Where it stands**: **In a card**, **Bare** or **In a strip**: figures in one strip are parted by fine lines, and a figure in a card of its own may stand beside the strip.
 - **Its colour**: the colour says what the figure means before its label is read, like red for the urgent ones and green for the done ones.
 
 ### Chart
 
-- **How it is drawn**: **Bars**, **Ranking** (bars that run sideways), **Line**, **Area** or **Parts** (the parts of a whole).
+- **How it is drawn**: **Bars**, **Ranking** (bars that run sideways), **Line**, **Area**, **Parts** (the parts of a whole) or **Heatmap**: a line for each group, a column for each series, and each cell as deep in colour as its value.
 - **One bar per** a column, **Over time** (one bar per day, week, month, quarter or year, over a column of dates, drawn oldest first) or **Written** (an expression that gives one value per row).
 - **Its height**: the same choices as for an indicator, including percentiles.
 - **How many at most**: 4, 6, 8, 12 or 24 groups.
@@ -82,13 +83,14 @@ The three blocks have the same two ways to choose their rows:
 - **How many rows**: 5, 10, 20 or 50, **Sorted by** a column, **Latest first** or **Oldest first**. In the Desk, a person can also tap a column head to sort by it, and tap again to reverse.
 - **A search box in the block**: the person looks for words in the columns shown.
 - **Tabs**: the same rows read several ways, such as what is mine, what is late, what is waiting. Each tab keeps the rows its own condition allows, on top of the conditions of the block.
+- **Name of a column and its unit**: next to each column, type the name it is shown under (40 characters at most) and, for a column of numbers, its **Unit** (for example % or the code of a currency): a number is then written rounded, grouped and followed by the unit. A figure from a thousand on reads whole, for example 17,226 and not 17,226.21.
 - **Column shown as a badge**: a status, a level or a priority is drawn as a coloured badge, urgent in red and resolved in green.
 
-## Say things
 
 | Block | What it shows | Use it for |
 |---|---|---|
-| **Top of the page** | The name of the department and what it is for, with the logo of your company. It is a **Card**, a **Bar** or **Plain** words. | The first block of a page. |
+| **Top of the page** | The name of the department and what it is for, with the logo of your company. It is a **Card**, a **Bar** or **Plain** words. Under its name, **Who works here** can show the faces of the teams and agents that work in the page (**Hidden** or **Their faces**), and a **Cover** can be a picture behind its card. | The first block of a page. |
+| **Who works here** | The teams and agents of its Solutions, **All of its Solutions** or **Some**: each one with its portrait, its line, and who leads first. Select one to open it. | Showing who does the work. |
 | **People** | Who to ask when no Solution can help, each with a word on what they are the one to ask about. You name them by e-mail. Only their name and e-mail are shown. | "For payroll, ask Anna". |
 | **Announcement** | A message, with a colour of your choice, an icon from the catalogue, and a date when it stops showing. **Always** keeps it. | A closing date, a new tool, an incident. |
 | **Text** | Paragraphs. A line that starts with `- ` is a list. | A rule of the department, a reminder. |

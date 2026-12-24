@@ -19,6 +19,7 @@ In the side bar, under **Monitoring**, select **Organization**. Choose the perio
 
 ![The whole organization as one drawing, grouped by space.](images/monitoring-org.jpg)
 
+- **The drawing.** A space or a folder has its members on a ring around it, joined by slightly curved links. A team has its members in rows, with a trunk, an arc for each row and a branch to each member. The Map and the Organization take the bar of the editors, with the title and every control at the top of the page.
 - **Filter.** Tags, as on [the Map](/docs/monitoring/map-and-tags/).
 - **Group by.** **Nothing**, **Space** (the default), **Kind**, **Folder**, **Team**, **Solution** or a key of your own tags. Those without the key go under "No …".
 - **The reading**, at the top:
@@ -41,4 +42,4 @@ A card opens with its kind, what it holds, and its calls to a model, errors, tok
 
 ## Next step
 
-[Agents & teams](/docs/monitoring/agents-and-teams/).
+[Assets](/docs/monitoring/agents-and-teams/).

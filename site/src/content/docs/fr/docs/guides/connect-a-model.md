@@ -53,8 +53,9 @@ Vous pouvez ajouter ou modifier une connexion à tout moment :
 
 1. Dans le Studio, ouvrez **Settings**, puis **Credentials**.
 2. Sélectionnez **New credentials**. La fenêtre **New connection** demande « What do you want to connect to? »
-3. Sélectionnez **AI models**, puis votre fournisseur.
-4. Remplissez le formulaire et enregistrez. Le formulaire est le même partout : ici, quand vous copiez une connexion, et quand Winston vous en demande une.
+3. Sélectionnez **AI models**, puis votre fournisseur. La fenêtre a trois étapes numérotées : **Create an account** (ou **I already have an account**), **Get your key** (un bouton ouvre la page des clés du fournisseur, et le texte dit quoi y sélectionner) et **Paste it here**.
+4. Collez la clé. Elle est vérifiée pendant que vous la tapez, et les modèles de votre clé sont listés : choisissez celui que vos agents utilisent. Si le fournisseur refuse la clé, la fenêtre dit pourquoi et renvoie vers la page des clés.
+5. Sélectionnez **Connect**. La fenêtre est la même partout : ici, quand vous copiez une connexion, et quand Winston vous en demande une.
 
 Vous pouvez garder plusieurs connexions, par exemple une par fournisseur, et choisir sur laquelle tournent vos agents.
 

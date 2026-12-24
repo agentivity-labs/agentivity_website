@@ -20,7 +20,7 @@ This page builds a team of three: a researcher, a writer and a reviewer. A team 
 
 ## Describe the team
 
-1. In the menu on the left, select **Winston**. On the home, you can also tell him what you want to automate, in the field, or select **Ask Winston**.
+1. In the menu on the left, select **Winston**. On the home, you can also tell him what you want to automate, in the box **What should we build?**.
 2. Select **New solution**. The screen asks **What would you like to build?** and proposes three examples. You can select one to start from it.
 3. At the top of the conversation, **Agents run on** shows the model connection that is used. Choose another one in the list if you have several.
 4. In the field at the bottom, describe the team. For example:

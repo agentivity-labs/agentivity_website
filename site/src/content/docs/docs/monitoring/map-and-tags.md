@@ -24,7 +24,7 @@ Each has some tags by itself, which you cannot remove:
 | `folder:…` | Its folder. |
 | `team:…` | Each team it is a member of. |
 
-Put your own tags on the panel of a hexagon, on [its page](/docs/monitoring/agents-and-teams/), or on several at once in **Agents & teams**. A tag `key:value` takes the place of the value its key had. Tags are written in lower case. Changing tags needs the right to build agents, teams and workflows; without it, you read them.
+Put your own tags on the panel of a hexagon, on [its page](/docs/monitoring/agents-and-teams/), or on several at once in **Assets**. A tag `key:value` takes the place of the value its key had. Tags are written in lower case. Changing tags needs the right to build agents, teams and workflows; without it, you read them.
 
 ## Open it
 

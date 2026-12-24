@@ -45,7 +45,7 @@ The settings that matter least, such as delays and options for reading pages, wa
 
 | Kind | Needed | Good to know |
 |---|---|---|
-| **Text** | none | **Documents** holds your texts as a list in JSON. See "Type your texts" below. |
+| **Text** | none | **Documents** is a list of documents beside an editor. See "Type your texts" below. |
 | **Files** | **Path** | The path of a file, or of a folder, on the machine where Agentivity runs. **Pattern** says which files of a folder are read, for example `*.md` (at the start, `*` reads all of them). **Recursive** also reads the sub-folders. |
 | **Web pages** | **URLs** | One address per line. For a whole site, use **Sitemap**. Under **More settings**: how pages are read (**Direct**, which is free and the default, **Jina Reader**, or **Firecrawl**, which needs a key), and the longest content kept from each page. |
 | **Sitemap** | **Sitemap URL** | Often `https://your-site/sitemap.xml`. **Max URLs** limits the pages read (50 at the start). |
@@ -58,16 +58,36 @@ A setting with a drop-down list of credentials, such as the Firecrawl key, says 
 
 ### Type your texts (kind Text)
 
-**Documents** is a list in JSON. Each text is a block with `text`, and, if you want a title, a `metadata` with `title`.
+**Documents** is a list of documents with an editor beside it, in the window that creates the base and in the tab **Documents** of the base. **Add document** offers four ways:
+
+- **A text**: a title and the text in Markdown.
+- **Files**: .txt, .md, PDF and Word .docx, picked or dropped. The text of each file becomes a document.
+- **A question and its answer.**
+- **Web addresses**, one per line. They are read again at each synchronisation.
+
+For each document:
+
+- its **details**, a name and a value, returned with each passage;
+- a switch **Searched**: off, the document is kept but not searched;
+- duplicate, delete and reorder;
+- a preview of its passages.
+
+Each document shows its state: **New**, **Changed**, **Up to date** or **Off**. The page of the base says what is not yet in the base, with **Save and synchronise**.
+
+Under **Advanced**, you can export the list as JSON or CSV, import one, or edit it as JSON.
+
+#### The JSON list and the API
+
+The setting `documents` is a JSON list of objects with `id`, `kind` (`text`, `qa`, `file` or `url`), `text`, `question`, `answer`, `url`, `file`, `off` and `metadata`. The `id` is the key of the document in the base, and it stays when the document is moved. An old list of `text` and `metadata` still works: each block is read as a text.
 
 ```json
 [
-  { "text": "Invoices are due 30 days after the invoice date.", "metadata": { "title": "Payment terms" } },
-  { "text": "A reminder is sent 7 days after the due date.", "metadata": { "title": "Reminders" } }
+  { "kind": "text", "text": "Invoices are due 30 days after the invoice date.", "metadata": { "title": "Payment terms" } },
+  { "kind": "qa", "question": "When is a reminder sent?", "answer": "7 days after the due date." }
 ]
 ```
 
-Each block becomes one document. The title is what the Studio shows in the list of documents.
+Two routes help an application build the list. `POST /api/v1/knowledge-bases/documents/review` takes the documents, and an `id` of a base if you have one, and says for each its state (new, changed, kept, off or empty), its passages and words, its first passages, and how many leave the base. `POST /api/v1/knowledge-bases/documents/read` takes files (multipart, field `files`) and gives the text of each; nothing is kept. When a web page does not answer, the base keeps what it had of it, and the synchronisation says the reason.
 
 ### Read files (kind Files)
 

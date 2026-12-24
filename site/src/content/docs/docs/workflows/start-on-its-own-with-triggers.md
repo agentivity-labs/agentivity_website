@@ -9,15 +9,33 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/workflows/start-on-its-own-with-triggers.md. Do not edit here: edit the source and publish again. -->
 
-A **trigger** starts an agent, a team or a workflow without anyone opening the Studio. It starts it in the name of the person who set it up, with their rights. Triggers are in the hosted plans. Open **Triggers** in the side bar. There are three kinds, and the dialog asks **Starts**:
+A **trigger** starts an agent, a team or a workflow without anyone opening the Studio. It starts it in the name of the person who set it up, with their rights. Triggers are in the hosted plans.
 
-| Choice | It starts |
+A trigger is a **node of the graph**, the first one on the left, drawn before what it starts. You add it on the canvas of the workflow, the agent or the team, like any other node. There are three kinds:
+
+| Node | It starts |
 |---|---|
-| **At set times** | At the times you choose: a schedule. |
-| **When a webhook is called** | Each time another service calls the address of its webhook. |
-| **When an app sends an event** | Each time an application tells Agentivity that something happened: a payment, a form answered, a call booked. |
+| **Schedule trigger** | At the times you choose: a schedule. |
+| **Webhook trigger** | Each time another service calls the address of its webhook. |
+| **One node by application** (Telegram trigger, Slack trigger and the others) | Each time an application tells Agentivity that something happened: a payment, a form answered, a call booked. |
 
 Each execution counts toward your monthly executions. See [Plans and their limits](/docs/hosted/plans-and-limits/).
+
+## Add a trigger to what it starts
+
+1. Open the workflow, the agent or the team.
+2. Select the trigger button, the one under **+** at the top right of the canvas. The panel **Nodes catalog** opens on **Triggers**: **Schedule trigger** and **Webhook trigger** are there, and the nodes of the applications are in the folder **Apps**. The row of filters of the catalog, **All** and then one filter by family, lets you come back to the other nodes.
+3. Select the node, or drop it on the canvas. A trigger node has no input and a point on the right, toward what it starts. Its icon says its kind: a clock, a webhook, or the logo of the application.
+4. Open it with a double click. Its settings are in the editor of the node, like those of any node. The side panel of the node shows the trigger itself: its address and its secret for a webhook, its next times, its last event and its history.
+5. Save the graph. **The trigger is made when you save**, in your name and with the defaults of its kind. Change the node and save: the trigger changes. Take the node away and save: the trigger is deleted.
+
+If a trigger could not be made, the side panel of its node says why. The graph is saved all the same.
+
+**In a team**, the trigger nodes are on the left of the canvas and an arrow goes to whoever gets the message: the manager, the first agent, the starting agent, every member, or the conversation, depending on how the team works. The trigger button opens, in the team, the tab **Add member** on its triggers, beside its members. A trigger node can also be dragged onto the canvas from the list.
+
+A trigger changed, paused or deleted elsewhere (the monitoring, the API, the assistant) changes or takes away its node, so the graph you save next says the same. A trigger made before, or by the API, without a node is given one on the left of the entry of what it starts. Deleting a workflow, an agent or a team deletes its triggers.
+
+Triggers are watched in **Monitoring**, in **Assets**: see [Monitoring: assets](/docs/monitoring/agents-and-teams/).
 
 ## What you need
 
@@ -26,9 +44,8 @@ Each execution counts toward your monthly executions. See [Plans and their limit
 
 ## Start it when a webhook is called
 
-1. In **Triggers**, select **New webhook**.
-2. Choose what it starts, and give it a name.
-3. Under **How a call is checked**, choose:
+1. Add a **Webhook trigger** node, as above, and give it a name.
+2. In its settings, under **How a call is checked**, choose:
 
    | Choice | What it means |
    |---|---|
@@ -36,8 +53,8 @@ Each execution counts toward your monthly executions. See [Plans and their limit
    | **Secret in a header** | Each call sends the secret in a header. A call without it is refused. The default header is `X-Agentivity-Secret`. |
    | **Signature** | The sender signs the body of each call with the secret (HMAC-SHA256). A call with a wrong signature is refused. The header is `X-Signature`, or the header your sender uses, for example `X-Hub-Signature-256`. |
 
-4. In **Instructions sent with each event**, write what to do with the event, for example "thank the customer and note the payment". This is for an agent or a team.
-5. Save. You get its **Address** and its **Secret** once you save it. Select **Copy the address** and give it to the sender.
+3. In **Instructions sent with each event**, write what to do with the event, for example "thank the customer and note the payment". This is for an agent or a team.
+4. Save the graph. You get its **Address** and its **Secret** once it is saved, in the side panel of the node. Select **Copy the address** and give it to the sender.
 
 The sender calls it with `POST` and a JSON body of 10 MB at most. The call is answered at once (`202`), and the agent, team or workflow starts right after. The same event sent twice starts it once: Agentivity reads its identifier in the header `Idempotency-Key` or `X-Event-Id`, or in the `id` of the body.
 
@@ -59,11 +76,13 @@ A webhook that receives more than 60 events in a minute pauses automatically. Th
 
 ## Start it when an app sends an event
 
-1. In **Triggers**, select **New app trigger**.
-2. Choose the **Application** and the **Event**. The sentence under it says when it starts.
+1. Add the trigger node of the application, from the folder **Apps** of the catalog (for example **Telegram trigger**).
+2. Choose the **Event**. The sentence under it says when it starts. The fields of the application are shown for that event.
 3. Choose the **Connection**. If there is none, make one in **Credentials**, then come back.
 4. Fill in its settings, if it has any, and what to tell an agent or a team.
-5. Save.
+5. Save the graph.
+
+For an example of work that starts on a schedule or on a webhook, see [HubSpot AI agent](https://www.agentivity.io/connections/hubspot/), [Linear AI agent](https://www.agentivity.io/connections/linear/) and [Zendesk AI agent](https://www.agentivity.io/connections/zendesk/).
 
 Most events come from the application itself: the trigger registers itself at the application when you turn it on, and takes its address back when you delete it. Each call is checked (its signature) before anything starts. If the application refuses, the trigger pauses automatically and says why: put the connection right, then resume it.
 
@@ -148,7 +167,7 @@ An agent or a team reads one sentence about the event, for example "Calendly mee
 | **PrestaShop** | New order (checked at a regular pace) | An order placed in the shop. |
 | **Telegram** | Message received | The text, the chat, who sent it. |
 
-Todoist, Freshdesk, Intercom, Klaviyo, Dropbox, Miro, Lucca, Greenhouse, Crisp, Front, Sellsy, Axonaut, Supabase, Baserow, Coda, Mixpanel, Plausible, Amplitude, Umami, Setmore, Zoho Bookings, LinkedIn and Threads have no trigger. Todoist's webhooks belong to a registered app, not to a personal token. Freshdesk sends webhooks only from its own automation rules, set in Freshdesk. Intercom subscribes webhooks only in its Developer Hub. Klaviyo opens its webhooks only to some accounts. Dropbox sets its webhooks only in the console of an app, and Miro removed its webhooks. Greenhouse, Crisp and Front set their webhooks only in their own settings (Crisp also through a plugin), and Lucca's newer API, which has webhooks, gives no absences. Axonaut sets its webhooks only in its settings. Sellsy can make webhooks by its API, but how it signs their calls is not documented. Supabase makes its webhooks in its dashboard or in SQL only, a database token cannot make a webhook in Baserow, and Coda has no webhooks for a change. The webhooks of Mixpanel and Amplitude are made in their own settings only, Plausible's alerts are e-mails, and Umami has no webhooks. Neither has Setmore, and Zoho Bookings makes its push events in Zoho Bookings itself or in Zoho Flow. LinkedIn keeps its events for its partners, and Threads connects through a Meta app of your own, in development mode, which is told only of what the people with a role on it do.
+Todoist, Freshdesk, Intercom, Klaviyo, Dropbox, Miro, Lucca, Greenhouse, Crisp, Front, Sellsy, Axonaut, Supabase, Baserow, Coda, Mixpanel, Plausible, Amplitude, Umami, Setmore, Zoho Bookings, LinkedIn, Threads and Buffer have no trigger. Todoist's webhooks belong to a registered app, not to a personal token. Freshdesk sends webhooks only from its own automation rules, set in Freshdesk. Intercom subscribes webhooks only in its Developer Hub. Klaviyo opens its webhooks only to some accounts. Dropbox sets its webhooks only in the console of an app, and Miro removed its webhooks. Greenhouse, Crisp and Front set their webhooks only in their own settings (Crisp also through a plugin), and Lucca's newer API, which has webhooks, gives no absences. Axonaut sets its webhooks only in its settings. Sellsy can make webhooks by its API, but how it signs their calls is not documented. Supabase makes its webhooks in its dashboard or in SQL only, a database token cannot make a webhook in Baserow, and Coda has no webhooks for a change. The webhooks of Mixpanel and Amplitude are made in their own settings only, Plausible's alerts are e-mails, and Umami has no webhooks. Neither has Setmore, and Zoho Bookings makes its push events in Zoho Bookings itself or in Zoho Flow. LinkedIn keeps its events for its partners, and Threads connects through a Meta app of your own, in development mode, which is told only of what the people with a role on it do.
 
 The triggers **Email opened** and **Link clicked** work only when the open or link tracking of the e-mail service is on.
 
@@ -176,12 +195,13 @@ A workflow gets `text`, `chat_id`, `chat_title`, `chat_type`, `from_id`, `from_n
 
 ## Pause, resume, delete
 
-A trigger whose person loses the right to run what it starts pauses itself. You can change what a trigger starts after you made it: open its dialog and change **What starts**.
+A trigger whose person loses the right to run what it starts pauses itself.
 
+The side panel of a trigger node lists its **Next executions** and its **Last executions**. Select one of the last executions to open it, in the editor of what it started.
 
-The editor of a trigger lists its **Next executions** and its **Last executions**. Select one of the last executions to open it, in the editor of what it started.
+Each trigger has a switch. **Active** means it starts on its own. **Paused** means it keeps its settings and starts nothing. In **Monitoring**, **Assets** lists every trigger: from there you can run one now, pause it, edit it, and open the execution each start made. See [Monitoring: assets](/docs/monitoring/agents-and-teams/).
 
-Each trigger has a switch. **Active** means it starts on its own. **Paused** means it keeps its settings and starts nothing. In the editor of an agent, a team or a workflow, the button says **Triggers · 2** when two triggers start it.
+To delete a trigger, take its node away and save the graph.
 
 ## How to know it worked
 

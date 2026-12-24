@@ -38,7 +38,7 @@ At the top, four counts: **Triggered**, **Warning**, **OK** and **No data**. Cli
 | **Now** | Its value now: the worst series. A budget shows as a gauge, with when it will be used up at this pace. |
 | **Tells** | The people, Slack, Teams or a webhook. |
 
-Hover an alert to **Check now**, **Mute** or **Unmute**, or **Delete** it. A muted alert is still checked, but nobody is told.
+Hover an alert to **Check now**, **Mute** or **Unmute**, or **Delete** it. A muted alert is still checked, but nobody is told. For an alert that is triggered, in warning or without data, **Resolve** is there too: see [Resolve an alert](#resolve-an-alert).
 
 ## Make an alert
 
@@ -56,6 +56,8 @@ Select **New alert**. Start from what is most often watched, or select **From no
 | **Token budget** | The tokens of the month, with a warning and a forecast. |
 | **Slow model answers** | The p95 of a call, for each model, in seconds. |
 | **A question waiting** | The longest wait of a question to a person, in hours. |
+| **A trigger not starting** | A trigger due or called that could not start what it starts (refused or missed), for each trigger. |
+| **A trigger's executions failing** | The share of the executions a trigger started that fail, for each trigger. |
 
 ### What it would have done
 
@@ -102,11 +104,15 @@ Select **Send a test** to try who it tells, then **Create**.
 
 Select an alert to open its page.
 
-- **Check now**, **Mute** or **Unmute**, **Edit**, **Delete**.
+- **Check now**, **Mute** or **Unmute**, **Resolve**, **Edit**, **Delete**.
 - **Send a test**: tells everyone as if it fired, its name starting with "[Test]".
 - **What it read**: its chart over a day, a week or a month, with its changes of state.
 - **Status & history**: the states of each series hour by hour, under the same hours as the chart.
 - **Events**: each change, its value, and what was told, to whom, or what failed: "Told: …", "Not told: …".
+
+## Resolve an alert
+
+**Resolve** is on the page of an alert and in the list, for an alert that is triggered, in warning or without data. The alert goes back to OK at once, and nobody is told. Its history keeps an event "resolved by (your name), nobody told". It goes over its limit again only if the value gets worse than it was when you selected **Resolve**: a new failure, or the same error seen again. It needs the right to make the dashboards of the monitoring. Through the API, `POST /api/v1/monitoring/alerts/{id}/resolve` does the same, and answers `409` with `alert_not_resolvable` when there is nothing to resolve.
 
 ## When it is checked
 

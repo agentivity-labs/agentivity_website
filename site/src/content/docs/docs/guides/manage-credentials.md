@@ -11,7 +11,7 @@ lastUpdated: false
 
 Credentials are the keys and the accounts that your agents, teams and workflows connect with. Agentivity also calls one of them a connection. This page shows how to manage them.
 
-For the first connection to an AI model, the shorter pages are [Connect with OpenRouter](/docs/guides/connect-with-openrouter/), for one account and no key to copy, and [Connect an AI model](/docs/guides/connect-a-model/), for a key of your own. A Google account is connected by signing in: see [Connect a Google account](/docs/guides/connect-google/). An OpenRouter account has its own card at the top of **Credentials**, with its model, **Add credit**, **Change account** and **Disconnect**.
+For the first connection to an AI model, the shorter pages are [Connect with OpenRouter](/docs/guides/connect-with-openrouter/), for one account and no key to copy, and [Connect an AI model](/docs/guides/connect-a-model/), for a key of your own. A Google account is connected by signing in: see [Connect a Google account](/docs/guides/connect-google/). The model your agents use, the credit and the account of an AI provider are on the screen of its credential: see [A credential's own screen](#a-credentials-own-screen).
 
 ## What you need
 
@@ -24,7 +24,18 @@ In the menu on the left, open **Administration**, then **Credentials**.
 
 ![The screen Credentials, with one connection to an AI model: its name, its provider, and its key shown as dots](images/credentials.jpg)
 
-The connections are sorted by what they are for. Each line shows the name, the service, the values that are not secret, and when it was created. A secret value is shown as dots.
+Every credential is in one list, grouped by what it is for: **AI models**, **Email & messaging**, **Web search**, **Data stores**, **Publishing** and **Other**. A search field and a filter by category are above the list. Each row has the logo of the service, its name, a summary (the model it uses, or the account or the host), a status and a chevron:
+
+| Status | It means |
+|---|---|
+| **Never used** | No agent, team or workflow has used it yet. |
+| **Used Xd ago** | The last time it was used, in days. |
+| **To finish** | The connection is not complete. |
+| **Sign in again** | The access was lost: sign in again. |
+
+Select a row to open the screen of the credential. A secret value is never shown: it is dots.
+
+If the workspace has no credential yet, the screen says **Connect your first AI model**, with the buttons **Choose a provider** and **I have an AI credit code**.
 
 ## Add a connection
 
@@ -43,28 +54,40 @@ The connections are sorted by what they are for. Each line shows the name, the s
    | **Publishing** | A website to publish to |
    | **Other** | Any other service |
 
-3. Select the service. The window **New credentials** opens.
+3. Select the service. Each one shows its logo and a plain description. At the top of **AI models**, **AI credit code** is for a code you were given. A window opens, **Connect** followed by the name of the service, with numbered steps. Which steps it has depends on the service:
 
-   ![The window New credentials for Anthropic: Name, Description, API Key marked as secret and required, Base URL filled in with https://api.anthropic.com, and Model, the last two marked as required](images/new-credentials.jpg)
+   | Service | The steps |
+   |---|---|
+   | **AI providers** (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter and the others) | **1 Create an account**: a button **Create your … account**, or **I already have an account**. **2 Get your key**: the button opens the key page of the provider, and the text says what to select there. **3 Paste it here**: the key is checked as you type it, and the models of your key are listed. If the provider refuses it, the window says why and links to the key page again. The model is chosen in the same step. **OpenRouter** keeps its sign-in button and adds **I have a key**. |
+   | **SMTP Email** and **Email Inbox (IMAP)** | **1 Your provider**: Gmail, Outlook, iCloud or Other. It fills the server, the port and the security for you. **2 Sign in**: only the e-mail address and the password. For Gmail, Outlook and iCloud, the window says that an app password is needed and gives a **Make one** link. **Other** asks for the server. The connection is tried as you type and shows what the server answered. |
+   | **Services with a guide** (Slack and others) | **1 Get what is needed**: the button **How to get it** opens the guide, step by step. **2 Fill it in**. |
+   | **Services with a key page** (Tavily, Firecrawl, SerpApi, Recraft, Pinecone) | The same three steps as the AI providers: an account, a key, paste it. |
+   | **The other services** | One step, **Fill it in**, with only the fields that are required. |
 
-4. Give the connection a **Name** that you will recognise, for example `Claude for reminders`.
-5. Fill in the fields. Each one says whether it is **Required** or **Optional**, and whether it is a **SECRET**. The button with an eye shows what you typed in a secret field.
-6. Select **Create credentials**.
+4. Under **Advanced**, in every window, you find the **Name**, the **Description** and the optional or technical fields: the server, the port, the base URL, a signing secret. Give the connection a **Name** that you will recognise, for example `Claude for reminders`, if the proposed one does not suit you.
+5. Select **Connect**. The button reads **Save changes** when you edit a connection, and **Save anyway** when a check failed and you want to save all the same.
 
-Leave the optional fields as they are unless you know you need another value.
+For a connection to an AI model, the model is chosen in the step where you paste the key. The list shows the models that your key can use: the Studio asks the provider for it as soon as you have typed the key, at no cost, and nothing is saved by this call. If the list could not be loaded, type the exact ID that your provider gives. The **Base URL** is under **Advanced**, already filled in with the official address of the provider: change it only to go through your own proxy, or if the provider moves its API. Without a model, the Studio refuses to save, and names the missing field. See [Connect an AI model](/docs/guides/connect-a-model/) for the details.
 
-For a connection to an AI model, two fields need your attention:
+Each field is checked while you type, and the problem is shown under the field: an address must start with `https://` or `http://`, and a numeric field must hold a number.
 
-- **Model** is required, and has no default value. Choose it in the list, or type the exact ID that your provider gives. The list shows the models that your key can use: the Studio asks the provider for it as soon as you have typed the key, at no cost, and nothing is saved by this call.
-- **Base URL** is required for Anthropic, OpenAI, Google Gemini, xAI and DeepSeek. It is already filled in with the official address of the provider. Change it only to go through your own proxy, or if the provider moves its API. Agentivity adds only the path of the call.
+## A credential's own screen
 
-Each field is checked while you type, and the problem is shown under the field: an address must start with `https://` or `http://`, and a numeric field must hold a number. Without a model, the Studio refuses to save, and names the missing field. See [Connect an AI model](/docs/guides/connect-a-model/) for the details.
+Select a row of the list. The screen of the credential holds:
+
+- for an AI provider, **Your … account is connected**, and **Model your agents use**, a list in which you change the model: it has a search field, and its height is limited;
+- **Credit**: for OpenRouter, the credit, and **Add credit**, which opens the billing page of the provider. A credit code of Agentivity is entered here too;
+- **Available in**: the spaces where the credential can be used;
+- **What it holds**: its values that are not secret, and its secrets as dots;
+- the buttons **Disconnect** or **Delete**, **Duplicate**, **Change account** or **Edit**, and **Done**.
+
+Brand logos sit in the same neutral tile everywhere. A service with no brand logo shows the icon of its kind.
 
 Winston opens this same form when he needs a connection.
 
 ## Change a connection or replace a key
 
-1. On the line of the connection, select the pencil. The window **Edit credentials** opens.
+1. Select the row of the connection, then **Edit** (or **Change account** for an account you signed in with). The window opens with its fields.
 2. Change what you need. To replace a secret, type the new value in its field. To keep the secret, leave its field as it is.
 3. Select **Save changes**.
 
@@ -72,11 +95,11 @@ Everything that uses this connection uses the new values at its next execution. 
 
 ## Copy a connection
 
-On the line of the connection, select the button with two sheets. Use a copy to keep two settings of the same service, for example two models. The copy opens in the same form.
+Open the screen of the connection and select **Duplicate**. Use a copy to keep two settings of the same service, for example two models. The copy opens in the same form.
 
 ## Delete a connection
 
-1. On the line of the connection, select the bin.
+1. Open the screen of the connection and select **Delete**, or **Disconnect** for an AI provider.
 2. Read the warning: the connection "will be permanently removed and nodes using it may fail."
 3. Select **Delete**, or **Cancel** to keep it.
 

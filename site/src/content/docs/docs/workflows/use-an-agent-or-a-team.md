@@ -62,6 +62,8 @@ To put a value from an earlier step in the message, write the reference of its o
 
 The step sends only this message. Put in it everything the agent, the team or the workflow needs to know.
 
+**A workflow can also be called with its inputs by name.** The step **Workflow** has a field **Inputs**: one value for each name the called workflow reads from its start, a text or an expression. A workflow that reads inputs by name does not need a message. If an input the workflow cannot do without is not given, the step fails and says which. An agent or a team still takes a message only: to call one with values of its own, put it in a workflow.
+
 Then select **Apply**, and **Publish**.
 
 ## Use the answer

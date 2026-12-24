@@ -37,9 +37,19 @@ A Template is one file that holds a solution and everything it needs: the agent,
    | **Cover** | A picture for the card. It is optional. |
 
 6. If the solution has data tables, decide whether to **Include the rows of the data tables**. Leave them out if they hold data that should not be shared.
-7. Select **Create Template**.
+7. If the solution reads data that an application gives it (see [Give a solution the data your app knows](/docs/vibeapps/give-the-app-data-to-a-solution/)), the window asks for the application it is made for. Write its name: the Template is then shown as "Made for the" that app.
+8. Select **Create Template**.
 
 Your browser saves a file whose name ends with `.template.json`.
+
+## A Template made for an application
+
+A Template that reads data an application gives it works fully only with that application. It names the app it is made for, and the Studio tells people before they use it:
+
+- its card in the catalogue carries the mark **For VibeApps**;
+- its page says "Made for the (app name) app: it works only with it", and what it reads;
+- the window to import it says the same: imported alone, it runs on demo values, the ones set in the tab **VibeApp** of its elements;
+- it is listed after the other Templates, and the Templates that the welcome guide opens leave it out.
 
 ## A Template of several Solutions
 

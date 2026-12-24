@@ -19,7 +19,7 @@ It is a group of the Studio's side bar, at the bottom:
 | **Dashboards** | Dashboards of your own, built on expressions. Three come ready. See [Dashboards](/docs/monitoring/dashboards/). |
 | **Map** | Each agent, team and workflow as a hexagon, grouped and filtered by its tags. See [The Map and tags](/docs/monitoring/map-and-tags/). |
 | **Organization** | The whole organization as one drawing, read by errors, tokens or latency. See [The Organization](/docs/monitoring/organization/). |
-| **Agents & teams** | Every agent, team and workflow in a table, with its figures, and a page for each. See [Agents & teams](/docs/monitoring/agents-and-teams/). |
+| **Assets** | Every agent, team, workflow and trigger in a table, with its health and its figures, and a page for each. See [Assets](/docs/monitoring/agents-and-teams/). |
 | **Traces** | Each execution, laid out in time: what ran inside what, how long, and where it failed. See [Traces](/docs/monitoring/traces/). |
 | **Errors** | What failed, the same error once, with where and since when. See [Errors](/docs/monitoring/errors/). |
 | **Alerts** | What tells you when a value goes past its limit, a budget of tokens included: by e-mail, Slack, Teams or a webhook. See [Alerts](/docs/monitoring/alerts/). |

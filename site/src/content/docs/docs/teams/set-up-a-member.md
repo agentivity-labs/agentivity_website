@@ -1,6 +1,6 @@
 ---
-title: "Name, group and give an icon to team members"
-description: "Make a team easy to read. Put each member in a group, so the parts of the team show at a glance, and give each member its name and icon."
+title: "Group team members and set how they look"
+description: "Make a team easy to read. Put each member in a group so the parts show at a glance, and set the picture or icon that shows each agent, team and workflow."
 sidebar:
   order: 3
 editUrl: false
@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/teams/set-up-a-member.md. Do not edit here: edit the source and publish again. -->
 
-A team of a dozen members is hard to read when it is only a dozen hexagons. Put the members in groups, and you see at once who does what: the parts of the team show on the drawing, here and in the VibeApp you deliver. Each member can also have its own icon. This organises the drawing only: it does not change how the members work. It does not change what a member gives to the team either: its answer, and its named outputs. See [Use a team or a workflow as a member](/docs/teams/put-a-team-in-a-team/).
+A team of a dozen members is hard to read when it is only a dozen hexagons. Put the members in groups, and you see at once who does what: the parts of the team show on the drawing, here and in the VibeApp you deliver. Each agent, team and workflow also has one look, the same everywhere. This organises the drawing only: it does not change how the members work. It does not change what a member gives to the team either: its answer, and its named outputs. See [Use a team or a workflow as a member](/docs/teams/put-a-team-in-a-team/).
 
 The name of a member is shown in the answer of a **Concurrent** team: each answer comes after the name of its member.
 
@@ -37,7 +37,7 @@ A group says which part of the work a member belongs to. In a team that follows 
 3. Select **Save**.
 4. Do the same for each member of the group. Select the group in the list, or type the same name: capital letters do not matter.
 
-![The window of the member Reminder Writer: under Group, the name Writers and a row of colours with the colour chosen; under Icon, the button Change](images/member-window.jpg)
+![The window of the member Reminder Writer: under Group, the name Writers and a row of colours with the colour chosen](images/member-window.jpg)
 
 Leave **Name** empty for a member that belongs to no group.
 
@@ -63,13 +63,20 @@ For any other colour, select the square. It opens a colour picker and the field 
 
 A palette only proposes colours. It is never saved: what is saved is the colour you chose. To compare them on real teams, see [See the colour palettes on real teams](/docs/teams/see-the-colour-palettes/).
 
-## Give a member an icon
+## Choose how an agent, a team or a workflow looks
 
-1. In the window of the member, under **Icon**, select **Change…**
-2. Choose an icon.
-3. Select **Save**.
+An agent, a team and a workflow have **one look**, the same everywhere: its picture, or else its icon, or else a pattern drawn from its identifier. It shows on the hexagons of a team, on the Map and the Organization of Monitoring, in the lists of the Studio home and on the home of the Desk.
 
-The icon is shown on the hexagon of this member, in this team. The same agent can have another icon in another team.
+1. Open the agent, the team or the workflow, and in its panel **Info**, find the section **Appearance**.
+2. Select **Change**. In the window, choose:
+   - **Automatic**: the pattern drawn from its identifier;
+   - **Icon**: an icon of the catalogue;
+   - **Picture**: a square picture, PNG, JPEG or WebP, 300 KB at most.
+3. Select **Apply**.
+
+**Remove** goes back to **Automatic**.
+
+The window of a member of a team (double click on its hexagon) no longer has an icon of its own: it shows the look of the agent, and says that it is changed in the editor of the agent. The group and its colour stay those of the team. Icons that members carried in a team move onto the agent, the team or the workflow when it has none (the first team wins).
 
 ## Remove a member
 

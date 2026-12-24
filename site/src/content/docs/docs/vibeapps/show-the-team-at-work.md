@@ -75,7 +75,7 @@ For a workflow, the shape is the same: `client.entities.fetchWorkflowGraph(id)` 
 
 - **The state comes from the server, not from the stream.** `useExecutionStatuses` reads the state of the execution from the server. So the drawing is right on a new execution, after a lost connection, and when a person reopens an old conversation.
 - **The same hook says whether an execution is in progress.** It returns `running`. Give it to `ChatDiscussion` to show the stop button at the right time.
-- **The icons and colours are those of the team editor.** To use your own pictures, give a function in `resolveMemberAvatar`.
+- **The looks and colours are those of the editors.** A member has the picture or the icon of its agent, with a pattern drawn from its identifier when it has none: an avatar with no picture, emoji or icon draws that pattern in place of the initials. To use your own pictures, give a function in `resolveMemberAvatar`.
 - **A workflow shows its groups too.** A soft background is drawn behind the steps of each group, with its name. A step wears the colour of its group, or a neutral colour. See [The colours of a drawing](/docs/vibeapps/give-it-your-brand/#the-colours-of-a-drawing).
 - **The drawing takes the width you give it** and sets its own height. Put it in a column.
 
@@ -93,6 +93,8 @@ import '@agentivity-labs/sdk-react/styles.css';
 `autoplay` lights the members up one after the other, as an execution would. It does not play for a visitor who asked their system for less motion.
 
 For a page that is not built with React, the SDK also builds one script with a ready-made element, `agentivity-graph`. See `scripts/build-standalone.mjs` in the SDK.
+
+The graph of a team is drawn as a circle with every member on it and the links starting from the manager; the labels of the groups stand outside the circle. A graph can be moved and zoomed, with the buttons of the application: fit, zoom in and zoom out.
 
 ## Where to read more
 

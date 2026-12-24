@@ -69,7 +69,7 @@ The tab **Settings** has the settings used when the prompt runs.
 | Setting | What it is |
 |---|---|
 | **Provider credential** | The model connection to use. |
-| **Model** | It comes from the connection you chose. |
+| **Model** | The model of the connection by default. You can choose another model of the same connection: the Playground and the test cases then run on it. The evaluation stays done by the model of the connection. The choice is kept with the prompt, and goes back to the default if you change the connection. |
 | **Temperature** | Lower gives more regular answers, higher gives more varied answers. |
 | **Top P** | Another setting for how varied the answers are. It is optional. |
 | **Max tokens** | The longest answer allowed. |

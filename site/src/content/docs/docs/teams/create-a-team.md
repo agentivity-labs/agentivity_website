@@ -81,7 +81,7 @@ Publish before you leave the editor. The team editor does not ask you to save wh
 
 ## Go further
 
-- [Name, group and give an icon to team members](/docs/teams/set-up-a-member/)
+- [Group team members and set how they look](/docs/teams/set-up-a-member/)
 - [Use a team or a workflow as a member](/docs/teams/put-a-team-in-a-team/)
 
 ## Next step

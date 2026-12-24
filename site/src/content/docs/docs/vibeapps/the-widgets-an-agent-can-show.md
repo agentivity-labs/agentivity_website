@@ -55,7 +55,7 @@ Widgets that ask the person, and wait for the answer:
 | `ChoiceCard` | One or several options to pick. |
 | `ConfirmCard` | Confirm or cancel, before an action that cannot be undone. |
 | `RatingCard` | A rating, with stars or a scale. |
-| `DatePickerCard` | A date or a range of dates. |
+| `DatePickerCard` | A date or a range of dates. The calendar opens on today, and any day can be chosen, such as a date of birth or the expiry of a passport. |
 | `SourceInput` | A document: the person uploads a file, gives a link or pastes a text. |
 
 ## Show them in your application

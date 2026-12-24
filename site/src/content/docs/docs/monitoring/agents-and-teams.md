@@ -1,6 +1,6 @@
 ---
-title: "Agents & teams"
-description: "Every agent, team and workflow in one table with its calls, tokens, failures and latency. Tag several at once, and open the page of each."
+title: "Assets"
+description: "Every agent, team, workflow and trigger in one table with its health, executions and failures. Tag several at once, and open the page of each."
 sidebar:
   order: 7
 editUrl: false
@@ -9,15 +9,17 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/monitoring/agents-and-teams.md. Do not edit here: edit the source and publish again. -->
 
-**Agents & teams** lists every agent, team and workflow of the workspace, those that did not run too, with its figures over the period.
+**Assets** lists every agent, team, workflow and trigger of the workspace, those that did not run too, with its figures over the period. It was called **Agents & teams** before it listed the triggers.
 
 ## Open it
 
-![Agents & teams: every agent, team and workflow with its tags and its figures.](images/monitoring-entities.jpg)
+![Assets: every agent, team and workflow with its tags and its figures.](images/monitoring-entities.jpg)
 
-In the side bar, under **Monitoring**, select **Agents & teams**. Choose the period and, if you see more than one space, the space.
+In the side bar, under **Monitoring**, select **Assets**. Choose the period and, if you see more than one space, the space.
 
+- **Counters by health** over the table: **needs a look**, **paused**, **healthy** and **didn't run**. Select one to keep the table to those assets. A chip by kind (**Agents**, **Teams**, **Workflows**, **Triggers**) does the same by kind.
 - **Search by name**, filter by tags as on [the Map](/docs/monitoring/map-and-tags/), and **Show** **All** or **Those that ran**.
+- Each row says its health, its executions, its failures and when it last worked. Select a row: a panel opens beside the table with its details (what starts it, or what it starts), its figures, its tokens day by day and its tags, and a button that opens its own page. The count of executions of an agent, a team or a workflow is over the period; an agent counts those it was run in itself.
 - Columns: **Name**, **Calls**, **Tokens**, **Failures**, **Latency p95**, **Tokens, day by day** and **Last**, when it last worked. Click a column to sort by it, again to reverse. The list starts with the most tokens.
 
 Under each name, its tags. Those that did not run are greyed.
@@ -29,6 +31,14 @@ Under each name, its tags. Those that did not run are greyed.
 3. Or select **Remove tag** and choose one of the tags they have.
 
 Changing tags needs the right to build agents, teams and workflows. Only your own tags are changed: `space:`, `kind:`, `folder:` and `team:` come by themselves.
+
+## Triggers
+
+A trigger is listed like the others, with a bolt: the times it was due or called, the failures of what it started and their p95, day by day. Its page shows what it starts, its last starts counted, each with the trace of its execution, and the buttons **Run now**, **Pause** and **Edit**. A start can be started, refused, missed, skipped or received twice.
+
+Every execution is noted with the trigger that started it, so in the traces and the errors you can tell which one it was, and in an expression the dimension `trigger` filters the executions. Two alerts are ready, **a trigger that does not start** and **the executions of a trigger that fail**, and a dashboard **Triggers** is among the templates. See [Alerts](/docs/monitoring/alerts/) and [Dashboards](/docs/monitoring/dashboards/). Triggers are not on the Map nor in the Organization.
+
+A trigger is added in what it starts: see [Start an agent, a team or a workflow on its own](/docs/workflows/start-on-its-own-with-triggers/).
 
 ## The page of one
 

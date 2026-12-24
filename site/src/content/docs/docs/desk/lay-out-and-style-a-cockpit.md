@@ -51,12 +51,14 @@ For examples by department, see [Cockpit ideas by department](/docs/desk/cockpit
 In the tab **Look** of the page:
 
 - **A style in one click**: **Desk**, **Soft**, **Tinted**, **Paper** or **Night**. Start with one, then change what you want.
-- **The background**: **None**, **Colour**, **Gradient** (**Down**, **Diagonal** or **Across**) or **Image**, with a veil over it so that the page stays readable. **What is written on it** is **Dark** or **Light**.
-- **Layout**: **Rows**, or **Two columns** that fill on their own, so that a table beside two small figures does not stretch them to its height.
-- **The cards**: their **Corners** (**Square**, **Soft** or **Round**), their **Border** (**No border** or **A border**), its thickness and its colour, their **Fill** (**White**, **Tinted** or **Clear**) and their **Shadow** (**None** or **Soft**).
+- **The background**: **None**, **Colour**, **Gradient** (**From** and **To** a colour, going **Down**, **Diagonal** or **Across**) or **Image**, with a veil over it so that the page stays readable: **None**, **Light**, **Medium** or **Strong**, and **the colour of the veil**. **Titles** is the colour of what is written on the page itself, outside the cards. Each colour of the page is its own: the background, the veil, the titles, the cards and what is written on them. None changes another. Left unsaid, the page follows the light or dark theme of the Desk.
+- **Layout**: **Rows**, **Two columns** that fill on their own, so that a table beside two small figures does not stretch them to its height, or **Side column**: the work on the left and a column on the right that takes a third of the page, for what to start, your conversations and who works here. A block of the page then says where it stands, **The work** or **Side**.
+- **The cards**: their **Corners** (**Square**, **Soft** or **Round**), their **Border** (**No border** or **A border**), its thickness and its colour, their **Fill** (**Theme**, **Tinted**, **Clear** or **Colour**, a colour of their own), what is written on them (**Readable** on their fill by itself, **Dark** or **Light**) and their **Shadow** (**None** or **Soft**).
 - **Spacing and size**: **How close together the blocks stand** (**Compact**, **Cosy** or **Roomy**), **How big the page reads** (**Small**, **Normal** or **Large**) and **How wide it runs on a large screen** (**Column**, **Wide** or **Full width**). Compact and small fit far more on one screen. **Its figures** are set in a **Serif** or in the **Same as the text**.
 
 ![The tab Look of a cockpit: a style in one click, the background and the cards.](images/cockpit-styles.jpg)
+
+A block can be filled with a **gradient of a strong colour**. **Its kind** says what the gradient carries: **Two squares in its corner**, **Fine lines**, **Dots**, **Rings**, **A glow on a dark card**, **Three colours side by side** or **The gradient alone**. A card in a gradient has no line nor shadow around it.
 
 A block can have a look of its own, in its tab **Look**: its colour is chosen like any colour of the Studio, in the palettes, with the picker or with a code. What is written on a card takes the ink of its fill, light on a dark colour and dark on a light one. **What is written on it** lets you force **Dark** or **Light**. Use a look of its own for one block that must stand out, like a warning.
 

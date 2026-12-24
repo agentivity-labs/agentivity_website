@@ -51,14 +51,17 @@ You can add or change a connection at any time:
 
 1. In the Studio, open **Administration**, then **Credentials**.
 2. Select **New credentials**. The window **New credentials** asks "Which service are they for?"
-3. Select **AI models**, then your provider.
-4. Fill in the form and save. The form is the same everywhere: here, when you copy a connection, and when Winston asks you for one.
+3. Select **AI models**, then your provider. The window has three numbered steps: **Create an account** (or **I already have an account**), **Get your key** (a button opens the key page of the provider and the text says what to select there) and **Paste it here**.
+4. Paste the key. It is checked as you type it, and the models of your key are listed: choose the one your agents use. If the provider refuses the key, the window says why and links to the key page again.
+5. Select **Connect**. The window is the same everywhere: here, when you copy a connection, and when Winston asks you for one.
 
 You can keep several connections, for example one per provider, and choose which one your agents run on.
 
 This list has more providers than the welcome guide. For example, it also offers **AWS Bedrock** and **Cohere**.
 
 ## The fields of an AI model connection
+
+Name, Description and the Base URL are under **Advanced** in the window.
 
 | Field | What to enter |
 |---|---|

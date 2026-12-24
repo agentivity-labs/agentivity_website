@@ -29,6 +29,7 @@ These tools work without an account at another service. They are in the **Nodes 
 | **AI Agent Read Document Tool** | Read a document that the person uploaded in the chat: PDF, Word or plain text. |
 | **AI Agent Data Table Tool** | Read and fill a Data Table of your workspace. |
 | **AI Agent Vector Store Tool** | Search texts kept in a Vector Store, by meaning, and keep texts there when you allow it. It needs a Vector Store plugged in. See [Keep texts and find them by meaning](/docs/workflows/keep-texts-and-find-them-by-meaning/). |
+| **AI Agent Think Tool** | Write its reasoning down before it acts: what it knows, what is missing, its next step. It fetches nothing and changes nothing; the thought is given back as it is and shows in the trace of the run. Useful when the agent must follow rules or chain several tools. |
 | **AI Agent JavaScript Tool** | Run a short JavaScript program and use its result. For a developer. |
 
 ## The tools that need a connection
@@ -40,6 +41,8 @@ These tools work without an account at another service. They are in the **Nodes 
 | **Google Sheets**, **Calendar**, **Docs**, **Drive**, **Slides**, **Forms**, **Contacts** and **Tasks** | A Google connection, made by signing in with Google. See [Connect a Google account](/docs/guides/connect-google/) and [Use the Google steps](/docs/workflows/use-google-sheets-and-google-calendar/). |
 
 Many online applications come as a tool too: Resend, GitHub, Trello, Asana, Calendly and others. See [Use an application in a workflow or as a tool](/docs/workflows/use-an-application/).
+
+See also [Notion AI agent](https://www.agentivity.io/connections/notion/) and [Resend AI email agent](https://www.agentivity.io/connections/resend/), two applications an agent can use as tools.
 
 E-mail and Slack are not tools you plug in: they come with a channel. **Email Channel** gives an agent a mailbox to search, read, answer, write and file e-mails, and **Slack Channel** gives it the Slack tools, next to the questions it asks a person. See [Let an agent ask a person before it decides](/docs/agents/let-an-agent-ask-a-person/#email-and-slack-give-an-agent-its-tools).
 

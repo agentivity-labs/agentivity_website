@@ -42,7 +42,7 @@ To use the result of an earlier step in the prompt, look at the panel **Outputs*
 
 ## Give the answer a format
 
-The tab **General** of **AI Agent** has the field **JSON Schema for the final response (optional)**, in the group **Response**. When you fill it in, the model is asked to answer in that format, and the output `response` holds the answer, as a text, in that format.
+The tab **General** of **AI Agent** has the field **JSON Schema for the final response (optional)**, in the group **Response**. When you fill it in, with an example of the answer or with a JSON Schema, the model is asked to answer in that format, and the output `response` holds the answer, as a text, in that format.
 
 In this step, the fields of the format are not separate outputs. To have each field as an output, save the agent in **Studio** > **Agents & Workflows** and call it with the step **Agent**. See [Write the role and the instructions of an agent](/docs/agents/write-the-instructions/).
 

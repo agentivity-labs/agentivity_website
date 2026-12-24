@@ -72,7 +72,7 @@ In a chart, click an agent, team or workflow to list its executions.
 
 ## A dashboard for one agent, team or workflow
 
-On the page of an agent, a team or a workflow, in **Agents & teams**, the tab **Dashboards** has **Create a dashboard for it**, for those who may make dashboards: its tokens by model, their share, its calls and failures and the duration of its calls, all filtered on it. Complete it with what you want to follow.
+On the page of an agent, a team or a workflow, in **Assets**, the tab **Dashboards** has **Create a dashboard for it**, for those who may make dashboards: its tokens by model, their share, its calls and failures and the duration of its calls, all filtered on it. Complete it with what you want to follow.
 
 ## How to know it worked
 

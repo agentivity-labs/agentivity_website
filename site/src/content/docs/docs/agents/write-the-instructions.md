@@ -71,7 +71,7 @@ In our example, the `Reminder Writer` gives its reminder in two parts, a subject
 
 1. Right-click the box **AI Agent** and select **Edit**.
 2. In the tab **General**, in the group **Response**, find the field **JSON Schema for the final response (optional)**.
-3. Describe the answer as a JSON Schema of an object, one property for each field:
+3. Describe the answer. Either give an **example of the answer**, for instance `{ "city": "Lisbon", "nights": 2 }`: it is read as the schema it shows, each field required and typed as its value is (a text, a whole number, a number, yes or no, a list, an object). Or write a JSON Schema of an object, one property for each field:
 
    ```json
    {

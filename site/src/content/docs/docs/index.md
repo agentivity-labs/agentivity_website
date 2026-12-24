@@ -45,7 +45,7 @@ Also in this section: [how a person stays in control](/docs/introduction/how-a-p
 
 - [Choose how a team works together](/docs/teams/choose-how-a-team-works/)
 - [Create a team of agents](/docs/teams/create-a-team/)
-- [Name, group and give an icon to team members](/docs/teams/set-up-a-member/)
+- [Group team members and set how they look](/docs/teams/set-up-a-member/)
 - [Organise a team or a workflow with groups](/docs/teams/organise-with-groups/)
 - [See the colour palettes on real teams](/docs/teams/see-the-colour-palettes/)
 - [Use a team or a workflow as a member](/docs/teams/put-a-team-in-a-team/)

@@ -15,7 +15,7 @@ The Studio is the visual editor of Agentivity. It runs in your browser. This pag
 
 - Agentivity running, with the Studio open in your browser. See [Install Agentivity with Docker](/docs/getting-started/install-community/).
 
-![The home page of the Studio: the menu on the left, four shortcuts at the top, the counters, and the panel Active and needs attention](images/home.jpg)
+![The home page of the Studio: the figures at the top, the box What should we build? in the middle, and Most used and Needs you at the bottom](images/home.jpg)
 
 ## The menu on the left
 
@@ -48,35 +48,28 @@ At the bottom of the menu, a card shows your name and your edition (for example 
 
 ## The home page
 
-The home page is the first screen of the Studio. It greets you by your first name ("Good morning, Alex") and asks first what you want to do.
+The home page is the first screen of the Studio. It greets you by your first name ("Good morning, Alex"). It has three zones, from top to bottom.
 
-### What do you want to automate?
+### The top: the figures
 
-When Winston is available, a field asks "Describe the job… we'll build the team, agent or workflow". Write the job in your own words and select the arrow: a conversation with Winston begins, and he chooses what it becomes. See [Build your first team with Winston](/docs/getting-started/build-your-first-team-with-the-assistant/).
+- **Saved this year**, large, then **Saved this week**: an estimate of the time these executions saved.
+- **Waiting for you**: what waits for your answer. Select it to go to the questions.
+- A line says "N executions this week · N this year · N % of the plan used". On a hosted workspace, the plan used shows to the people who manage the plan.
+- A curve shows the time saved over the last 14 days, and a grid shows the activity of the month, one square per day, today outlined. Move the pointer over a square to read the date and the time saved.
+- At the top right, "N running now", with a green dot, counts the executions that are in progress.
 
-### The buttons
+### The middle: what should we build?
 
-- **Ask Winston**, at the top right, opens Winston, to build from a description.
-- **New** opens a menu: **Agent**, **Team** or **Workflow**. Each one asks for a name.
-- On a line, the ways to make something by hand: **Agent**, **Team**, **Workflow** (see [Create a workflow](/docs/workflows/create-a-workflow/), [Create an agent](/docs/agents/create-an-agent/) and [Create a team of agents](/docs/teams/create-a-team/)), and **From a template**, which opens the [Templates screen](/docs/studio/templates/).
+A box asks "What should we build?". Its band says "Winston builds the team, agent or workflow for the job you describe". Write the job in your own words and press Enter (Shift and Enter for a new line): a conversation with Winston begins, and he chooses what it becomes. See [Build your first team with Winston](/docs/getting-started/build-your-first-team-with-the-assistant/).
 
-### The counters
+Under it, the ways to make something by hand: **New agent**, **New team**, **New workflow** (see [Create a workflow](/docs/workflows/create-a-workflow/), [Create an agent](/docs/agents/create-an-agent/) and [Create a team of agents](/docs/teams/create-a-team/)), and **From a template**, which opens the [Templates screen](/docs/studio/templates/).
 
-| Counter | What it counts |
-|---|---|
-| **Plan used** | On a hosted workspace, how much of the executions of the plan the month used, and when it starts again. It shows to the people who manage the plan. |
-| **Saved this week**, **Saved this year** | An estimate of the time these executions saved, in minutes. |
-| **Waiting for you** | What waits for your answer, with a way to the questions. |
-| **Executions this week**, **Executions this year** | The number of executions of your agents, teams and workflows. |
+### The bottom: most used, and what needs you
 
-### The recent activity
+Two columns:
 
-- **Recent activity · last 14d** is a chart with one bar per day, for the last fourteen days.
-- The grid next to it shows the activity over a longer period, one square per day. Move the pointer over a square to read the date and the time saved. The small **i** at its corner explains the grid.
-
-### Active & needs attention
-
-This block lists the executions that are in progress and the executions that need you. The executions of one same agent, team or workflow make one row, with how many wait for you, failed or are running. A row says what it is about, taken from what started it, the question it waits on and how many, or why it failed. Its button **Answer** opens that execution so that you can answer. A switch shows all of them, the **Questions**, the **Failed** ones or the **Running** ones.
+- **Most used**: the agents, teams and workflows executed most over the last 30 days, with their executions and the time they saved. Select one to open it.
+- **Needs you**: the five most pressing, one line each, with **Answer** or **Open**. The executions of one same agent, team or workflow make one line, with how many wait for you, failed or are running. **See all** opens the full list, with the filters **All**, **Questions**, **Failed** and **Running**.
 
 Of what failed, the home keeps the last seven days. Older failures are found in **Executions**.
 
