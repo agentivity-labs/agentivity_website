@@ -91,6 +91,16 @@
   ],
   "redirects": [
     {
+      "source": "/blog/ai-agent-topologies-sequential-group-chat-concurrent{/}?",
+      "destination": "/blog/how-ai-agents-work-together/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/ai-agent-topologies-sequential-group-chat-concurrent{/}?",
+      "destination": "/fr/blog/how-ai-agents-work-together/",
+      "permanent": true
+    },
+    {
       "source": "/connections/sharepoint{/}?",
       "destination": "/connections/onedrive/",
       "permanent": true

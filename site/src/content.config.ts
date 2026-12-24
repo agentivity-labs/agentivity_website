@@ -8,6 +8,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title:       z.string(),
+    // The <title> of the page when it should be shorter than the H1 (the title above); without it, the H1 is the <title>.
+    seoTitle:    z.string().optional(),
     description: z.string(),
     pubDate:     z.coerce.date(),
     // Set when an article is rewritten: shown next to the date and given to search engines as dateModified.

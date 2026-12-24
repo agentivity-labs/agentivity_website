@@ -77,7 +77,7 @@ const faqPage = faq.length === 0 ? undefined : {
 const extra = [videoObject, faqPage].filter(Boolean);
 const schema = extra.length === 0 ? posting : [posting, ...extra];
 ---
-<Base title={post.data.title + ' | Agentivity'} description={post.data.description} ogImage={post.data.image ?? post.data.thumb} schema={schema} lang={lang} alternates={hasOther} look="editorial">
+<Base title={(post.data.seoTitle ?? post.data.title) + ' | Agentivity'} description={post.data.description} ogImage={post.data.image ?? post.data.thumb} schema={schema} lang={lang} alternates={hasOther} look="editorial">
 
 <SiteHeader lang={lang} />
 
