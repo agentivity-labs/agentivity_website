@@ -184,4 +184,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: "What's New Today",
     html: `<a href="https://whatisnew.today/p/agentivity?ref=badge"><img src="https://whatisnew.today/badge/agentivity.svg?theme=light" alt="Agentivity on What’s New Today" width="172" height="40"></a>`,
   },
+  {
+    // Their own image, light for the white cards: their check reads the link in the page's HTML, and the listing becomes followed.
+    name: 'directree',
+    html: `<a href="https://www.directree.io" target="_blank" rel="noopener"><img src="https://www.directree.io/badge/directree-badge-lightmode.svg" alt="Verified on directree" width="200" height="37" /></a>`,
+  },
 ];
