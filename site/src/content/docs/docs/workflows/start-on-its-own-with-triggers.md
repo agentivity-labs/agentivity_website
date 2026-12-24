@@ -94,6 +94,7 @@ An agent or a team reads one sentence about the event, for example "Calendly mee
 
 | Application | Events | What the event gives |
 |---|---|---|
+| **Apify** | Run finished | On an Actor or a task: **When it succeeds** (the default) or **At any end**. It gives the run ID, the status, the ID of the dataset and of the key-value store, the Actor and the task, when it started and finished, and its status message. |
 | **Stripe** | Payment succeeded, Checkout completed, Invoice paid, Subscription changed, Customer created | Amounts in the currency's units (49.90, not 4990). Test data says so. |
 | **Typeform** | Form answered | Each answer under its question's title, the first e-mail answered, the hidden fields. Webhooks need a paid Typeform plan. |
 | **Tally** | Form answered | Each answer under its question's title, the first e-mail answered, the hidden fields. |
