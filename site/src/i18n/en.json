@@ -232,6 +232,11 @@
               "live": true
             },
             {
+              "label": "Newsletter Writer",
+              "href": "/solutions/newsletter-writer",
+              "live": true
+            },
+            {
               "label": "Image Creator",
               "href": "/solutions/image-creator",
               "live": true
@@ -290,9 +295,6 @@
             },
             {
               "label": "Podcast Notes"
-            },
-            {
-              "label": "Newsletter Writer"
             },
             {
               "label": "Thumbnail Creator",
@@ -9440,6 +9442,10 @@
           "line": "From the first email to the cause fixed: your people decide, Agentivity opens, gathers, prepares and follows up.",
           "image": "/media/process/complaint-handling-card.webp"
         },
+        "newsletter-writer": {
+          "line": "Every part made at once and approved by its owner, every link and inbox checked, replies turned into leads. Agentivity prepares; HubSpot sends; your team decides.",
+          "image": "/media/process/newsletter-writer-card.webp"
+        },
         "social-media-studio": {
           "line": "One idea, then each channel on its own: its owner, its tone, its day. Agentivity writes, makes and schedules; your team decides.",
           "image": "/media/process/social-media-studio-card.webp"
@@ -9520,7 +9526,6 @@
         "Game Master Team": "A team that runs your tabletop role-playing game.",
         "Video Script Team": "A video script from an idea.",
         "Podcast Notes": "Show notes and chapters from a transcript.",
-        "Newsletter Writer": "Your newsletter drafted from your notes and links.",
         "Thumbnail Creator": "Thumbnails and images from a description."
       },
       "all": {

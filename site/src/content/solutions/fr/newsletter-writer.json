@@ -1,0 +1,1915 @@
+{
+  "page": {
+    "meta": {
+      "title": "Rédacteur de newsletter : une newsletter de pro | Agentivity",
+      "description": "Votre newsletter menée par votre équipe marketing et une équipe d'IA : chaque partie validée à part, vérifiée, testée, envoyée, et changée en prospects."
+    },
+    "format": "solution-with-process",
+    "version": "draft 2026-12-24 (2), wording to review with marketing-content",
+    "slug": "newsletter-writer",
+    "eyebrow": "Solutions · Marketing · Rédacteur de newsletter",
+    "title": "Une newsletter qu'on lit, <em>à chaque numéro, à l'heure.</em>",
+    "lead": "Une entreprise de 500 personnes vend son logiciel à d'autres entreprises. Toutes les deux semaines, sa newsletter part à environ 18 000 clients et prospects inscrits : les nouveautés du produit pour les clients, des raisons de l'essayer pour les prospects. L'entreprise a déjà ses outils : HubSpot pour envoyer les e-mails et tenir les listes, Salesforce pour les ventes. Agentivity travaille dedans : chaque partie du numéro est faite en même temps et validée par son responsable, chaque lien et chaque boîte de réception sont vérifiés, l'objet est testé, et les réponses des prospects intéressés arrivent aux ventes. Votre équipe valide et décide.",
+    "cta": {
+      "label": "Demander une étude de votre newsletter",
+      "href": "/contact/?topic=newsletter",
+      "second": "Voir le processus tourner"
+    },
+    "glance": {
+      "company": "Conçu pour un éditeur de logiciels de 500 personnes"
+    },
+    "process": "process.json",
+    "facts": [
+      [
+        "Le contexte",
+        "Une entreprise de 500 personnes qui vend du logiciel aux entreprises, avec une newsletter toutes les deux semaines pour ses clients et ses prospects"
+      ],
+      [
+        "Ce que c'est",
+        "La newsletter menée avec une équipe d'IA dans le Desk Agentivity, dans les outils que l'entreprise utilise déjà : sa plateforme d'e-mailing, son CRM, son site"
+      ],
+      [
+        "Pour qui",
+        "Les entreprises qui envoient une newsletter à leurs clients et prospects : e-mail marketing, contenu, marketing produit, design, ventes"
+      ],
+      [
+        "Comment l'obtenir",
+        "Livré avec vous comme un service, adapté à votre ton, à votre audience et à vos outils"
+      ]
+    ],
+    "gains": {
+      "title": "Une newsletter qui tient <em>quand vous grandissez</em>",
+      "lead": "À cinq personnes, le fondateur écrit la newsletter quand il a le temps. Quand l'entreprise grandit, la liste grandit, les segments se multiplient, et plus d'équipes veulent y avoir leur place. Avec Agentivity, la même équipe envoie un meilleur numéro, à l'heure, aux bonnes personnes.",
+      "sizes": [
+        "5",
+        "50",
+        "200",
+        "500",
+        "1,000",
+        "2,000"
+      ],
+      "axis": "Employés",
+      "mark": 3,
+      "mark_label": "Ce processus",
+      "note": "Ces courbes montrent une tendance, pas une mesure. Le gain commence quand vos équipes travaillent dans le Desk ; nous le mesurons avec vous, avant et après.",
+      "dims": [
+        {
+          "name": "Temps pour faire un numéro",
+          "top": "Lent",
+          "bottom": "Rapide",
+          "invert": true,
+          "without": [
+            10,
+            20,
+            32,
+            42,
+            48,
+            52
+          ],
+          "with": [
+            9,
+            10,
+            11,
+            12,
+            12,
+            13
+          ],
+          "without_why": [
+            "Chaque partie attend la même personne",
+            "Les faits et les citations se courent après par e-mail",
+            "Les vérifications se font à la main, la veille"
+          ],
+          "with_why": [
+            "Toutes les parties sont faites en même temps",
+            "Chaque responsable ne valide que sa partie",
+            "Liens, boîtes de réception et score de spam sont vérifiés pour vous"
+          ],
+          "nodes": [
+            "split",
+            "ls0",
+            "pr0",
+            "cs0",
+            "qa",
+            "render"
+          ]
+        },
+        {
+          "name": "Erreurs qui arrivent dans la boîte",
+          "top": "Beaucoup",
+          "bottom": "Peu",
+          "invert": true,
+          "without": [
+            12,
+            20,
+            30,
+            38,
+            44,
+            48
+          ],
+          "with": [
+            8,
+            8,
+            9,
+            9,
+            9,
+            9
+          ],
+          "without_why": [
+            "Un lien cassé ou un mauvais prix passe",
+            "Un champ prénom s'affiche vide",
+            "L'e-mail casse en mode sombre"
+          ],
+          "with_why": [
+            "Chaque affirmation est vérifiée à sa source",
+            "Chaque lien et chaque champ personnalisé sont testés",
+            "Chaque numéro est d'abord prévisualisé dans les principales boîtes de réception"
+          ],
+          "nodes": [
+            "pr1",
+            "qa",
+            "render",
+            "qag",
+            "ines3"
+          ]
+        },
+        {
+          "name": "Le bon numéro pour chaque lecteur",
+          "without": [
+            80,
+            62,
+            50,
+            44,
+            40,
+            38
+          ],
+          "with": [
+            86,
+            86,
+            86,
+            86,
+            86,
+            86
+          ],
+          "without_why": [
+            "Tout le monde reçoit le même e-mail",
+            "Une vieille liste part par erreur",
+            "Les lecteurs inactifs entraînent la newsletter dans les spams"
+          ],
+          "with_why": [
+            "Chaque segment reçoit sa version",
+            "Chaque segment est comparé au numéro précédent",
+            "Les lecteurs inactifs reçoivent une relance, puis quittent la liste"
+          ],
+          "nodes": [
+            "au0",
+            "au1",
+            "au2",
+            "sun0",
+            "sun3"
+          ]
+        },
+        {
+          "name": "Une newsletter qui rapporte",
+          "without": [
+            70,
+            56,
+            46,
+            40,
+            36,
+            34
+          ],
+          "with": [
+            86,
+            86,
+            86,
+            86,
+            86,
+            86
+          ],
+          "without_why": [
+            "Les réponses dorment dans une boîte que personne ne lit",
+            "Les clics sur les tarifs ne sont jamais suivis",
+            "Les résultats sont lus quand quelqu'un a le temps"
+          ],
+          "with_why": [
+            "Chaque réponse est triée, et les prospects vont aux ventes",
+            "Les signaux d'achat arrivent aux ventes le jour même",
+            "Les leçons de chaque numéro servent au suivant"
+          ],
+          "nodes": [
+            "sort",
+            "hot",
+            "lead1",
+            "res",
+            "report"
+          ]
+        }
+      ]
+    },
+    "pains": [
+      [
+        "Chaque équipe veut sa place dans la newsletter, par e-mail, la veille.",
+        "Leurs demandes arrivent dans le Desk et rejoignent le calendrier éditorial, où se fait le plan de chaque numéro."
+      ],
+      [
+        "Une seule personne écrit tout, et le numéro est en retard.",
+        "Chaque partie est faite en même temps, dans sa propre chaîne, et validée par son propre responsable."
+      ],
+      [
+        "Un mauvais prix ou une mauvaise date part chez 18 000 personnes.",
+        "Chaque affirmation du bloc produit est vérifiée dans les notes de version, et validée par le marketing produit."
+      ],
+      [
+        "La citation d'un client part sans son accord.",
+        "La citation est d'abord envoyée au client. Sans réponse à temps, l'histoire attend le numéro suivant."
+      ],
+      [
+        "Des liens cassent, un prénom s'affiche vide, l'e-mail casse en mode sombre.",
+        "Chaque lien, chaque balise de suivi et chaque champ personnalisé sont testés, et l'e-mail est prévisualisé dans les principales boîtes de réception avant que quiconque le valide."
+      ],
+      [
+        "L'objet est choisi en réunion.",
+        "Deux objets sont testés sur une petite partie de la liste, et celui qui apporte le plus de clics part chez tous les autres."
+      ],
+      [
+        "Les réponses dorment dans une boîte que personne ne lit.",
+        "Chaque réponse est triée : les prospects intéressés arrivent aux ventes dans Salesforce, les questions reçoivent une réponse, un « stop » devient une désinscription dans HubSpot."
+      ],
+      [
+        "Une mauvaise liste part, et les plaintes pour spam suivent.",
+        "Chaque segment est comparé au numéro précédent avant l'envoi, et les plaintes sont surveillées pendant l'envoi. Les lecteurs qui ne lisent plus sont retirés."
+      ]
+    ],
+    "cases": [
+      {
+        "title": "Un lancement dans la newsletter",
+        "node": "req",
+        "text": "Hugo demande que la nouvelle fonctionnalité ouvre le prochain numéro. Ines juge que c'est pertinent, et Noah valide l'envoi."
+      },
+      {
+        "title": "Un prix qui ne correspond pas",
+        "node": "pr2",
+        "text": "Le bloc dit 49 € par mois ; la grille tarifaire dit 59 €. Il repart en rédaction avant même qu'Hugo le lise."
+      },
+      {
+        "title": "La cliente ne répond pas",
+        "node": "cs3",
+        "text": "Julia est absente. Son histoire passe au numéro suivant, et une histoire déjà validée en réserve prend sa place."
+      },
+      {
+        "title": "Un lien cassé la veille",
+        "node": "qag",
+        "text": "Un lien pointe vers une page qui n'existe plus. L'e-mail est corrigé avant l'envoi de l'épreuve."
+      },
+      {
+        "title": "Une liste qui a doublé en une nuit",
+        "node": "au1",
+        "text": "Le segment prospects est passé de 9 000 à 21 000 : une vieille liste de salon a été importée par erreur. Ines la retire avant tout envoi."
+      },
+      {
+        "title": "Des plaintes pendant l'envoi",
+        "node": "pause",
+        "text": "Les plaintes montent sur un segment qui n'avait pas reçu la newsletter depuis un an. L'envoi se met en pause dans HubSpot, et Ines décide de laisser ce segment de côté."
+      },
+      {
+        "title": "Une réponse qui est un prospect",
+        "node": "lead1",
+        "text": "Amara, dans une entreprise prospect, demande si le produit fonctionne avec son installation. Le prospect arrive aux ventes dans Salesforce avec ce qu'elle a lu, et un commercial la rappelle le lendemain."
+      },
+      {
+        "title": "Des lecteurs qui ne lisent plus",
+        "node": "sun2",
+        "text": "1 200 personnes n'ont pas cliqué depuis six mois. Après un e-mail de relance, Ines valide le départ de celles qui sont restées silencieuses."
+      }
+    ],
+    "control": {
+      "title": "Chaque partie a son responsable, et Ines décide de ce qui part",
+      "never": [
+        "N'envoie rien qui n'ait passé toutes les vérifications et été validé",
+        "Ne publie jamais les mots d'un client sans son accord",
+        "Ne change pas qui est inscrit : votre plateforme d'e-mailing garde les inscriptions et les consentements"
+      ],
+      "kept": [
+        "Chaque partie de chaque numéro, avec qui l'a validée et quand",
+        "La source de chaque affirmation, de chaque chiffre et de chaque actualité",
+        "Chaque réponse, comment elle a été triée, et chaque prospect transmis aux ventes"
+      ],
+      "note": "Agentivity écrit, vérifie et prépare ; HubSpot envoie ; votre équipe décide de ce que dit l'entreprise, et à qui."
+    },
+    "team": {
+      "title": "L'équipe Agentivity derrière",
+      "lead": "Sept agents, chacun avec une mission, qui travaillent dans vos outils. Ils suivent des règles que vous pouvez lire.",
+      "members": [
+        [
+          "Rédacteur en chef",
+          "Rassemble les demandes et les nouveaux contenus, et propose le plan de chaque numéro."
+        ],
+        [
+          "Rédacteur et améliorateur",
+          "Écrit chaque partie dans votre ton, et la note avant qu'une personne la lise."
+        ],
+        [
+          "Vérificateur des faits",
+          "Vérifie chaque affirmation, prix, date et actualité à sa source."
+        ],
+        [
+          "Gardien de l'audience",
+          "Prend les segments dans votre plateforme d'e-mailing, et repère une liste qui semble fausse avant l'envoi."
+        ],
+        [
+          "Monteur et testeur d'e-mails",
+          "Monte l'e-mail dans votre plateforme d'e-mailing, teste chaque lien et chaque champ personnalisé, le prévisualise dans les principales boîtes de réception."
+        ],
+        [
+          "Responsable de l'envoi",
+          "Mène le test des objets, programme l'envoi, et le met en pause si les plaintes montent."
+        ],
+        [
+          "Réponses et résultats",
+          "Trie les réponses, transmet les prospects aux ventes dans votre CRM, et rédige le rapport de chaque numéro."
+        ]
+      ],
+      "rules": [
+        "S'arrête à chaque point de contrôle pour la validation d'une personne",
+        "Écrit dans votre ton ; n'invente jamais un chiffre ni une citation",
+        "Ne modifie jamais les inscriptions ni les consentements : votre plateforme d'e-mailing les garde",
+        "Juge les objets et les résultats aux clics, pas aux ouvertures",
+        "Met un envoi en pause de lui-même quand les plaintes montent, et vous dit pourquoi"
+      ]
+    },
+    "limits": {
+      "title": "Ce que ce n'est pas",
+      "items": [
+        "Pas un remplaçant de votre équipe marketing : il lui donne du temps pour décider",
+        "Pas une plateforme d'e-mailing ni un CRM : il travaille dans ceux que vous avez",
+        "Pas un moyen d'acheter ou de louer des listes : il n'écrit qu'à vos abonnés",
+        "Pas un modèle à installer seul : nous le livrons avec vous"
+      ]
+    },
+    "apps_how": {
+      "cal": "Une VibeApp Agentivity, construite pour vous",
+      "hubspot": "Par son API",
+      "salesforce": "Par son API",
+      "wordpress": "Par son API",
+      "recraft": "Par son API",
+      "litmus": "Par son API",
+      "analytics": "Par son API"
+    },
+    "decides": {
+      "hugo": "Demande une place dans la newsletter, et valide les faits du produit.",
+      "noah": "Valide les numéros qui annoncent un lancement ou un prix.",
+      "ines": "Responsable de la newsletter : valide le plan, l'audience, les objets à tester et l'épreuve finale ; décide des renvois et des retraits.",
+      "mia": "Valide l'article principal et choisit les actualités du secteur.",
+      "lea": "Valide les images.",
+      "marc": "Reçoit les prospects dans Salesforce, avec ce que chacun a lu.",
+      "julia": "Une cliente : valide sa citation avant qu'elle soit publiée.",
+      "amara": "Travaille dans une entreprise prospect : sa question arrive à la bonne personne."
+    },
+    "delivery": {
+      "title": "Clé en main, adapté à votre entreprise",
+      "lead": "C'est une solution que nous livrons avec vous, pas un modèle à installer seul. Elle commence par une étude de votre newsletter.",
+      "steps": [
+        [
+          "Étude",
+          "Une mission de conseil : nous étudions comment votre newsletter se fait aujourd'hui, votre ton, votre audience, vos consentements et vos outils, et dessinons votre processus avec Agentivity dedans."
+        ],
+        [
+          "Connexion",
+          "Nous construisons votre calendrier éditorial en VibeApp, et connectons Agentivity à votre plateforme d'e-mailing, votre CRM, votre site et les outils que vous choisissez."
+        ],
+        [
+          "Rodage à vos côtés",
+          "Votre équipe travaille dans le Desk Agentivity sur de vrais numéros, avec nous à côté, jusqu'à ce que tout tourne comme vous le voulez."
+        ],
+        [
+          "Croissance",
+          "Le même Desk, le même ton et les mêmes connexions servent le processus suivant : réseaux sociaux, événements, webinaires."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "Studio réseaux sociaux",
+        "Chaque réseau, sa propre chaîne."
+      ],
+      [
+        "Webinaires",
+        "Du sujet au replay et à ses extraits."
+      ],
+      [
+        "Événements",
+        "De l'invitation au suivi."
+      ]
+    ],
+    "contact": {
+      "title": "Étudions votre newsletter.",
+      "text": "Une mission de conseil, menée avec votre équipe marketing : nous étudions comment votre newsletter se fait aujourd'hui, votre ton, votre audience et vos outils, puis nous vous montrons votre propre processus qui tourne avec Agentivity, et ce qu'il faut pour le mettre en place."
+    },
+    "faq": [
+      [
+        "Agentivity envoie-t-il lui-même les e-mails ?",
+        "Non. Votre plateforme d'e-mailing les envoie, comme aujourd'hui. Agentivity prépare le numéro, y mène le test et la programmation, et surveille l'envoi."
+      ],
+      [
+        "Faut-il utiliser ces outils ?",
+        "Non. Nous connectons Agentivity à la plateforme d'e-mailing, au CRM, au site et aux outils que vous utilisez, par leurs API. Le calendrier peut être votre propre outil, ou une VibeApp que nous construisons pour vous."
+      ],
+      [
+        "Et le consentement et la vie privée ?",
+        "Votre plateforme d'e-mailing garde les inscriptions, les désinscriptions et les consentements. Agentivity ne les modifie jamais ; il désinscrit seulement quelqu'un qui le demande dans une réponse, comme le ferait le lien."
+      ],
+      [
+        "Pourquoi les clics et pas les ouvertures ?",
+        "Certaines applications de messagerie ouvrent elles-mêmes chaque e-mail, donc les ouvertures ne disent plus qui l'a lu. Les clics, les réponses et ce que les lecteurs font sur votre site en disent plus."
+      ],
+      [
+        "Combien de temps faut-il ?",
+        "Cela dépend de votre processus et de vos outils. L'étude vous le dit, avant tout autre engagement."
+      ]
+    ],
+    "footnote": "Les noms et logos de produits identifient les applications concernées ; ce ne sont pas des partenaires."
+  },
+  "process": {
+    "title": "Rédacteur de newsletter",
+    "company": "Un éditeur de logiciels de 500 personnes",
+    "lanes": [
+      {
+        "id": "subs",
+        "label": "Lecteurs",
+        "sub": "Clients, prospects",
+        "kind": "outside",
+        "rows": 1
+      },
+      {
+        "id": "cust",
+        "label": "Histoire client",
+        "sub": "Tenue par le contenu",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "prod",
+        "label": "Marketing produit",
+        "sub": "Lancements et nouveautés produit",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "lead",
+        "label": "Direction marketing",
+        "sub": "Stratégie et validation",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "email",
+        "label": "E-mail marketing",
+        "sub": "Responsable de la newsletter",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "story",
+        "label": "Article principal",
+        "sub": "Tenue par le contenu",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "news",
+        "label": "Actualités du secteur",
+        "sub": "Choisies chaque semaine",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "aud",
+        "label": "Audience et consentement",
+        "sub": "Segments, santé des listes",
+        "kind": "dept",
+        "rows": 2
+      },
+      {
+        "id": "design",
+        "label": "Design",
+        "sub": "Images et marque",
+        "kind": "dept",
+        "rows": 1
+      },
+      {
+        "id": "sales",
+        "label": "Ventes",
+        "sub": "Traite les prospects dans Salesforce",
+        "kind": "dept",
+        "rows": 1
+      }
+    ],
+    "systemsLabel": "Vos applications",
+    "systemsSub": "Agentivity les utilise par leurs API",
+    "people": [
+      {
+        "id": "hugo",
+        "name": "Hugo",
+        "role": "Responsable marketing produit",
+        "color": "#E0A21B",
+        "photo": "faces/face08.jpg"
+      },
+      {
+        "id": "noah",
+        "name": "Noah",
+        "role": "Directeur marketing",
+        "color": "#2FBFB0",
+        "photo": "faces/face10.jpg"
+      },
+      {
+        "id": "ines",
+        "name": "Ines",
+        "role": "Responsable e-mail marketing",
+        "color": "#FF7F50",
+        "photo": "faces/face09.jpg"
+      },
+      {
+        "id": "mia",
+        "name": "Mia",
+        "role": "Responsable marketing de contenu",
+        "color": "#8B6BF2",
+        "photo": "faces/face02.jpg"
+      },
+      {
+        "id": "lea",
+        "name": "Lea",
+        "role": "Designer",
+        "color": "#C8465C",
+        "photo": "faces/face11.jpg"
+      },
+      {
+        "id": "marc",
+        "name": "Marc",
+        "role": "Directeur commercial",
+        "color": "#3D7BD9",
+        "photo": "faces/face01.jpg"
+      },
+      {
+        "id": "julia",
+        "name": "Julia",
+        "role": "Cliente",
+        "color": "#6B7790",
+        "photo": "faces/face07.jpg",
+        "outside": true
+      },
+      {
+        "id": "amara",
+        "name": "Amara",
+        "role": "Abonnée",
+        "color": "#22A06B",
+        "photo": "faces/face05.jpg",
+        "outside": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "cal",
+        "label": "Calendrier éditorial",
+        "sub": "Une VibeApp Agentivity",
+        "logo": "logos/calendar.svg"
+      },
+      {
+        "id": "hubspot",
+        "label": "HubSpot Marketing Hub",
+        "sub": "Votre plateforme d'e-mailing : listes, envois, résultats",
+        "logo": "logos/hubspot.svg"
+      },
+      {
+        "id": "salesforce",
+        "label": "Salesforce",
+        "sub": "Votre CRM commercial : comptes et prospects",
+        "logo": "logos/salesforce.svg"
+      },
+      {
+        "id": "wordpress",
+        "label": "WordPress",
+        "sub": "Site, blog, version web",
+        "logo": "logos/wordpress.svg"
+      },
+      {
+        "id": "recraft",
+        "label": "Recraft",
+        "sub": "Images d'en-tête et de sections",
+        "logo": "logos/recraft.svg"
+      },
+      {
+        "id": "litmus",
+        "label": "Litmus",
+        "sub": "Aperçus dans les boîtes et vérifications",
+        "logo": "logos/litmus.svg"
+      },
+      {
+        "id": "analytics",
+        "label": "Google Analytics",
+        "sub": "Ce que les lecteurs font sur le site",
+        "logo": "logos/analytics.svg"
+      }
+    ],
+    "phases": [
+      {
+        "label": "Planifier le numéro",
+        "from": 0,
+        "to": 4
+      },
+      {
+        "label": "Faire chaque partie",
+        "from": 5,
+        "to": 9
+      },
+      {
+        "label": "Monter et vérifier",
+        "from": 10,
+        "to": 19
+      },
+      {
+        "label": "Envoyer",
+        "from": 20,
+        "to": 26
+      },
+      {
+        "label": "Réponses et prospects",
+        "from": 27,
+        "to": 31
+      },
+      {
+        "label": "Apprendre et améliorer",
+        "from": 32,
+        "to": 36
+      }
+    ],
+    "nodes": [
+      {
+        "id": "req",
+        "col": 0,
+        "lane": "prod",
+        "row": 0,
+        "kind": "person",
+        "who": "hugo",
+        "text": "Demande une place pour le lancement",
+        "say": "Hugo, responsable marketing produit, demande que la nouvelle fonctionnalité ouvre le prochain numéro. Les ventes, les événements et les RH demandent de la même façon, dans le Desk.",
+        "start": true,
+        "input": "Un lancement, un événement, une histoire à raconter",
+        "output": "Une demande dans le calendrier éditorial"
+      },
+      {
+        "id": "gather",
+        "col": 1,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rassemble demandes, nouveaux articles, meilleurs posts",
+        "say": "Agentivity rassemble ce qui pourrait entrer dans le numéro : les demandes des autres équipes, les articles publiés depuis le dernier numéro, les posts qui ont marché sur les réseaux sociaux, et les leçons du dernier numéro.",
+        "chips": [
+          "cal",
+          "wordpress",
+          "hubspot"
+        ],
+        "input": "Demandes, nouveaux articles, résultats sociaux, rapport du dernier numéro",
+        "output": "Contenus candidats pour le numéro"
+      },
+      {
+        "id": "plan",
+        "col": 2,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Propose les sections et une action principale",
+        "say": "Il propose le plan du numéro : l'article principal, le bloc produit, une histoire client, les actualités du secteur, et un appel à l'action principal. Chaque section a son objectif et son responsable.",
+        "chips": [
+          "cal"
+        ],
+        "input": "Contenus candidats, objectifs de la newsletter",
+        "output": "Le plan du numéro"
+      },
+      {
+        "id": "ines1",
+        "col": 3,
+        "lane": "email",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Valide le plan",
+        "say": "Ines, responsable e-mail marketing, est responsable de la newsletter. Elle valide le plan, ou remplace une section. Point de contrôle 1.",
+        "input": "Le plan proposé",
+        "output": "Un plan validé"
+      },
+      {
+        "id": "split",
+        "col": 4,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Chaque partie à part",
+        "say": "À partir d'ici, chaque partie du numéro est faite en même temps, par sa propre chaîne, et validée par son propre responsable.",
+        "symbol": "+"
+      },
+      {
+        "id": "ls0",
+        "col": 5,
+        "lane": "story",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit l'article principal à partir du nouvel article",
+        "say": "L'article principal : une accroche, environ 150 mots tirés du nouvel article, et un lien pour lire la suite sur le site.",
+        "chips": [
+          "wordpress"
+        ],
+        "input": "L'article, le guide de ton",
+        "output": "Le bloc de l'article principal"
+      },
+      {
+        "id": "ls1",
+        "col": 6,
+        "lane": "story",
+        "row": 0,
+        "kind": "agent",
+        "text": "Note l'accroche, la longueur et le lien",
+        "say": "L'améliorateur note l'accroche, la longueur et le lien avant qu'une personne le lise.",
+        "input": "Le bloc",
+        "output": "Une note et des remarques"
+      },
+      {
+        "id": "ls2",
+        "col": 7,
+        "lane": "story",
+        "row": 0,
+        "kind": "gate",
+        "text": "Prêt ?",
+        "say": "Assez bon pour le montrer à Mia ? Sinon, retour à la rédaction avec les remarques de l'améliorateur."
+      },
+      {
+        "id": "ls3",
+        "col": 8,
+        "lane": "story",
+        "row": 0,
+        "kind": "person",
+        "who": "mia",
+        "text": "Valide l'article principal",
+        "say": "Mia, responsable marketing de contenu, valide l'article principal."
+      },
+      {
+        "id": "pr0",
+        "col": 5,
+        "lane": "prod",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le lancement à partir des notes de version",
+        "say": "Le bloc produit : ce qui est nouveau, pour qui, comment l'essayer, écrit à partir des notes de version envoyées par Hugo.",
+        "input": "Notes de version, captures d'écran",
+        "output": "Le bloc produit"
+      },
+      {
+        "id": "pr1",
+        "col": 6,
+        "lane": "prod",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie chaque affirmation dans les notes",
+        "say": "Il vérifie chaque affirmation, chaque date et chaque prix dans les notes de version et la grille tarifaire.",
+        "input": "Le bloc, les notes de version, la grille tarifaire",
+        "output": "Chaque affirmation avec sa source"
+      },
+      {
+        "id": "pr2",
+        "col": 7,
+        "lane": "prod",
+        "row": 0,
+        "kind": "gate",
+        "text": "Faits exacts ?",
+        "say": "Tout ce qui n'est pas dans les notes de version repart en rédaction."
+      },
+      {
+        "id": "pr3",
+        "col": 8,
+        "lane": "prod",
+        "row": 0,
+        "kind": "person",
+        "who": "hugo",
+        "text": "Valide les faits",
+        "say": "Hugo valide le bloc produit : les faits sont les siens."
+      },
+      {
+        "id": "cs0",
+        "col": 5,
+        "lane": "cust",
+        "row": 0,
+        "kind": "agent",
+        "text": "Rédige une histoire client et une citation",
+        "say": "Une courte histoire client, à partir des notes du compte et de l'étude de cas, avec une citation dans les mots du client.",
+        "chips": [
+          "salesforce"
+        ],
+        "input": "Notes du compte, l'étude de cas",
+        "output": "Une histoire et une citation"
+      },
+      {
+        "id": "cs1",
+        "col": 6,
+        "lane": "cust",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie la citation au client",
+        "say": "Il envoie la citation au client pour validation : rien n'est publié en son nom sans son accord.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "quote",
+        "col": 7,
+        "lane": "subs",
+        "row": 0,
+        "kind": "outside",
+        "who": "julia",
+        "text": "Valide sa citation, ou la modifie",
+        "say": "Julia, la cliente, valide sa citation ou change un mot."
+      },
+      {
+        "id": "cs2",
+        "col": 8,
+        "lane": "cust",
+        "row": 0,
+        "kind": "gate",
+        "text": "Validée à temps ?",
+        "say": "La cliente a-t-elle validé avant la clôture du numéro ?"
+      },
+      {
+        "id": "cs3",
+        "col": 8,
+        "lane": "cust",
+        "row": 1,
+        "kind": "agent",
+        "text": "La passe au numéro suivant, prend une histoire en réserve",
+        "say": "Pas de réponse à temps : l'histoire attend le numéro suivant, et une histoire déjà validée en réserve prend sa place.",
+        "chips": [
+          "cal"
+        ]
+      },
+      {
+        "id": "nw0",
+        "col": 5,
+        "lane": "news",
+        "row": 0,
+        "kind": "agent",
+        "text": "Choisit cinq actualités dans vos sources",
+        "say": "Il lit les sources que vous suivez et choisit cinq actualités que vos lecteurs devraient connaître.",
+        "input": "Votre liste de sources",
+        "output": "Cinq actualités candidates"
+      },
+      {
+        "id": "nw1",
+        "col": 6,
+        "lane": "news",
+        "row": 0,
+        "kind": "agent",
+        "text": "Vérifie chaque source, écrit deux lignes pour chacune",
+        "say": "Il ouvre chaque source, vérifie les faits et le lien, et écrit deux lignes sur ce que cela change pour vos lecteurs.",
+        "output": "Cinq actualités, chacune avec sa source"
+      },
+      {
+        "id": "nw2",
+        "col": 7,
+        "lane": "news",
+        "row": 0,
+        "kind": "person",
+        "who": "mia",
+        "text": "Garde trois des cinq",
+        "say": "Mia garde trois actualités. Les autres sont écartées."
+      },
+      {
+        "id": "au0",
+        "col": 5,
+        "lane": "aud",
+        "row": 0,
+        "kind": "agent",
+        "text": "Prend les listes d'abonnés dans HubSpot",
+        "say": "Il prend les listes d'abonnés que votre plateforme d'e-mailing tient déjà : clients et prospects, par secteur et par fonction. HubSpot gère les inscriptions, les désinscriptions et les rebonds ; Agentivity ne les modifie jamais.",
+        "chips": [
+          "hubspot"
+        ],
+        "input": "Les listes d'abonnés dans HubSpot",
+        "output": "Les segments de ce numéro"
+      },
+      {
+        "id": "au1",
+        "col": 6,
+        "lane": "aud",
+        "row": 0,
+        "kind": "agent",
+        "text": "Compare les effectifs avec le dernier numéro",
+        "say": "Il compare chaque segment au dernier numéro. Un segment qui a doublé en une nuit est souvent une vieille liste importée par erreur : il est signalé avant tout envoi.",
+        "chips": [
+          "hubspot"
+        ],
+        "output": "Les effectifs, et tout ce qui est inhabituel"
+      },
+      {
+        "id": "au2",
+        "col": 7,
+        "lane": "aud",
+        "row": 0,
+        "kind": "agent",
+        "text": "Choisit la version des blocs pour chaque segment",
+        "say": "Les clients reçoivent le mode d'emploi, les prospects l'essai gratuit ; chaque segment reçoit sa version de l'appel à l'action.",
+        "output": "Une version par segment"
+      },
+      {
+        "id": "au3",
+        "col": 8,
+        "lane": "aud",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Valide qui le reçoit",
+        "say": "Ines vérifie les segments et les effectifs. Point de contrôle 2."
+      },
+      {
+        "id": "vis0",
+        "col": 5,
+        "lane": "design",
+        "row": 0,
+        "kind": "agent",
+        "text": "Fait l'image d'en-tête et les images de sections",
+        "say": "L'en-tête et les images de chaque section, dans le style de votre marque.",
+        "chips": [
+          "recraft"
+        ],
+        "input": "Le plan, les modèles de la marque",
+        "output": "Images"
+      },
+      {
+        "id": "vis1",
+        "col": 6,
+        "lane": "design",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit les textes alternatifs, vérifie couleurs et tailles",
+        "say": "Il écrit un texte alternatif pour chaque image, vérifie les couleurs de la marque, et garde chaque image assez légère pour se charger vite."
+      },
+      {
+        "id": "vis2",
+        "col": 7,
+        "lane": "design",
+        "row": 0,
+        "kind": "person",
+        "who": "lea",
+        "text": "Valide les visuels",
+        "say": "Lea, la designer, valide les images."
+      },
+      {
+        "id": "join",
+        "col": 9,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Toutes les parties validées",
+        "say": "Le numéro avance une fois chaque partie validée : article principal, produit, histoire client, actualités, audience, images.",
+        "symbol": "+"
+      },
+      {
+        "id": "subj",
+        "col": 10,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit et note 6 objets",
+        "say": "Six objets avec leur texte d'aperçu, chacun noté pour la clarté, la longueur et les mots qui font penser au spam.",
+        "input": "Le numéro validé, les objets passés et leurs résultats",
+        "output": "Six paires notées"
+      },
+      {
+        "id": "ines2",
+        "col": 11,
+        "lane": "email",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Choisit deux objets à tester",
+        "say": "Ines choisit les deux à tester l'un contre l'autre. Point de contrôle 3."
+      },
+      {
+        "id": "build",
+        "col": 12,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Monte l'e-mail dans HubSpot, mobile d'abord",
+        "say": "Il monte l'e-mail dans votre modèle HubSpot, pensé d'abord pour le mobile, avec une version texte et une valeur de repli pour chaque champ personnalisé.",
+        "chips": [
+          "hubspot"
+        ],
+        "output": "Un brouillon d'e-mail par segment"
+      },
+      {
+        "id": "qa",
+        "col": 13,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Teste chaque lien, chaque balise et le pied de page",
+        "say": "Il clique sur chaque lien, ajoute les balises de suivi, vérifie le lien de désinscription, l'adresse de l'entreprise et les champs personnalisés.",
+        "chips": [
+          "hubspot",
+          "analytics"
+        ]
+      },
+      {
+        "id": "render",
+        "col": 14,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Le prévisualise dans les principales boîtes",
+        "say": "Il prévisualise l'e-mail dans les principales boîtes de réception, sur téléphone et sur ordinateur, en mode sombre, et lit le score de spam.",
+        "chips": [
+          "litmus"
+        ]
+      },
+      {
+        "id": "qag",
+        "col": 15,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Tout est bon ?",
+        "say": "Un lien cassé, un mauvais affichage, un score de spam élevé : retour au montage avec la liste des problèmes."
+      },
+      {
+        "id": "seed",
+        "col": 16,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Envoie une épreuve à la liste de relecture",
+        "say": "Il envoie une épreuve depuis la vraie adresse d'envoi à la liste de relecture : Ines, Mia, Lea, Hugo.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "ines3",
+        "col": 17,
+        "lane": "email",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Valide l'épreuve finale",
+        "say": "Ines valide l'épreuve, telle qu'elle arrivera dans la boîte. Point de contrôle 4."
+      },
+      {
+        "id": "risk",
+        "col": 18,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Un lancement ou un prix dedans ?",
+        "say": "Un lancement, un prix, un sujet sensible ? Alors le directeur marketing valide aussi."
+      },
+      {
+        "id": "noah1",
+        "col": 19,
+        "lane": "lead",
+        "row": 0,
+        "kind": "person",
+        "who": "noah",
+        "text": "Valide l'envoi",
+        "say": "Noah, directeur marketing, valide les numéros qui annoncent un lancement ou un prix. Point de contrôle 5."
+      },
+      {
+        "id": "sched",
+        "col": 20,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Le programme dans HubSpot : mardi 8 h",
+        "say": "Il programme l'envoi dans HubSpot pour le mardi à 8 h, dans le fuseau horaire de chaque lecteur.",
+        "chips": [
+          "hubspot",
+          "cal"
+        ]
+      },
+      {
+        "id": "ab",
+        "col": 21,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Lance le test des objets : 10 % chacun",
+        "say": "HubSpot envoie chaque objet à 10 % de la liste.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "win",
+        "col": 22,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "4 h plus tard, garde celui qui a le plus de clics",
+        "say": "Il garde l'objet qui a apporté le plus de clics. Les ouvertures ne sont pas fiables : certaines applications de messagerie ouvrent elles-mêmes chaque e-mail.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "send",
+        "col": 23,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "HubSpot envoie le gagnant aux 80 %",
+        "say": "HubSpot envoie l'objet gagnant au reste de la liste.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "watch",
+        "col": 24,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Surveille les rebonds et les plaintes",
+        "say": "Pendant que HubSpot envoie, Agentivity surveille les rebonds et les plaintes pour spam.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "dg",
+        "col": 25,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Trop de plaintes ?",
+        "say": "Plus d'une plainte pour mille est un signal d'alerte pour les boîtes de réception. Alors l'envoi s'arrête."
+      },
+      {
+        "id": "pause",
+        "col": 25,
+        "lane": "email",
+        "row": 1,
+        "kind": "agent",
+        "text": "Met l'envoi en pause dans HubSpot, prévient Ines",
+        "say": "Il met aussitôt en pause le reste de l'envoi dans HubSpot, et dit à Ines ce qu'il a vu et où.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "ines4",
+        "col": 26,
+        "lane": "email",
+        "row": 1,
+        "kind": "person",
+        "who": "ines",
+        "text": "Corrige et reprend, ou arrête",
+        "say": "Ines décide : corriger la cause et reprendre, ou arrêter l'envoi."
+      },
+      {
+        "id": "split2",
+        "col": 26,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Après l'envoi",
+        "say": "Les réponses, les clics et les résultats suivent chacun leur chemin.",
+        "symbol": "+"
+      },
+      {
+        "id": "reply",
+        "col": 27,
+        "lane": "subs",
+        "row": 0,
+        "kind": "outside",
+        "who": "amara",
+        "text": "Répond à la newsletter",
+        "say": "Amara, une abonnée, répond à la newsletter : elle veut savoir si la nouvelle fonctionnalité marche avec son installation.",
+        "start": true
+      },
+      {
+        "id": "hot",
+        "col": 27,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Repère les signaux d'achat : clics sur les tarifs, la démo",
+        "say": "Il repère les prospects qui ont cliqué sur les tarifs ou sur la démo de votre produit, et ce qu'ils ont lu d'autre sur votre site.",
+        "chips": [
+          "hubspot",
+          "analytics"
+        ]
+      },
+      {
+        "id": "web",
+        "col": 27,
+        "lane": "story",
+        "row": 0,
+        "kind": "agent",
+        "text": "Publie la version web sur votre site",
+        "say": "Il publie la version web du numéro dans les archives de la newsletter sur votre site.",
+        "chips": [
+          "wordpress"
+        ]
+      },
+      {
+        "id": "sort",
+        "col": 28,
+        "lane": "email",
+        "row": 1,
+        "kind": "agent",
+        "text": "Trie chaque réponse : prospect, question, autre",
+        "say": "Il lit chaque réponse : un intérêt d'achat, une question, une demande de désinscription, un message d'absence.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "kind",
+        "col": 29,
+        "lane": "email",
+        "row": 1,
+        "kind": "gate",
+        "text": "Qu'est-ce que c'est ?",
+        "say": "Un prospect va aux ventes, une question reçoit une réponse, une désinscription est faite aussitôt."
+      },
+      {
+        "id": "lead1",
+        "col": 30,
+        "lane": "sales",
+        "row": 0,
+        "kind": "agent",
+        "text": "Transmet le prospect aux ventes dans Salesforce",
+        "say": "Un prospect intéressé par votre produit devient un lead dans Salesforce, avec sa réponse, les liens cliqués et les pages lues. Si le compte existe déjà, son responsable est prévenu.",
+        "chips": [
+          "salesforce"
+        ]
+      },
+      {
+        "id": "marc",
+        "col": 31,
+        "lane": "sales",
+        "row": 0,
+        "kind": "person",
+        "who": "marc",
+        "text": "Rappelle dans la journée",
+        "say": "Marc, le directeur commercial, confie le prospect à un commercial, qui rappelle dans la journée. Les ventes le traitent dans Salesforce, comme d'habitude."
+      },
+      {
+        "id": "ans",
+        "col": 30,
+        "lane": "email",
+        "row": 1,
+        "kind": "agent",
+        "text": "Rédige une réponse à la question",
+        "say": "Il rédige une réponse à partir de votre documentation et de vos pages produit."
+      },
+      {
+        "id": "ines5",
+        "col": 31,
+        "lane": "email",
+        "row": 1,
+        "kind": "person",
+        "who": "ines",
+        "text": "Répond",
+        "say": "Ines vérifie la réponse et l'envoie."
+      },
+      {
+        "id": "unsub",
+        "col": 30,
+        "lane": "aud",
+        "row": 1,
+        "kind": "agent",
+        "text": "Le désinscrit aussitôt dans HubSpot",
+        "say": "Quelqu'un qui écrit « arrêtez de m'envoyer ça » est désinscrit aussitôt dans HubSpot, comme le ferait un clic sur le lien.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "res",
+        "col": 32,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "48 h : lit les clics par section et par segment",
+        "say": "Deux jours plus tard, il lit les clics de chaque section et de chaque segment, les désinscriptions et ce que les lecteurs ont fait sur le site.",
+        "chips": [
+          "hubspot",
+          "analytics"
+        ],
+        "input": "Résultats des e-mails, statistiques du site",
+        "output": "Résultats par section et par segment"
+      },
+      {
+        "id": "report",
+        "col": 33,
+        "lane": "email",
+        "row": 0,
+        "kind": "agent",
+        "text": "Écrit le rapport : trois leçons",
+        "say": "Un rapport d'une page comparé aux derniers numéros, et trois leçons pour le suivant.",
+        "output": "Le rapport du numéro"
+      },
+      {
+        "id": "ines6",
+        "col": 34,
+        "lane": "email",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Décide : renvoi, prochains sujets",
+        "say": "Ines lit le rapport et décide de la suite."
+      },
+      {
+        "id": "rsg",
+        "col": 35,
+        "lane": "email",
+        "row": 0,
+        "kind": "gate",
+        "text": "Renvoyer à ceux qui n'ont pas cliqué ?",
+        "say": "Un bon numéro que beaucoup n'ont pas ouvert ? Il peut repartir chez ceux qui n'ont pas cliqué."
+      },
+      {
+        "id": "resend",
+        "col": 35,
+        "lane": "email",
+        "row": 1,
+        "kind": "agent",
+        "text": "Le renvoie avec un nouvel objet, 3 jours plus tard",
+        "say": "Il le renvoie à ceux qui n'ont pas cliqué, avec un autre objet, trois jours plus tard.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "sun0",
+        "col": 32,
+        "lane": "aud",
+        "row": 0,
+        "kind": "agent",
+        "text": "Chaque mois : envoie une relance aux silencieux",
+        "say": "Chaque mois, il repère qui n'a pas cliqué depuis six mois et lui envoie un court e-mail de relance.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "sun1",
+        "col": 33,
+        "lane": "aud",
+        "row": 0,
+        "kind": "gate",
+        "text": "Revenu ?",
+        "say": "Ceux qui cliquent restent. Les autres sont proposés au retrait."
+      },
+      {
+        "id": "sun2",
+        "col": 34,
+        "lane": "aud",
+        "row": 0,
+        "kind": "person",
+        "who": "ines",
+        "text": "Valide la liste des départs",
+        "say": "Ines valide la liste des personnes qui ne recevront plus la newsletter."
+      },
+      {
+        "id": "sun3",
+        "col": 35,
+        "lane": "aud",
+        "row": 0,
+        "kind": "agent",
+        "text": "Les retire de la liste dans HubSpot",
+        "say": "Il les retire de la liste de la newsletter dans HubSpot, ce qui garde la newsletter hors des spams. Ils restent dans votre CRM.",
+        "chips": [
+          "hubspot"
+        ]
+      },
+      {
+        "id": "done",
+        "col": 36,
+        "lane": "email",
+        "row": 0,
+        "kind": "end",
+        "text": "Prochain numéro planifié, avec les leçons",
+        "say": "Les leçons entrent dans le plan du numéro suivant.",
+        "done": true
+      }
+    ],
+    "edges": [
+      [
+        "req",
+        "gather"
+      ],
+      [
+        "gather",
+        "plan"
+      ],
+      [
+        "plan",
+        "ines1"
+      ],
+      [
+        "ines1",
+        "split"
+      ],
+      [
+        "split",
+        "ls0"
+      ],
+      [
+        "ls0",
+        "ls1"
+      ],
+      [
+        "ls1",
+        "ls2"
+      ],
+      [
+        "ls2",
+        "ls0",
+        "non",
+        "back"
+      ],
+      [
+        "ls2",
+        "ls3",
+        "oui"
+      ],
+      [
+        "ls3",
+        "join"
+      ],
+      [
+        "split",
+        "pr0"
+      ],
+      [
+        "pr0",
+        "pr1"
+      ],
+      [
+        "pr1",
+        "pr2"
+      ],
+      [
+        "pr2",
+        "pr0",
+        "non",
+        "back"
+      ],
+      [
+        "pr2",
+        "pr3",
+        "oui"
+      ],
+      [
+        "pr3",
+        "join"
+      ],
+      [
+        "split",
+        "cs0"
+      ],
+      [
+        "cs0",
+        "cs1"
+      ],
+      [
+        "cs1",
+        "quote",
+        "",
+        "message"
+      ],
+      [
+        "quote",
+        "cs2",
+        "",
+        "message"
+      ],
+      [
+        "cs2",
+        "join",
+        "oui"
+      ],
+      [
+        "cs2",
+        "cs3",
+        "non"
+      ],
+      [
+        "cs3",
+        "join"
+      ],
+      [
+        "split",
+        "nw0"
+      ],
+      [
+        "nw0",
+        "nw1"
+      ],
+      [
+        "nw1",
+        "nw2"
+      ],
+      [
+        "nw2",
+        "join"
+      ],
+      [
+        "split",
+        "au0"
+      ],
+      [
+        "au0",
+        "au1"
+      ],
+      [
+        "au1",
+        "au2"
+      ],
+      [
+        "au2",
+        "au3"
+      ],
+      [
+        "au3",
+        "join"
+      ],
+      [
+        "split",
+        "vis0"
+      ],
+      [
+        "vis0",
+        "vis1"
+      ],
+      [
+        "vis1",
+        "vis2"
+      ],
+      [
+        "vis2",
+        "join"
+      ],
+      [
+        "join",
+        "subj"
+      ],
+      [
+        "subj",
+        "ines2"
+      ],
+      [
+        "ines2",
+        "build"
+      ],
+      [
+        "build",
+        "qa"
+      ],
+      [
+        "qa",
+        "render"
+      ],
+      [
+        "render",
+        "qag"
+      ],
+      [
+        "qag",
+        "build",
+        "non",
+        "back"
+      ],
+      [
+        "qag",
+        "seed",
+        "oui"
+      ],
+      [
+        "seed",
+        "ines3"
+      ],
+      [
+        "ines3",
+        "risk"
+      ],
+      [
+        "risk",
+        "noah1",
+        "oui"
+      ],
+      [
+        "risk",
+        "sched",
+        "non"
+      ],
+      [
+        "noah1",
+        "sched"
+      ],
+      [
+        "sched",
+        "ab",
+        "",
+        "wait"
+      ],
+      [
+        "ab",
+        "win",
+        "",
+        "wait"
+      ],
+      [
+        "win",
+        "send"
+      ],
+      [
+        "send",
+        "watch"
+      ],
+      [
+        "watch",
+        "dg"
+      ],
+      [
+        "dg",
+        "pause",
+        "oui"
+      ],
+      [
+        "pause",
+        "ines4"
+      ],
+      [
+        "dg",
+        "split2",
+        "non"
+      ],
+      [
+        "ines4",
+        "split2"
+      ],
+      [
+        "split2",
+        "reply",
+        "",
+        "message"
+      ],
+      [
+        "split2",
+        "hot"
+      ],
+      [
+        "split2",
+        "web"
+      ],
+      [
+        "reply",
+        "sort",
+        "",
+        "message"
+      ],
+      [
+        "sort",
+        "kind"
+      ],
+      [
+        "kind",
+        "lead1",
+        "prospect"
+      ],
+      [
+        "kind",
+        "ans",
+        "question"
+      ],
+      [
+        "kind",
+        "unsub",
+        "désinscription"
+      ],
+      [
+        "hot",
+        "lead1"
+      ],
+      [
+        "lead1",
+        "marc"
+      ],
+      [
+        "ans",
+        "ines5"
+      ],
+      [
+        "split2",
+        "res",
+        "",
+        "wait"
+      ],
+      [
+        "res",
+        "report"
+      ],
+      [
+        "report",
+        "ines6"
+      ],
+      [
+        "ines6",
+        "rsg"
+      ],
+      [
+        "rsg",
+        "resend",
+        "oui"
+      ],
+      [
+        "rsg",
+        "done",
+        "non"
+      ],
+      [
+        "resend",
+        "done"
+      ],
+      [
+        "split2",
+        "sun0",
+        "",
+        "wait"
+      ],
+      [
+        "sun0",
+        "sun1"
+      ],
+      [
+        "sun1",
+        "sun2",
+        "non"
+      ],
+      [
+        "sun2",
+        "sun3"
+      ],
+      [
+        "sun3",
+        "done"
+      ]
+    ],
+    "tour": [
+      "req",
+      "gather",
+      "plan",
+      "ines1",
+      "split",
+      "cs0",
+      "pr0",
+      "ls0",
+      "nw0",
+      "au0",
+      "vis0",
+      "cs1",
+      "pr1",
+      "ls1",
+      "nw1",
+      "au1",
+      "vis1",
+      "quote",
+      "pr2",
+      "ls2",
+      "nw2",
+      "au2",
+      "vis2",
+      "cs2",
+      "cs3",
+      "pr3",
+      "ls3",
+      "au3",
+      "join",
+      "subj",
+      "ines2",
+      "build",
+      "qa",
+      "render",
+      "qag",
+      "seed",
+      "ines3",
+      "risk",
+      "noah1",
+      "sched",
+      "ab",
+      "win",
+      "send",
+      "watch",
+      "dg",
+      "pause",
+      "split2",
+      "ines4",
+      "reply",
+      "web",
+      "hot",
+      "sort",
+      "kind",
+      "ans",
+      "unsub",
+      "lead1",
+      "ines5",
+      "marc",
+      "res",
+      "sun0",
+      "report",
+      "sun1",
+      "ines6",
+      "sun2",
+      "rsg",
+      "resend",
+      "sun3",
+      "done"
+    ],
+    "run": [
+      "req",
+      "gather",
+      "plan",
+      "ines1",
+      "split",
+      [
+        "ls0",
+        "pr0",
+        "cs0",
+        "nw0",
+        "au0",
+        "vis0"
+      ],
+      [
+        "ls1",
+        "pr1",
+        "cs1",
+        "nw1",
+        "au1",
+        "vis1"
+      ],
+      [
+        "ls2",
+        "pr2",
+        "quote",
+        "nw2",
+        "au2",
+        "vis2"
+      ],
+      [
+        "ls3",
+        "pr3",
+        "cs2",
+        "au3"
+      ],
+      "join",
+      "subj",
+      "ines2",
+      "build",
+      "qa",
+      "render",
+      "qag",
+      "seed",
+      "ines3",
+      "risk",
+      "noah1",
+      "sched",
+      "ab",
+      "win",
+      "send",
+      "watch",
+      "dg",
+      "split2",
+      [
+        "reply",
+        "hot",
+        "web"
+      ],
+      "sort",
+      "kind",
+      [
+        "lead1",
+        "ans"
+      ],
+      [
+        "marc",
+        "ines5"
+      ],
+      "res",
+      "report",
+      "ines6",
+      "rsg",
+      "resend",
+      "done"
+    ]
+  }
+}
