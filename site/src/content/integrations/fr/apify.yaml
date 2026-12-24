@@ -1,0 +1,111 @@
+app: Apify
+title: 'Agents IA Apify : Actors et données web | Agentivity'
+description: Un agent IA Apify lance vos Actors et vos tâches, lit leurs résultats, et démarre une automatisation à la fin d'un run, avec votre jeton Apify.
+h1: Apify
+h1_accent: agent IA
+promise: Les données web d'Apify,
+promise_accent: mises au travail par vos agents.
+lead: Connectez Apify à Agentivity et un agent IA lance un Actor ou une tâche, attend ses résultats ou le laisse tourner, et travaille sur ce qu'il rapporte. Quand un run se termine, une automatisation peut démarrer d'elle-même.
+jobs:
+  items:
+  - name: Les résultats d'un Actor, mis au travail
+    example: true
+  - name: Un Actor lancé quand il le faut
+    starts: Quand un agent a besoin de données, dans un chat ou dans une automatisation.
+    does: Il lance l'Actor ou la tâche avec son entrée et ses limites, puis lit les résultats dont il a besoin.
+    note: Les limites de durée, de mémoire, de résultats et de coût sont fixées à chaque run.
+  - name: Une suite quand un run se termine
+    starts: Quand un run d'un Actor ou d'une tâche se termine (déclencheur Apify).
+    does: Il lit le run et son dataset, page par page, et transmet ce qui compte à vos autres outils.
+does:
+  title: Ce que vos agents font dans Apify
+  items:
+  - title: Lancer un Actor ou une tâche
+    body: Votre propre Actor ou un Actor de l'Apify Store, avec son entrée et ses limites.
+  - title: Attendre les résultats, ou non
+    body: Il attend jusqu'à 15 minutes et rapporte le run avec ses résultats, ou se contente de le lancer.
+  - title: Lire les runs et les datasets
+    body: Il lit un run, et les éléments d'un dataset page par page.
+  - title: Démarrer à la fin d'un run
+    body: Une automatisation démarre d'elle-même quand un run d'un Actor ou d'une tâche se termine.
+ops:
+  trigger:
+  - name: Run terminé
+    body: Démarre une automatisation quand un run de l'Actor ou de la tâche choisis se termine.
+  actions:
+  - group: Runs
+    items:
+    - name: Lancer un Actor
+      body: Le vôtre ou un Actor de l'Apify Store, avec son entrée et ses limites (durée, mémoire, nombre maximal de résultats, coût maximal).
+    - name: Lancer une tâche
+      body: Une tâche enregistrée, avec son entrée et les mêmes limites.
+    - name: Lire un run
+      body: Son état, et où se trouvent ses résultats.
+  - group: Datasets
+    items:
+    - name: Lire les éléments d'un dataset
+      body: Page par page.
+hub:
+  source:
+    kind: record
+    app: true
+    title: Résultats du run
+    fields:
+    - Élément
+    - Élément
+    - Élément
+    caption: Un run se termine
+    sub: Ses résultats sont dans un dataset.
+  trigger:
+    label: Run terminé
+    sub: déclencheur Apify
+    icon: bolt
+  agent:
+    label: Agent IA
+    sub: travaille sur les résultats
+  exits:
+  - label: Vers vos outils
+    icon: table
+    tool: Vos applications
+    logos: []
+    note: Ce qui compte, là où votre équipe travaille.
+example:
+  title: Comment ça marche
+  body: Les résultats d'un Actor, mis au travail.
+  steps:
+  - text: Un run de votre Actor se termine. Cela démarre l'automatisation.
+    who: app
+    label: Apify
+  - text: Un agent lit les résultats du run, page par page.
+    who: agent
+    label: Agent IA
+  - text: Il garde ce qui compte et le transmet à vos outils.
+    who: agent
+    label: Agent IA
+  result: Ce que vos Actors rapportent est utilisé, sans que personne le recopie à la main.
+connect:
+  title: Connecter Apify
+  steps:
+  - Dans Apify Console, ouvrez Settings, puis API & Integrations.
+  - Copiez votre jeton d'API.
+  - Collez-le dans une nouvelle connexion Apify, dans Administration, Credentials.
+  - Ajoutez une étape Apify à une automatisation, donnez Apify comme outil à un agent, ou démarrez une automatisation à la fin d'un run.
+  docs:
+    label: Comment fonctionnent les connexions
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Bon à savoir
+  items:
+  - L'attente d'un run dure jusqu'à 15 minutes ; un run plus long peut être lancé, puis lu quand il se termine.
+  - Chaque run garde les limites que vous fixez sur la durée, la mémoire, les résultats et le coût.
+faq:
+  title: Questions
+  items:
+  - q: Un agent peut-il lancer n'importe quel Actor ?
+    a: Vos propres Actors et ceux de l'Apify Store, avec l'entrée et les limites que vous lui donnez.
+  - q: Et si un run est long ?
+    a: L'étape attend jusqu'à 15 minutes. Pour un run plus long, lancez-le, et laissez le déclencheur Run terminé démarrer la suite.
+  - q: Peut-il lire de gros résultats ?
+    a: Oui. Il lit les éléments d'un dataset page par page.
+  - q: Est-ce que ça marche aussi dans une automatisation ?
+    a: Oui. Chaque action Apify est une étape d'automatisation et un outil qu'un agent peut utiliser, et Run terminé démarre une automatisation.

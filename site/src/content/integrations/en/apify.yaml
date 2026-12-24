@@ -1,0 +1,114 @@
+app: Apify
+title: 'Apify AI Agents: Actors and Web Data | Agentivity'
+description: An Apify AI agent runs your Actors and tasks, reads their results, and starts an automation when a run finishes, all with your Apify token.
+h1: Apify
+h1_accent: AI agent
+promise: Web data from Apify,
+promise_accent: put to work by your agents.
+lead: Connect Apify to Agentivity and an AI agent runs an Actor or a task, waits for its results or lets it run, and works on what it brings back. When a run finishes, an automation can start on its own.
+about:
+  text: Apify is the largest marketplace of trusted tools for AI.
+  source: https://apify.com/
+jobs:
+  items:
+  - name: Results of an Actor, put to work
+    example: true
+  - name: An Actor run when it is needed
+    starts: When an agent needs data, in a chat or in an automation.
+    does: It runs the Actor or the task with its input and its limits, then reads the results it needs.
+    note: Limits on time, memory, results and cost are set on each run.
+  - name: A follow-up when a run finishes
+    starts: When a run of an Actor or a task finishes (Apify trigger).
+    does: It reads the run and its dataset, page by page, and passes on what matters to your other tools.
+does:
+  title: What your agents do in Apify
+  items:
+  - title: Run an Actor or a task
+    body: Your own Actor or one from the Apify Store, with its input and its limits.
+  - title: Wait for the results, or not
+    body: It waits up to 15 minutes and brings the run back with its results, or only starts it.
+  - title: Read runs and datasets
+    body: It reads a run, and the items of a dataset page by page.
+  - title: Start when a run finishes
+    body: An automation starts on its own when a run of an Actor or a task finishes.
+ops:
+  trigger:
+  - name: Run finished
+    body: Starts an automation when a run of the Actor or the task you chose finishes.
+  actions:
+  - group: Runs
+    items:
+    - name: Run an Actor
+      body: Your own or one from the Apify Store, with its input and its limits (time, memory, maximum results, maximum cost).
+    - name: Run a task
+      body: A saved task, with its input and the same limits.
+    - name: Read a run
+      body: Its state, and where its results are.
+  - group: Datasets
+    items:
+    - name: Read the items of a dataset
+      body: Page by page.
+hub:
+  source:
+    kind: record
+    app: true
+    title: Run results
+    fields:
+    - Item
+    - Item
+    - Item
+    caption: A run finishes
+    sub: Its results are in a dataset.
+  trigger:
+    label: Run finished
+    sub: Apify trigger
+    icon: bolt
+  agent:
+    label: AI agent
+    sub: works on the results
+  exits:
+  - label: To your tools
+    icon: table
+    tool: Your apps
+    logos: []
+    note: What matters, where your team works.
+example:
+  title: How it works
+  body: Results of an Actor, put to work.
+  steps:
+  - text: A run of your Actor finishes. This starts the automation.
+    who: app
+    label: Apify
+  - text: An agent reads the results of the run, page by page.
+    who: agent
+    label: AI agent
+  - text: It keeps what matters and passes it on to your tools.
+    who: agent
+    label: AI agent
+  result: What your Actors bring back is used, without anyone copying it by hand.
+connect:
+  title: Connect Apify
+  steps:
+  - In Apify Console, open Settings, then API & Integrations.
+  - Copy your API token.
+  - Paste it in a new Apify connection, in Administration, Credentials.
+  - Add an Apify step to an automation, give Apify to an agent as a tool, or start an automation when a run finishes.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - Waiting for a run lasts up to 15 minutes; a longer run can be started, then read when it finishes.
+  - Each run keeps the limits you set on time, memory, results and cost.
+faq:
+  title: Questions
+  items:
+  - q: Can an agent run any Actor?
+    a: Your own Actors and those of the Apify Store, with the input and limits you give it.
+  - q: What if a run takes long?
+    a: The step waits up to 15 minutes. For a longer run, start it, and let the Run finished trigger start what comes next.
+  - q: Can it read large results?
+    a: Yes. It reads the items of a dataset page by page.
+  - q: Does it work in an automation too?
+    a: Yes. Every Apify action is a step of an automation and a tool an agent can use, and Run finished starts an automation.

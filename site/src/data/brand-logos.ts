@@ -80,5 +80,7 @@ export const brandFiles: Record<string, string> = {
   microsoftonedrive: '/media/logos/microsoftonedrive.svg',
   // Buffer has no press kit with logos (2026-12-24): its mark, the three layers, as buffer.com serves it in its own header.
   buffer: '/media/logos/buffer.svg',
+  // Apify (2026-12-24): its symbol, the icon apify.com serves (icon0.svg); Simple Icons has no Apify.
+  apify: '/media/logos/apify.svg',
   microsoftsharepoint: '/media/logos/microsoftsharepoint.svg',
 };

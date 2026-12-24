@@ -74,6 +74,7 @@ export const connections: Connection[] = [
   app({ name: 'Google Slides', cat: 'docs', status: 'live', ...both, logo: 'googleslides', body: 'Read and write presentations', bodyFr: 'Lire et écrire des présentations' }),
   app({ name: 'WordPress', cat: 'content', status: 'live', step: true, logo: 'wordpress', body: 'Publish and update posts and media', bodyFr: 'Publier et mettre à jour articles et médias' }),
   app({ name: 'Supabase Storage', cat: 'build', status: 'live', step: true, logo: 'supabase', body: 'Store and fetch files', bodyFr: 'Stocker et récupérer des fichiers' }),
+  app({ name: 'Apify', cat: 'ai', status: 'live', ...both, starts: true, logo: 'apify', body: 'Run Actors and tasks, and read their results', bodyFr: 'Lancer des Actors et des tâches, et lire leurs résultats' }),
   app({ name: 'Recraft', cat: 'ai', status: 'live', step: true, logo: 'recraft', body: 'Make images from a description', bodyFr: 'Créer des images à partir d’une description' }),
 
   app({ name: 'WooCommerce', cat: 'commerce', status: 'live', ...both, starts: true, logo: 'woocommerce', body: 'Orders, products and customers of your store', bodyFr: 'Commandes, produits et clients de votre boutique' }),
