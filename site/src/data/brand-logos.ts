@@ -78,5 +78,7 @@ export const brandFiles: Record<string, string> = {
   microsoftoutlook: '/media/logos/microsoftoutlook.svg',
   microsoftteams: '/media/logos/microsoftteams.svg',
   microsoftonedrive: '/media/logos/microsoftonedrive.svg',
+  // Buffer has no press kit with logos (2026-12-24): its mark, the three layers, as buffer.com serves it in its own header.
+  buffer: '/media/logos/buffer.svg',
   microsoftsharepoint: '/media/logos/microsoftsharepoint.svg',
 };

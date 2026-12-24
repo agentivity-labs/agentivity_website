@@ -151,6 +151,7 @@ export const connections: Connection[] = [
   app({ name: 'Polar', cat: 'commerce', status: 'live', ...both, starts: true, body: 'Products, orders, subscriptions and refunds', bodyFr: 'Produits, commandes, abonnements et remboursements' }),
   app({ name: 'Paddle', cat: 'commerce', status: 'live', ...both, starts: true, body: 'Products, subscriptions, transactions and refunds', bodyFr: 'Produits, abonnements, transactions et remboursements' }),
   app({ name: 'Gumroad', cat: 'commerce', status: 'live', ...both, starts: true, body: 'Products, sales, memberships and licenses', bodyFr: 'Produits, ventes, abonnements et licences' }),
+  app({ name: 'Buffer', cat: 'marketing', status: 'live', ...both, logo: 'buffer', body: 'Schedule posts on your social channels and follow them', bodyFr: 'Programmer des publications sur vos réseaux sociaux et les suivre' }),
   app({ name: 'Bluesky', cat: 'marketing', status: 'live', ...both, starts: true, body: 'Post, reply and follow your mentions', bodyFr: 'Publier, répondre et suivre vos mentions' }),
   app({ name: 'Mastodon', cat: 'marketing', status: 'live', ...both, starts: true, body: 'Post, reply and follow your mentions', bodyFr: 'Publier, répondre et suivre vos mentions' }),
   app({ name: 'LinkedIn', cat: 'marketing', status: 'live', ...both, body: 'Post on your profile', bodyFr: 'Publier sur votre profil' }),

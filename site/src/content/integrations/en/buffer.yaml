@@ -1,0 +1,127 @@
+app: Buffer
+title: 'Buffer AI Agents: Social Posts Scheduled | Agentivity'
+description: A Buffer AI agent writes posts from your content, schedules them on your social channels through Buffer, and follows what was sent and what failed.
+h1: Buffer
+h1_accent: AI agent
+promise: Posts written by an agent,
+promise_accent: scheduled by Buffer.
+lead: Connect Buffer to Agentivity and an AI agent turns your content into posts, puts them in your Buffer queue or at the time you choose, and keeps an eye on what was sent.
+about:
+  text: A simple toolkit for creators, entrepreneurs, and small businesses to create valuable content to grow their audience organically online.
+  source: https://buffer.com/press
+jobs:
+  items:
+  - name: Posts from your content
+    example: true
+  - name: A watch on your queue
+    starts: On a schedule you choose.
+    does: It lists the posts of each channel and reports those that failed or wait for approval.
+    note: It reads the posts; it changes nothing.
+  - name: Drafts to finish in Buffer
+    starts: When you ask an agent, in a chat.
+    does: It prepares posts from what you give it and keeps them as drafts in Buffer, to be finished and scheduled there.
+does:
+  title: What your agents do in Buffer
+  items:
+  - title: Schedule a post
+    body: In the queue, right now, next in line or on a date. With an image from its web address, or kept as a draft.
+  - title: Know your channels
+    body: It lists the channels of your Buffer account, so each post goes to the right one.
+  - title: Follow your posts
+    body: Scheduled, sent, drafts, failed or waiting for approval, channel by channel.
+  - title: Remove a post
+    body: It deletes a post that should not go out.
+ops:
+  trigger: []
+  actions:
+  - group: Channels
+    items:
+    - name: List the channels
+      body: Every channel of the Buffer account.
+  - group: Posts
+    items:
+    - name: Create a post
+      body: In the queue, now, next or on a date; with an image from its address, or as a draft.
+    - name: List the posts of a channel
+      body: Scheduled, sent, drafts, failed or waiting for approval.
+    - name: Delete a post
+      body: Removes it from Buffer.
+hub:
+  source:
+    kind: schedule
+    app: false
+    side: Your content
+    title: New content
+    fields:
+    - Text
+    - Link
+    - Image
+    caption: New content is ready
+    sub: On a schedule or from a webhook.
+  trigger:
+    label: Schedule
+    sub: or a webhook
+    icon: clock
+  agent:
+    label: AI agent
+    sub: writes the posts
+  exits:
+  - label: Schedule the posts
+    icon: calendar
+    tool: Buffer
+    logos:
+    - self
+    note: In the queue of each channel, or at a time.
+example:
+  title: How it works
+  body: Posts from your content.
+  steps:
+  - text: New content is ready, on a schedule or from a webhook. This starts the automation.
+    who: tool
+    label: Your content
+  - text: An agent writes a post for each channel from it.
+    who: agent
+    label: AI agent
+  - text: Buffer puts the posts in the queue of each channel, or at the time set.
+    who: app
+    label: Buffer
+  - text: The agent follows the posts of each channel, sent, waiting or failed.
+    who: agent
+    label: AI agent
+  result: Your channels are fed from your own content, and you know what went out.
+  link:
+    label: A whole team of agents for social media
+    href: /solutions/social-media-studio/
+connect:
+  title: Connect Buffer
+  steps:
+  - In Buffer, open Settings, then API (publish.buffer.com/settings/api).
+  - Copy an existing API key, or create one with Generate API Key.
+  - Paste it in a new Buffer connection, in Administration, Credentials.
+  - Add a Buffer step to an automation, or give Buffer to an agent as a tool, and choose the action.
+  docs:
+    label: How connections work
+    href: /docs/guides/manage-credentials/
+limits:
+  title: Good to know
+  items:
+  - The API key acts on every organisation and every channel of your Buffer account.
+  - An image is added to a post from its web address.
+see_also:
+- label: Social Media Studio
+  href: /solutions/social-media-studio/
+faq:
+  title: Questions
+  items:
+  - q: Can an agent schedule posts on its own?
+    a: Yes. Given Buffer as a tool, the agent creates the post in the queue, now, next in line or on the date it is given.
+  - q: Can a post wait as a draft?
+    a: Yes. A post can be created as a draft in Buffer, to be finished and scheduled later.
+  - q: Which channels can it post to?
+    a: The channels connected to your Buffer account. The agent lists them and uses the one it is asked for.
+  - q: Does it work in an automation too?
+    a: Yes. Every Buffer action is a step of an automation and a tool an agent can use.
+  - q: Can a post have an image?
+    a: Yes. The agent adds an image to the post from its web address.
+  - q: Can it remove a post?
+    a: Yes. It deletes a post from Buffer, for example one that should not go out.
