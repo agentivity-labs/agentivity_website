@@ -1,135 +1,105 @@
 ---
-title: "CV screening par l'IA : comment le recruteur garde la main"
-description: "Comment fonctionne le CV screening par l'IA, étape par étape : lire le CV, évaluer l'adéquation, expliquer pourquoi, et envoyer les cas douteux à un recruteur. Avec les risques à surveiller."
+title: "Une automatisation IA, pas à pas : comment nous en avons construit une qui trie des CV"
+seoTitle: "Exemple d'automatisation IA : trier un CV, pas à pas"
+description: "Une vraie automatisation IA, ouverte étape par étape : ce que l'IA lit, ce qu'un programme calcule, où une personne décide. Le CV n'est que l'exemple."
 pubDate: 2026-10-10
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["use-cases", "workflows"]
-thumb: "/media/blog/thumbs/ai-cv-screening.jpg"
+thumb: "/media/blog/thumbs/fr-ai-cv-screening.jpg"
+image: "/media/blog/cv-screening/fr-cover.png"
+imageAlt: "Couverture avec le titre « Une automatisation IA, pas à pas » et trois cartes : l'IA lit le CV, un programme calcule 67 sur 100, une personne décide."
 template: "cv-screening"
 lang: fr
 faq:
-  - q: "L'IA écarte-t-elle des candidats toute seule ?"
-    a: "Cela dépend de la façon dont vous la configurez. Le workflow peut orienter un CV vers la liste restreinte, vers un refus ou vers une relecture par un recruteur. Nous recommandons qu'une personne confirme les refus et examine chaque cas sur lequel le workflow a un doute."
-  - q: "Que puis-je lui donner : un fichier, un lien, du texte ?"
-    a: "Les trois. Le CV et la fiche de poste peuvent chacun être un fichier, un lien vers une page web, ou du texte collé. Si un document ne peut pas être lu, le workflow s'arrête et demande à une personne."
-  - q: "Puis-je changer les critères ?"
-    a: "Oui. Le workflow est dessiné dans le Studio d'Agentivity, étape par étape, et les instructions de chaque étape sont écrites en mots simples. Vous les adaptez à vos postes et à votre façon d'évaluer les candidats."
-  - q: "Où vont les données des candidats ?"
-    a: "Le workflow tourne dans votre espace hébergé, stocké dans l'Union européenne. Le texte du CV est envoyé au fournisseur de modèle d'IA que vous avez connecté, pour l'évaluation. Vérifiez les conditions de ce fournisseur, et dites aux candidats comment leurs données sont utilisées."
-  - q: "Le CV screening par l'IA est-il légal ?"
-    a: "Il est encadré. Dans l'Union européenne, le règlement européen sur l'IA (AI Act) classe le recrutement parmi les usages de l'IA à haut risque, et le RGPD donne aux personnes des droits face aux décisions prises uniquement par des moyens automatisés. Gardez une personne dans la décision et demandez l'avis de votre conseiller juridique avant la mise en service."
+  - q: "Qu'est-ce qu'une automatisation IA ?"
+    a: "C'est une suite d'étapes fixes, avec de l'IA dans certaines d'entre elles. Les étapes se suivent toujours dans l'ordre que vous avez choisi. L'IA fait la partie qui demande du jugement, comme lire un document, et une personne décide quand c'est important."
+  - q: "Quelle est la différence entre une automatisation IA et un agent IA ?"
+    a: "Un agent choisit l'étape suivante selon ce qu'il trouve. Une automatisation suit des étapes choisies à l'avance, et elle peut contenir des étapes d'IA ou un agent entier. Choisissez l'automatisation quand tous les cas doivent être traités de la même façon."
+  - q: "L'IA peut-elle décider seule ?"
+    a: "Dans cet exemple, ce n'est jamais l'IA qui choisit la suite : ce sont deux limites fixes. Dans la version livrée, les notes très hautes et très basses mènent directement à un rapport écrit pour le recruteur, et rien n'est envoyé au candidat. Avant un usage réel, faites aussi relire les refus par une personne."
+  - q: "Comment tester une automatisation IA ?"
+    a: "Prenez des cas que vous avez déjà tranchés vous-même, lancez l'automatisation et comparez. Lancez ensuite le même cas plusieurs fois et regardez de combien les notes changent. Si un petit écart suffit à changer le résultat, envoyez plus de cas à une personne."
+  - q: "Puis-je l'adapter à un autre besoin ?"
+    a: "Oui. Gardez la même forme et changez trois choses : le document, les points que l'IA juge et les limites. Cela marche pour une facture et sa commande, une offre et un appel d'offres, ou une demande et une règle interne."
 ---
 
-Le CV screening par l'IA consiste à utiliser l'IA pour lire chaque CV au regard d'une fiche de poste, évaluer à quel point il correspond, et expliquer pourquoi. Bien fait, il ne remplace pas le recruteur. Il lit tout, trie les cas clairs, et envoie les cas douteux à une personne qui décide.
+Une automatisation IA a un point faible : l'IA qu'elle contient. Donnez-lui deux fois le même CV, et elle peut vous donner deux notes différentes. Cet article ouvre une vraie automatisation qui trie des CV, et montre comment nous l'avons construite autour de ce défaut.
 
-Cet article montre comment cela fonctionne étape par étape, à partir d'un exemple réel que vous pouvez installer, et liste les risques à garder en vue.
+Une automatisation IA est une suite d'étapes fixes, avec de l'IA dans certaines d'entre elles. Les étapes sont les mêmes pour chaque cas, mais la réponse de l'IA peut changer un peu à chaque fois. Quand l'IA écrit un brouillon, ce n'est pas grave. Quand sa réponse décide qui aura un entretien, c'est un problème.
 
-## Ce que fait le CV screening par l'IA, et ce qu'il ne fait pas
+Nous avons choisi les CV comme exemple d'automatisation IA parce qu'une erreur y touche directement une personne. Si vous travaillez avec des factures, la méthode est la même, et nous y revenons à la fin.
 
-**Ce qu'il fait :**
+## Pourquoi l'IA donne deux notes différentes au même CV
 
-- lire chaque CV en entier, y compris le quarantième en fin de journée ;
-- comparer chaque CV à la même fiche de poste, de la même façon ;
-- donner une note et les raisons qui l'expliquent ;
-- orienter chaque candidature : liste restreinte, refus, ou relecture par un recruteur.
+Un modèle d'IA ne va pas chercher une note dans un tableau. Il l'écrit, comme il écrit une phrase, et la fois suivante il peut l'écrire un peu autrement. Vous ne le voyez que si vous lui donnez deux fois le même document.
 
-**Ce qu'il ne fait pas :**
+Vous n'avez rien fait de mal, et votre modèle n'est pas le seul. En 2026, [une étude](https://arxiv.org/abs/2603.04417) a demandé à cinq modèles connus de noter plusieurs fois les mêmes réponses. Les notes ont changé, même avec le réglage qui devrait rendre un modèle stable.
 
-- connaître la culture de votre entreprise au-delà de ce que vous avez mis par écrit ;
-- comprendre ce qu'un CV passe sous silence ;
-- porter la responsabilité de la décision d'embauche. Celle-ci reste à une personne.
+De meilleures consignes peuvent donc aider, mais la note peut encore bouger. Nous nous sommes posé une autre question : si le jugement de l'IA peut changer un peu, à quel endroit de l'automatisation est-ce le moins dangereux ?
 
-## Comment ça marche, étape par étape ?
+## Ce que l'IA doit faire dans une automatisation, et ce qu'elle ne doit jamais faire
 
-L'exemple ci-dessous est le workflow CV Screening fourni avec Agentivity. C'est un workflow de 34 étapes, dessiné dans le Studio.
+L'IA doit lire. C'est la réponse courte, et tout le reste en découle.
+
+Un programme simple lit mal un CV. Une personne écrit « j'ai dirigé l'équipe de nuit », une autre écrit « responsable d'équipe ». C'est peut-être le même métier, mais il faut comprendre la langue pour le voir. L'IA lit donc le CV et la fiche de poste, et les compare sur six points, des compétences aux diplômes. Pour chaque point, elle donne une note, et elle doit écrire ce qu'elle a trouvé pour la justifier.
+
+Cette justification compte plus pour nous que la note. Si l'IA dit seulement 45, vous ne pouvez rien vérifier. Si elle dit que le CV ne mentionne pas de diplôme d'État, un recruteur peut ouvrir le CV et regarder. L'IA a aussi une consigne sur ce qu'elle ne doit jamais prendre en compte : l'âge, le sexe, la nationalité, la famille, la santé ou l'apparence.
+
+Ensuite, l'IA s'arrête. Elle ne calcule pas le total, et elle ne choisit pas la suite pour le candidat. Elle pourrait faire les deux. Mais ces deux choses doivent se passer de la même façon pour tout le monde, et l'IA ne peut pas le promettre.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/cv-screening.jpg" width="1418" height="770">
 <source src="/media/cv-screening.mp4" type="video/mp4" />
 </video>
-<figcaption>Le workflow CV Screening dans le Studio d'Agentivity, d'abord de près, puis en entier. Enregistré depuis le produit.</figcaption>
+<figcaption>L'automatisation de tri de CV dans le Studio d'Agentivity, d'abord de près, puis en entier. Enregistrée dans le produit.</figcaption>
 </figure>
 
-### 1. Les documents
+## Comment obtenir une note que vous pouvez expliquer au candidat
 
-Le recruteur fournit deux choses : le CV et la fiche de poste. Chacun peut être un fichier, un lien ou du texte collé : une fiche de poste publiée sur votre page carrières marche donc aussi bien qu'un document.
+Une note est facile à expliquer quand un programme la calcule, parce qu'il peut montrer son calcul. Dans notre automatisation, le total ne vient donc pas de l'IA. Quelques lignes de code prennent les six notes. Certaines comptent plus que d'autres, parce que chaque métier a ses besoins. Le recruteur peut lire tout le calcul.
 
-### 2. La lecture
+Cela rend aussi les notes qui bougent moins dangereuses. Prenons une infirmière. Elle n'existe pas, mais le calcul est le vrai. Son CV est bon, mais il ne mentionne pas son diplôme d'État. L'IA lui donne 45 pour les qualifications, le point qui compte le plus dans son métier, et son total est de 67. Donnons à l'IA le même CV une seconde fois. Imaginons qu'elle soit moins sévère et donne 55. Le total passe à 70.
 
-Le workflow extrait le texte d'un fichier, ou lit la page web derrière un lien. S'il ne peut pas lire un document, il ne devine pas : il s'arrête et demande l'aide d'une personne.
+La note de l'IA a changé de dix points, mais le total n'a changé que de trois. Et pour l'infirmière, la suite ne change pas du tout. La partie suivante explique pourquoi.
 
-### 3. L'évaluation
+<figure>
+<a href="/media/blog/cv-screening/fr-score.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en grand"><img src="/media/blog/cv-screening/fr-score.svg" alt="Le même CV noté deux fois. L'IA donne 45, puis 55, pour les qualifications. Le total passe de 67 à 70, et les deux fois une personne décide." width="1200" height="675" loading="lazy" decoding="async" /></a>
+<figcaption>L'IA change une note de dix points, et le total change de trois. La candidate est inventée, le calcul est réel.</figcaption>
+</figure>
 
-Des étapes d'IA comparent le CV à la fiche de poste. Elles produisent une note d'adéquation et font ressortir ce qu'un recruteur cherche : le niveau d'expérience et les signaux du parcours. Les raisons sont écrites noir sur blanc, pour que la note puisse être vérifiée.
+## Quand une personne doit décider à la place de l'IA
 
-### 4. L'orientation
+Une personne doit décider quand la note est au milieu. Un très bon CV ou un CV très faible est facile à juger. Les cas difficiles sont entre les deux, et c'est là qu'un petit écart de note pourrait être injuste.
 
-Chaque candidature prend l'une des trois voies : la liste restreinte, le refus, ou une relecture par un recruteur quand le workflow a un doute.
+Nous utilisons donc deux limites, que tout le monde peut voir. À partir de 75, le rapport recommande un entretien. En dessous de 50, il ne recommande pas le candidat. Entre les deux, un recruteur décide. Voilà pourquoi rien ne change pour notre infirmière : avec 67 ou avec 70, c'est une personne qui décide.
 
-La [page CV Screening](/fr/solutions/cv-screener) montre les mêmes étapes avec les briques utilisées.
+Le recruteur ne part pas de rien. Il voit le total, la façon dont il a été calculé et les raisons de l'IA. Puis il répond à une seule question : faut-il continuer avec ce candidat ? L'automatisation attend sa réponse.
 
-## Où le recruteur garde-t-il la main ?
+Vous aurez besoin d'un moment comme celui-là dans votre propre automatisation, et le plus difficile est de choisir où le placer. Nous en parlons dans [human in the loop](/fr/blog/human-in-the-loop-ai/).
 
-À trois moments, et chacun mérite d'être pensé avec soin.
+## Ce qu'il faut changer avant que l'IA trie de vrais candidats
 
-**Quand un document ne peut pas être lu.** Un CV scanné, un lien cassé : le workflow pose la question au lieu d'inventer.
+L'automatisation que vous pouvez ouvrir aujourd'hui est un exemple. Nous changerions deux choses avant de l'utiliser pour de vraies personnes.
 
-**Quand le cas est douteux.** Un profil solide à qui il manque une exigence, une reconversion, un parcours atypique. Ce sont les cas où le jugement compte le plus, et ils vont à une personne.
+La première, ce sont les notes basses. Aujourd'hui, quand le total est sous 50, l'automatisation écrit un rapport qui recommande un refus. Le candidat ne reçoit rien, mais personne n'a regardé son CV. Pour un vrai tri de CV, envoyez aussi ces cas au recruteur. Parfois, une note basse veut seulement dire que le CV sort de l'ordinaire.
 
-**Sur les refus.** Notre conseil : faites-les confirmer par un recruteur. Lire une courte explication et dire si l'on est d'accord ou non prend quelques secondes, et aucun candidat n'est ainsi écarté par un logiciel seul.
+La seconde se voit moins. Pour chaque CV, l'IA relit la fiche de poste et propose combien chaque point doit compter. Pour un exemple, cela suffit. Pour un vrai poste, décidez-le une seule fois avec le manager, et gardez la même règle pour tous les candidats.
 
-Le temps du recruteur ne sert plus à lire chaque CV, mais à examiner ceux qui méritent son attention.
+Il y a aussi la loi. Dans l'Union européenne, le recrutement est un usage de l'IA à haut risque, et [les règles pour ces usages s'appliquent à partir du 2 décembre 2027](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai). Un CV contient aussi des données personnelles, et son texte part chez le fournisseur d'IA que vous choisissez. Parlez-en à votre conseiller juridique avant le premier vrai CV.
 
-## Pourquoi un workflow et pas une IA en roue libre ?
+## Automatisation IA ou agent IA : lequel vous faut-il ?
 
-Parce que les candidats doivent être traités de la même façon.
+Un agent IA choisit l'étape suivante. Une automatisation suit les étapes que vous avez choisies. Pour savoir lequel il vous faut, posez-vous une question : est-ce un problème si deux cas semblables sont traités de deux façons différentes ?
 
-Un workflow suit le chemin que vous avez dessiné, à l'identique pour chaque candidature. Cela vous donne deux choses dont le recrutement a besoin : la régularité, car chaque CV passe par les mêmes étapes avec les mêmes critères, et une trace, car vous pouvez montrer par quelles étapes une candidature est passée et pourquoi elle a abouti là où elle a abouti.
+Pour des CV, oui. Chaque candidat doit passer par les mêmes étapes. Nous avons donc choisi une automatisation, et décidé chaque étape à l'avance, comme dans toutes les [automatisations d'Agentivity](/fr/workflows/).
 
-Une équipe de spécialistes IA, qui choisit elle-même son chemin, convient au travail où chaque demande est différente. Le CV screening, c'est l'inverse : sa valeur tient au fait de le faire de la même façon à chaque fois. Si vous ne savez pas trop ce qu'un travail demande, [ce guide des systèmes multi-agents](/fr/blog/what-is-a-multi-agent-system) compare les deux.
+Mais si chaque demande est différente, des étapes fixes marchent mal, et un agent est un meilleur choix. Vous pouvez aussi utiliser les deux ensemble. Nous les comparons dans [chatbot, agent IA, équipe IA ou automatisation](/fr/blog/chatbot-agent-team-or-workflow/). Et le tri des CV n'est qu'une étape du recrutement : nous racontons le reste dans [le recrutement complet, de bout en bout](/fr/blog/how-to-automate-hr-pipeline-ai-agents/).
 
-## Quatre risques à surveiller
+## Factures, appels d'offres, demandes : où cette automatisation marche aussi
 
-### Biais en entrée, biais en sortie
+Cette automatisation marche chaque fois que quelqu'un compare un document avec une liste de règles. Vous pouvez remplacer le CV, la méthode reste la même. L'IA lit et donne ses raisons, un programme calcule, et une personne tranche les cas difficiles.
 
-Un modèle d'IA reflète les textes dont il a appris, et vos instructions reflètent vos habitudes. Si une fiche de poste favorise sans raison un type de profil, le tri le fera aussi.
+Une facture se compare avec la commande. Une demande de voyage se compare avec les règles de votre entreprise. Et pour un appel d'offres, vous comparez chaque offre avec ce que vous avez demandé. Vous changez les six points et les deux limites, et vous gardez le reste. Pour les factures, il existe aussi une version plus simple, avec [un agent et un tableau](/blog/ai-invoice-processing-one-agent/) (en anglais).
 
-Ce qui aide : écrivez des critères qui décrivent le travail, pas la personne. Laissez hors de l'évaluation tout ce qui n'a pas de rapport avec le poste. Relisez régulièrement un échantillon de refus et cherchez-y des tendances.
-
-### Fausse précision
-
-Une note de 82 a l'air exacte. Elle ne l'est pas. C'est le résumé d'un jugement, et deux notes proches ne veulent pas dire qu'un candidat est meilleur que l'autre.
-
-Ce qui aide : lisez les raisons, pas seulement le chiffre. Utilisez la note pour trier, jamais pour départager deux candidats proches.
-
-### Contexte manquant
-
-Un CV ne dit pas pourquoi il y a un trou de deux ans, ni ce que quelqu'un a appris dans un poste à l'intitulé peu flatteur. Un logiciel lit ce qui est écrit.
-
-Ce qui aide : envoyez les parcours atypiques en relecture plutôt qu'au refus. C'est là qu'une personne apporte le plus.
-
-### Données personnelles et loi
-
-Un CV, ce sont des données personnelles. Dans l'Union européenne, le règlement européen sur l'IA (AI Act) classe le recrutement parmi les usages de l'IA à haut risque, et le RGPD donne aux personnes des droits face aux décisions prises uniquement par des moyens automatisés.
-
-Ce qui aide : dites aux candidats que l'IA participe au tri, gardez une personne dans la décision, fixez la durée de conservation des candidatures, et demandez l'avis de votre conseiller juridique ou de votre délégué à la protection des données avant de commencer.
-
-## Combien de temps cela fait-il gagner ?
-
-Cela dépend de votre volume : méfiez-vous de tout chiffre tout fait. Ce qui change, c'est l'endroit où va le temps.
-
-Sans tri, le temps part dans la lecture : chaque CV, du début à la fin, pour trouver la poignée de candidats qui méritent un entretien. Avec le tri, la lecture est faite avant votre arrivée, et votre temps va aux cas douteux et aux candidats eux-mêmes.
-
-Le Studio d'Agentivity affiche le temps gagné par chaque équipe et chaque workflow sur son écran d'accueil : vous pouvez donc vérifier sur vos propres chiffres plutôt que sur les nôtres.
-
-## Comment l'essayer ?
-
-CV Screening fait partie des solutions prêtes à l'emploi incluses dans l'essai.
-
-1. **[Démarrez un essai](/fr/start/)** : 14 jours, sans carte.
-2. Ajoutez **CV Screening** depuis le guide de bienvenue, puis ouvrez-le dans **Studio** > **Workflows**.
-3. Sélectionnez **Execution**, puis **Run**, et donnez un CV et une offre d'emploi quand le workflow les demande. Utilisez des documents fictifs.
-4. Lancez-le sur quelques CV pour un poste que vous connaissez bien, et comparez ses orientations avec votre propre jugement.
-5. Ajustez les instructions jusqu'à ce que les cas douteux qu'il vous envoie soient ceux que vous voudriez voir.
-
-Commencez par un poste pour lequel vous avez déjà recruté. Vous savez déjà à quoi ressemble un bon candidat : il est donc facile de voir si le tri est d'accord avec vous, et de le corriger quand il ne l'est pas.
+Vous pouvez essayer vous-même. Ouvrez [le CV Screener](/fr/solutions/cv-screener/) et donnez-lui un CV que vous avez inventé. Donnez-lui ensuite le même CV une seconde fois, et regardez quels chiffres changent. Après cela, vous ne lirez plus jamais une note d'IA de la même façon.

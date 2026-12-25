@@ -1,158 +1,105 @@
 ---
-title: "AI CV screening: how to keep a recruiter in charge"
-description: "How AI CV screening works, step by step: AI reads the CV, a program computes the score, fixed rules route the case, and a recruiter decides. With the risks to watch."
+title: "An AI automation, step by step: how we built one that screens CVs"
+seoTitle: "AI Automation Example: Screening a CV, Step by Step"
+description: "A real AI automation, opened step by step: what the AI reads, what a program computes, where a person decides, and why. The CV is only the example."
 pubDate: 2026-10-10
-updated: 2026-10-29
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["use-cases", "workflows"]
 thumb: "/media/blog/thumbs/ai-cv-screening.jpg"
+image: "/media/blog/cv-screening/cover.png"
+imageAlt: "Cover with the title An AI automation, step by step, and three cards: the AI reads the CV, a program calculates 67 out of 100, a person decides."
 template: "cv-screening"
 lang: en
 faq:
-  - q: "Does the AI reject candidates on its own?"
-    a: "As delivered, the example workflow writes a \"rejected\" report for a very low score without a review step, and a \"shortlisted\" report for a very high one. Both are recommendations written for the recruiter: nothing is sent to a candidate. Before any real use, change it so that a recruiter confirms every rejection, or reviews every case."
-  - q: "What can I give it: a file, a link, plain text?"
-    a: "All three. The CV and the job description can each be a file, a link to a web page, or pasted text. If a document cannot be read, the workflow says so and asks to start again."
-  - q: "Can I change the criteria?"
-    a: "Yes. The workflow is drawn in the Agentivity Studio, step by step. The instructions of the AI steps are written in plain words, and the two thresholds that choose the route are in steps you can read and change."
-  - q: "Where does the candidate data go?"
-    a: "The workflow runs in your hosted workspace, stored in the European Union. The text of the CV is sent to the AI model provider used for the assessment. Check that provider's terms, and tell candidates how their data is used."
-  - q: "Is AI CV screening legal?"
-    a: "It is regulated. In the European Union, the AI Act lists recruitment among high-risk uses of AI, and the GDPR gives people rights over decisions made only by automated means. Keep a person in the decision and ask your legal adviser before you go live."
+  - q: "What is an AI automation?"
+    a: "It is a fixed series of steps with AI inside some of them. The steps always run in the order you drew. The AI does the part that needs judgement, such as reading a document, and a person decides where it matters."
+  - q: "What is the difference between an AI automation and an AI agent?"
+    a: "An agent chooses its next step from what it finds. An automation follows a path drawn in advance, and it can contain AI steps or a whole agent. Choose the automation when every case must be treated the same way."
+  - q: "Can the AI make the decision alone?"
+    a: "In this example, AI never chooses the route: two fixed thresholds do. As delivered, very high and very low scores go straight to a report written for the recruiter, and nothing is sent to a candidate. Before any real use, send the rejections to a person too."
+  - q: "How do you test an AI automation?"
+    a: "Take cases you have already decided yourself, run them, and compare. Then run the same case several times and see how much the scores move. If a small change is enough to change the route, widen the range that goes to a person."
+  - q: "Can I adapt it to another use case?"
+    a: "Yes. Keep the shape and change three things: the document, the points the AI judges, and the thresholds. It fits an invoice against an order, an offer against a call for tenders, or a request against a policy."
 ---
+
+An AI automation has one weak point: the AI inside it. Give it the same CV twice, and it can give you two different scores. This article opens a real automation that screens CVs, and shows how we built around that.
+
+An AI automation is a fixed series of steps, with AI inside some of them. The steps are the same for every case, but the AI's answer can change a little each time. This is not a problem when the AI writes a draft. It is a problem when the answer decides who gets an interview.
+
+We chose CVs for this AI automation example because a mistake has a real effect on a person. If you work with invoices, the design is the same. We come back to it at the end.
+
+## Why AI gives the same CV two different scores
+
+An AI model does not find a score in a table. It writes one, as it writes a sentence. The next time, it may write it a little differently. You only see this if you give it the same document twice.
+
+You did nothing wrong, and your model is not the only one. In 2026, [a study](https://arxiv.org/abs/2603.04417) asked five well-known models to score the same answers again and again. The scores changed, even with the setting that should keep a model stable.
+
+So a better prompt can help, but the score can still change. We asked a different question. If the AI's judgement can change a little, where in the automation is that the least dangerous?
+
+## What AI should do in an automation, and what it should never do
+
+AI should read. That is the short answer, and the rest of the design comes from it.
+
+A simple program is bad at reading a CV. One person writes "I managed the night team" and another writes "supervisor". The two may mean the same thing, but you must understand language to see it. So the AI reads the CV and the job description, and compares them on six points, from skills to qualifications. For each point it gives a score, and it must write down the evidence it found.
+
+We care more about the evidence than about the score. If the AI only says 45, you cannot check it. If it says that the CV does not mention a licence, a recruiter can open the CV and look. The AI is also told what it must never look at: age, gender, nationality, family, health or appearance.
+
+Then the AI stops. It does not calculate the total, and it does not choose what happens to the candidate. It could do both. But these two things must work in the same way for everybody, and AI cannot promise that.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/cv-screening.jpg" width="1418" height="770">
 <source src="/media/cv-screening.mp4" type="video/mp4" />
 </video>
-<figcaption>Demo: the CV Screening workflow in the Agentivity Studio, first up close, then in full. Recorded from the product.</figcaption>
+<figcaption>The CV screening automation in the Agentivity Studio, first up close, then in full. Recorded in the product.</figcaption>
 </figure>
 
-Forty applications for one role, and each CV needs the same careful read against the same job description. By the twentieth, attention drops, and the fortieth does not get the read the first one got.
+## How to get a score you can explain to the candidate
 
-AI CV screening hands that reading to AI, without handing over the decision. The example in this article splits the job the way a careful recruiting team would: **AI reads and judges, a program computes the score, fixed rules choose the route, and a recruiter decides** the cases that need a person. It is one of the ready-made solutions in Agentivity: you can open it, run it on fictitious CVs and change it. [Try it in a 14-day trial, no card.](/start/)
+A score is easy to explain when a program calculates it, because the program can show the calculation. So in our automation, the total does not come from the AI. A few lines of code take the six scores. Some count more than others, because each job needs different things. The recruiter can read the full calculation.
 
-## What AI CV screening does, and what it does not
+This also makes the changing scores less dangerous. Let's take a nurse as an example. She does not exist, but the calculation is the real one. Her CV is good, but it does not mention a licence. The AI gives her 45 for qualifications, which count the most in her job, and her total is 67. Now we give the AI the same CV again. Suppose it is less strict this time and gives 55. Her total becomes 70.
 
-**It does:**
+The AI's score changed by ten points, but the total changed by only three. And what happens to the nurse does not change at all. The next part explains why.
 
-- read every CV in full, including the fortieth one at the end of the day;
-- compare each CV with the same job description, in the same way;
-- give a score and the reasons behind it;
-- route each application: shortlist, rejection, or review by a recruiter.
+<figure>
+<a href="/media/blog/cv-screening/score.svg" target="_blank" rel="noopener" title="Open the diagram larger"><img src="/media/blog/cv-screening/score.svg" alt="The same CV scored twice. The AI gives 45, then 55, for qualifications. The total goes from 67 to 70, and both times a person decides." width="1200" height="675" loading="lazy" decoding="async" /></a>
+<figcaption>The AI changes one score by ten points, and the total changes by three. The candidate is invented, the calculation is real.</figcaption>
+</figure>
 
-**It does not:**
+## When a person should decide instead of the AI
 
-- know your company's culture beyond what you wrote down;
-- understand what a CV leaves out;
-- carry responsibility for the hiring decision. That stays with a person.
+A person should decide when the score is in the middle. A very good CV or a very weak one is easy to judge. The difficult ones are between the two, and that is where a small change in the score could be unfair.
 
-## How does it work, step by step?
+So we use two numbers, and everyone can see them. With 75 or more, the report recommends an interview. Under 50, it does not recommend the candidate. Between the two, a recruiter decides. That is why nothing changes for our nurse: with 67 or with 70, a person decides.
 
-The example is the **CV Screening** workflow that comes with Agentivity: one workflow of thirty-four elements, drawn in the Studio. The path is drawn in advance, and AI works only in some steps.
+The recruiter gets help. She sees the total and how it was calculated, and she sees the AI's reasons. Then there is one question: "Move this candidate forward?" The automation waits until she answers.
 
-### 1. The documents
+You will need a moment like this in your own automation. The difficult part is to choose where. We wrote about it in [human in the loop AI](/blog/human-in-the-loop-ai/).
 
-The recruiter gives two things: the CV and the job description. Each can be a file, a link or pasted text, so a job description published on your careers page works as well as a document. One step separates the three ways in, another joins them again, so the rest of the path is the same.
+## What to change before AI screens real candidates
 
-### 2. The reading
+The automation you can open today is an example. We would change two things before we use it for real people.
 
-The workflow extracts the text of a file, or reads the web page behind a link. If it cannot read a document, it does not guess: it says so in the chat and asks to start again.
+The first is the low scores. Today, with a total under 50, the automation writes a report that recommends a rejection. The candidate receives nothing, but no person has looked at the CV. For real CV screening, send these cases to the recruiter too. Sometimes a low score only means that the CV is unusual.
 
-### 3. A regular structure
+The second is less easy to see. For each CV, the AI reads the job description again and suggests how much each point should count. This is fine for an example. For a real job, decide it once with the manager, and keep the same rule for every candidate.
 
-Two AI steps put the CV and the job description in the same regular structure. Both are told to keep only what is written, and to invent nothing.
+There is also the law. In the European Union, hiring is a high-risk use of AI, and [the rules for these uses apply from 2 December 2027](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai). A CV is also personal data, and its text goes to the AI provider you choose. Speak to your legal adviser before the first real CV.
 
-### 4. The assessment, on six axes
+## AI automation or AI agent: which one does your job need?
 
-An AI step scores the fit from 0 to 100 on six axes, and writes its reasons. Another notes career facts, such as the seniority.
+An AI agent chooses its next step. An automation follows the steps you chose. To know which one you need, ask one question. Is it a problem if two similar cases are treated in two different ways?
 
-### 5. One score, computed by a program
+For CVs, yes, it is a problem. Every candidate should go through the same steps. So we chose an automation, and we decided each step in advance, as you do with every [automation in Agentivity](/workflows/).
 
-A small program makes a weighted average of the six axes, with weights taken from what the job description says matters. **The same six scores always give the same result**, and the report can show the formula.
+But if each request is different, fixed steps do not work well, and an agent is a better choice. You can also use both together. We compare them in [chatbot, AI agent, AI team or automation](/blog/chatbot-agent-team-or-workflow/). Screening is also only one step of hiring, and we tell the rest in [the whole hiring process, end to end](/blog/how-to-automate-hr-pipeline-ai-agents/).
 
-### 6. The route, by fixed rules
+## Invoices, tenders, requests: where else this automation works
 
-Two fixed thresholds choose the route: **75 or more** goes to the shortlist, **less than 50** to a rejection, and everything in between to a recruiter. The thresholds are in steps you can read and change. An AI model does not choose the path.
+This automation works each time someone compares a document with a list of rules. You can replace the CV, and the design stays the same. The AI reads and gives its reasons, a program calculates, and a person decides the difficult cases.
 
-### 7. The recruiter, then the report
+For an invoice, you compare it with the order. For a travel request, you compare it with your company's rules. And for a tender, you compare each offer with what you asked for. You change the six points and the two numbers, and you keep the rest. For invoices there is a simpler version too, with [one agent and a table](/blog/ai-invoice-processing-one-agent/).
 
-For the cases in between, a form shows the recruiter the score, the reasons, and the skills found and missing, and waits for the decision. Then an AI step writes the report for that outcome.
-
-The [CV Screening page](/solutions/cv-screener) shows the same steps with the building blocks used.
-
-## Where does the recruiter stay in charge?
-
-At three points, and it is worth being deliberate about each.
-
-**When a document cannot be read.** A scanned CV, a broken link: the workflow says so instead of inventing.
-
-**When the case is doubtful.** A strong profile that misses one requirement, a career change, an unusual path. These are the cases where judgement matters most, and they go to a person.
-
-**On rejections.** As delivered, the example writes a "rejected" report for a score under 50 without a review step. It is a recommendation for the recruiter, and nothing goes to the candidate, but **the first change to make before any real use is to send rejections, or every case, to the review form**. Reading a short explanation and agreeing or disagreeing takes seconds, and it means no candidate is turned down by software alone.
-
-The recruiter's time moves from reading every CV to reviewing the ones that deserve attention. Where else a person should stay in charge is covered in [human in the loop](/blog/human-in-the-loop-ai).
-
-## Why a workflow and not a free-roaming AI?
-
-Because candidates must be treated the same way.
-
-A workflow follows the path you drew, identically for every application. That gives you two things recruiting needs: consistency, because each CV goes through the same steps against the same criteria, and a trail, because you can show which steps an application went through and why it ended where it did.
-
-A team of AI experts, which decides how the work moves between its members, suits work where each request is different, like [the nine experts of Shopping Lab comparing a product across two stores](/blog/ai-agents-compare-products-shopping-lab): see [the five ways AI experts work together](/blog/how-ai-agents-work-together). Screening is the opposite: the value is in doing it the same way every time. If you are unsure which one a job calls for, [chatbot, agent, team or workflow](/blog/chatbot-agent-team-or-workflow) compares them.
-
-## Four risks to watch
-
-### Bias in, bias out
-
-An AI model reflects the texts it learned from, and your instructions reflect your habits. If a job description favours one kind of profile without reason, the screening will too.
-
-What helps: write criteria that describe the work, not the person. Keep out of the assessment anything unrelated to the job. Review a sample of rejections regularly and look for patterns.
-
-### False precision
-
-A score of 82 looks exact. It is not. It is a summary of a judgement, and two close scores do not mean one candidate is better.
-
-What helps: read the reasons, not only the number. Use the score to sort, never to decide between two close candidates.
-
-### Missing context
-
-A CV does not say why there is a two-year gap, or what someone learned in a job with an unimpressive title. Software reads what is written.
-
-What helps: send unusual paths to review rather than to rejection. This is where a person adds the most.
-
-### Personal data and the law
-
-A CV is personal data. In the European Union, the AI Act lists recruitment among the high-risk uses of AI, and the GDPR gives people rights over decisions made only by automated means.
-
-What helps: tell candidates that AI assists the screening, keep a person in the decision, decide how long you keep applications, and ask your legal adviser or data protection officer before you start.
-
-## The same shape, beyond CVs
-
-Take away the CV and the job description, and the shape stays: **AI to read, a program to compute, fixed rules to route, a person to decide.** It fits any work where a document is compared with criteria:
-
-- an offer compared with a call for tenders;
-- an invoice compared with an order;
-- a request compared with a policy.
-
-The three ways in, the six axes and the two thresholds become whatever your own criteria are.
-
-## How much time does it save?
-
-It depends on your volume, so beware of any fixed figure. What changes is where the time goes.
-
-Without screening, time is spent reading: every CV, start to finish, to find the handful worth a conversation. With screening, the reading is done before you arrive, and your time goes to the doubtful cases and to the candidates themselves.
-
-The Agentivity Studio shows the time saved on its home screen, so you can check on your own figures rather than ours.
-
-## How do you try it?
-
-CV Screening is one of the ready-made solutions included in the trial.
-
-1. **[Start a trial](/start/)**: 14 days, no card.
-2. Add **CV Screening** from the welcome guide, then open it in **Studio** > **Workflows**.
-3. Select **Execution**, then **Run**, and give a CV and a job description when the workflow asks. Use fictitious ones.
-4. Run it on a few cases for a role you know well, and compare its routes with your own judgement.
-5. Change the thresholds and the instructions until the cases it sends you are the ones you would want to see.
-
-Start with a role you have hired for before. You already know what a good candidate looks like, which makes it easy to tell whether the screening agrees with you, and to correct it when it does not.
+You can try it yourself. Open [the CV Screener](/solutions/cv-screener/) and give it a CV that you invented. Then give it the same CV again, and look at which numbers change. After that, you will never read an AI score in the same way.

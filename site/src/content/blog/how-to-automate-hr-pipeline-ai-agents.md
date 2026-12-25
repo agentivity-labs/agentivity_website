@@ -1,158 +1,99 @@
 ---
-title: "How to automate your HR pipeline with AI agents (without reading a single CV)"
-description: "From job description to shortlisted candidates — here's how to build an AI agent team that handles the full hiring pipeline overnight, and what to watch out for."
+title: "How AI agents and people run a hiring process together, end to end"
+seoTitle: "AI Hiring Process: A Real Case, From Request to Day One"
+description: "One hire can need eight people, and only two work in HR. See a complete hiring process where AI agents do the work between decisions, and people decide."
 pubDate: 2026-06-06
+updated: 2026-12-25
 author: "Agentivity Team"
-tags: ["use-cases", "workflows"]
+tags: ["use-cases", "teams"]
 thumb: "/media/blog/thumbs/how-to-automate-hr-pipeline-ai-agents.jpg"
+image: "/media/blog/hiring/cover.png"
+imageAlt: "Cover with the title How AI agents and people run a hiring process together, and two lines: people decide, AI agents do the work."
 lang: en
+faq:
+  - q: "Can AI run the whole hiring process?"
+    a: "No, and we would not want it to. AI agents can do the work between the decisions: read the request, prepare the budget summary, draft, book and update your apps. People approve, choose, interview and sign."
+  - q: "Which hiring decisions stay with people?"
+    a: "All of them: the headcount, the job description, the shortlist, the interviews, the offer and any contract terms outside the standard. The agents never score, rank or reject a candidate."
+  - q: "Does it replace our HR software?"
+    a: "No. Your HR suite stays the record. The agents read from it and write to it, so your teams stop copying information from one app to another."
+  - q: "Is AI in recruitment legal in the EU?"
+    a: "Yes, but it is regulated. Hiring is on the EU AI Act's list of high-risk uses, and the rules for those uses apply from 2 December 2027. Data protection law applies already. Ask your legal adviser before you start."
+  - q: "Can it be adapted to our own process?"
+    a: "That is how it is delivered. We start with a study of your process, your apps and your needs, then adapt the process and the connections to them."
 ---
 
-Hiring is one of the most time-consuming processes in any organisation. A single role can mean:
+Hiring is slow for a reason your HR team cannot fix alone: most of the answers it waits for come from other departments. This article shows a complete hiring process where AI agents prepare each of those answers, and people still make every decision.
 
-- Writing the job description (2 hours)
-- Publishing across 3–5 platforms (1 hour)
-- Reading 40–200 CVs (4–20 hours)
-- Scoring and shortlisting (2–4 hours)
-- Preparing interview questions (1 hour)
+We know this because we counted. We studied one company's hiring process, from the request to the first day. Up to eight people take part in one hire, and only two of them work in HR. But when the job stays open, everybody asks HR why.
 
-That's 10–28 hours of work before a single conversation with a candidate. And most of it is process — not judgment.
+Many people think that to automate the hiring process with AI, a machine must choose the candidates. We do not agree. Your people should keep every decision. It is the work between the decisions that takes time, and AI agents can do that work.
 
-AI agent teams can handle the process. Your job is the judgment.
+## Why hiring takes so long, even with a good HR team
 
-## The HR agent team
+Hiring takes a long time because it often waits for an answer. A manager needs a budget, so he asks Finance. Finance has a question, but the manager is travelling and does not see it. Nobody did anything wrong, but a week has passed.
 
-Here's a 7-agent team that covers the full pipeline from job brief to shortlisted candidates:
+You know the reasons, because you work there. The candidate only sees that nobody writes to her. Totaljobs, a British job site, [asked candidates why they left a hiring process](https://www.totaljobs.com/recruiter-advice/hiring-people/whats-slowing-down-your-hiring/) before the end. One in four said that it took too long. A few more said that they received a better offer.
 
-```
-JD Writer
-  → Publisher
-    → CV Parser (concurrent for each application)
-    → Skills Matcher (concurrent)
-    → Culture Fit Assessor (concurrent)
-      → Question Generator
-        → Report Formatter
-```
+In recruitment, the usual answer is to hire a coordinator. It helps, but when the company grows, you need a second one. And look at what this person does all day. She sends messages to colleagues to ask if they have an answer.
 
-Let's walk through each agent.
+## The whole hiring process on one page: who decides, what AI agents do
 
-### Agent 1: JD Writer
+This is the hiring process we designed after that study. Each decision stays with the person who already made it. The work between two decisions goes to [a team of five AI agents](/blog/what-is-a-multi-agent-system/), and each agent has its own job.
 
-**Role:** Write the job description from a brief.
+| Stage | People decide | AI agents do the work between |
+|---|---|---|
+| Request and budget | The manager asks; Finance approves the position | Ask for what is missing, check if the position is already open, prepare the budget summary |
+| Job description | The manager reviews it; HR validates the grade and the wording | Write the draft from your job profile and your template, open the position in your HR suite |
+| Sourcing | The recruiter chooses the channels; Procurement approves an agency | Publish the job, prepare the purchase order |
+| Candidates | The recruiter and the manager choose who to meet; two people interview | File each CV under the right job, write a summary of facts, book the interviews |
+| Offer and day one | HR and the manager decide together; Legal reviews unusual terms | Prepare the offer and the contract, create the account, tell IT |
 
-**Input:** A short brief — role title, team, key responsibilities, must-haves, nice-to-haves, salary range.
+<figure>
+<a href="/media/blog/hiring/hiring.svg" target="_blank" rel="noopener" title="Open the diagram larger"><img src="/media/blog/hiring/hiring.svg" alt="A hiring process in five stages, from the request to day one. People make each decision, and AI agents do the work between two decisions." width="1600" height="900" loading="lazy" decoding="async" /></a>
+<figcaption>The hiring process, from the request to the first day. People are on the top line, AI agents on the bottom line.</figcaption>
+</figure>
 
-**Output:** A structured job description in your company's tone, ready to publish.
+Look at the middle column again. There is nothing new in it, and we wanted it that way. Your managers do not have to learn a new way to hire. The difference is that everything is ready when they have to decide. If you want to know how five agents can work together, read [how the agents share the work](/blog/how-ai-agents-work-together/).
 
-**Prompt pattern:**
-> You are a senior HR professional who writes compelling, bias-aware job descriptions. Given a brief, produce a JD that is clear, structured, and appeals to qualified candidates without using exclusionary language. Output in Markdown.
+## What changes for the manager who has to approve a hire
 
-**Why it matters:** Most JDs are written by hiring managers who aren't writers. The result is vague requirements, inflated must-haves, and language that puts off qualified candidates. A trained agent writes tighter, fairer JDs faster.
+The manager who approves a hire is not always slow. Often, he does not have the information he needs to answer.
 
----
+Let's take a finance manager and call him Tom. He receives an email that asks him to approve a new job. He does not know how much money is left in that budget. He has to look for it, and he is busy, so he keeps the email for later. And the hire waits.
 
-### Agent 2: Publisher
+In the new process, Tom receives the same request with the budget next to it. An agent has already read the request and found the numbers in the finance system. If a detail was missing, the agent has asked for it. Tom still decides, and he can say no. But he can answer now, because he has everything he needs.
 
-**Role:** Distribute the JD to the right platforms.
+It is the same for the other people. The hiring manager corrects a first version of the job description and does not start from nothing. The lawyer reads only the contracts with unusual terms. We did not ask anyone to work faster. We gave them what they need to answer.
 
-**Tools:** LinkedIn API, Indeed API, internal careers page webhook, Slack (to notify the team).
+## Why AI agents never choose your candidates
 
-**Output:** Confirmation of where the role was posted and the URLs.
+No AI agent scores, ranks or rejects a candidate in this process. We could have built it, and we decided not to.
 
-This agent is mostly tool use — no complex reasoning. The value is removing the manual copy-paste across platforms.
+When a CV arrives, an agent puts it with the right job and writes a short summary, with facts only. Then your recruiter reads the CV and chooses who to meet, as before. If the answer is no, an agent prepares a polite message, and a person reads it before it is sent. So every candidate gets an answer.
 
----
+Some companies receive too many CVs to read them all. That is a different problem, and it needs its own rules. We show one solution in [how the CV screening automation works](/blog/ai-cv-screening/).
 
-### Agents 3–5: CV Parser, Skills Matcher, Culture Fit (Concurrent)
+There is also a legal reason. In the European Union, hiring is a high-risk use of AI, and [the rules for these uses apply from 2 December 2027](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai). But we would do the same without the law. When you say no to a candidate, a person should make that choice. You can read more about [who approves, and where](/blog/human-in-the-loop-ai/).
 
-These three agents run simultaneously for each incoming application.
+## What happens when a hire does not go as planned
 
-**CV Parser:**
-- Extracts structured data from the CV (name, experience, skills, education, gaps)
-- Normalises format so the next agents work from clean data
+A hire does not always go as planned, so we also prepared the process for problems.
 
-**Skills Matcher:**
-- Compares extracted skills to the JD requirements
-- Scores match on must-haves (0/1) and nice-to-haves (weighted)
-- Flags missing critical skills
+Sometimes a manager asks for a job that is already open. The agent finds it and tells her, so you do not publish the same job twice. Sometimes Finance says no. Then the process stops, and the manager receives the answer with the reason. And if an offer has terms that are not in your standard contract, your lawyer reads it before the candidate does.
 
-**Culture Fit Assessor:**
-- Analyses career trajectory, project descriptions, and self-presentation
-- Scores alignment with company values (defined in system prompt)
-- Flags red flags or strong indicators
+Emails are enough for a simple hire. They are not enough when eight people, several apps and these exceptions are involved. You need a tool where people and agents work in the same process. Each person sees only their own decisions. That tool is Agentivity.
 
-Running these concurrently cuts processing time per application from ~3 minutes (sequential) to ~45 seconds.
+## What your CIO will ask about your HR data
 
----
+Your CIO will ask where the HR data goes. Your HR suite and your finance system stay the official record. The agents read information in them to do their work, and that text goes to the AI provider you choose. Your CIO should know this from the first day. For the company we mapped, that meant Workday, Dynamics 365 and Microsoft 365. For you, we connect the ones you already have.
 
-### Agent 6: Question Generator
+The second question is more difficult: what can the agents change? An agent writes in an app only after a person has made the decision for that step. We keep a record of what the agent read and wrote. We also keep each decision, with the name of the person. So if someone asks next year who approved a job, you can show them.
 
-**Role:** Produce tailored interview questions for shortlisted candidates.
+## What your HR team gets back, and how to start
 
-**Input:** The candidate's parsed profile + their scores from agents 3–5.
+Your HR team gets time back for its real job: talking with candidates and managers. How much time? We will not give you a number here, because we would have to invent it. We measure it with you, before and after.
 
-**Output:** 5–8 role-specific questions, plus 2–3 questions targeting the specific gaps or uncertainties the scoring agents flagged.
+There is another change, and it may be more important for you. One day, a director will ask you again why a job is still open. This time, you can tell him what the hire is waiting for, and who has to answer.
 
-This is where the agent moves beyond screening into real value-add. Generic interview questions are useless. Questions based on *this candidate's specific profile* — their career gap in 2022, the project they described but didn't quantify — are what good interviewers ask.
-
----
-
-### Agent 7: Report Formatter
-
-**Role:** Compile everything into a recruiter-ready report.
-
-**Output per candidate:**
-- Executive summary (3 sentences)
-- Score breakdown (must-haves, nice-to-haves, culture fit)
-- Key strengths
-- Concerns to probe
-- Suggested interview questions
-- Recommended action (advance / hold / decline)
-
-**Output overall:**
-- Ranked shortlist of the top N candidates
-- Distribution of the applicant pool by score
-
----
-
-## The workflow in practice
-
-1. **Monday 9am:** Hiring manager submits a 200-word brief.
-2. **Monday 9:05am:** JD Writer produces the job description. Hiring manager reviews, approves with minor edits.
-3. **Monday 9:10am:** Publisher posts to LinkedIn, Indeed, and the careers page. Team is notified in Slack.
-4. **Applications arrive** over the next 3–5 days.
-5. **Each application triggers** the concurrent pipeline: CV parsed, skills matched, culture assessed. Done in under a minute.
-6. **Friday 7am:** Report Formatter compiles the week's applications into a ranked report.
-7. **Friday 9am:** The hiring manager opens a clean shortlist. 40 CVs processed. 8 candidates recommended. Interview questions ready.
-
-Total time from the hiring manager: ~30 minutes.
-
----
-
-## What to watch out for
-
-### Bias in, bias out
-Your Skills Matcher and Culture Fit agents are only as fair as their prompts and the JD they're scoring against. Audit their outputs regularly. Add explicit bias checks to the Culture Fit agent's system prompt.
-
-### False precision
-A score of 87/100 feels precise. It isn't. Use scores as a filter and a conversation starter, not a final decision. The agent helps you focus — the decision is yours.
-
-### Missing context
-A CV is a marketing document. It doesn't capture what the candidate is actually like in a team, under pressure, or in a meeting. The agents screen for fit on paper. The interview is still essential.
-
-### GDPR and data retention
-If you're in the EU, you need a lawful basis for processing candidate data with AI tools. Make sure your Agentivity instance runs on your own infrastructure (BYOK, self-hosted) so candidate data never leaves your environment.
-
----
-
-## Getting started
-
-You don't need all 7 agents on day one. A minimal viable HR team is:
-
-1. **CV Parser** — structured extraction from PDFs
-2. **Skills Matcher** — scored against the JD
-3. **Report Formatter** — clean output for the recruiter
-
-That alone eliminates 80% of the manual work. Build from there.
-
-[Try the HR pipeline template in Synergi →](https://synergi.agentivity.io/templates/cv-screening)
+We start with a study. We look at how hiring really works in your company, with the people who do it. Then we adapt [the Hiring solution](/solutions/hiring/) to your process and your apps. You do not need a plan. Think of the last hire that took too long, and we will look together for the place where it waited.
