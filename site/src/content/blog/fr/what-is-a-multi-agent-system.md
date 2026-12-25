@@ -1,94 +1,132 @@
 ---
-title: "Qu'est-ce qu'un système multi-agents ? (Et pourquoi c'est important pour votre entreprise)"
-description: "Un agent d'IA seul est utile. Une équipe d'agents d'IA change la donne. Ce qu'est vraiment un système multi-agents, comment il fonctionne, et quand l'utiliser."
+title: "Qu'est-ce qu'un système multi-agents ? Le guide simple, avec des exemples"
+seoTitle: "Système multi-agents : définition simple et exemples"
+description: "Un système multi-agents est une équipe d'agents IA : chacun a un métier, ses outils et ses limites. Définition, exemples réels, et quand un seul agent suffit."
 pubDate: 2026-06-01
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["basics", "teams"]
-thumb: "/media/blog/thumbs/what-is-a-multi-agent-system.jpg"
+thumb: "/media/blog/thumbs/fr-what-is-a-multi-agent-system.jpg"
+image: "/media/blog/multi-agent/fr-cover.png"
+imageAlt: "Couverture avec le titre « Qu'est-ce qu'un système multi-agents ? » et deux cartes d'équipe du Studio en 3D : une demande partagée entre trois agents, réunie en un seul rapport."
 lang: fr
+faq:
+  - q: "Quelle est la différence entre un agent IA et un système multi-agents ?"
+    a: "Un agent IA est un membre : un modèle d'IA avec un rôle, des instructions, des outils et un objectif. Un système multi-agents est une équipe de tels agents autour d'un même travail. Chaque agent garde son métier, ses outils et ses accès, et une façon de travailler décide comment ils collaborent."
+  - q: "Quels sont des exemples de systèmes multi-agents ?"
+    a: "Un service client où un premier agent lit chaque message et le passe à la facturation, à la livraison ou au support technique. Une relecture de contrat où trois agents lisent le même contrat sous l'angle juridique, des coûts et des risques. Un organisateur de voyages où un manager confie les vols, les hôtels et le budget à des spécialistes différents."
+  - q: "Quand un seul agent suffit-il ?"
+    a: "Quand vous pouvez dire sa mission en une phrase, et qu'il lui faut un seul jeu d'outils et un seul niveau d'accès. Commencez par un agent. Construisez une équipe quand le travail réunit plusieurs rôles qui ne doivent pas partager les mêmes outils ni les mêmes autorisations."
+  - q: "Un système multi-agents, est-ce la même chose que l'IA agentique ?"
+    a: "Non. L'IA agentique est l'idée générale d'une IA qui agit pour atteindre un objectif, au lieu de seulement répondre. Un système multi-agents est une manière de la construire : plusieurs agents aux rôles différents, organisés en équipe."
+  - q: "Faut-il du code pour un système multi-agents ?"
+    a: "Pas dans Agentivity. Vous créez l'équipe dans le Studio, vous choisissez dans une liste la façon dont ses membres travaillent ensemble, puis vous ajoutez les membres. Vous pouvez aussi décrire le travail avec vos mots et laisser l'Assistant préparer l'équipe."
 ---
 
-La plupart des discussions sur l'IA portent sur un seul modèle qui répond à une seule question. Vous lui demandez quelque chose, vous obtenez une réponse. C'est utile, mais limité.
+Vous avez sans doute déjà travaillé avec un agent IA. Vous lui avez donné un rôle et quelques outils, et il a fait une tâche pour vous. Maintenant, vous lisez « système multi-agents » sur toutes les pages produit, et vous vous demandez si c'est une chose nouvelle ou seulement un mot nouveau.
 
-Les systèmes multi-agents changent complètement la donne. Au lieu d'une seule IA qui essaie de tout faire, vous avez une équipe d'agents spécialisés, chacun avec un rôle défini, qui collaborent pour mener à bien un travail complexe. Comme une vraie équipe, mais disponible dès que vous en avez besoin, sans fils d'e-mails.
+L'idée est simple. Un **système multi-agents** est un groupe d'agents IA qui se partagent un même travail. Chaque agent a un seul rôle, ses propres outils et seulement les accès dont il a besoin, et une façon de travailler décide comment ils collaborent. Dit simplement : c'est une équipe, organisée comme les personnes d'une entreprise.
 
-## Qu'est-ce qu'un agent d'IA ?
+Ce guide montre de quoi sont faits les membres d'une telle équipe, donne trois exemples réels, et vous aide à voir quand il vous faut une équipe et quand un seul agent suffit.
 
-Un agent d'IA est un LLM avec une mission. Il a :
+## Qu'est-ce qu'un agent IA ?
 
-- Un **prompt système** qui définit son rôle, sa personnalité et ses limites
-- Des **outils** qu'il peut appeler : recherche web, exécution de code, API, bases de données
-- Une **mémoire** de la conversation et du contexte dans lequel il travaille
-- Un **objectif** qu'il cherche à atteindre
+L'agent IA est la brique de base. C'est un modèle d'IA à qui l'on a confié un métier : un rôle écrit avec des mots simples, des instructions, des outils qu'il peut utiliser, parfois des connaissances comme votre grille de tarifs, et un objectif.
 
-Un agent ne se contente pas de répondre. Il raisonne, planifie, utilise des outils et recommence jusqu'à atteindre son objectif ou passer la main à l'agent suivant.
+C'est ce qui le distingue d'un chatbot. Un chatbot répond à votre question et vous laisse le travail. Un agent travaille jusqu'au résultat. Un agent chargé des factures fournisseurs n'explique pas comment vérifier une facture : il lit les factures, vérifie les chiffres et donne les totaux. Nous comparons les deux, et les autres options, dans [chatbot, agent, équipe ou automatisation](/fr/blog/chatbot-agent-team-or-workflow/).
 
-## Qu'est-ce qui en fait un système *multi*-agents ?
+Un seul agent peut aller loin. Avec des instructions claires et les bons outils, il mène seul un travail long et difficile.
 
-Un système multi-agents, c'est ce qui se passe quand vous placez plusieurs agents dans une structure d'équipe. Chaque agent se spécialise. Chacun sait à qui il rend compte, ce qu'il doit produire, et qui reçoit son résultat ensuite.
+## Ce qui en fait un système multi-agents
 
-Prenons une équipe de veille financière :
+<figure>
+<img src="/media/blog/multi-agent/fr-one-vs-team.svg" alt="Un agent ou une équipe : à gauche, un seul agent avec tous les outils, tous les documents et tous les accès ; à droite, un chercheur, un payeur et un vérificateur, chacun avec ses outils, ses connaissances et ses accès." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-1. **Collecteur de données de marché** : récupère les cours, l'actualité, les documents réglementaires
-2. **Analyste du sentiment** : lit le ton des différentes sources
-3. **Modélisateur financier** : fait les calculs
-4. **Évaluateur des risques** : signale les expositions
-5. **Rédacteur du rapport** : en fait une synthèse structurée
-6. **Metteur en forme des e-mails** : met en forme pour l'envoi au client
+Placez plusieurs agents sur un même travail, et donnez à chacun un métier différent. Voilà un système multi-agents. Quatre choses définissent chaque membre.
 
-Chaque agent fait une chose, et la fait bien. L'équipe fait ce qu'aucun agent seul ne pourrait faire : produire un rapport d'analyse de niveau professionnel en quelques minutes, pas en quelques heures.
+**Un rôle.** Un métier, dit en une phrase : « lire le contrat sous l'angle juridique », « préparer le paiement », « vérifier chaque chiffre ».
 
-## Les trois modes de collaboration
+**Ses outils.** Le chercheur peut chercher sur le web. Le rédacteur a votre modèle de document. Ils ne partagent pas une longue liste d'outils.
 
-Toutes les équipes d'agents ne fonctionnent pas de la même façon. Il existe trois grandes topologies :
+**Ses connaissances.** L'agent juridique a vos clauses types. L'agent finance a le tableau de budget.
 
-### Sequential
-Les agents travaillent à la chaîne. L'agent 1 termine, passe son résultat à l'agent 2, et ainsi de suite. Prévisible, facile à contrôler, idéal pour les traitements dont l'ordre des opérations est clair.
+**Ses autorisations.** C'est la partie qu'on oublie. L'agent qui prépare un paiement est le seul à pouvoir toucher à l'outil de paiement. L'agent qui vérifie ne peut que lire. Aucun membre n'a plus d'accès que son métier n'en demande.
 
-### Group Chat
-Les agents collaborent en même temps : ils partagent le contexte, raisonnent ensemble, remettent en question les résultats des autres. Mieux adapté aux tâches complexes qui gagnent à réunir plusieurs points de vue avant de conclure.
+Une entreprise fonctionne de la même manière. Le comptable peut ouvrir le compte en banque. Le commercial ne le peut pas, et n'en a pas besoin. Personne ne s'en étonne : chacun connaît bien un métier et a accès à ce que ce métier demande.
 
-### Concurrent
-Les agents travaillent en parallèle sur différentes sous-tâches, puis un agent de synthèse fusionne leurs résultats en un seul. Le plus rapide quand les sous-tâches sont indépendantes : recherche sur plusieurs sujets, analyse de plusieurs jeux de données.
+Les agents d'une équipe ne sont donc pas des copies les uns des autres, et ils ne répondent pas à la même question. Ce sont des membres différents, et chacun peut mener un travail long et sérieux sur sa partie. Ensemble, ils ont un seul but : le travail terminé.
 
-## Quand un système multi-agents fait-il mieux qu'un agent seul ?
+## Des exemples de systèmes multi-agents
 
-Utilisez un agent seul quand :
-- La tâche est simple et se suffit à elle-même
-- Un seul passage suffit : résumer ceci, traduire cela
+Trois équipes, de la plus simple à la plus complète.
 
-Utilisez une équipe multi-agents quand :
-- La tâche demande des connaissances spécialisées dans plusieurs domaines
-- La qualité compte et une vérification croisée améliore le résultat
-- Le travail comporte des étapes successives claires (recherche → analyse → rédaction)
-- La vitesse compte et le travail en parallèle aide
+### Un service client
 
-Une règle simple : si vous embaucheriez plus d'une personne pour une tâche, il vous faut probablement plus d'un agent.
+<figure>
+<img src="/media/blog/five-ways/fr-handoff.svg" alt="Un service client en système multi-agents : un agent d'accueil passe chaque message à la facturation, à la livraison ou au support technique." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-## L'intérêt pour l'entreprise
+Un message arrive d'un client. Il peut concerner une facture, une livraison ou une panne. Un premier agent le lit et le passe au bon collègue. L'agent facturation peut lire les factures, et il est le seul. L'agent livraison peut lire les commandes. L'agent technique a les guides du produit.
 
-Le retour sur investissement des systèmes multi-agents ne tient pas seulement à la vitesse : il tient à la régularité et à la capacité de passer à l'échelle. Une équipe d'agents d'IA :
+Chaque demande est traitée par le membre qui a les bonnes connaissances et les bons accès, et les factures du client ne sont pas ouvertes à toute l'équipe.
 
-- **N'oublie jamais le processus** : chaque étape se déroule exactement comme elle a été définie
-- **Ne se fatigue jamais** : elle travaille de la même façon à 3 h du matin un dimanche
-- **Ne saute jamais d'étape** : pas de « j'ai oublié de mettre la finance en copie »
-- **Passe à l'échelle sans effort** : faites tourner une équipe ou cent
+### La relecture d'un contrat
 
-Une équipe Finance qui passe au crible les informations de marché chaque semaine. Une équipe RH qui trie 200 CV pendant la nuit. Une équipe éditoriale qui produit 10 articles documentés avant lundi. Ce ne sont pas des hypothèses : c'est ce que les utilisateurs d'Agentivity font tourner aujourd'hui.
+<figure>
+<img src="/media/blog/five-ways/fr-concurrent.svg" alt="La relecture d'un contrat en système multi-agents : trois agents lisent le même contrat sous l'angle juridique, des coûts et des risques, et un seul rapport en sort." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-## Pour commencer
+Vous avez un contrat à signer. Un agent le lit sous l'angle juridique, avec vos clauses types. Un deuxième compare les coûts à votre tableau de budget. Un troisième cherche les risques. Ils travaillent en même temps, et vous recevez un seul rapport. Trois lectures différentes du même document, chacune faite par un spécialiste.
 
-Vous n'avez pas besoin de construire une chaîne de sept agents dès le premier jour. Commencez petit :
+### Un voyage, préparé par un manager et ses spécialistes
 
-1. Choisissez une tâche répétitive et chronophage que votre équipe fait chaque semaine
-2. Découpez-la en ses étapes naturelles (rechercher, analyser, rédiger, mettre en forme)
-3. Associez un agent à chaque étape
-4. Choisissez une topologie (Sequential est en général le bon point de départ)
+Celui-ci est une vraie application. Dans [Trip Agency](/apps/trip-agency/) (en anglais), un conseiller en voyages décrit le voyage en quelques lignes. Un agent manager lit la demande, ne pose que les questions qui manquent, et confie chaque partie à un spécialiste : vols, hôtels, tables de restaurant, documents, budget, paiement. Il y a douze spécialistes, et chacun a ses outils. Quand le client change une chose, le manager ne remet au travail que les spécialistes concernés. Les autres gardent leur résultat.
 
-Ensuite, vous ajoutez des agents, vous affinez les prompts, et vous passez à de nouveaux workflows.
+<figure>
+<video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1280" height="720">
+<source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
+</video>
+<figcaption>Trip Agency : le manager confie le travail à ses spécialistes, et les propositions reviennent. Filmé dans l'application. Les vols, les hôtels et les prix sont inventés pour la démonstration.</figcaption>
+</figure>
 
-C'est la boucle. Et dès que vous voyez la première équipe livrer son premier résultat, exactement comme vous l'avez conçu, la suite vient naturellement.
+L'équipe ne réserve jamais seule. Elle propose, et le conseiller choisit avec son client.
 
----
+## Comment les agents travaillent ensemble
 
-*Agentivity est une plateforme à code source disponible pour construire et faire tourner des équipes multi-agents. [Ajoutez-nous une étoile sur GitHub](https://github.com/agentivity-labs/agentivity) ou [découvrez les cas d'usage](/fr/solutions).*
+Ces trois exemples ne sont pas organisés de la même manière. Dans le service client, une demande passe au bon spécialiste. Dans la relecture du contrat, tout le monde travaille en même temps. Dans le voyage, un manager décide qui travaille ensuite.
+
+Ce sont des façons d'orchestrer une équipe, et il en existe cinq. Vous en choisissez une à la création de l'équipe, et vous pouvez en changer plus tard. Nous expliquons chacune, avec une équipe au travail, dans [les 5 façons d'orchestrer des agents IA](/fr/blog/how-ai-agents-work-together/).
+
+## Un seul agent ou un système multi-agents ?
+
+Partez du travail, pas de la technologie.
+
+| | Un agent | Un système multi-agents |
+|---|---|---|
+| Le travail | Une mission qui se dit en une phrase | Plusieurs rôles autour d'un même travail |
+| Outils et connaissances | Une courte liste | Chaque membre a les siens |
+| Accès | Un seul niveau pour tout | Chaque membre a seulement ce que son métier demande |
+| Vérification | Vous vérifiez le résultat | Un membre peut en vérifier un autre, et une personne valide |
+| Quand un résultat est faux | Vous relisez un seul jeu d'instructions | Vous voyez quel membre l'a produit |
+| À construire | Rapide | Plus de choses à préparer et à tester |
+
+Une équipe n'est pas meilleure qu'un agent. C'est la bonne forme quand le travail réunit plusieurs rôles. Si vous confieriez ce travail à une seule personne, construisez un agent. Si vous le confieriez à un petit service, où les personnes ont des métiers et des accès différents, construisez une équipe. Nous détaillons les raisons dans [pourquoi utiliser une équipe d'agents IA](/fr/blog/ai-agent-team/).
+
+## Les limites, dites honnêtement
+
+Une équipe demande plus de travail à construire. Chaque membre a besoin d'un brief clair, et un rôle flou donne un travail flou, exactement comme avec un nouveau collègue. Une équipe se teste aussi dans son ensemble : vous la lancez sur des cas réels et vous lisez ce que chaque membre a reçu et ce qu'il a produit.
+
+Et une équipe ne décide pas à votre place. Les agents préparent. Les décisions qui reviennent à une personne restent à une personne : approuver un refus, choisir entre deux options, confirmer un paiement. Vous décidez où le travail s'arrête et demande. Nous en parlons dans [là où une personne valide](/fr/blog/human-in-the-loop-ai/).
+
+## Faut-il un framework ou du code ?
+
+Beaucoup de guides sur les systèmes multi-agents sont écrits pour des développeurs, et ils commencent par un framework. Vous n'en avez pas besoin pour construire une équipe.
+
+Dans le Studio d'Agentivity, vous créez l'équipe, vous choisissez dans une liste la façon dont ses membres travaillent ensemble, puis vous ajoutez les membres. Chacun garde ses instructions, ses outils, ses connaissances et ses autorisations. Vous pouvez aussi décrire le travail avec vos mots : l'Assistant prépare l'équipe, vous la vérifiez, vous l'enregistrez.
+
+## Commencez par un agent
+
+Prenez le travail que vous connaissez le mieux et construisez un agent pour lui. Regardez-le travailler. Le jour où vous voulez lui donner un outil qu'il ne devrait pas avoir pour le reste de son métier, ou une règle qui appartient à un autre rôle, vous avez trouvé votre deuxième membre.
+
+Un agent, puis une équipe, puis, pas à pas, toute une entreprise IA. Découvrez [les équipes IA dans Agentivity](/fr/teams/).

@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Manager-led"><style>@keyframes a0{0.000%{stroke-dashoffset:1;opacity:0}52.414%{stroke-dashoffset:1;opacity:0}52.421%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}57.586%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
 @keyframes a1{0.000%{opacity:0;offset-distance:0%}52.414%{opacity:0;offset-distance:0%}52.483%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}57.517%{opacity:1;offset-distance:100%}57.586%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
-@keyframes a2{0.000%{stroke-dashoffset:1;opacity:0}41.724%{stroke-dashoffset:1;opacity:0}41.731%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}46.897%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
-@keyframes a3{0.000%{opacity:0;offset-distance:0%}41.724%{opacity:0;offset-distance:0%}41.793%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}46.828%{opacity:1;offset-distance:100%}46.897%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
-@keyframes a4{0.000%{stroke-dashoffset:1;opacity:0}6.897%{stroke-dashoffset:1;opacity:0}6.903%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}12.069%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
-@keyframes a5{0.000%{opacity:0;offset-distance:0%}6.897%{opacity:0;offset-distance:0%}6.966%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}12.000%{opacity:1;offset-distance:100%}12.069%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
-@keyframes a6{0.000%{stroke-dashoffset:1;opacity:0}64.483%{stroke-dashoffset:1;opacity:0}64.490%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}69.655%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
-@keyframes a7{0.000%{opacity:0;offset-distance:0%}64.483%{opacity:0;offset-distance:0%}64.552%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}69.586%{opacity:1;offset-distance:100%}69.655%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
-@keyframes a8{0.000%{stroke-dashoffset:1;opacity:0}29.655%{stroke-dashoffset:1;opacity:0}29.662%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}34.828%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
-@keyframes a9{0.000%{opacity:0;offset-distance:0%}29.655%{opacity:0;offset-distance:0%}29.724%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}34.759%{opacity:1;offset-distance:100%}34.828%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
-@keyframes a10{0.000%{opacity:0}12.069%{opacity:0}13.793%{opacity:1}18.966%{opacity:1}20.690%{opacity:0}100.000%{opacity:0}}
-@keyframes a11{0.000%{opacity:0}57.586%{opacity:0}59.310%{opacity:1}64.483%{opacity:1}66.207%{opacity:0}100.000%{opacity:0}}
-@keyframes a12{0.000%{opacity:0}34.828%{opacity:0}36.552%{opacity:1}41.724%{opacity:1}43.448%{opacity:0}100.000%{opacity:0}}
-@keyframes a13{0.000%{opacity:0}0.000%{opacity:0}1.724%{opacity:1}6.897%{opacity:1}8.621%{opacity:0}24.138%{opacity:0}25.862%{opacity:1}29.655%{opacity:1}31.379%{opacity:0}46.897%{opacity:0}48.621%{opacity:1}52.414%{opacity:1}54.138%{opacity:0}69.655%{opacity:0}71.379%{opacity:1}93.103%{opacity:1}94.828%{opacity:0}100.000%{opacity:0}}
+@keyframes a2{0.000%{opacity:0}0.000%{opacity:0}1.724%{opacity:1}6.897%{opacity:1}8.621%{opacity:0}24.138%{opacity:0}25.862%{opacity:1}29.655%{opacity:1}31.379%{opacity:0}46.897%{opacity:0}48.621%{opacity:1}52.414%{opacity:1}54.138%{opacity:0}69.655%{opacity:0}71.379%{opacity:1}93.103%{opacity:1}94.828%{opacity:0}100.000%{opacity:0}}
+@keyframes a3{0.000%{stroke-dashoffset:1;opacity:0}29.655%{stroke-dashoffset:1;opacity:0}29.662%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}34.828%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
+@keyframes a4{0.000%{opacity:0;offset-distance:0%}29.655%{opacity:0;offset-distance:0%}29.724%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}34.759%{opacity:1;offset-distance:100%}34.828%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
+@keyframes a5{0.000%{stroke-dashoffset:1;opacity:0}64.483%{stroke-dashoffset:1;opacity:0}64.490%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}69.655%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
+@keyframes a6{0.000%{opacity:0;offset-distance:0%}64.483%{opacity:0;offset-distance:0%}64.552%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}69.586%{opacity:1;offset-distance:100%}69.655%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
+@keyframes a7{0.000%{opacity:0}34.828%{opacity:0}36.552%{opacity:1}41.724%{opacity:1}43.448%{opacity:0}100.000%{opacity:0}}
+@keyframes a8{0.000%{opacity:0}12.069%{opacity:0}13.793%{opacity:1}18.966%{opacity:1}20.690%{opacity:0}100.000%{opacity:0}}
+@keyframes a9{0.000%{stroke-dashoffset:1;opacity:0}41.724%{stroke-dashoffset:1;opacity:0}41.731%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}46.897%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
+@keyframes a10{0.000%{opacity:0;offset-distance:0%}41.724%{opacity:0;offset-distance:0%}41.793%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}46.828%{opacity:1;offset-distance:100%}46.897%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
+@keyframes a11{0.000%{stroke-dashoffset:1;opacity:0}6.897%{stroke-dashoffset:1;opacity:0}6.903%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}12.069%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
+@keyframes a12{0.000%{opacity:0;offset-distance:0%}6.897%{opacity:0;offset-distance:0%}6.966%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}12.000%{opacity:1;offset-distance:100%}12.069%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
+@keyframes a13{0.000%{opacity:0}57.586%{opacity:0}59.310%{opacity:1}64.483%{opacity:1}66.207%{opacity:0}100.000%{opacity:0}}
 @keyframes a14{0.000%{stroke-dashoffset:1;opacity:0}18.966%{stroke-dashoffset:1;opacity:0}18.972%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}24.138%{stroke-dashoffset:0;opacity:1}93.103%{stroke-dashoffset:0;opacity:1}97.241%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:0;opacity:0}}
 @keyframes a15{0.000%{opacity:0;offset-distance:0%}18.966%{opacity:0;offset-distance:0%}19.034%{opacity:1;offset-distance:0%;animation-timing-function:cubic-bezier(.45,0,.55,1)}24.069%{opacity:1;offset-distance:100%}24.138%{opacity:0;offset-distance:100%}100.000%{opacity:0;offset-distance:100%}}
 #tr-tobu{animation:a0 14.50s infinite}
 #tk-tobu{animation:a1 14.50s infinite}
-#tr-reho{animation:a2 14.50s infinite}
-#tk-reho{animation:a3 14.50s infinite}
-#tr-tofl{animation:a4 14.50s infinite}
-#tk-tofl{animation:a5 14.50s infinite}
-#tr-rebu{animation:a6 14.50s infinite}
-#tk-rebu{animation:a7 14.50s infinite}
-#tr-toho{animation:a8 14.50s infinite}
-#tk-toho{animation:a9 14.50s infinite}
-#on-fl{animation:a10 14.50s infinite}
-#on-bu{animation:a11 14.50s infinite}
-#on-ho{animation:a12 14.50s infinite}
-#on-m{animation:a13 14.50s infinite}
+#on-m{animation:a2 14.50s infinite}
+#tr-toho{animation:a3 14.50s infinite}
+#tk-toho{animation:a4 14.50s infinite}
+#tr-rebu{animation:a5 14.50s infinite}
+#tk-rebu{animation:a6 14.50s infinite}
+#on-ho{animation:a7 14.50s infinite}
+#on-fl{animation:a8 14.50s infinite}
+#tr-reho{animation:a9 14.50s infinite}
+#tk-reho{animation:a10 14.50s infinite}
+#tr-tofl{animation:a11 14.50s infinite}
+#tk-tofl{animation:a12 14.50s infinite}
+#on-bu{animation:a13 14.50s infinite}
 #tr-refl{animation:a14 14.50s infinite}
 #tk-refl{animation:a15 14.50s infinite}
 .token{offset-rotate:0deg}
-@media (prefers-reduced-motion: reduce){*{animation:none !important}.on{opacity:1 !important}.trail{stroke-dashoffset:0 !important;opacity:1 !important}.token{opacity:0 !important}}</style><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(255,255,255,.07)"/></pattern><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter></defs><rect width="1200" height="675" fill="#151A23"/><rect width="1200" height="675" fill="url(#dots)"/>
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.on{opacity:1 !important}.trail{stroke-dashoffset:0 !important;opacity:1 !important}.token{opacity:0 !important}.still-hide{opacity:0 !important}#on-ta,#tr-tota,#tr-reta{opacity:0 !important}}</style><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(255,255,255,.07)"/></pattern><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter></defs><rect width="1200" height="675" fill="#151A23"/><rect width="1200" height="675" fill="url(#dots)"/>
 <circle cx="66" cy="64" r="9" fill="#FFC83D"/><path d="M93.9 74V54.5H99.2L104.3 68.7H103.7L108.8 54.5H114.1V74H110.5V58.7L110.8 58.8L105.7 72.3H102.2L97.2 58.8L97.5 58.7V74ZM118.4 74 126.3 54.5H129L136.8 74H132.9L127.7 59.8L122.4 74ZM123.6 70.2 124.7 66.9H130.6L131.8 70.2ZM141.2 74V54.5H144.9L154 69.3H153.1V54.5H156.7V74H153L143.9 59.2H144.8V74ZM161.1 74 168.9 54.5H171.6L179.5 74H175.5L170.3 59.8L165 74ZM166.2 70.2 167.3 66.9H173.2L174.4 70.2ZM192.2 74.4Q189.5 74.4 187.5 73.2Q185.4 71.9 184.2 69.6Q183.1 67.3 183.1 64.2Q183.1 61.2 184.2 58.9Q185.4 56.6 187.5 55.3Q189.6 54 192.4 54Q195.5 54 197.8 55.6Q200 57.1 201 59.9L197.6 61.1Q197 59.4 195.6 58.5Q194.3 57.5 192.4 57.5Q190.7 57.5 189.4 58.3Q188.1 59.1 187.4 60.6Q186.7 62.1 186.7 64.2Q186.7 66.3 187.4 67.8Q188.1 69.4 189.4 70.2Q190.7 71 192.4 71Q193.3 71 194.3 70.7Q195.2 70.5 196 69.8Q196.8 69.2 197.3 68.1Q197.8 67 197.8 65.2V64.1L198.6 66.6H193V63.4H201V74H197.8L197.3 70.8L197.9 71.3Q197.4 72.3 196.6 73Q195.7 73.7 194.6 74.1Q193.5 74.4 192.2 74.4ZM206.7 74V54.5H219.7V57.7H210.3V62.4H219V65.6H210.3V70.8H219.7V74ZM225.1 74V54.5H231.5Q233.9 54.5 235.4 55.2Q236.8 55.9 237.5 57.1Q238.2 58.4 238.2 60.1Q238.2 62.8 236.7 64.3Q235.1 65.8 232.3 65.9Q231.7 66 231 66Q230.3 66 229.8 66H228.7V74ZM235.7 74 230.8 65.5 234.5 65.1 239.9 74ZM228.7 62.7H231.2Q232.1 62.7 232.9 62.5Q233.6 62.3 234.1 61.8Q234.6 61.2 234.6 60.2Q234.6 59.2 234.1 58.6Q233.6 58.1 232.9 57.9Q232.1 57.7 231.2 57.7H228.7ZM243.7 67V64.4H250.6V67ZM255.9 74V54.5H259.5V70.8H267.8V74ZM272.2 74V54.5H285.2V57.7H275.8V62.4H284.6V65.6H275.8V70.8H285.2V74ZM290.6 74V54.5H296.3Q301.2 54.5 303.8 57.1Q306.5 59.6 306.5 64.4Q306.5 69 303.9 71.5Q301.2 74 296.3 74ZM294.2 70.7H295.9Q298.1 70.7 299.7 70.1Q301.2 69.5 302 68.1Q302.9 66.7 302.9 64.3Q302.9 61.8 302.1 60.4Q301.3 59 299.8 58.4Q298.3 57.8 296.3 57.8H294.2Z" fill="rgba(255,255,255,.85)"/>
 <path d="M600 223L600 296Q600 310 586 310L224 310Q210 310 210 324L210 396" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3"/>
 <path d="M210 396L210 324Q210 310 224 310L586 310Q600 310 600 296L600 223" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="3"/>

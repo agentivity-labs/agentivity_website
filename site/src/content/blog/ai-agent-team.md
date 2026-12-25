@@ -6,8 +6,8 @@ pubDate: 2026-12-07
 author: "Agentivity Team"
 tags: ["basics", "teams"]
 thumb: "/media/blog/thumbs/ai-agent-team.jpg"
-image: "/media/blog/ai-agent-team/cover.jpg"
-imageAlt: "AI teams explained: a presenter in a living room, next to a manager drawn as a hexagon linked to four specialists: flights, hotel, restaurant and payment."
+image: "/media/blog/ai-agent-team/card.png"
+imageAlt: "AI Teams Explained, a video guide: the presenter's photo with a play button, next to a manager agent linked to four specialists: flights, hotel, restaurant and payment."
 lang: en
 draft: false
 video:

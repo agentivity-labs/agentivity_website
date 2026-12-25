@@ -5,9 +5,9 @@ updated: 2026-12-23
 pubDate: 2026-12-07
 author: "Agentivity Team"
 tags: ["basics", "teams"]
-thumb: "/media/blog/thumbs/ai-agent-team.jpg"
-image: "/media/blog/ai-agent-team/cover.jpg"
-imageAlt: "Les équipes d'IA expliquées : un présentateur dans un salon, à côté d'un manager dessiné en hexagone, relié à quatre spécialistes : vols, hôtel, restaurant et paiement."
+thumb: "/media/blog/thumbs/fr-ai-agent-team.jpg"
+image: "/media/blog/ai-agent-team/fr-card.png"
+imageAlt: "AI Teams Explained, un guide vidéo : la photo du présentateur avec un bouton de lecture, à côté d'un agent manager relié à quatre spécialistes : vols, hôtel, restaurant et paiement."
 lang: fr
 draft: false
 video:

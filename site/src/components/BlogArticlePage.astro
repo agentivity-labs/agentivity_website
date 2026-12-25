@@ -231,7 +231,12 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 }
 
 /* A video on YouTube, shown as its cover (no embedded player): <figure class="bp-video"><a><img></a></figure> */
-.bp-prose :global(.bp-video a) { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px -22px rgba(16, 26, 46, .5); }
+.bp-prose :global(.bp-video a) { position: relative; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px -22px rgba(16, 26, 46, .5); }
+/* The play button, drawn over the cover: a dark round button with a white triangle. */
+.bp-prose :global(.bp-video a::before) { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(16, 26, 46, .78); box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .55); transition: transform .2s ease, background .2s ease; }
+.bp-prose :global(.bp-video a::after) { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; margin: -15px 0 0 -9px; border-style: solid; border-width: 15px 0 15px 26px; border-color: transparent transparent transparent #fff; transition: transform .2s ease; }
+.bp-prose :global(.bp-video a:hover::before) { transform: scale(1.08); background: rgba(16, 26, 46, .9); }
+@media (max-width: 600px) { .bp-prose :global(.bp-video a::before) { width: 64px; height: 64px; margin: -32px 0 0 -32px; } .bp-prose :global(.bp-video a::after) { margin: -11px 0 0 -7px; border-width: 11px 0 11px 19px; } }
 .bp-prose :global(.bp-video img) { display: block; border-radius: 0; transition: transform .25s ease; }
 .bp-prose :global(.bp-video a:hover) { opacity: 1; }
 .bp-prose :global(.bp-video a:hover img) { transform: scale(1.02); }

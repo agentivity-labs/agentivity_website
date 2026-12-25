@@ -67,8 +67,8 @@ So the agents are not copies of each other, and they do not answer the same ques
 
 We explain the reasons for a team, and show one working, in this video. The five patterns start at 5:02.
 
-<figure>
-<a href="https://www.youtube.com/watch?v=VCm9BvroE5M"><img src="/media/blog/five-ways/video-poster.jpg" alt="Video thumbnail: AI teams explained, with a presenter and a manager agent above four specialists." width="1280" height="720" loading="lazy" decoding="async" /></a>
+<figure class="bp-video">
+<a href="https://www.youtube.com/watch?v=VCm9BvroE5M" target="_blank" rel="noopener"><img src="/media/blog/five-ways/video-poster.jpg" alt="Video thumbnail: AI teams explained, with a presenter and a manager agent above four specialists." width="1280" height="720" loading="lazy" decoding="async" /></a>
 <figcaption>Watch on YouTube: why a team of AI agents, and the five ways it can work (8 minutes).</figcaption>
 </figure>
 

@@ -1,138 +1,137 @@
 ---
-title: "Chatbot, agent, équipe ou workflow : lequel vous faut-il ?"
-description: "Un chatbot répond, un agent fait une tâche, une équipe se partage un travail, un workflow suit un chemin fixe. Comment les distinguer et choisir le bon pour votre travail."
+title: "Chatbot, agent IA, équipe IA ou automatisation : lequel vous faut-il ?"
+seoTitle: "Chatbot, agent IA, équipe ou automatisation : lequel ?"
+description: "Un chatbot répond, un agent IA fait une tâche, une équipe se partage un travail, une automatisation suit des étapes fixes. Comment les distinguer et choisir."
 pubDate: 2026-10-10
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["basics", "workflows"]
-thumb: "/media/blog/thumbs/chatbot-agent-team-or-workflow.jpg"
+thumb: "/media/blog/thumbs/fr-chatbot-agent-team-or-workflow.jpg"
+image: "/media/blog/four-kinds/fr-cover.png"
+imageAlt: "Couverture avec le titre « Chatbot, agent IA, équipe IA ou automatisation ? » et un chemin qui se divise en quatre : une bulle de discussion, un agent, une équipe et des étapes fixes."
 lang: fr
 faq:
-  - q: "Quelle est la différence entre un chatbot et un agent d'IA ?"
-    a: "Un chatbot répond à ce que vous demandez, par du texte. Un agent d'IA reçoit un rôle et des outils, et travaille vers un résultat : il cherche des informations, lit des documents, vérifie, et livre quelque chose que vous pouvez utiliser."
-  - q: "Quand ai-je besoin d'une équipe plutôt que d'un seul agent ?"
-    a: "Quand le travail comporte des parties distinctes qui demandent des savoir-faire différents, quand une partie doit en vérifier une autre, ou quand les étapes dépendent de la demande. Pour une seule tâche bien définie, un agent suffit."
-  - q: "Un workflow vaut-il mieux qu'une équipe ?"
-    a: "Aucun n'est meilleur que l'autre. Un workflow suit le chemin que vous avez dessiné, à l'identique à chaque fois, ce qui convient aux processus qui doivent rester constants. Une équipe choisit elle-même son chemin, ce qui convient au travail où chaque demande est différente."
-  - q: "Puis-je combiner un workflow et une équipe ?"
-    a: "Oui. Un montage courant est un workflow qui compte une équipe parmi ses étapes : le workflow garantit le processus d'ensemble, et l'équipe s'occupe de la partie qui demande du jugement."
-  - q: "L'un d'eux demande-t-il du code ?"
-    a: "Pas dans Agentivity. Agents, équipes et workflows se construisent tous dans le Studio, avec des noms, des descriptions en mots simples et du glisser-déposer."
+  - q: "Quelle est la différence entre un agent IA et un chatbot ?"
+    a: "Un chatbot répond à ce que vous demandez, en texte, et le travail reste pour vous. Un agent IA reçoit un rôle, des outils et un objectif, et il travaille jusqu'au résultat : il cherche, lit des documents, vérifie, et livre quelque chose que vous pouvez utiliser."
+  - q: "Un chatbot peut-il devenir un agent ?"
+    a: "Oui, quand vous lui confiez un métier. Le même modèle d'IA devient un agent dès qu'il a un rôle, des instructions, des outils qu'il peut utiliser et un résultat à livrer. La fenêtre de discussion peut rester : ce qui change, c'est que le travail est fait."
+  - q: "Quelle est la différence entre un agent IA et une automatisation ?"
+    a: "Un agent décide lui-même comment arriver au résultat, dans le rôle que vous lui avez donné. Une automatisation suit les étapes que vous avez dessinées, dans le même ordre à chaque fois. Prenez un agent quand la tâche demande du jugement, et une automatisation quand le processus doit être identique pour tout le monde."
+  - q: "Quand faut-il une équipe d'agents ?"
+    a: "Quand le travail réunit plusieurs rôles qui demandent des outils, des connaissances ou des autorisations différents, ou quand un membre doit en vérifier un autre. Pour une mission qui se dit en une phrase, un seul agent est le bon choix."
+  - q: "Peut-on combiner une automatisation et une équipe ?"
+    a: "Oui. Une automatisation peut confier l'une de ses étapes à un agent ou à toute une équipe. L'automatisation garde le même processus à chaque fois, et l'équipe traite la partie qui demande du jugement."
+  - q: "Faut-il du code ?"
+    a: "Pas dans Agentivity. Les agents, les équipes et les automatisations se construisent dans le Studio, avec des noms, des descriptions en mots simples et du glisser-déposer."
 ---
 
-Un chatbot répond à une question. Un agent fait une tâche. Une équipe répartit un travail entre plusieurs spécialistes. Un workflow suit un chemin que vous avez dessiné, de la même façon à chaque fois. Ce sont quatre outils différents, et la plupart des déceptions avec l'IA au travail viennent de ce qu'on a utilisé l'un là où il en fallait un autre.
+Vous utilisez déjà un chatbot. Vous demandez, il répond, et ensuite le travail est toujours pour vous : vous copiez la réponse, vous la vérifiez, vous la collez ailleurs, et vous revenez avec la question suivante.
 
-Ce guide les distingue en mots simples et vous aide à choisir.
+Maintenant, tous les outils parlent d'agents IA, d'équipes d'agents et d'automatisations, et ce ne sont pas quatre noms pour la même chose. Un chatbot répond à des questions. Un agent IA fait une tâche avec des outils. Une équipe IA partage un travail plus large entre plusieurs agents, chacun avec son rôle. Une automatisation suit les étapes que vous avez dessinées, de la même manière à chaque fois. Dans la plupart des cas réels, on les combine.
 
-## Les quatre en un coup d'œil
+Ce guide distingue les quatre avec des mots simples. Il se termine par cinq questions qui vous aident à choisir le bon pour le travail que vous avez en tête.
 
-| | Ce qu'il fait | Vous obtenez | À utiliser quand |
-|---|---|---|---|
-| Chatbot | Répond à ce que vous demandez | Du texte à lire | Vous avez besoin d'une réponse ou d'un premier jet |
-| Agent | Mène à bien une tâche avec des outils | Un résultat utilisable | La tâche est bien définie et se répète |
-| Équipe | Répartit un travail entre spécialistes | Un travail terminé | Le travail a plusieurs parties et varie |
-| Workflow | Suit un chemin fixe, étape par étape | Le même processus à chaque fois | La régularité compte plus que la souplesse |
+## Les quatre en un tableau
 
-## Qu'est-ce qu'un chatbot ?
+<figure>
+<img src="/media/blog/four-kinds/fr-four.svg" alt="Les quatre en un coup d'œil : un chatbot vous donne une réponse, un agent IA fait une tâche avec des outils, une équipe IA partage un travail sous un manager, une automatisation suit des étapes fixes." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-Un chatbot, c'est un seul modèle d'IA qui répond à ce que vous tapez. Vous demandez, il répond, et ce que vous faites de la réponse ne dépend que de vous.
+| | Ce qu'il fait | Qui décide des étapes | Vous obtenez | Idéal pour |
+|---|---|---|---|---|
+| Chatbot | Répond à ce que vous demandez | Vous, une question à la fois | Un texte à lire | Une réponse ou un premier jet |
+| Agent IA | Fait une tâche avec des outils | L'agent, dans son rôle | Un résultat utilisable | Une mission claire qui revient souvent |
+| Équipe IA | Partage un travail entre spécialistes | L'équipe, dans les rôles donnés | Un travail terminé | Un travail à plusieurs rôles |
+| Automatisation | Suit des étapes fixes | Vous, le jour où vous l'avez dessinée | Le même processus à chaque fois | Un processus qui ne doit pas changer |
 
-Il est très bon pour expliquer, résumer, reformuler et vous lancer face à une page blanche. Sa limite : le travail reste à votre charge. Vous copiez la réponse, la vérifiez, la collez quelque part, et revenez avec la question suivante. Dix étapes d'un travail, ce sont dix échanges, avec vous au milieu de chacun.
+## Un chatbot répond
 
-**Choisissez un chatbot quand** vous voulez de l'aide pour réfléchir ou écrire, une question à la fois.
+Un chatbot est un modèle d'IA qui répond à ce que vous écrivez. Il est très bon pour expliquer, résumer, réécrire, et vous aider à commencer devant une page vide.
 
-## Qu'est-ce qu'un agent d'IA ?
+Sa limite : vous restez au milieu. Un travail en dix étapes, ce sont dix échanges, et c'est vous qui portez le résultat de l'un à l'autre. Choisissez un chatbot quand vous voulez de l'aide pour réfléchir ou pour écrire, une question à la fois.
 
-Un agent est un modèle d'IA à qui l'on a confié un travail. Trois choses font la différence :
+## Un agent IA fait la tâche
 
-- **un rôle**, décrit en mots simples, comme vous briefez un nouveau collègue ;
-- **des outils** qu'il peut utiliser : chercher sur le web, lire un document, envoyer un e-mail, écrire un fichier ;
-- **un objectif** : ce qu'il doit livrer.
+Confiez un métier au même modèle d'IA, et il devient un agent. Trois choses font la différence : un rôle, écrit avec des mots simples comme vous le diriez à un nouveau collègue ; des outils qu'il peut utiliser, comme chercher sur le web, lire un document ou écrire un fichier ; et un objectif, le résultat qu'il doit livrer.
 
-Là où un chatbot répond, un agent travaille vers un résultat. Un agent chargé des factures fournisseurs ne vous explique pas comment vérifier une facture. Il lit les factures que vous lui donnez, classe chacune, vérifie les chiffres et vous donne les totaux.
+Voilà la différence essentielle entre un agent IA et un chatbot : l'agent agit. Un agent chargé des factures fournisseurs n'explique pas comment vérifier une facture. Il lit les factures que vous lui donnez, classe chacune, vérifie les chiffres et donne les totaux. Nous le montrons dans [un agent qui traite les factures](/blog/ai-invoice-processing-one-agent/) (en anglais).
 
-**Choisissez un agent quand** la tâche est unique, bien définie et revient souvent.
+Un seul agent peut aller loin. Avec des instructions claires et les bons outils, il mène seul un travail long et difficile. Choisissez un agent quand la mission se dit en une phrase. Voir [les agents IA dans Agentivity](/fr/agents/).
 
-## Qu'est-ce qu'une équipe d'agents ?
+## Une équipe IA se partage le travail
 
-Une équipe, c'est plusieurs agents, chacun avec son propre rôle, et une règle sur la façon dont ils travaillent ensemble. Un seul travail, réparti entre spécialistes.
+Une équipe, ce sont plusieurs agents autour d'un même travail, organisés comme les personnes d'une entreprise. Chaque membre a un rôle, ses outils, ses connaissances et seulement les accès dont il a besoin. L'agent qui prépare un paiement est le seul à pouvoir toucher à l'outil de paiement. L'agent qui vérifie ne peut que lire.
 
-Organiser un voyage en est un bon exemple. Un agent seul devrait maîtriser à la fois les vols, les hôtels, les transferts, les restaurants, les visas et les budgets. Une équipe découpe tout cela : un manager lit la demande et confie chaque partie à un spécialiste, et chaque spécialiste fait une seule chose et rend compte.
+On ne construit donc pas une équipe parce qu'une tâche serait trop difficile pour un agent. On la construit parce que le travail réunit plusieurs rôles, et que ces rôles ne doivent pas partager les mêmes outils ni les mêmes autorisations. C'est [ce qu'est un système multi-agents](/fr/blog/what-is-a-multi-agent-system/).
+
+Préparer un voyage est un bon exemple. Un manager lit la demande et confie chaque partie à un spécialiste : un pour les vols, un pour les hôtels, un pour le budget. Chaque spécialiste fait sa partie et rend compte, et le manager décide qui travaille ensuite. Deux demandes différentes ne passent pas par les mêmes étapes.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/team-manager.jpg" width="1000" height="950" style="max-width: 440px;">
 <source src="/media/team-manager.mp4" type="video/mp4" />
 </video>
-<figcaption>Un manager qui confie le travail à des spécialistes et rassemble leurs réponses. Enregistré depuis le produit.</figcaption>
+<figcaption>Un manager confie le travail à des spécialistes et réunit leurs réponses. Filmé dans le produit.</figcaption>
 </figure>
 
-Une équipe s'adapte aussi. Le manager décide de quels spécialistes une demande a besoin : deux demandes différentes ne passent donc pas par les mêmes étapes.
+Le manager est une façon d'organiser une équipe, et il en existe quatre autres : lisez [comment les agents d'une équipe travaillent ensemble](/fr/blog/how-ai-agents-work-together/). Choisissez une équipe quand le travail réunit plusieurs rôles, quand un membre doit en vérifier un autre, ou quand chaque demande a besoin de son propre plan. Voir [les équipes IA](/fr/teams/).
 
-**Choisissez une équipe quand** le travail a des parties distinctes, quand une partie doit en vérifier une autre, ou quand chaque demande est un peu différente. Il existe [cinq façons d'organiser une équipe](/fr/blog/how-ai-agents-work-together).
+## Une automatisation suit les étapes que vous avez dessinées
 
-## Qu'est-ce qu'un workflow ?
+Une automatisation, que certains outils appellent un workflow, est un chemin dessiné à l'avance, étape par étape : faire ceci, puis cela, et si cette condition est vraie aller ici, sinon aller là. Elle tourne de la même manière à chaque fois.
 
-Un workflow est un chemin dessiné à l'avance, case par case : faites ceci, puis cela ; si cette condition est remplie, allez ici, sinon allez là. Il se déroule de la même façon à chaque fois.
-
-Certaines de ses cases peuvent utiliser l'IA, par exemple pour lire un document ou évaluer un texte. D'autres relèvent de la simple logique : une condition, un calcul, une pause pour demander à une personne.
+Certaines de ses étapes peuvent utiliser l'IA, par exemple pour lire un document. D'autres sont de la logique simple : une condition, un calcul, un formulaire, une pause pour demander à une personne.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/cv-screening.jpg" width="1418" height="770">
 <source src="/media/cv-screening.mp4" type="video/mp4" />
 </video>
-<figcaption>Un workflow dans le Studio d'Agentivity : l'exemple CV Screening, d'abord de près, puis en entier. Enregistré depuis le produit.</figcaption>
+<figcaption>Une automatisation dans le Studio d'Agentivity : l'exemple du tri de CV, d'abord de près, puis en entier. Filmé dans le produit.</figcaption>
 </figure>
 
-Sa force, c'est la prévisibilité. Dans l'[exemple du CV screening](/fr/solutions/cv-screener), chaque candidature passe par les mêmes étapes avec les mêmes critères, et vous pouvez montrer ensuite quel chemin chacune a pris.
+Sa force : vous savez ce qui va se passer. Dans [l'exemple du tri de CV](/fr/solutions/cv-screener/), chaque candidature passe par les mêmes étapes avec les mêmes critères, et vous pouvez montrer après coup quel chemin chacune a suivi. Choisissez une automatisation quand le processus doit être identique pour tout le monde, et quand vous devez pouvoir expliquer ce qui s'est passé. Voir [les automatisations](/fr/workflows/) dans Agentivity.
 
-**Choisissez un workflow quand** le processus doit être identique pour tout le monde, et quand vous devez pouvoir expliquer ce qui s'est passé.
+## Agent IA ou automatisation : qui décide de la suite ?
 
-## Équipe ou workflow : comment décider ?
+C'est le choix sur lequel on hésite le plus, et une question le règle : qui décide de ce qui se passe ensuite ?
 
-C'est le choix sur lequel on hésite le plus. Une question suffit à trancher : **qui décide de ce qui se passe ensuite ?**
+Dans une automatisation, c'est vous, le jour où vous l'avez dessinée. Le chemin est fixe. Dans un agent ou une équipe, c'est l'IA, dans les rôles que vous avez donnés. Le chemin dépend de la demande.
 
-Dans un workflow, c'est vous qui avez décidé, en le dessinant. Le chemin est fixe.
+Prenez donc une automatisation quand les étapes sont les mêmes à chaque fois et que l'équité ou un contrôle ultérieur compte : trier des CV, traiter un formulaire, vérifier un document selon des règles. Prenez un agent ou une équipe quand les étapes dépendent de la demande : préparer, chercher, conseiller, traiter des demandes avec des exceptions.
 
-Dans une équipe, c'est l'équipe qui décide, dans le cadre des rôles que vous lui avez donnés. Le chemin dépend de la demande.
+## Vous pouvez les combiner, et c'est souvent le mieux
 
-Donc :
+<figure>
+<img src="/media/blog/four-kinds/fr-mixed.svg" alt="Une automatisation avec une équipe à l'intérieur : un formulaire, une vérification, une équipe IA pour la partie ouverte, une personne qui valide, puis l'envoi du résultat." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-- **Mêmes étapes à chaque fois, et l'équité ou l'audit comptent :** un workflow. Trier des CV, traiter un formulaire, vérifier un document par rapport à des règles.
-- **Des étapes qui dépendent de la demande :** une équipe. Planifier, rechercher, conseiller, traiter des demandes avec des exceptions.
+Une automatisation peut confier l'une de ses étapes à un agent, ou à toute une équipe.
 
-## Peut-on les combiner ?
+Imaginez une demande qui arrive par un formulaire. L'automatisation vérifie qu'elle est complète. Elle confie la partie ouverte du travail à une équipe. Puis elle s'arrête, et [une personne valide](/fr/blog/human-in-the-loop-ai/) avant l'envoi du résultat. L'automatisation garde le même processus à chaque fois. L'équipe traite la seule étape qui demande du jugement.
 
-Oui, et c'est souvent la meilleure réponse.
+Cela marche aussi dans l'autre sens : une automatisation peut être membre d'une équipe, pour la partie qui doit suivre des étapes fixes.
 
-Un workflow peut compter une équipe parmi ses étapes. Le workflow garantit le processus d'ensemble : recevoir la demande, vérifier qu'elle est complète, la transmettre, demander une approbation, envoyer le résultat. L'équipe s'occupe de la seule étape qui demande du jugement.
-
-Vous avez la prévisibilité d'un workflow là où vous en avez besoin, et la souplesse d'une équipe là où elle aide.
-
-## Et où intervient une app ?
-
-Un agent, une équipe ou un workflow fait son travail sur un serveur. La façon dont les gens y accèdent est un choix à part.
-
-Bien souvent, aucune app n'est nécessaire : vous le lancez, il travaille, et il vous sollicite par e-mail, sur Slack ou dans un formulaire quand une décision vous revient. Quand l'expérience compte, une équipe peut fonctionner derrière une application qui s'adapte à chaque personne. C'est ce que nous appelons une [VibeApp](/fr/blog/what-is-a-vibeapp).
+Et comment les gens accèdent-ils à tout cela ? Souvent, aucune application n'est nécessaire : le travail tourne, et il vous rejoint par e-mail, sur Slack ou dans un formulaire quand une décision vous revient. Quand l'expérience compte, une équipe peut se placer derrière une application qui s'adapte à chaque personne. Nous les appelons des [VibeApps](/fr/blog/what-is-a-vibeapp/).
 
 ## Une façon rapide de choisir
 
-Parcourez cette liste et arrêtez-vous au premier « oui ».
+<figure>
+<img src="/media/blog/four-kinds/fr-choose.svg" alt="Un arbre de décision en cinq questions : une réponse ou un premier jet, un chatbot ; une mission en une phrase, un agent IA ; la même manière à chaque fois, une automatisation ; plusieurs rôles, une équipe IA ; étapes fixes et jugement, une automatisation avec une équipe à l'intérieur." width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
-1. **Vous avez seulement besoin d'une réponse ou d'un brouillon ?** Un chatbot.
-2. **C'est une tâche claire qui se répète ?** Un agent.
-3. **Cela doit-il se dérouler à l'identique à chaque fois ?** Un workflow.
-4. **Cela comporte-t-il plusieurs parties, ou change-t-il à chaque demande ?** Une équipe.
-5. **Faut-il à la fois un processus fixe et un peu de jugement ?** Un workflow avec une équipe à l'intérieur.
+Descendez ces cinq questions et arrêtez-vous au premier oui.
+
+1. **Vous faut-il seulement une réponse ou un premier jet ?** Un chatbot.
+2. **La mission se dit-elle en une phrase ?** Un agent IA.
+3. **Le travail doit-il tourner de la même manière à chaque fois ?** Une automatisation.
+4. **Le travail réunit-il plusieurs rôles, avec des outils ou des accès différents ?** Une équipe IA.
+5. **Faut-il à la fois des étapes fixes et du jugement ?** Une automatisation avec une équipe à l'intérieur.
 
 Si vous hésitez entre deux, commencez par le plus simple. Un agent qui fait bien une tâche est un meilleur début qu'une équipe que vous n'arrivez pas à suivre.
 
-## Ce qu'ils ont en commun
+## Quel que soit votre choix, deux choses restent vraies
 
-Quel que soit votre choix, deux choses restent vraies.
+Une personne garde la main. Un agent, une équipe ou une automatisation bien construits s'arrêtent et demandent quand une décision revient à une personne. Vous décidez où placer ces arrêts.
 
-**Une personne garde la main.** Un agent, une équipe ou un workflow bien construit s'arrête et demande quand une décision revient à une personne. C'est à vous de décider où placer ces arrêts : voir [où une personne doit garder la main](/fr/blog/human-in-the-loop-ai).
+Et le résultat dépend du brief. Un rôle flou donne un travail flou, exactement comme avec un nouveau collègue. Le temps passé à décrire clairement le travail n'est jamais perdu.
 
-**Le résultat dépend du brief.** Un rôle flou donne un travail flou, exactement comme avec un nouveau collègue. Le temps passé à bien décrire le travail n'est jamais perdu.
-
-## En bref
-
-Utilisez un chatbot pour des réponses, un agent pour une tâche, une équipe pour un travail en plusieurs parties, et un workflow pour un processus qui ne doit pas varier. Combinez un workflow et une équipe quand vous avez besoin des deux. Vous pouvez [voir un agent, une équipe et un workflow se construire](/fr/how-it-works) en trois courts clips, sans une ligne de code.
+Vous pouvez [voir un agent, une équipe et une automatisation se construire](/fr/how-it-works/) en trois courts clips, sans une ligne de code.

@@ -67,8 +67,8 @@ Les agents ne sont donc pas des copies les uns des autres, et ils ne répondent 
 
 Nous expliquons les raisons de construire une équipe, et nous en montrons une au travail, dans cette vidéo (en anglais). Les cinq façons de travailler commencent à 5:02.
 
-<figure>
-<a href="https://www.youtube.com/watch?v=VCm9BvroE5M"><img src="/media/blog/five-ways/video-poster.jpg" alt="Vignette de la vidéo « AI teams explained » : un présentateur, et un agent manager au-dessus de quatre spécialistes." width="1280" height="720" loading="lazy" decoding="async" /></a>
+<figure class="bp-video">
+<a href="https://www.youtube.com/watch?v=VCm9BvroE5M" target="_blank" rel="noopener"><img src="/media/blog/five-ways/video-poster.jpg" alt="Vignette de la vidéo « AI teams explained » : un présentateur, et un agent manager au-dessus de quatre spécialistes." width="1280" height="720" loading="lazy" decoding="async" /></a>
 <figcaption>À voir sur YouTube, en anglais : pourquoi une équipe d'agents IA, et les cinq façons dont elle peut travailler (8 minutes).</figcaption>
 </figure>
 
