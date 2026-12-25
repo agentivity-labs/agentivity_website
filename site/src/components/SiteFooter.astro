@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 import GitHubIcon from './GitHubIcon.astro';
+import { withAcademy } from '../lib/academy';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -31,7 +32,7 @@ const t = useTranslations(lang);
       {t.footer.cols.map((col) => (
         <div class="sf-col">
           <h4>{col.title}</h4>
-          {col.links.map((link) => (
+          {withAcademy(col.links).map((link) => (
             link.external
               ? <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
               : <a href={link.href}>{link.label}</a>

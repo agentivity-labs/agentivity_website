@@ -10,18 +10,36 @@
         "href": "/fr/services"
       },
       {
-        "label": "Blog",
-        "href": "/fr/blog"
+        "menu": "learn"
       },
       {
         "label": "Tarifs",
         "href": "/fr/pricing"
-      },
-      {
-        "label": "Docs",
-        "href": "/fr/docs"
       }
     ],
+    "learn": {
+      "label": "Apprendre",
+      "items": [
+        {
+          "icon": "academy",
+          "label": "Academy",
+          "body": "Apprendre en faisant, un tutoriel à la fois",
+          "href": "/fr/academy/"
+        },
+        {
+          "icon": "docs",
+          "label": "Docs",
+          "body": "La référence de chaque fonction",
+          "href": "/fr/docs"
+        },
+        {
+          "icon": "blog",
+          "label": "Blog",
+          "body": "Articles et guides",
+          "href": "/fr/blog"
+        }
+      ]
+    },
     "product": {
       "label": "Produit",
       "intro": {
@@ -405,6 +423,10 @@
           {
             "label": "Docs",
             "href": "/fr/docs"
+          },
+          {
+            "label": "Academy",
+            "href": "/fr/academy/"
           },
           {
             "label": "Synergi",

@@ -3,14 +3,16 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { withAcademy } from '../lib/academy';
 
 const lang = 'en';
-const links = [
+const links = withAcademy([
   { label: 'Solutions', href: '/solutions' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Academy', href: '/academy/' },
   { label: 'Services', href: '/services' },
-];
+]);
 ---
 <Base title="Page not found | Agentivity" description="This page does not exist, or it has moved." lang={lang} noindex={true} look="editorial">
 

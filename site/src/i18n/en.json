@@ -3,10 +3,17 @@
     "links": [
       { "label": "Synergi",      "href": "https://synergi.agentivity.io" },
       { "label": "Services",     "href": "/services" },
-      { "label": "Blog",         "href": "/blog" },
-      { "label": "Pricing",      "href": "/pricing" },
-      { "label": "Docs",         "href": "/docs" }
+      { "menu": "learn" },
+      { "label": "Pricing",      "href": "/pricing" }
     ],
+    "learn": {
+      "label": "Learn",
+      "items": [
+        { "icon": "academy", "label": "Academy", "body": "Learn by doing, one tutorial at a time", "href": "/academy/" },
+        { "icon": "docs",    "label": "Docs",    "body": "The reference for every feature",        "href": "/docs" },
+        { "icon": "blog",    "label": "Blog",    "body": "Articles and guides",                    "href": "/blog" }
+      ]
+    },
     "product": {
       "label": "Product",
       "intro": {
@@ -352,6 +359,7 @@
           { "label": "Services",       "href": "/services" },
           { "label": "Pricing",        "href": "/pricing" },
           { "label": "Docs",           "href": "/docs" },
+          { "label": "Academy",        "href": "/academy/" },
           { "label": "Synergi",        "href": "https://synergi.agentivity.io", "external": true },
           { "label": "Labs",           "href": "https://labs.agentivity.io", "external": true }
         ]

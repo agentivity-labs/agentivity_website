@@ -88,6 +88,8 @@ export default defineConfig({
       },
     }),
     sitemap({
+      // The Academy is a static build copied into public/academy/ (src/lib/academy.ts); it brings its own sitemap, listed in the index.
+      customSitemaps: ['https://www.agentivity.io/academy/sitemap-academy.xml'],
       // Landing pages under /lp/ are campaign pages, the creators page (/partners/creators) is given by email during its pilot (the affiliate page, /partners/affiliates, is indexed), the pages shown after a sign-up are thank-you pages, and "find my
       // workspace" (/find), the badges of /featured and the press kit of /brand are not for search (noindex): they stay
       // out of the sitemap too.

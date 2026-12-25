@@ -4,6 +4,7 @@ import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 import { getCollection } from 'astro:content';
 import GitHubIcon from './GitHubIcon.astro';
+import { withAcademy } from '../lib/academy';
 
 interface Props {
   lang: Lang;
@@ -32,6 +33,10 @@ const ctaText = ctaLabel ?? t.nav.cta;
 const menuLabel = lang === 'fr' ? 'Ouvrir le menu' : 'Open menu';
 const navLabel = lang === 'fr' ? 'Navigation principale' : 'Main navigation';
 const product = t.nav.product;
+// The Learn menu (Academy, Docs, Blog) takes the place of the { "menu": "learn" } entry of the links; the Academy shows once
+// its pages are in public/ (src/lib/academy.ts).
+const learn = { ...t.nav.learn, items: withAcademy(t.nav.learn.items) };
+const isLearn = (link: object): link is { menu: string } => 'menu' in link;
 // The Solutions menu, in both languages since 2026-11-19 (KB-0147): solutions by department, and who they are built for. A group shows once one
 // of its solutions is live in the trial (display rule A, 2026-11-11); a solution links only once its page exists, the others say
 // "coming soon".
@@ -44,11 +49,15 @@ const kind = (href: string) => (turnkey.has(href.split('/').filter(Boolean).pop(
 const here = Astro.url.pathname.replace(/\/$/, '');
 const isHere = (href: string) => !href.includes('#') && href.replace(/\/$/, '') === here;
 const productHere = product.groups.some((group) => group.items.some((item) => isHere(item.href))) || isHere(product.intro.href);
+const learnHere = learn.items.some((item) => here.startsWith(item.href.replace(/\/$/, '')));
 const solutionsHere = here === '/solutions' || groups.some((group) => group.items.some((item: any) => item.href && isHere(item.href)))
   || (solutions?.built_for.items.some((item) => isHere(item.href)) ?? false);
 // Line icons of the Product menu, drawn on a 24px grid with the current colour.
 const icons: Record<string, string> = {
   team: '<circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="12" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M12 7.6v7.8M10.3 7l-4 8.6M13.7 7l4 8.6"/>',
+  academy: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c1.5 1.4 3.4 2.1 5.5 2.1s4-.7 5.5-2.1V11M21.5 9v5.5"/>',
+  docs: '<path d="M4 5.5C6.6 4.4 9.4 4.4 12 6c2.6-1.6 5.4-1.6 8-.5v13c-2.6-1.1-5.4-1.1-8 .5-2.6-1.6-5.4-1.6-8-.5z"/><path d="M12 6v13"/>',
+  blog: '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h7M8.5 8.5h3"/>',
   agent: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>',
   workflow: '<rect x="3" y="4" width="6" height="5" rx="1.4"/><rect x="15" y="4" width="6" height="5" rx="1.4"/><rect x="9" y="15" width="6" height="5" rx="1.4"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/>',
   prompt: '<path d="M4 6h10M4 12h7M4 18h10"/><path d="m16 11 2.2 2.2L22 9.4"/>',
@@ -81,7 +90,24 @@ const icons: Record<string, string> = {
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
         )}
-        {t.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+        {t.nav.links.map((link) => isLearn(link)
+          ? (
+            <span class="lm-wrap">
+              <button class:list={['pm-trigger', { 'is-current': learnHere }]} type="button" aria-expanded="false" aria-controls="lm-panel">
+                {learn.label}
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <span class="pm-panel lm-panel" id="lm-panel">
+                {learn.items.map((item) => (
+                  <a class:list={['pm-item', { 'is-current': isHere(item.href) }]} href={item.href} aria-current={isHere(item.href) ? 'page' : undefined}>
+                    <span class="pm-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[item.icon]} /></span>
+                    <span class="pm-txt"><b>{item.label}</b><span>{item.body}</span></span>
+                  </a>
+                ))}
+              </span>
+            </span>
+          )
+          : <a href={link.href}>{link.label}</a>)}
       </nav>
     )}
 
@@ -199,7 +225,16 @@ const icons: Record<string, string> = {
           </div>
         </details>
       )}
-      {t.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {t.nav.links.map((link) => isLearn(link)
+        ? (
+          <details class="sh-menu-product" open={learnHere}>
+            <summary>{learn.label}</summary>
+            <div class="sh-menu-group">
+              {learn.items.map((item) => <a href={item.href}>{item.label}</a>)}
+            </div>
+          </details>
+        )
+        : <a href={link.href}>{link.label}</a>)}
       <a href={t.site.github_href} target="_blank" rel="noopener noreferrer">{t.site.github}</a>
     </nav>
     <a class="ed-btn ed-btn--navy sh-menu-cta" href={cta} {...ctaTarget}>{ctaText}</a>
@@ -282,6 +317,10 @@ const icons: Record<string, string> = {
   opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .16s ease, transform .16s ease, visibility .16s;
 }
 .pm-panel.is-open { opacity: 1; visibility: visible; transform: none; }
+/* Learn menu: three entries, in a small panel under its button rather than across the page. */
+.lm-wrap { position: relative; display: inline-flex; }
+.pm-panel.lm-panel { left: -22px; right: auto; top: calc(100% + 17px); width: 330px; padding: 10px; border: 1px solid var(--ed-line); border-radius: 14px; }
+.lm-panel .pm-item { white-space: normal; }
 /* Solutions menu: the groups by department, and the "Built for" column */
 .sm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px 36px; padding-block: 26px 24px; }
 .sm-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; padding: 0 12px; }
