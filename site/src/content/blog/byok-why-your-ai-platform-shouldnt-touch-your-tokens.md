@@ -31,7 +31,7 @@ If you work in cloud security, you may know another BYOK, which is about encrypt
 
 ## What an API key is, and what changes when it is yours
 
-An API key is a long secret code that a program shows to a service, like a badge at the door of an office. The AI provider reads it and knows whose account to use. It does not know who is holding the badge.
+An API key is a long secret code that a program shows to a service, like a badge at the door of an office. The AI provider reads it and knows whose account to use. It does not know who is holding the badge. Our Academy has a short lesson with [what an API key is, explained](/academy/providers-models-and-keys/).
 
 An AI agent needs this badge each time it thinks, because the AI model is not inside the agent. It runs at a provider, such as OpenAI, Anthropic or Google. So there is always a key somewhere. The question is whose key it is.
 

@@ -31,7 +31,7 @@ Si vous travaillez dans la sécurité du cloud, vous connaissez peut-être un au
 
 ## Ce qu'est une clé API, et ce qui change quand elle est à vous
 
-Une clé API est un long code secret qu'un programme présente à un service, comme un badge à l'entrée d'un bureau. Le fournisseur d'IA la lit et sait quel compte utiliser. Il ne sait pas qui tient le badge.
+Une clé API est un long code secret qu'un programme présente à un service, comme un badge à l'entrée d'un bureau. Le fournisseur d'IA la lit et sait quel compte utiliser. Il ne sait pas qui tient le badge. Notre Academy a une courte leçon sur [ce qu'est une clé API](/fr/academy/providers-models-and-keys/).
 
 Un agent IA a besoin de ce badge chaque fois qu'il réfléchit, car le modèle d'IA n'est pas dans l'agent. Il tourne chez un fournisseur, comme OpenAI, Anthropic ou Google. Il y a donc toujours une clé quelque part. La question est de savoir à qui elle appartient.
 
