@@ -13,6 +13,7 @@ import ProcessCanvas from './ProcessCanvas.astro';
 import StudyContact from './StudyContact.astro';
 import { useTranslations, getLocalePath, type Lang } from '../../i18n/utils';
 import { solutionStrings } from './strings';
+import { solutionArticles } from '../../data/solution-articles';
 
 interface CaseHero { eyebrow: string; h1: string; h1_accent: string; lead: string; facts: { label: string; value: string }[] }
 interface Props {
@@ -26,6 +27,8 @@ interface Props {
 }
 const { solution, lang, frame = 'solution', caseHero } = Astro.props;
 const { page: pg, process: pr } = solution;
+// The article that explains the team, on the English page only (src/data/solution-articles.ts).
+const teamArticle = lang === 'en' ? solutionArticles[pg.slug] : undefined;
 const s = solutionStrings(lang);
 const t = useTranslations(lang) as any;
 const local = (path: string) => getLocalePath(lang, path);
@@ -204,6 +207,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
             <header class="ed-sec-head">
               <h2 class="ed-h2 ed-h2--md">{pg.team.title}</h2>
               <p class="ed-sec-sub">{pg.team.lead}</p>
+              {teamArticle && <p class="ed-sec-sub">{teamArticle.before} <a class="ed-link" href={teamArticle.href}>{teamArticle.label}</a>.</p>}
             </header>
             <ul class="sp-team">
               {pg.team.members.map(([name, what]: string[]) => <li><span class="sp-ag"><img src={media('logos/agentivity-white.svg')} alt="" width="19" height="19" /></span><div><b>{name}</b><p>{what}</p></div></li>)}

@@ -75,6 +75,7 @@ export const shoppingLab: AppPage = {
     eyebrow: 'The AI team',
     h2: 'Nine agents, one purchase.',
     lead: 'The shopper talks to one agent only. The others each do one job, from reading a store to writing the report.',
+    more: { before: 'Read', label: 'how the team is built', href: '/blog/ai-agents-compare-products-shopping-lab/' },
     lead_member: member('needs-analyst', 'NA', 'Needs Analyst', '#5B4BDB', 'Talks to the shopper', 'Asks only what is missing: budget, must-haves, what to avoid.'),
     members: [
       member('query-planner', 'QP', 'Query Planner', '#2F6BF0', 'The search', 'Turns the needs into the right search for each store.'),
@@ -130,14 +131,14 @@ export const shoppingLab: AppPage = {
       {
         t: 'The results',
         d: 'The team’s pick first, then the others by score, with the best price, the was price and the must-haves met.',
-        alt: 'Results: the team’s pick, Aurel Quiet 700, scored 92, then the other headphones by score',
-        shot: screen('results', 'Results: the team’s pick, Aurel Quiet 700, scored 92, then the other headphones by score'),
+        alt: 'Results: the team’s pick, Aurel Quiet 700, scored 91, then the other headphones by score',
+        shot: screen('results', 'Results: the team’s pick, Aurel Quiet 700, scored 91, then the other headphones by score'),
       },
       {
         t: 'Why this score',
         d: 'Each criterion with its weight, the offer in each store, what the reviews say and the specs.',
-        alt: 'A product: why 92, each criterion with its weight, and where to buy it',
-        shot: screen('product', 'A product: why 92, each criterion with its weight, and where to buy it'),
+        alt: 'A product: why 91, each criterion with its weight, and where to buy it',
+        shot: screen('product', 'A product: why 91, each criterion with its weight, and where to buy it'),
       },
       {
         t: 'Side by side',

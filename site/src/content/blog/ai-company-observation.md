@@ -5,6 +5,8 @@ pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
 thumb: "/media/blog/thumbs/ai-company-observation.jpg"
+image: "/media/blog/observation/cover.png"
+imageAlt: "The Observation view of an AI company in the Studio: a chief executive in the middle, and its departments of AI agents around it in coloured groups."
 lang: en
 draft: false
 faq:

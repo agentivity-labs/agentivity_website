@@ -11,6 +11,7 @@ import SolutionPower from './SolutionPower.astro';
 import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { brandLogos } from '../data/brand-logos';
 import '../styles/scroll-player.css';
+import { solutionArticles } from '../data/solution-articles';
 
 // Plain icons for the blocks that are not an app ("@schedule", "@desk", "@email" in a card's logos).
 const icons: Record<string, string> = {
@@ -31,6 +32,8 @@ const p = t.use_cases_page;
 const l = p.labels;
 const item: any = p.cases.find((entry: any) => entry.slug === slug);
 const st = item.story;
+// The article that explains the team, on the English page only (src/data/solution-articles.ts).
+const teamArticle = lang === 'en' ? solutionArticles[slug] : undefined;
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -154,6 +157,7 @@ const pw = st.power;
       <header class="ed-sec-head">
         <h2 class="ed-h2 ed-h2--md">{st.team.h2}</h2>
         <p class="ed-sec-sub">{st.team.lead}</p>
+        {teamArticle && <p class="ed-sec-sub">{teamArticle.before} <a class="ed-link" href={teamArticle.href}>{teamArticle.label}</a>.</p>}
       </header>
       <ul class="sx-team">
         {st.team.members.map((m: any, i: number) => (

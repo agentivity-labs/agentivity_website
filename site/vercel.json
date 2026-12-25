@@ -90,6 +90,8 @@
     }
   ],
   "redirects": [
+    { "source": "/blog/ai-team-cost{/}?", "destination": "/blog/how-to-make-ai-agents-use-less-energy/", "permanent": true },
+    { "source": "/fr/blog/ai-team-cost{/}?", "destination": "/fr/blog/how-to-make-ai-agents-use-less-energy/", "permanent": true },
     {
       "source": "/blog/ai-agent-topologies-sequential-group-chat-concurrent{/}?",
       "destination": "/blog/how-ai-agents-work-together/",

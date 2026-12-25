@@ -1,140 +1,115 @@
 ---
-title: "Comment construire votre première équipe d'agents d'IA sans code"
-description: "Un guide pas à pas pour construire une équipe d'agents d'IA sans code : choisir un travail, décrire chaque rôle en mots simples, choisir comment ils travaillent ensemble, tester et ajuster."
+title: "Construire un agent IA sans code, et savoir quand en faire une équipe"
+seoTitle: "Créer un agent IA sans code, puis une équipe"
+description: "Créez votre premier agent IA sans code : choisissez un travail, écrivez ses instructions, donnez-lui ses outils, testez-le. Puis faites-en une équipe."
 pubDate: 2026-10-10
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["basics", "teams"]
-thumb: "/media/blog/thumbs/build-ai-agent-team-without-code.jpg"
+thumb: "/media/blog/thumbs/fr-build-ai-agent-team-without-code.jpg"
+image: "/media/blog/build-ai-agent/fr-cover.png"
+imageAlt: "Deux écrans du Studio d'Agentivity : un agent IA avec son modèle et son outil, puis une équipe de trois agents."
 lang: fr
 faq:
-  - q: "Dois-je savoir coder ?"
-    a: "Non. Vous construisez l'équipe dans le Studio d'Agentivity avec des noms, des descriptions en mots simples et du glisser-déposer."
-  - q: "Combien de temps prend une première équipe ?"
-    a: "Une première version qui fonctionne, pour une petite équipe, prend un après-midi. L'essentiel de ce temps sert à décrire les rôles et à tester sur des cas réels, pas à manier l'outil."
-  - q: "Combien d'agents doit compter une première équipe ?"
-    a: "Deux ou trois. Par exemple un qui rassemble l'information, un qui rédige, un qui vérifie. N'ajoutez un membre que lorsqu'une tâche mérite clairement son propre spécialiste."
-  - q: "Quel modèle d'IA choisir ?"
-    a: "Commencez avec un seul modèle généraliste performant, chez le fournisseur que vous utilisez déjà, pour tous les membres. Une fois que l'équipe fonctionne, passez les étapes de routine sur un modèle plus léger et moins cher."
-  - q: "Puis-je réutiliser un agent dans une autre équipe ?"
-    a: "Oui. Un agent que vous avez créé est disponible quand vous construisez d'autres équipes : un bon chercheur ou un bon relecteur peut servir dans plusieurs d'entre elles."
+  - q: "Comment créer un agent IA sans coder ?"
+    a: "Choisissez un travail que vous connaissez bien. Dans un outil de création d'agents IA, écrivez avec des mots simples ce que l'agent doit faire. Donnez-lui les outils et les documents utiles, choisissez un modèle d'IA, et testez-le sur des cas réels avant d'utiliser son travail."
+  - q: "Quelle est la façon la plus simple de créer un agent IA ?"
+    a: "Décrivez le travail avec vos mots et laissez une IA préparer l'agent. Dans Agentivity, Winston pose quelques questions, montre un plan et construit un brouillon. Vous le vérifiez, et rien n'est ajouté tant que vous n'avez pas publié."
+  - q: "De quoi un agent IA a-t-il besoin pour travailler ?"
+    a: "De trois choses : un modèle d'IA, des instructions claires et les outils de son travail. Un outil peut lire une page web, chercher dans vos documents ou remplir un tableau. Beaucoup d'agents n'en demandent qu'un ou deux."
+  - q: "Quand faut-il une équipe plutôt qu'un seul agent ?"
+    a: "Quand le travail a des parties qui demandent des outils, des règles ou des accès différents. Un bon signe : une liste d'instructions qui s'allonge sans cesse. Confiez une partie à un deuxième agent, puis testez de nouveau."
+  - q: "Combien de temps faut-il pour créer un agent IA ?"
+    a: "La première version va vite, car vous écrivez surtout un court texte. Les essais prennent plus de temps, et c'est la partie qui compte. Prévoyez du temps pour essayer des cas réels et améliorer les instructions après chacun."
 ---
 
-Vous pouvez construire une équipe d'agents d'IA sans écrire de code, en six étapes : choisir un travail, lister les rôles, décrire chaque rôle en mots simples, choisir comment les membres travaillent ensemble, tester sur des cas réels, et décider où une personne approuve. L'outil, c'est la partie facile. La qualité de l'équipe vient de la clarté avec laquelle vous décrivez le travail.
+Vous pouvez construire un agent IA sans code : vous écrivez ce qu'il doit faire, comme vous l'expliqueriez à un nouveau collègue. Le plus difficile est de le dire clairement. Cet article en construit un avec vous, puis en fait une équipe.
 
-Ce guide suit ces six étapes dans le Studio d'Agentivity, avec un seul exemple du début à la fin.
+Voici toute la méthode en bref. Pour créer un agent IA, vous choisissez un travail et vous écrivez ses instructions. Vous lui donnez ses outils et un modèle d'IA, puis vous le testez sur des cas réels. Quand le travail devient trop grand pour un seul agent, vous en ajoutez d'autres et vous en faites une équipe.
 
-## Ce dont vous avez besoin avant de commencer
+Il vous faut un outil où faire tout cela à l'écran. Nous utilisons le nôtre, le Studio d'Agentivity. Il sert à créer sans code des [agents IA](/fr/agents/) et des [équipes IA](/fr/teams/). Il vous faut aussi un compte chez un fournisseur d'IA, car l'agent a besoin d'un modèle pour réfléchir. Mais le plus important, c'est un travail que vous connaissez bien.
 
-- **Agentivity.** Une offre hébergée commence par un essai de 14 jours, sans carte, avec l'usage de l'IA facturé par votre fournisseur : [créer votre première équipe](/fr/start).
-- **Un compte chez un fournisseur d'IA.** Agentivity se connecte à OpenAI, Anthropic, Gemini, DeepSeek, xAI et AWS Bedrock. Vous ajoutez votre clé une seule fois, dans le Studio.
-- **Un travail que vous connaissez bien.** C'est plus important que les deux points ci-dessus.
+## Quel travail confier à votre premier agent IA
 
-## Étape 1 : choisir un travail
+Confiez à votre premier agent un travail qui revient chaque semaine et que personne n'aime faire. En cas d'erreur, elle doit être facile à voir et à corriger. Gardez donc le travail le plus important de votre entreprise pour plus tard. Pour débuter, rien ne vaut un petit travail.
 
-Choisissez un travail :
+Il y a une façon simple de vérifier votre choix. Pourriez-vous expliquer ce travail à un nouveau collègue en cinq minutes ? Verriez-vous tout de suite si le résultat est bon ? Si vous répondez oui deux fois, c'est un bon travail pour un agent.
 
-- qui revient chaque semaine ;
-- qui prend du vrai temps ;
-- que vous pourriez expliquer à un nouveau collègue en dix minutes ;
-- qui produit quelque chose que vous pouvez juger d'un coup d'œil.
+Vous connaissez peut-être celui de notre exemple. Chaque semaine, quelqu'un lit ce que les concurrents ont publié et écrit une courte note pour l'équipe. Cela prend des heures, donc les semaines chargées, personne ne le fait. Nous allons d'abord confier la lecture à un agent, et le reste plus tard.
 
-Ne commencez pas par votre processus le plus important. Commencez par un processus utile et peu risqué.
+## Comment écrire des instructions qu'un agent IA peut suivre
 
-**Notre exemple :** chaque semaine, quelqu'un prépare une note d'une page sur ce que trois concurrents ont publié. Cela prend environ trois heures de lecture et de rédaction.
+Écrivez à l'agent comme à un nouveau collègue le premier jour. Il est intelligent, mais il ne sait rien de votre entreprise, et il ne vous demandera pas ce que vous vouliez dire. S'il manque quelque chose dans votre texte, il devinera.
 
-## Étape 2 : lister les rôles
+C'est pourquoi de bonnes instructions disent quatre choses : ce que l'agent reçoit, ce qu'il doit faire, ce qu'il doit rendre, et ce qu'il ne doit jamais faire. Voici celles de notre agent, traduites de l'anglais. Nous l'avons appelé Competitor Researcher :
 
-Demandez-vous qui vous embaucheriez si vous pouviez recruter pour ce travail. Deux ou trois rôles suffisent.
+> Tu cherches ce qu'un concurrent a publié récemment. Tu reçois le nom d'une entreprise et l'adresse de son site. Lis ses pages d'actualités, de blog et de produits. Ne rapporte que ce qui est nouveau depuis la semaine dernière : changements de produits, prix, annonces. Pour chaque élément, donne une phrase et l'adresse de la page où tu l'as trouvé. Si tu ne trouves rien de nouveau, dis-le. Ne devine jamais, et ne rapporte jamais une chose que tu n'as pas trouvée sur le site.
 
-Pour la note sur les concurrents :
-
-1. **Un chercheur** qui lit le site de chaque concurrent et rassemble ce qui est nouveau.
-2. **Un rédacteur** qui transforme ces trouvailles en une note d'une page.
-3. **Un relecteur** qui vérifie la note par rapport aux trouvailles et signale tout ce qui n'est pas étayé.
-
-Chaque rôle fait une seule chose. C'est tout l'intérêt : un membre avec une seule responsabilité claire fait moins d'erreurs qu'un membre à qui l'on demande de tout faire.
-
-## Étape 3 : créer chaque agent
-
-Dans le Studio, un agent est un spécialiste IA. Vous lui donnez un nom, puis vous décrivez son rôle.
+Regardez les deux dernières phrases. Elles sont courtes, mais ce sont elles qui comptent le plus. Un agent veut vous donner une réponse, même quand il n'y a rien à dire. Si vous ne lui dites pas que « rien de nouveau » est une bonne réponse, il peut en inventer une.
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/studio-agent.jpg" width="1418" height="770">
-<source src="/media/studio-agent.mp4" type="video/mp4" />
-</video>
-<figcaption>Créer un agent dans le Studio : un nom, puis son rôle en mots simples. Enregistré depuis le produit, accéléré.</figcaption>
+<img src="/media/blog/build-ai-agent/agent-instructions.jpg" width="1600" height="801" alt="La fenêtre de l'agent Competitor Researcher dans le Studio, avec ses instructions écrites en anglais, dans des mots simples." />
+<figcaption>Les instructions de notre agent, avec des mots simples. Espace de démonstration, en anglais.</figcaption>
 </figure>
 
-C'est dans le rôle que se fait le travail. Rédigez-le comme si vous briefiez un nouveau collègue, et couvrez quatre points :
+Si vous n'aimez pas partir d'une page blanche, Winston peut vous aider. C'est l'IA du Studio qui construit avec vous. Vous lui dites ce qu'il vous faut, il pose quelques questions et prépare une première version. Vous devrez quand même la lire et la corriger, car vous seul connaissez le travail.
 
-- **Ce dont il est responsable.**
-- **Ce qu'il reçoit**, et de qui.
-- **Ce qu'il doit rendre**, et sous quelle forme.
-- **Ce qu'il ne doit pas faire.**
+## Quels outils donner à votre agent IA, et lesquels laisser de côté
 
-Voici un rôle pour le chercheur :
+Sans outils, un agent ne peut que lire et écrire du texte. Un outil lui permet d'agir : ouvrir une page web, chercher dans vos documents, ajouter une ligne à un tableau. Vous choisissez les outils, et l'agent décide quand s'en servir.
 
-> Vous recherchez ce qu'un concurrent a publié récemment. Vous recevez le nom d'une entreprise et l'adresse de son site web. Lisez ses actualités, son blog et ses pages produits. Ne signalez que ce qui est nouveau depuis la semaine dernière : changements de produits, prix, annonces. Pour chaque élément, donnez une phrase et l'adresse de la page où vous l'avez trouvé. Si vous ne trouvez rien de nouveau, dites-le. Ne devinez jamais, et ne signalez jamais quelque chose que vous n'avez pas pu trouver sur le site.
-
-Remarquez ce qui le rend efficace : il dit quoi lire, ce qui compte comme une trouvaille, la forme de la réponse, et que faire quand il n'y a rien. La dernière phrase évite l'échec le plus courant : un agent qui comble un vide avec quelque chose de plausible.
-
-Donnez ensuite à l'agent les outils dont il a besoin, ici la lecture de pages web, et choisissez son modèle d'IA.
-
-## Étape 4 : les réunir en équipe
-
-Créez une équipe, donnez-lui un nom, et choisissez comment ses membres travaillent ensemble. Le Studio propose cinq façons : l'un après l'autre, tous en même temps, en passant le cas au bon collègue, en discutant à tour de rôle, ou sous la direction d'un manager.
+Notre agent en a un seul, qui lit des pages web. Il est tentant d'en ajouter d'autres, « au cas où ». Nous vous le déconseillons. Chaque outil de plus est une chose que l'agent peut utiliser au mauvais moment. S'il peut envoyer des e-mails, il en enverra peut-être un, un jour. Donnez-lui ce que ce travail demande, et rien d'autre.
 
 <figure>
-<video controls muted loop playsinline preload="none" poster="/media/studio-team.jpg" width="1418" height="770">
-<source src="/media/studio-team.mp4" type="video/mp4" />
-</video>
-<figcaption>Créer une équipe : lui donner un nom, choisir la façon de travailler, y glisser les membres. Enregistré depuis le produit, accéléré.</figcaption>
+<img src="/media/blog/build-ai-agent/agent-tools.jpg" width="1600" height="801" alt="Competitor Researcher dans le Studio, relié à son modèle d'IA, à un outil qui lit des pages web et à sa mémoire." loading="lazy" />
+<figcaption>L'agent avec son modèle d'IA, son seul outil et sa mémoire. Espace de démonstration, en anglais.</figcaption>
 </figure>
 
-Pour une première équipe, choisissez **sequential** : le chercheur, puis le rédacteur, puis le relecteur. C'est la façon la plus facile à suivre, et quand le résultat est faux, vous voyez à quelle étape ça s'est mal passé.
+Il faut aussi choisir un modèle d'IA, et les débutants s'en inquiètent souvent trop. Prenez un bon modèle généraliste chez le fournisseur que vous utilisez déjà. Vous pourrez en changer plus tard, quand vous saurez ce que l'agent fait bien et ce qu'il fait mal. La [documentation montre chaque clic](/fr/docs/agents/create-an-agent/), donc nous ne les répétons pas ici.
 
-Glissez ensuite vos trois agents dans l'équipe, dans cet ordre.
+## Comment savoir si votre agent IA est prêt pour un vrai travail
 
-Si vous voulez comprendre les quatre autres, lisez [les cinq façons dont les agents d'IA travaillent ensemble](/fr/blog/how-ai-agents-work-together). Vous pourrez en changer plus tard sans reconstruire les membres.
+Votre agent est prêt quand il a réussi plusieurs cas réels, et pas un seul. La première bonne réponse fait plaisir, mais elle ne prouve presque rien.
 
-## Étape 5 : tester sur des cas réels
+Prenez un cas dont vous connaissez déjà la bonne réponse. Lancez l'agent, et lisez tout ce qu'il a écrit. Ouvrez ensuite deux ou trois des pages qu'il cite, et vérifiez qu'elles disent bien cela. C'est le contrôle le plus utile de tous, car un fait inventé peut ressembler exactement à un vrai.
 
-Lancez l'équipe sur un cas réel, et lisez ce que chaque membre a produit, pas seulement la note finale.
+Quand quelque chose ne va pas, le problème vient en général des instructions. Changez une phrase, et relancez le même cas. Si vous changez cinq choses à la fois, vous ne saurez pas laquelle a aidé. Essayez ensuite un cas difficile : un concurrent sans actualité, ou une page qui ne s'ouvre pas. Vous voulez voir ce que fait l'agent quand le travail n'est pas facile.
 
-Trois points à vérifier :
+## Quand un agent IA doit devenir une équipe
 
-- **Chaque membre a-t-il fait son propre travail ?** Si le rédacteur se met à faire des recherches, son rôle n'est pas assez clair.
-- **Y a-t-il des affirmations non étayées ?** Comparez quelques phrases de la note avec les pages citées par le chercheur.
-- **La forme est-elle la bonne ?** Longueur, ton, ordre. Sinon, dites-le dans le rôle, avec un exemple.
+Un agent doit devenir une équipe quand vous commencez à lui demander des métiers différents. Le nôtre trouve maintenant les nouvelles, mais nos collègues attendent une note, et quelqu'un doit vérifier cette note. Nous pourrions tout ajouter aux mêmes instructions. Elles deviendraient longues, et l'agent écrirait puis vérifierait son propre travail.
 
-Quand quelque chose ne va pas, résistez à l'envie d'ajouter un membre. Neuf fois sur dix, la solution est une phrase plus claire dans un rôle existant. Changez une seule chose, relancez sur le même cas, comparez.
+Nous avons donc ajouté deux agents, et nous avons maintenant [une équipe d'agents IA](/fr/blog/what-is-a-multi-agent-system/). Le rédacteur reçoit les résultats et en fait une note d'une page. Le relecteur compare la note aux résultats, et dit si une phrase n'a pas de source. Il n'a pas écrit la note, donc il n'a aucune raison de la défendre.
 
-Lancez au moins cinq cas différents avant de lui faire confiance. Une équipe qui marche sur un seul exemple n'a pas été testée.
+<figure>
+<img src="/media/blog/build-ai-agent/team-sequential.jpg" width="1600" height="801" alt="L'équipe Competitor Note dans le Studio : un agent qui cherche, un qui rédige et un qui relit, reliés l'un après l'autre." loading="lazy" />
+<figcaption>Le même agent, devenu le premier membre d'une équipe. Espace de démonstration, en anglais.</figcaption>
+</figure>
 
-## Étape 6 : décider où une personne approuve
+Dans le Studio, vous créez l'équipe, puis vous y faites glisser vos agents. Vous devez aussi choisir comment ils travaillent ensemble. Pour une première équipe, faites-les travailler l'un après l'autre. C'est le plus facile à suivre, et vous voyez quel agent s'est trompé. Il y a [quatre autres façons de faire travailler des agents ensemble](/fr/blog/how-ai-agents-work-together/), mais vous n'en aurez pas besoin aujourd'hui.
 
-Avant que l'équipe ne fasse du vrai travail, décidez où elle doit s'arrêter et demander.
+<figure>
+<a href="/media/blog/build-ai-agent/fr-from-one-to-three.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en grand"><img src="/media/blog/build-ai-agent/fr-from-one-to-three.svg" alt="Un agent chercheur travaille seul. Puis un rédacteur et un relecteur le rejoignent. La note passe de l'un à l'autre, et une personne décide si elle peut partir." width="1200" height="675" loading="lazy" decoding="async" /></a>
+<figcaption>D'abord un agent, puis une équipe de trois, et une personne qui décide.</figcaption>
+</figure>
 
-Pour la note sur les concurrents, une règle raisonnable : la note n'est envoyée à l'équipe qu'après avoir été lue par une personne. Plus tard, une fois que vous lui faites confiance, vous pourrez ne relire que les notes où le relecteur a signalé quelque chose.
+## Quand votre équipe IA doit s'arrêter et demander à une personne
 
-La règle générale : une personne approuve tout ce qui sort, coûte de l'argent ou touche quelqu'un. [Où une personne doit garder la main](/fr/blog/human-in-the-loop-ai) détaille ce point.
+Votre équipe doit s'arrêter et demander quand une erreur serait difficile à rattraper. Un e-mail envoyé ne revient pas, et un paiement non plus. Une note pour vos collègues est moins grave, mais vous voulez quand même la lire d'abord.
 
-## Cinq erreurs à éviter
+Dans notre équipe, c'est le relecteur qui pose la question. Quand la note est prête, il écrit : « La note est prête. Peut-elle partir à l'équipe ? » Tout attend alors qu'une personne réponde. Pour choisir le bon moment dans votre propre travail, lisez [où une personne doit décider](/fr/blog/human-in-the-loop-ai/).
 
-1. **Commencer trop grand.** Dix membres dès le premier jour, et personne ne sait lequel se trompe.
-2. **Des rôles flous.** « Vous êtes un expert en marketing » ne dit rien à un agent. Dites ce qu'il reçoit et ce qu'il rend.
-3. **Tester sur un seul cas.** Un succès ne prouve pas grand-chose.
-4. **Le meilleur modèle partout.** Il fait grimper la facture sans améliorer les étapes de routine. Voir [ce que coûte vraiment une équipe IA](/fr/blog/ai-team-cost).
-5. **Pas d'étape d'approbation.** La première fois que l'équipe se trompera avec aplomb, vous regretterez qu'il n'y en ait pas eu.
+<figure>
+<img src="/media/blog/build-ai-agent/approval.jpg" width="1600" height="801" alt="L'équipe Competitor Note au travail : le relecteur a vérifié la note, demande si elle peut partir à l'équipe et attend la réponse." loading="lazy" />
+<figcaption>L'équipe s'est arrêtée, et elle attend une réponse. Espace de démonstration, en anglais, avec un concurrent inventé.</figcaption>
+</figure>
 
-## Et ensuite ?
+## Ce qui ne marche pas avec un premier agent IA, et comment le corriger
 
-Une fois que votre première équipe fait son travail, trois directions s'offrent à vous.
+Le problème le plus courant est un agent au travail trop vague. « Tu es un expert en marketing » sonne bien, mais ne dit pas quoi faire le lundi matin. Si votre agent donne des réponses générales, relisez ses instructions et cherchez le résultat exact que vous lui avez demandé. Très souvent, il n'y est pas.
 
-- **La rendre plus stricte.** Si une partie du travail doit être identique à chaque fois, dessinez cette partie sous forme de workflow. Un workflow peut appeler votre équipe comme l'une de ses étapes. [Chatbot, agent, équipe ou workflow](/fr/blog/chatbot-agent-team-or-workflow) explique quand utiliser lequel.
-- **La partager.** Publiez l'équipe pour que vos collègues puissent l'utiliser depuis le portail prêt à l'emploi, sans rien installer de leur côté.
-- **La placer derrière une app.** Quand l'expérience compte, une équipe peut fonctionner derrière une application qui s'adapte à chaque personne : une [VibeApp](/fr/blog/what-is-a-vibeapp).
+Le deuxième problème est une équipe trop grande dès le premier jour. Avec huit agents et une mauvaise réponse, vous passerez votre soirée à chercher celui qui s'est trompé. Commencez par un seul. Ajoutez le deuxième quand vous savez pourquoi il vous le faut.
 
-## En bref
+Et certains travaux n'ont pas besoin d'agent du tout. Si les étapes sont toujours les mêmes, une [automatisation](/fr/workflows/) les fera chaque fois dans le même ordre. Elle peut quand même appeler votre agent pour une étape. Nous expliquons la différence dans [chatbot, agent IA, équipe IA ou automatisation](/fr/blog/chatbot-agent-team-or-workflow/).
 
-Choisissez un travail que vous connaissez, listez deux ou trois rôles, décrivez chacun comme vous le feriez pour un nouveau collègue, commencez avec des membres qui travaillent l'un après l'autre, testez sur cinq cas réels, et décidez où une personne approuve. Pour voir ces étapes avant de les essayer, regardez [comment ça marche](/fr/how-it-works).
+Ne commencez donc pas par l'outil. Commencez par une feuille de papier, et écrivez à votre nouveau collègue ce que vous voulez voir fait chaque semaine. Si vous arrivez à écrire cette page, vous avez déjà fait le plus difficile, et vous pouvez [construire votre agent](/fr/start/) dès aujourd'hui.

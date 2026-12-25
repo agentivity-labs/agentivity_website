@@ -1,108 +1,124 @@
 ---
-title: "Groups in an AI team: how to keep a dozen agents readable"
-description: "A team of thirteen AI agents is hard to read and harder to discuss. Groups give it a shape: what they are, what they are for, why they change nothing in how the team runs, and how to name them well."
+title: "How to organize a large AI agent team, so everyone can see who does what"
+seoTitle: "How to Organize a Large AI Agent Team With Groups"
+description: "Past eight agents, an AI team gets hard to read. How to group agents like departments, name the groups well, and when a team inside a team is better."
 pubDate: 2026-10-31
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["features", "teams"]
 thumb: "/media/blog/thumbs/ai-agent-team-groups.jpg"
 template: "trip-agency"
-image: "/media/blog/groups/after.jpg"
-imageAlt: "The Trip Manager Team drawn with its groups: a manager in the centre and twelve specialists in four colored zones named Booking, Advice, Money and Support."
+image: "/media/blog/groups/cover.png"
+imageAlt: "The AI agent team Trip Agency in the Studio, with its specialists in four colored groups: Booking, Advice, Money and Support."
 lang: en
 faq:
-  - q: "Do groups change what the agents do?"
-    a: "No. A group is a label for people. The agents do not see it, and the team works the same way with or without it. The manager still chooses who works next from each member's role."
-  - q: "Can an agent be in two groups?"
-    a: "Not in the same team: a member has one group. But a group belongs to the team, not to the agent, so the same agent can sit in a different group in another team."
-  - q: "When should a group become a team of its own?"
-    a: "When that part of the work needs its own manager or its own way of working. A group only changes how a team reads. A team inside a team changes how the work is done."
-  - q: "Are these the same groups as the ones for people in a workspace?"
-    a: "No. Groups of people in Administration decide who can use what. Groups in a team or a workflow only organise the drawing."
+  - q: "How many agents can an AI team have?"
+    a: "There is no perfect number. Add an agent when a part of the work needs its own role, its own tools or its own permissions. Our travel example has a manager and twelve specialists. If two agents do the same job, one of them is not needed."
+  - q: "When should I split an AI team into groups?"
+    a: "When you can no longer explain the team by naming its agents one by one. For us, this happens at around eight agents. A smaller team can have groups too, if several people need to read it."
+  - q: "Do groups change how the agents work together?"
+    a: "No. In Agentivity, a group is a name and a color that people see. The agents do not see it. The team works in the same way with groups and without them."
+  - q: "What is the difference between a group and a team inside a team?"
+    a: "A group changes how people read a team. A team inside a team changes how the work is done: it has its own members and its own way of working, and it gives one answer to the larger team."
+  - q: "How do I name a group of AI agents?"
+    a: "Use one or two words that say what these agents deliver, such as Booking or Money. Choose words that your colleagues already use. Avoid the names of tools and models."
 ---
 
-Three agents fit on a napkin. You see who does what, and you can explain it in one sentence.
+A large AI agent team is easy to build and hard to explain. You add one specialist, then another, and the work gets better. But one day a colleague asks who does what, and you need ten minutes to answer.
 
-Thirteen do not. [Trip Manager Team](/blog/ai-trip-planner-manager-and-specialists) has a manager and twelve specialists, and without any structure it looks like this:
+To organize a large AI agent team, put the agents into groups by the job they share, like departments in a company. Name each group after what it delivers. Groups make the team easy to read, and they do not change how the agents work together.
 
-<figure>
-<img src="/media/blog/groups/before.jpg" alt="The Trip Manager Team without groups: a manager in the centre and twelve specialists around it in a ring, all at the same level." width="1200" height="1056" loading="lazy" decoding="async" />
-<figcaption>The same team, without groups: twelve specialists at the same level.</figcaption>
-</figure>
+That last point surprises people. If the agents work in the same way, why take the time? Because you are the one who has to find the problem when an answer is wrong.
 
-Every agent is there, and nothing tells you how the work divides. Here is the same team, with the same members and the same instructions, once its specialists are grouped:
+## Why a team of 13 AI agents is hard to read
 
-<figure>
-<img src="/media/blog/groups/after.jpg" alt="The Trip Manager Team with its groups: Booking with six specialists, Advice with three, Money with two and Support with one, each in its own colored zone." width="1200" height="1053" loading="lazy" decoding="async" />
-<figcaption>With groups: Booking, Advice, Money and Support. You now read four jobs, not twelve names.</figcaption>
-</figure>
-
-You read it in a second: most of the work is booking, three members advise, two handle the money, one is there for later.
-
-## What a group is
-
-A group is **a short name and a color**, given to the members of a team or to the steps of a workflow. It draws a zone behind them, with its name on it, and each member wears the color of its group.
-
-That is all it is. There is no setting to tune.
-
-## What a group does not do
-
-This matters, so let's be plain: **a group changes nothing in how a team runs.**
-
-The agents do not see their group. They do not talk to each other through it, and it gives them no shared memory and no new permission. The manager does not choose who works next from the groups: it chooses from each member's role. Remove every group and the team does exactly the same work.
-
-So a group is not a way to organise the agents. It is **a way to organise what people understand about them.** That is why it is worth your time.
-
-## Why it is worth it
-
-### You read the team at a glance
-
-A flat list makes you read every name. Groups let you read four parts, then open the one you care about. The gain grows with the size of the team.
-
-### You follow an execution more easily
-
-When a team works, its members light up one after the other. With groups, you see more than a name changing: you see the work move from Advice to Booking, then to Money. You know where the team is in the job.
-
-### People get a shared vocabulary
-
-This is the part that surprises most teams. Once a group has a name, people use it. "The Booking part is too slow" is a sentence anyone in the company understands, including people who have never opened the editor. "Agents four to nine" is not.
-
-Groups are how a team of agents becomes something colleagues can discuss: in a review, with a client, or when someone new joins.
-
-### The design shows its flaws
-
-Drawing groups is also a test of your own design. A group with one member may be a role that does not belong. A group with most of the team may be several jobs in one. A member you cannot place may have a role that is too vague, and a vague role is also a role the manager hands work to badly.
-
-## How to name a group
-
-A group means something only if its name does. A few rules keep them useful:
-
-- **Name the job, not the technology.** "Booking" says what these members are for. "Search agents" says how they work.
-- **Use a word your colleagues already use.** The group should read like a department, not like a label from a diagram.
-- **Keep it short.** One word is best, and the limit is 32 characters.
-- **Aim for two to five groups.** One group says nothing, and ten bring back the list you were escaping.
-- **Let the color carry the group, and nothing else.** A color means "this group". It should not also mean "this kind of step".
-
-The same agent can play a different part elsewhere. A group belongs to the team, not to the agent, so a researcher can sit in "Sources" in one team and in "Analysis" in another.
-
-## Groups in a workflow
-
-Workflows have the same need, for the same reason. A long workflow reads as a chain of small boxes, until you see that three of them are the intake and four of them are the approval.
+Our example is [Trip Agency](/apps/trip-agency/), a [multi-agent system](/blog/what-is-a-multi-agent-system/) that prepares a trip. It has one manager and twelve specialists. Each specialist has a clear role, and the team does its work well. Here it is without groups.
 
 <figure>
-<img src="/media/studio-workflow-approval.webp" alt="A short workflow with its groups: Intake holds the steps that receive and read the invoice, a rule checks whether it is over 1,000 euros, and Finance holds the approval and the message to the requester." width="1640" height="549" loading="lazy" decoding="async" />
-<figcaption>An invoice workflow: the steps of Intake and Finance are grouped, and the rule between them stands alone.</figcaption>
+<img src="/media/blog/groups/before.jpg" alt="An AI agent team without groups: the Trip Manager in the centre and twelve specialists in a circle around it, all at the same level." width="1200" height="1145" loading="lazy" decoding="async" />
+<figcaption>Without groups: twelve specialists. The colors are only decoration, and nothing says which agents belong together.</figcaption>
 </figure>
 
-A step takes the color of its group. A step with no group stays neutral, which is useful too: it shows what belongs to no one in particular. As in a team, nothing changes in how the workflow runs. For when to use a team and when to use a workflow, see [chatbot, agent, team or workflow](/blog/chatbot-agent-team-or-workflow).
+Now imagine that a traveler gets a bad hotel. Where do you look? You read the names one by one until you find Hotel. With three agents, that is fine. With thirteen, you do it again for each question, and so does everyone else who opens the team.
 
-## Group or team inside a team?
+A team needs a visible structure when it grows, but there is no exact number where this starts. For us, it is around eight agents. A better sign is this one: you can no longer explain the team in one sentence.
 
-Groups only change how a team reads. When a part of the work needs its own manager, or its own [way of working](/blog/how-ai-agents-work-together), a group is no longer enough: make it a team of its own, and add that team as a member.
+## The same AI team, organized into four groups
 
-A simple test: if you only want to see the part, use a group. If you want it to work differently, use a team.
+Here is the same team again. The agents, their roles and their instructions are the same. We only gave each specialist a group.
 
-## Try it
+<figure>
+<img src="/media/blog/groups/after.jpg" alt="The same AI agent team in four groups, each with its own color: Booking with six specialists, Advice with three, Money with two and Support with one." width="1200" height="1145" loading="lazy" decoding="async" />
+<figcaption>With groups: Booking, Advice, Money and Support. The manager, in the center, has no group.</figcaption>
+</figure>
 
-Trip Manager Team is one of the ready-made solutions. Open it and look at how its twelve specialists are divided, then try the same on a team of your own: write down its parts in the words you would use with a colleague.
+You no longer read twelve names. You read four jobs. Half of the specialists are there for booking, three agents give advice, and two handle the money. The bad hotel is in Booking, and you know it before you read a single agent's name.
 
-**[Start a trial](/start/)**: 14 days, no card.
+The words help as much as the picture. "Something is wrong in Booking" is a sentence that anyone in the company understands. "Something is wrong with agent number nine" is not.
+
+## How to choose the groups: by job, never by tool
+
+The first idea is often to group the agents by what they are made of. The agents that search the web go together. The agents that use the larger AI model go together. All of this is true, but it answers a question that nobody asks.
+
+<figure>
+<a href="/media/blog/groups/by-model-or-by-job.svg" target="_blank" rel="noopener" title="Open the diagram larger"><img src="/media/blog/groups/by-model-or-by-job.svg" alt="The same six AI agents grouped in two ways. By AI model, you cannot see who handles the money. By job, the groups are Booking, Advice and Money, and you see it at once." width="1200" height="675" loading="lazy" decoding="async" /></a>
+<figcaption>The same six agents. Only the groups on the right answer a question about the work.</figcaption>
+</figure>
+
+People ask about the work. Who finds the hotel? Who touches the money? So group the agents by what they deliver, and the drawing will answer.
+
+To find the groups, forget the agents for a moment. Explain to a colleague what the team does, in a few steps. "It proposes flights and hotels, it gives advice, and it handles the payment." You have just named your groups.
+
+Three to six groups are usually enough. With ten, you have a long list again. An agent that fits nowhere can stay without a group.
+
+## How to name a group so that everyone understands it
+
+A group is only as clear as its name. Ours have one word each, and none of them is technical. A travel adviser who never saw the team can guess what Money does.
+
+- **Say what the group delivers.** "Booking" is better than "Search agents".
+- **Use the words of your colleagues.** If they say "Billing", do not write "Finance operations".
+- **Keep one meaning for each color.** If Money is red in one team, make it red in the next one.
+
+Then show the names to someone who does not know the team. Ask what each group does. If they are wrong about one, change the name, not the explanation.
+
+## What groups do not change in an AI team
+
+A group is a name and a color, and people are the only ones who see it. The agents do not know which group they are in. A group gives them no shared memory and no new permission.
+
+So the manager does not choose the next agent by its group. It reads the role of each agent, and that is why a clear role still matters more than a good drawing. If the agents pass the work badly, look at [how they work together](/blog/how-ai-agents-work-together/), not at the groups.
+
+But groups can show you that a role is wrong. Is there an agent that you cannot place? Its role may be too vague. Is there a group that holds most of the team? It may hide two different jobs.
+
+A group with one agent is not always a mistake. In our team, Support has only the On-Trip Assistant. It helps after the trip is confirmed, when the other specialists have finished. It has its own moment, so it has its own group.
+
+## Groups also work for the steps of an automation
+
+A long automation has the same problem as a large team. You see many small boxes, and you do not know where one part ends and the next one begins.
+
+<figure>
+<img src="/media/studio-workflow-approval.webp" alt="An invoice automation with two groups: Intake holds the steps that receive and read the invoice, then a rule checks the amount, and Finance holds the approval and the message." width="1640" height="549" loading="lazy" decoding="async" />
+<figcaption>An invoice automation: Intake on one side, Finance on the other, and the rule between them.</figcaption>
+</figure>
+
+Here the groups follow the order of the work. In our CV Screening example, they are Intake, Analysis, Human review and Decision. A recruiter reads these four words and knows where a person decides.
+
+## Group or team inside a team: how to choose
+
+At some point, a group is not enough. Imagine that Booking grows, and that its agents need to check each other before they answer. You do not want to see that part better. You want it to work differently.
+
+<figure>
+<a href="/media/blog/groups/group-or-team.svg" target="_blank" rel="noopener" title="Open the diagram larger"><img src="/media/blog/groups/group-or-team.svg" alt="On the left, a manager with three AI agents in one group. On the right, a manager with one member that is a team, with its own manager and three AI agents inside." width="1200" height="675" loading="lazy" decoding="async" /></a>
+<figcaption>A group helps you read the team. A team inside a team works in its own way.</figcaption>
+</figure>
+
+Then make it a team of its own, and [add that team to the larger one as a member](/docs/teams/put-a-team-in-a-team/). It works in its own way, and it gives one answer to the manager. You can also test it alone, and use it again in another team.
+
+But do not do it only to make the drawing smaller. Each team inside a team adds calls to the AI model for the same request. So start with a group, and change it only when the work asks for it.
+
+## Start with the team that you already have
+
+Take your largest team and explain it to someone in one sentence. Write down the nouns that you used. They are your first groups, and it takes a few minutes to give one to each agent. The guide shows [how to create a group](/docs/teams/organise-with-groups/), or you can ask Winston, the assistant in the Studio, to do it.
+
+Your work is then easier to follow in other places too. The same groups appear in the app that you build for your users. They also appear in Observation, where you can [watch the whole company of agents work](/blog/ai-company-observation/).
+
+No team yet? Begin with [one agent, then add its colleagues](/blog/build-ai-agent-team-without-code/). You will know when it needs groups: someone will ask you who does what.

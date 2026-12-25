@@ -44,7 +44,7 @@ export interface AppPage {
     tag: string; h1: string; h1Accent: string; sub: string; primary: string; secondary: string; note?: string;
     figure?: { cycle: Move[]; alt: string };
   };
-  cast?: { eyebrow: string; h2: string; lead: string; lead_member: Member; members: Member[] };
+  cast?: { eyebrow: string; h2: string; lead: string; lead_member: Member; members: Member[]; /** A link under the lead, to the article that explains the team: the text before the link, the link's words, its address. */ more?: { before: string; label: string; href: string } };
   adapt?: {
     eyebrow: string; h2: string; lead: string; after: string; saysTitle: string; about?: string; says: { say: string; does: string }[];
     scenes: Scene[]; alt: string;

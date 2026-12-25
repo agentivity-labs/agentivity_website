@@ -1,14 +1,14 @@
 ---
-title: "5 ways AI agents work together: the orchestration patterns, in plain words"
+title: "5 ways AI agents work together, and how to choose yours"
 seoTitle: "5 AI Agent Orchestration Patterns, Explained"
-description: "Sequential, concurrent, handoff, group chat or manager-led? The 5 AI agent orchestration patterns in plain words, with examples and how to choose."
+description: "One after another, at the same time, with a handoff, in a discussion or under a manager: the 5 AI agent orchestration patterns, and how to choose yours."
 pubDate: 2026-10-10
-updated: 2026-12-24
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["basics", "teams"]
 thumb: "/media/blog/thumbs/how-ai-agents-work-together.jpg"
 image: "/media/blog/five-ways/cover.png"
-imageAlt: "The word agentic, written by thousands of small gold birds flying together on a black background."
+imageAlt: "The five ways AI agents work together, as small graphs: sequential, concurrent, handoff, group chat and manager-led."
 lang: en
 video:
   url: "https://www.youtube.com/watch?v=VCm9BvroE5M"
@@ -30,173 +30,135 @@ video:
     - { at: 433, name: "Wrap-Up" }
 faq:
   - q: "What is an orchestrator agent?"
-    a: "It is the manager of a team of AI agents. It reads the request, sends each part to the right specialist, reads the result and decides what happens next. It does not do the specialists' work itself. In Agentivity, this is the manager-led pattern."
+    a: "It is the manager of a team of AI agents. It reads the request, sends each part to the right specialist, reads the result and decides what happens next. It does not do the specialists' work itself."
   - q: "Sequential or concurrent: which is faster?"
-    a: "Concurrent, because all the agents start at the same time. Sequential is slower, because each agent waits for the one before. Choose concurrent only when the parts do not depend on each other."
+    a: "Concurrent, because all the agents start at the same time. Sequential is slower, because each agent waits for the one before. Choose concurrent only when no agent needs the result of another one."
   - q: "Handoff or group chat: what is the difference?"
-    a: "In a handoff, one agent works at a time, and it passes the request to the specialist who should handle it. In a group chat, all the agents read the same discussion and answer in turns. Use a handoff to send a request to the right place, and a group chat to improve an answer by challenging it."
-  - q: "Do I need code or a framework?"
-    a: "No. In the Agentivity Studio you choose the pattern from a list when you create the team, then you add the members. You can also describe the work in your own words and let the Assistant draft the team for you."
-  - q: "When is one agent enough?"
-    a: "When you can say its mission in one sentence. Start with one agent. Build a team when the tools and rules you keep adding start to compete."
-  - q: "Can I change the pattern later?"
-    a: "Yes. The members keep their roles, their tools and their permissions. You change how they work together, then you run the team again on the same cases and compare."
+    a: "In a handoff, one agent works at a time, and it can pass the request to a specialist. In a group chat, all the agents read the same discussion and answer in turns. Use a handoff to find the right specialist, and a group chat to improve an answer."
+  - q: "Do I need code to make AI agents work together?"
+    a: "No. In the Agentivity Studio, you create a team, choose one of the five ways from a list, and add your agents. You can also describe the work in your own words and let Winston, the AI builder, prepare the team."
+  - q: "When is one AI agent enough?"
+    a: "When the job needs one set of tools and one set of rules. Start with one agent. Build a team when you keep adding tools and rules that belong to different jobs."
+  - q: "Can I change the way my agents work together later?"
+    a: "You choose it once, when you create the team. To try another way, create a second team with the same agents and compare the results. The agents keep their instructions and their tools, so you do not build them again."
 ---
 
-One AI agent can do a lot. Give it clear instructions and the right tools, and it can work alone on a long and difficult task.
+One AI agent can do a lot. But when a job needs several agents, you have to decide who works first, who checks, and who has the last word. This article shows five ways to organise them, and how to choose yours.
 
-The trouble starts when you keep adding to it. More tools, more rules, more knowledge. They compete. The agent picks the wrong tool, forgets a rule, and when an answer is wrong, you cannot tell where it came from.
-
-The answer is not a bigger agent. It is a team, like in a company: each agent has one job, with its own tools, its own rules and only the access it needs.
-
-Then one question remains: how do they work together? This is **AI agent orchestration**. Five orchestration patterns cover most cases: one after another, all at the same time, by passing the request to the right specialist, in a discussion, or under a manager. The pattern decides who does what, in what order, and who has the last word.
-
-This article shows you each one with a team at work, and three questions to pick yours. If the idea of a team of agents is new to you, read first [what a multi-agent system is](/blog/what-is-a-multi-agent-system/).
+People who build these systems call this multi-agent orchestration. The word is heavy, but the idea is simple. The agents can work one after another, or all at the same time. They can pass a request to the right specialist, discuss it together, or follow a manager. These five ways cover most teams of agents, and you can mix them.
 
 <figure>
-<img src="/media/blog/five-ways/overview.png" alt="The five AI agent orchestration patterns side by side: sequential, concurrent, handoff, group chat and manager-led." width="1920" height="1080" />
+<img src="/media/blog/five-ways/overview.png" alt="The five ways AI agents work together, side by side: sequential, concurrent, handoff, group chat and manager-led." width="1920" height="1080" />
 </figure>
 
-## The team comes first, the pattern second
+## Why give a job to several AI agents instead of one
 
-Think of the people in a company. The accountant can open the bank account. The sales person cannot, and does not need to. Each of them knows one job well, and each has access to what that job needs, and nothing more.
+You use several agents when one job contains different roles. It is the same in a company. The person who writes an offer is not always the person who checks the prices, and neither of them can make a payment.
 
-A team of AI agents is built the same way. One agent reads contracts and has your contract library. Another prepares payments and is the only one that can touch the payment tool. A third checks, and can only read. Every one of them can do long and serious work on its own part.
+One agent can do long and difficult work. But if you give it every role, you also give it every tool and every rule. It starts to use the wrong tool, or it forgets a rule. And when the answer is bad, you cannot see where the mistake was made.
 
-So the agents are not copies of each other, and they do not answer the same question. They are different members with different jobs. An orchestration pattern is the way you organise them around one piece of work.
+In a team, each agent has its own job, its own tools and only the access it needs. One agent reads your contracts. Another one prepares a payment, and it is the only one that can do it. If the idea is new to you, begin with [what a multi-agent system is](/blog/what-is-a-multi-agent-system/).
 
-We explain the reasons for a team, and show one working, in this video. The five patterns start at 5:02.
+We also made a video about it. The five ways start at 5:02.
 
 <figure class="bp-video">
 <a href="https://www.youtube.com/watch?v=VCm9BvroE5M" target="_blank" rel="noopener"><img src="/media/blog/five-ways/video-poster.jpg" alt="Video thumbnail: AI teams explained, with a presenter and a manager agent above four specialists." width="1280" height="720" loading="lazy" decoding="async" /></a>
 <figcaption>Watch on YouTube: why a team of AI agents, and the five ways it can work (8 minutes).</figcaption>
 </figure>
 
-## The 5 orchestration patterns at a glance
+## Which of the five ways fits your job: three questions
 
-| Pattern | How it works | Best for | Watch |
-|---|---|---|---|
-| Sequential | One agent after another | Steps that always come in the same order | A weak step early spoils what follows |
-| Concurrent | All the agents at the same time | Parts that do not depend on each other | Answers that do not agree |
-| Handoff | The request goes to the right specialist | Requests that arrive mixed | A request passed around with no owner |
-| Group chat | The agents discuss in turns | Answers that get better when challenged | A discussion with no end |
-| Manager-led | A manager decides who works next | Jobs where each request needs its own plan | A manager with an unclear brief |
+You can choose before you know the details of each one. Take a real job, and answer three questions.
 
-These are also the names used for multi-agent orchestration in [Microsoft's documentation on orchestration patterns](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/), which calls the last one "Magentic". The ideas are the same everywhere. What changes is how you set them up: here, you choose from a list.
+First, do you know the order of the steps before you start? If you do, and it never changes, let the agents work one after another. If the parts do not need each other, they can work at the same time.
 
-## Sequential orchestration: one after another
+If you do not know the order, ask who should decide it. When you only need to find the right specialist, a handoff is enough. When each request needs its own plan, you need a manager.
 
-<figure>
-<img src="/media/blog/five-ways/sequential.svg" alt="Sequential orchestration: three AI agents pass the work one after another." width="1200" height="675" loading="lazy" decoding="async" />
-</figure>
+The last question is about the answer. Is there one right answer, or does it get better when someone disagrees? If it gets better, let the agents discuss.
 
-Each agent finishes its part and gives the result to the next one.
+| Your job | How the agents work | Its name |
+|---|---|---|
+| The steps are always the same | One after another | Sequential |
+| The parts do not need each other | All at the same time | Concurrent |
+| You need to find the right specialist | One passes the request to another | Handoff |
+| The answer gets better with a discussion | In turns, in one discussion | Group chat |
+| Each request needs its own plan | A manager sends work to specialists | Manager-led |
 
-Take a client offer. A researcher searches the web for facts about the client. A writer turns them into an offer, with your price list and your template. A reviewer checks every number against the price list, and it can only read: it cannot change a price or send anything.
+If two of them seem right, take the one that is higher in the table. It will be easier to follow. People call them multi-agent orchestration patterns, and the names are the same in many tools.
 
-This is the easiest pattern to follow. The order never changes, so when the result is wrong, you can see at which step it went wrong. It is also the slowest, because each agent waits for the one before.
+## When AI agents should work one after another
 
-Watch the first steps. A mistake made early stays in the work until the end. Put the check where an error would hurt most.
+Let your agents work one after another when each step needs the result of the step before. This is the sequential way, and it is the best one for a first team.
 
-## Concurrent orchestration: all at the same time
+Imagine an offer for a client. The first agent collects facts about the client. The second one writes the offer with your price list. The third one compares every price with that list, and it can only read, so it cannot change anything.
 
 <figure>
-<img src="/media/blog/five-ways/concurrent.svg" alt="Concurrent orchestration: three AI agents work at the same time and their answers are gathered." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/sequential.svg" alt="Sequential: three AI agents pass the work one after another." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-All the agents start together, each on its own part, and the team gathers their answers at the end.
+If a price is wrong, you know where to look. But there is a danger. A mistake in the first step goes into all the others, and at the end it looks like a fact. So check the first step more carefully than the last one.
 
-Take a contract to sign. One agent reads it for the legal side, with your standard clauses. A second one checks the costs against your budget table. A third looks for risks. None of them needs the others to start, so the three work at the same moment.
+## When AI agents can all work at the same time
 
-This is the fastest pattern. But nobody inside the team compares the answers: you get each one as it is, under the name of its agent. When you need one result, add an agent after the team that reads the three answers and writes one report.
+Your agents can work at the same time when none of them needs to wait for another. This is the concurrent way, and it is the fastest.
 
-## Handoff: passing the request to the right specialist
+A contract is a good example. One agent reads the legal clauses, another checks the costs, and a third looks for risks. They read the same document, but they do not look for the same thing. You get three answers in the time of the slowest one.
 
 <figure>
-<img src="/media/blog/five-ways/handoff.svg" alt="Handoff orchestration: one AI agent passes the request to the specialist that should handle it." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/concurrent.svg" alt="Concurrent: three AI agents work at the same time and their answers are gathered." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-One agent works at a time. When a request is not for it, it passes the request to the colleague who should handle it.
+What you do not get is one opinion. The report gives you the three answers, one below the other, and they may not agree. If you want a conclusion, add another agent after the team. Its job is to read the three answers and write it.
 
-Customer support is the clear case. A message arrives. It could be about a delivery, an invoice or a fault. A first agent reads it and passes it on. The billing agent can read the invoices, and it is the only one. The delivery agent can read the orders. The technical agent has the product guides.
+## How an AI agent passes a request to the right specialist
 
-You decide in advance who may pass a request to whom. This matters, because the risk of this pattern is a request that goes from one agent to the next and never gets an answer. Give every request an owner.
+An AI agent passes a request when it sees that a colleague should answer it. This is a handoff, and customer support is where you need it most.
 
-## Group chat: the agents discuss in turns
+A customer writes: "I paid twice, and the box is still not here." Is it a question about money, or about a delivery? One agent works on it, and it can call the specialist it needs. The billing agent can open the invoices. The delivery agent can see the orders.
 
 <figure>
-<img src="/media/blog/five-ways/group-chat.svg" alt="Group chat orchestration: three AI agents take turns in one shared discussion." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/handoff.svg" alt="Handoff: one AI agent passes the request to the specialist that should handle it." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-The agents speak in turns in one shared discussion. Each one reads what the others said and answers with its own knowledge.
+You have probably lived the bad version of this, on the phone: each person sends you to somebody else. Agents can do the same. You can decide who may pass a request to whom, and you should. Give each agent a clear role as well, because the others read it to choose.
 
-Take a campaign plan. A strategist proposes it. A finance agent, which has the budget, says what does not fit. A brand agent, which has your style guide, checks the tone. The strategist answers both. After a few turns the plan is ready, and the last answer of the discussion is the answer of the team.
+## When it helps to let AI agents disagree
 
-Use this pattern when there is no single right answer and a challenge makes the result better. Do not use it for work with clear steps: there, sequential does the job better.
+Disagreement helps when a first idea is never good enough, as with a plan or an important text. The agents then talk in turns, and each one reads what the others said. This is a group chat.
 
-Always set a maximum number of turns. Without it, a discussion can go on long after it stopped being useful.
-
-## Manager-led: an orchestrator agent decides who works next
+Suppose you prepare a campaign. The first agent proposes a plan. The second one knows the budget, and says what is not possible. The third one knows your brand, and does not like the tone. The first agent has to answer them, and the plan becomes better.
 
 <figure>
-<img src="/media/blog/five-ways/manager-led.svg" alt="Manager-led orchestration: a manager agent sends one specialist to work while the others wait." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/group-chat.svg" alt="Group chat: three AI agents take turns in one shared discussion." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-A manager reads the request, sends each part to the right specialist, reads the result, and decides what happens next. It does not do the specialists' work. It knows who should.
+Like some meetings, it can also go on for too long. So you set a maximum number of turns. And if the job has clear steps, do not organise a discussion at all. Let the agents work one after another.
 
-This is the pattern for jobs where no two requests need the same steps. A weekend in Lisbon and a month in Japan do not need the same specialists.
+## Why some AI teams need a manager
 
-You can see one at work in [the Trip Agency app](/apps/trip-agency/). A travel adviser writes the trip in a few lines. The Trip Manager asks only what is missing, then hands the work to twelve specialists: flights, hotels, restaurant tables, documents, budget, payment. When the client changes one thing, the manager sends back to work only the specialists concerned. The others keep their result.
+A team needs a manager when no two requests are the same. The manager is often called an orchestrator agent. It reads the request, chooses a specialist, reads the result, and decides what to do next. It does not do their work.
 
-Everything depends on the manager's brief. If the manager does not know exactly what each specialist is for, it gives out the work badly. Write that part with care. We describe this team in detail in [a manager and its specialists planning a trip](/blog/ai-trip-planner-manager-and-specialists/).
+Think of a travel agency. A weekend in Lisbon and a month in Japan do not need the same people. In our [Trip Agency app](/apps/trip-agency/), a manager works with twelve specialists, for flights, hotels, documents and more. When the client changes the hotel, the manager calls the hotel specialist again. The others can keep their work.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1280" height="720">
 <source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
 </video>
-<figcaption>Trip Agency: the Trip Manager hands the work to its specialists, and the proposals come back. Recorded from the app. Flights, hotels and prices are made up for the demo.</figcaption>
+<figcaption>Trip Agency: the manager gives work to its specialists, and the proposals come back. Recorded from the app. Flights, hotels and prices are made up for the demo.</figcaption>
 </figure>
 
-## How to choose the right pattern
+It is the most flexible of the five, but it depends on one text: the instructions of the manager. If they do not say what each specialist is good at, the manager will choose badly. Spend your time there. We tell the rest of this story in [a manager and its specialists planning a trip](/blog/ai-trip-planner-manager-and-specialists/).
 
-Ask three questions about the job.
+A specialist can also be a whole team. So a manager can ask a small team to write a report, and another one to check the sources. This is how you go from one team to [several teams that work as a company](/blog/ai-agent-orchestration-in-practice/).
 
-**Do the steps always come in the same order?** Then choose sequential. If the order depends on the request, look at manager-led, or at handoff when the only question is "who should take this?".
+## What people still decide, whichever way you choose
 
-**Do the parts depend on each other?** If they do not, run them at the same time with concurrent. If they do, they must happen in order.
-
-**Is there one right answer, or does the answer get better when it is challenged?** If a challenge helps, choose group chat, with a maximum number of turns.
-
-When two patterns seem to fit, take the simpler one. You can change later. The members keep their roles, their tools and their permissions. Only the organisation changes.
-
-## Combining patterns: a small AI company
+People keep the decisions that matter, in all five ways. An agent can prepare a payment, but a person says yes. An agent can write a refusal, but a person reads it first.
 
 <figure>
-<img src="/media/blog/five-ways/company.svg" alt="Combining patterns: a director leads three teams, one sequential, one concurrent and one manager-led." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/human.svg" alt="Two AI agents prepare the work, it stops, a person says yes, and the next agent continues." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-A member of a team does not have to be one agent. It can be another team.
+You choose where the team stops and asks. Afterwards, you can read what each agent received and what it answered. If you do not know where to put this stop, we wrote about [where a person should decide](/blog/human-in-the-loop-ai/).
 
-So a manager can give "write the report" to a small sequential team, a writer and a reviewer, and "check the sources" to three agents that work at the same time. In the same way, a director sends work to a marketing team, a sales team and an operations team, and each has its own members and its own pattern.
-
-This is how one team grows into something that looks like a company. You build it from small teams you have already tested, one at a time. For a complete case, read [a full example of orchestration in practice](/blog/ai-agent-orchestration-in-practice/).
-
-## Where people approve
-
-<figure>
-<img src="/media/blog/five-ways/human.svg" alt="People approve: two agents prepare the work, it stops, a person says yes, and the next agent continues." width="1200" height="675" loading="lazy" decoding="async" />
-</figure>
-
-In all five patterns, a person stays in charge of the decisions that belong to a person: approving a refusal, choosing between two options, confirming a payment. The team prepares, and the work stops and asks. You decide where those stops go, and you can read what each agent received and what it produced. We cover this in [human in the loop](/blog/human-in-the-loop-ai/).
-
-## Building them in Agentivity
-
-When you create a team in the Agentivity Studio, you choose one of the five patterns from a list, then you add the members. Each member keeps its own instructions, tools, knowledge and permissions. You can also describe the work in your own words: the Assistant drafts the team, you check it, and you save it.
-
-Not sure you need a team yet? Read [why use a team of AI agents](/blog/ai-agent-team/).
-
-## Start with one
-
-The pattern is a choice, not a commitment. Take the job you know best. Build one agent for it. When that agent starts to carry too many tools and rules, give some of them to a second agent, and choose how the two work together.
-
-One agent, then a team, then, step by step, a whole AI company. See [AI teams in Agentivity](/teams/).
+Now take the three questions again, with a job from your own week. If you have no agent yet, [build one without code](/blog/build-ai-agent-team-without-code/) and give it one part of that job. When you want to add a second one, you will already know how the two should work together. You can see what such teams look like on our page about [AI teams](/teams/).

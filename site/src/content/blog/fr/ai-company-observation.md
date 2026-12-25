@@ -4,7 +4,9 @@ description: "L'onglet Observation montre toute une organisation sur un seul éc
 pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
-thumb: "/media/blog/thumbs/ai-company-observation.jpg"
+thumb: "/media/blog/thumbs/fr-ai-company-observation.jpg"
+image: "/media/blog/observation/fr-cover.png"
+imageAlt: "La vue Observation d'une entreprise agentique dans le Studio : un directeur général au centre, et ses services d'agents IA autour, en groupes de couleur."
 lang: fr
 draft: false
 faq:

@@ -11327,8 +11327,8 @@
     },
     "guide": {
       "eyebrow": "On the blog",
-      "title": "How to make your AI agents use less energy",
-      "body": "Six practical habits: the right model size, AI only where it helps, short context, work kept instead of redone.",
+      "title": "Why AI agents use so much energy, and how to make yours use less",
+      "body": "What researchers measured, and which calls to the AI you can remove.",
       "link": "Read the guide",
       "href": "/blog/how-to-make-ai-agents-use-less-energy"
     },

@@ -25,6 +25,7 @@ body.al-body ::selection{background:var(--al-accent);color:#fff}
 .al-h2{font-size:clamp(32px,8.4vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.04;margin:14px 0 0}
 .al-lead{font-size:17px;line-height:1.6;color:var(--al-muted);margin-top:16px;max-width:560px}
 @media (min-width:900px){.al-lead{font-size:18.5px}}
+.al-cast-more{margin-top:8px}.al-cast-more a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* Buttons */
 .al-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

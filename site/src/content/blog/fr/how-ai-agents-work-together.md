@@ -1,14 +1,14 @@
 ---
-title: "5 façons dont les agents IA travaillent ensemble : l'orchestration, expliquée simplement"
+title: "5 façons dont les agents IA travaillent ensemble, et comment choisir la vôtre"
 seoTitle: "Orchestration d'agents IA : les 5 façons de faire"
-description: "L'un après l'autre, en parallèle, par passage de relais, en discussion ou sous un manager : les 5 façons d'orchestrer des agents IA, avec des exemples."
+description: "L'un après l'autre, en même temps, par passage de relais, en discussion ou sous un manager : 5 façons d'orchestrer des agents IA, et comment choisir."
 pubDate: 2026-10-10
-updated: 2026-12-24
+updated: 2026-12-25
 author: "Agentivity Team"
 tags: ["basics", "teams"]
 thumb: "/media/blog/thumbs/fr-how-ai-agents-work-together.jpg"
 image: "/media/blog/five-ways/fr-cover.png"
-imageAlt: "Le mot « agentic », écrit par des milliers de petits oiseaux dorés qui volent ensemble sur un fond noir."
+imageAlt: "Les cinq façons dont des agents IA travaillent ensemble, en petits schémas : l'un après l'autre, en même temps, par passage de relais, en discussion et avec un manager."
 lang: fr
 video:
   url: "https://www.youtube.com/watch?v=VCm9BvroE5M"
@@ -30,175 +30,137 @@ video:
     - { at: 433, name: "Wrap-Up" }
 faq:
   - q: "Qu'est-ce qu'un agent orchestrateur ?"
-    a: "C'est le manager d'une équipe d'agents IA. Il lit la demande, envoie chaque partie au bon spécialiste, lit le résultat et décide de la suite. Il ne fait pas le travail des spécialistes. Dans Agentivity, c'est la façon de travailler Manager-led."
+    a: "C'est le manager d'une équipe d'agents IA. Il lit la demande, envoie chaque partie au bon spécialiste, lit le résultat et décide de la suite. Il ne fait pas lui-même le travail des spécialistes."
   - q: "Sequential ou Concurrent : lequel est le plus rapide ?"
-    a: "Concurrent, parce que tous les agents commencent en même temps. Sequential est plus lent, parce que chaque agent attend le précédent. Choisissez Concurrent seulement quand les parties ne dépendent pas les unes des autres."
+    a: "Concurrent, parce que tous les agents commencent en même temps. Sequential est plus lent, parce que chaque agent attend le précédent. Choisissez Concurrent seulement quand aucun agent n'a besoin du résultat d'un autre."
   - q: "Handoff ou Group Chat : quelle différence ?"
-    a: "Avec Handoff, un seul agent travaille à la fois, et il passe la demande au spécialiste qui doit la traiter. Avec Group Chat, tous les agents lisent la même discussion et répondent à tour de rôle. Handoff sert à envoyer une demande au bon endroit, Group Chat à améliorer une réponse en la mettant à l'épreuve."
-  - q: "Faut-il du code ou un framework ?"
-    a: "Non. Dans le Studio d'Agentivity, vous choisissez la façon de travailler dans une liste quand vous créez l'équipe, puis vous ajoutez les membres. Vous pouvez aussi décrire le travail avec vos mots et laisser l'Assistant préparer l'équipe."
-  - q: "Quand un seul agent suffit-il ?"
-    a: "Quand vous pouvez dire sa mission en une phrase. Commencez par un agent. Construisez une équipe quand les outils et les règles que vous lui ajoutez commencent à se gêner."
-  - q: "Puis-je changer de façon de travailler plus tard ?"
-    a: "Oui. Les membres gardent leur rôle, leurs outils et leurs autorisations. Vous changez la façon dont ils travaillent ensemble, puis vous relancez l'équipe sur les mêmes cas et vous comparez."
+    a: "Avec Handoff, un seul agent travaille à la fois, et il peut passer la demande à un spécialiste. Avec Group Chat, tous les agents lisent la même discussion et répondent à tour de rôle. Handoff sert à trouver le bon spécialiste, Group Chat à améliorer une réponse."
+  - q: "Faut-il du code pour faire travailler des agents IA ensemble ?"
+    a: "Non. Dans le Studio d'Agentivity, vous créez une équipe, vous choisissez l'une des cinq façons dans une liste, et vous ajoutez vos agents. Vous pouvez aussi décrire le travail avec vos mots et laisser Winston, l'IA qui construit avec vous, préparer l'équipe."
+  - q: "Quand un seul agent IA suffit-il ?"
+    a: "Quand le travail demande un seul jeu d'outils et de règles. Commencez par un agent. Construisez une équipe quand vous ajoutez sans cesse des outils et des règles qui relèvent de métiers différents."
+  - q: "Puis-je changer plus tard la façon dont mes agents travaillent ensemble ?"
+    a: "Vous la choisissez une fois, quand vous créez l'équipe. Pour en essayer une autre, créez une deuxième équipe avec les mêmes agents et comparez les résultats. Les agents gardent leurs instructions et leurs outils, donc vous ne les reconstruisez pas."
 ---
 
-Un agent IA peut faire beaucoup. Donnez-lui des instructions claires et les bons outils, et il mène seul un travail long et difficile.
+Un agent IA peut faire beaucoup. Mais quand un travail demande plusieurs agents, il faut décider qui commence, qui vérifie et qui a le dernier mot. Cet article montre cinq façons de les organiser, et comment choisir la vôtre.
 
-Les ennuis commencent quand vous lui en ajoutez toujours plus. Plus d'outils, plus de règles, plus de connaissances. Tout cela se gêne. L'agent prend le mauvais outil, oublie une règle, et quand une réponse est fausse, vous ne savez plus d'où elle vient.
-
-La réponse n'est pas un agent plus gros. C'est une équipe, comme dans une entreprise : chaque agent a un métier, avec ses outils, ses règles et seulement les accès dont il a besoin.
-
-Il reste alors une question : comment travaillent-ils ensemble ? C'est ce qu'on appelle l'**orchestration d'agents IA**. Cinq façons de faire couvrent la plupart des cas : l'un après l'autre, tous en même temps, en passant la demande au bon spécialiste, en discussion, ou sous un manager. La façon choisie décide qui fait quoi, dans quel ordre, et qui a le dernier mot.
-
-Cet article vous montre chacune avec une équipe au travail, et trois questions pour choisir la vôtre. Si l'idée d'une équipe d'agents est nouvelle pour vous, lisez d'abord [ce qu'est un système multi-agents](/fr/blog/what-is-a-multi-agent-system/).
+Les gens du métier parlent d'orchestration d'agents IA. Le mot est lourd, mais l'idée est simple. Les agents peuvent travailler l'un après l'autre, ou tous en même temps. Ils peuvent passer une demande au bon spécialiste, en discuter ensemble, ou suivre un manager. Ces cinq façons couvrent la plupart des équipes d'agents, et vous pouvez les mélanger.
 
 <figure>
 <img src="/media/blog/five-ways/fr-overview.png" alt="Les cinq façons d'orchestrer des agents IA côte à côte : Sequential, Concurrent, Handoff, Group Chat et Manager-led." width="1920" height="1080" />
 </figure>
 
-## L'équipe d'abord, la façon de travailler ensuite
+## Pourquoi confier un travail à plusieurs agents IA plutôt qu'à un seul
 
-Pensez aux personnes d'une entreprise. Le comptable peut ouvrir le compte en banque. Le commercial ne le peut pas, et n'en a pas besoin. Chacun connaît bien un métier, et chacun a accès à ce que ce métier demande, pas davantage.
+On prend plusieurs agents quand un même travail contient des rôles différents. C'est pareil dans une entreprise. La personne qui rédige une offre n'est pas toujours celle qui vérifie les prix, et aucune des deux ne peut faire un paiement.
 
-Une équipe d'agents IA se construit de la même manière. Un agent lit les contrats et dispose de votre bibliothèque de contrats. Un autre prépare les paiements, et il est le seul à pouvoir toucher à l'outil de paiement. Un troisième vérifie, et ne peut que lire. Chacun peut mener un travail long et sérieux sur sa partie.
+Un seul agent peut mener un travail long et difficile. Mais si vous lui donnez tous les rôles, vous lui donnez aussi tous les outils et toutes les règles. Il commence à prendre le mauvais outil, ou il oublie une règle. Et quand la réponse est mauvaise, vous ne voyez pas où l'erreur a été faite.
 
-Les agents ne sont donc pas des copies les uns des autres, et ils ne répondent pas à la même question. Ce sont des membres différents, avec des métiers différents. L'orchestration est la manière de les organiser autour d'un même travail.
+Dans une équipe, chaque agent a son métier, ses outils et seulement les accès dont il a besoin. Un agent lit vos contrats. Un autre prépare un paiement, et il est le seul à pouvoir le faire. Si l'idée est nouvelle pour vous, commencez par [ce qu'est un système multi-agents](/fr/blog/what-is-a-multi-agent-system/).
 
-Nous expliquons les raisons de construire une équipe, et nous en montrons une au travail, dans cette vidéo (en anglais). Les cinq façons de travailler commencent à 5:02.
+Nous en avons aussi fait une vidéo, en anglais. Les cinq façons commencent à 5:02.
 
 <figure class="bp-video">
-<a href="https://www.youtube.com/watch?v=VCm9BvroE5M" target="_blank" rel="noopener"><img src="/media/blog/five-ways/video-poster.jpg" alt="Vignette de la vidéo « AI teams explained » : un présentateur, et un agent manager au-dessus de quatre spécialistes." width="1280" height="720" loading="lazy" decoding="async" /></a>
+<a href="https://www.youtube.com/watch?v=VCm9BvroE5M" target="_blank" rel="noopener"><img src="/media/blog/five-ways/video-poster.jpg" alt="Vignette de la vidéo : un présentateur, et un agent manager au-dessus de quatre spécialistes." width="1280" height="720" loading="lazy" decoding="async" /></a>
 <figcaption>À voir sur YouTube, en anglais : pourquoi une équipe d'agents IA, et les cinq façons dont elle peut travailler (8 minutes).</figcaption>
 </figure>
 
-## Les 5 façons d'orchestrer, en un tableau
+## Laquelle des cinq façons convient à votre travail : trois questions
 
-Dans le Studio, elles portent leur nom anglais : nous le gardons ici, pour que vous les retrouviez.
+Vous pouvez choisir avant de connaître chacune en détail. Prenez un vrai travail, et répondez à trois questions.
 
-| Façon | Comment elle fonctionne | Idéale pour | À surveiller |
-|---|---|---|---|
-| Sequential | Un agent après l'autre | Des étapes qui viennent toujours dans le même ordre | Une étape faible au début abîme la suite |
-| Concurrent | Tous les agents en même temps | Des parties qui ne dépendent pas les unes des autres | Des réponses qui ne s'accordent pas |
-| Handoff | La demande va au bon spécialiste | Des demandes qui arrivent mélangées | Une demande qui circule sans responsable |
-| Group Chat | Les agents discutent à tour de rôle | Des réponses qui gagnent à être contestées | Une discussion sans fin |
-| Manager-led | Un manager décide qui travaille ensuite | Des travaux où chaque demande a besoin de son propre plan | Un manager aux consignes floues |
+D'abord, connaissez-vous l'ordre des étapes avant de commencer ? Si oui, et s'il ne change jamais, faites travailler les agents l'un après l'autre. Si les parties n'ont pas besoin les unes des autres, ils peuvent travailler en même temps.
 
-Ce sont aussi les noms utilisés pour l'orchestration multi-agents dans [la documentation de Microsoft](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/), qui appelle la dernière « Magentic ». Les idées sont les mêmes partout. Ce qui change, c'est la mise en place : ici, vous choisissez dans une liste.
+Si vous ne connaissez pas l'ordre, demandez-vous qui doit le décider. Quand il faut seulement trouver le bon spécialiste, un passage de relais suffit. Quand chaque demande a besoin de son propre plan, il vous faut un manager.
 
-## Sequential : l'un après l'autre
+La dernière question porte sur la réponse. Y a-t-il une seule bonne réponse, ou devient-elle meilleure quand quelqu'un n'est pas d'accord ? Si elle devient meilleure, laissez les agents discuter.
+
+Voici ces cinq formes d'orchestration multi-agents, avec leur nom anglais. C'est celui que vous verrez dans le Studio.
+
+| Votre travail | Comment les agents travaillent | Son nom |
+|---|---|---|
+| Les étapes sont toujours les mêmes | L'un après l'autre | Sequential |
+| Les parties n'ont pas besoin les unes des autres | Tous en même temps | Concurrent |
+| Il faut trouver le bon spécialiste | L'un passe la demande à l'autre | Handoff |
+| La réponse gagne à être discutée | À tour de rôle, dans une même discussion | Group Chat |
+| Chaque demande a besoin de son propre plan | Un manager confie le travail à des spécialistes | Manager-led |
+
+Si deux d'entre elles semblent convenir, prenez celle qui est la plus haute dans le tableau. Elle sera plus facile à suivre.
+
+## Quand les agents IA doivent travailler l'un après l'autre
+
+Faites travailler vos agents l'un après l'autre quand chaque étape a besoin du résultat de la précédente. C'est la façon Sequential, et c'est la meilleure pour une première équipe.
+
+Imaginez une offre pour un client. Le premier agent réunit des informations sur ce client. Le deuxième rédige l'offre avec votre grille de tarifs. Le troisième compare chaque prix à cette grille, et il ne peut que lire, donc il ne peut rien changer.
 
 <figure>
 <img src="/media/blog/five-ways/fr-sequential.svg" alt="Sequential : trois agents IA se passent le travail l'un après l'autre." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-Chaque agent termine sa partie et donne le résultat au suivant.
+Si un prix est faux, vous savez où chercher. Mais il y a un danger. Une erreur dans la première étape passe dans toutes les autres, et à la fin elle ressemble à un fait. Vérifiez donc la première étape avec plus de soin que la dernière.
 
-Prenez une offre pour un client. Un chercheur réunit sur le web des informations sur ce client. Un rédacteur en fait une offre, avec votre grille de tarifs et votre modèle. Un relecteur compare chaque chiffre à la grille, et il ne peut que lire : il ne peut ni changer un tarif ni envoyer quoi que ce soit.
+## Quand les agents IA peuvent tous travailler en même temps
 
-C'est la façon la plus facile à suivre. L'ordre ne change jamais, donc quand le résultat est faux, vous voyez à quelle étape il l'est devenu. C'est aussi la plus lente, parce que chaque agent attend le précédent.
+Vos agents peuvent travailler en même temps quand aucun n'a besoin d'attendre un autre. C'est la façon Concurrent, et c'est la plus rapide.
 
-Surveillez les premières étapes. Une erreur commise tôt reste dans le travail jusqu'à la fin. Placez la vérification là où une erreur ferait le plus de mal.
-
-## Concurrent : tous en même temps
+Un contrat est un bon exemple. Un agent lit les clauses juridiques, un autre vérifie les coûts, un troisième cherche les risques. Ils lisent le même document, mais ils n'y cherchent pas la même chose. Vous obtenez trois réponses dans le temps de la plus lente.
 
 <figure>
 <img src="/media/blog/five-ways/fr-concurrent.svg" alt="Concurrent : trois agents IA travaillent en même temps et leurs réponses sont réunies." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-Tous les agents commencent ensemble, chacun sur sa partie, et l'équipe réunit leurs réponses à la fin.
+Ce que vous n'avez pas, c'est un avis unique. Le rapport vous donne les trois réponses, l'une sous l'autre, et elles peuvent se contredire. Si vous voulez une conclusion, ajoutez un autre agent après l'équipe. Son travail est de lire les trois réponses et de l'écrire.
 
-Prenez un contrat à signer. Un agent le lit sous l'angle juridique, avec vos clauses types. Un deuxième compare les coûts à votre tableau de budget. Un troisième cherche les risques. Aucun n'a besoin des autres pour commencer, donc les trois travaillent au même moment.
+## Comment un agent IA passe une demande au bon spécialiste
 
-C'est la façon la plus rapide. Mais personne, dans l'équipe, ne compare les réponses : vous recevez chacune telle quelle, sous le nom de son agent. Quand il vous faut un seul résultat, ajoutez après l'équipe un agent qui lit les trois réponses et rédige un rapport.
+Un agent IA passe une demande quand il voit que c'est à un collègue d'y répondre. C'est la façon Handoff, le passage de relais, et c'est au support client qu'elle sert le plus.
 
-## Handoff : passer la demande au bon spécialiste
+Un client écrit : « J'ai payé deux fois, et le colis n'est toujours pas là. » Est-ce une question d'argent, ou de livraison ? Un agent s'en occupe, et il peut appeler le spécialiste qu'il lui faut. L'agent facturation peut ouvrir les factures. L'agent livraison peut voir les commandes.
 
 <figure>
 <img src="/media/blog/five-ways/fr-handoff.svg" alt="Handoff : un agent IA passe la demande au spécialiste qui doit la traiter." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-Un seul agent travaille à la fois. Quand une demande n'est pas pour lui, il la passe au collègue qui doit la traiter.
+Vous avez sans doute vécu la mauvaise version au téléphone : chaque personne vous renvoie vers une autre. Des agents peuvent faire pareil. Vous pouvez décider qui a le droit de passer une demande à qui, et vous devriez le faire. Donnez aussi un rôle clair à chaque agent, car les autres le lisent pour choisir.
 
-Le support client est le cas le plus clair. Un message arrive. Il peut concerner une livraison, une facture ou une panne. Un premier agent le lit et le transmet. L'agent facturation peut lire les factures, et il est le seul. L'agent livraison peut lire les commandes. L'agent technique dispose des guides des produits.
+## Quand il est utile que des agents IA ne soient pas d'accord
 
-Vous décidez à l'avance qui peut passer une demande à qui. C'est important, car le risque de cette façon de travailler est une demande qui va d'un agent à l'autre et ne reçoit jamais de réponse. Donnez un responsable à chaque demande.
+Le désaccord est utile quand une première idée ne suffit jamais, comme pour un plan ou un texte important. Les agents parlent alors à tour de rôle, et chacun lit ce que les autres ont dit. C'est la façon Group Chat.
 
-## Group Chat : les agents discutent à tour de rôle
+Supposons que vous prépariez une campagne. Le premier agent propose un plan. Le deuxième connaît le budget, et dit ce qui n'est pas possible. Le troisième connaît votre marque, et n'aime pas le ton. Le premier doit leur répondre, et le plan s'améliore.
 
 <figure>
 <img src="/media/blog/five-ways/fr-group-chat.svg" alt="Group Chat : trois agents IA prennent la parole à tour de rôle dans une même discussion." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-Les agents parlent à tour de rôle dans une même discussion. Chacun lit ce que les autres ont dit et répond avec ses propres connaissances.
+Comme certaines réunions, cela peut aussi durer trop longtemps. Fixez donc un nombre maximal de tours. Et si le travail a des étapes claires, n'organisez pas de discussion du tout. Faites travailler les agents l'un après l'autre.
 
-Prenez un plan de campagne. Un stratège le propose. Un agent finance, qui a le budget, dit ce qui n'y entre pas. Un agent marque, qui a votre charte, vérifie le ton. Le stratège répond aux deux. Après quelques tours le plan est prêt, et la dernière réponse de la discussion est la réponse de l'équipe.
+## Pourquoi certaines équipes IA ont besoin d'un manager
 
-Utilisez cette façon de travailler quand il n'existe pas une seule bonne réponse et qu'une contestation améliore le résultat. Ne l'utilisez pas pour un travail aux étapes claires : Sequential le fait mieux.
+Une équipe a besoin d'un manager quand deux demandes ne se ressemblent jamais. On appelle souvent ce manager un agent orchestrateur. Il lit la demande, choisit un spécialiste, lit le résultat et décide de la suite. Il ne fait pas leur travail.
 
-Fixez toujours un nombre maximal de tours. Sans cela, une discussion peut continuer longtemps après avoir cessé d'être utile.
-
-## Manager-led : un agent orchestrateur décide qui travaille ensuite
-
-<figure>
-<img src="/media/blog/five-ways/fr-manager-led.svg" alt="Manager-led : un agent manager envoie un spécialiste au travail pendant que les autres attendent." width="1200" height="675" loading="lazy" decoding="async" />
-</figure>
-
-Un manager lit la demande, envoie chaque partie au bon spécialiste, lit le résultat et décide de la suite. Il ne fait pas le travail des spécialistes. Il sait qui doit le faire.
-
-C'est la façon de travailler pour les cas où deux demandes n'ont jamais besoin des mêmes étapes. Un week-end à Lisbonne et un mois au Japon ne demandent pas les mêmes spécialistes.
-
-Vous pouvez en voir une au travail dans [l'application Trip Agency](/apps/trip-agency/) (en anglais). Un conseiller de voyage écrit le voyage en quelques lignes. Le Trip Manager ne demande que ce qui manque, puis confie le travail à douze spécialistes : vols, hôtels, tables de restaurant, documents, budget, paiement. Quand le client change un élément, le manager ne renvoie au travail que les spécialistes concernés. Les autres gardent leur résultat.
-
-Tout dépend des consignes du manager. S'il ne sait pas exactement à quoi sert chaque spécialiste, il distribue mal le travail. Écrivez cette partie avec soin. Nous décrivons cette équipe en détail dans [un manager et ses spécialistes qui préparent un voyage](/blog/ai-trip-planner-manager-and-specialists/) (en anglais).
+Pensez à une agence de voyages. Un week-end à Lisbonne et un mois au Japon ne demandent pas les mêmes personnes. Dans notre [application Trip Agency](/apps/trip-agency/) (en anglais), un manager travaille avec douze spécialistes, pour les vols, les hôtels, les documents et plus encore. Quand le client change d'hôtel, le manager rappelle le spécialiste des hôtels. Les autres peuvent garder leur travail.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/apps/trip-agency/trip-agency-poster.webp" width="1280" height="720">
 <source src="/media/apps/trip-agency/trip-agency.mp4" type="video/mp4" />
 </video>
-<figcaption>Trip Agency : le Trip Manager confie le travail à ses spécialistes, et les propositions reviennent. Filmé dans l'application. Les vols, les hôtels et les prix sont inventés pour la démonstration.</figcaption>
+<figcaption>Trip Agency : le manager confie le travail à ses spécialistes, et les propositions reviennent. Enregistré dans l'application, en anglais. Les vols, les hôtels et les prix sont inventés pour la démonstration.</figcaption>
 </figure>
 
-## Comment choisir
+C'est la plus souple des cinq, mais elle dépend d'un seul texte : les instructions du manager. Si elles ne disent pas ce que chaque spécialiste sait faire, le manager choisira mal. C'est là qu'il faut passer du temps. Nous racontons la suite dans [un manager et ses spécialistes préparent un voyage](/blog/ai-trip-planner-manager-and-specialists/) (en anglais).
 
-Posez-vous trois questions sur le travail.
+Un spécialiste peut aussi être une équipe entière. Un manager peut donc demander à une petite équipe d'écrire un rapport, et à une autre de vérifier les sources. C'est ainsi que l'on passe d'une équipe à [plusieurs équipes qui travaillent comme une entreprise](/fr/blog/ai-agent-orchestration-in-practice/).
 
-**Les étapes viennent-elles toujours dans le même ordre ?** Alors choisissez Sequential. Si l'ordre dépend de la demande, regardez Manager-led, ou Handoff quand la seule question est « qui doit s'en occuper ? ».
+## Ce que des personnes décident toujours, quelle que soit la façon choisie
 
-**Les parties dépendent-elles les unes des autres ?** Si non, lancez-les en même temps avec Concurrent. Si oui, elles doivent se suivre.
-
-**Y a-t-il une seule bonne réponse, ou la réponse s'améliore-t-elle quand on la conteste ?** Si la contestation aide, choisissez Group Chat, avec un nombre maximal de tours.
-
-Quand deux façons semblent convenir, prenez la plus simple. Vous pourrez changer plus tard. Les membres gardent leur rôle, leurs outils et leurs autorisations. Seule l'organisation change.
-
-## Les combiner : une petite entreprise IA
+Des personnes gardent les décisions qui comptent, dans les cinq cas. Un agent peut préparer un paiement, mais une personne donne son accord. Un agent peut écrire un refus, mais une personne le lit d'abord.
 
 <figure>
-<img src="/media/blog/five-ways/fr-company.svg" alt="Combiner les façons de travailler : un directeur pilote trois équipes, une Sequential, une Concurrent et une Manager-led." width="1200" height="675" loading="lazy" decoding="async" />
+<img src="/media/blog/five-ways/fr-human.svg" alt="Deux agents IA préparent le travail, il s'arrête, une personne donne son accord, et l'agent suivant continue." width="1200" height="675" loading="lazy" decoding="async" />
 </figure>
 
-Un membre d'une équipe n'est pas forcément un agent. Ce peut être une autre équipe.
+Vous choisissez où l'équipe s'arrête et demande. Vous pouvez lire ensuite ce que chaque agent a reçu et ce qu'il a répondu. Si vous ne savez pas où placer cet arrêt, nous avons écrit sur [les moments où une personne doit décider](/fr/blog/human-in-the-loop-ai/).
 
-Un manager peut ainsi confier « rédiger le rapport » à une petite équipe Sequential, un rédacteur et un relecteur, et « vérifier les sources » à trois agents qui travaillent en même temps. De la même manière, un directeur envoie le travail à une équipe marketing, une équipe commerciale et une équipe opérations, et chacune a ses membres et sa façon de travailler.
-
-C'est ainsi qu'une équipe grandit jusqu'à ressembler à une entreprise. Vous la construisez à partir de petites équipes que vous avez déjà testées, une à la fois. Pour un cas complet, lisez [un exemple complet d'orchestration en pratique](/fr/blog/ai-agent-orchestration-in-practice/).
-
-## Là où les personnes valident
-
-<figure>
-<img src="/media/blog/five-ways/fr-human.svg" alt="Une personne approuve : deux agents préparent le travail, il s'arrête, une personne dit oui, et l'agent suivant continue." width="1200" height="675" loading="lazy" decoding="async" />
-</figure>
-
-Dans les cinq façons de travailler, une personne garde les décisions qui reviennent à une personne : approuver un refus, choisir entre deux options, confirmer un paiement. L'équipe prépare, puis le travail s'arrête et demande. Vous décidez où placer ces arrêts, et vous pouvez lire ce que chaque agent a reçu et ce qu'il a produit. Nous en parlons dans [là où une personne doit garder la main](/fr/blog/human-in-the-loop-ai/).
-
-## Les construire dans Agentivity
-
-Quand vous créez une équipe dans le Studio d'Agentivity, vous choisissez l'une des cinq façons de travailler dans une liste, puis vous ajoutez les membres. Chaque membre garde ses instructions, ses outils, ses connaissances et ses autorisations. Vous pouvez aussi décrire le travail avec vos mots : l'Assistant prépare l'équipe, vous la vérifiez, vous l'enregistrez.
-
-Vous n'êtes pas sûr d'avoir besoin d'une équipe ? Lisez [pourquoi utiliser une équipe d'agents IA](/fr/blog/ai-agent-team/).
-
-## Commencez par un agent
-
-La façon de travailler est un choix, pas un engagement. Prenez le travail que vous connaissez le mieux. Construisez un agent pour lui. Quand cet agent commence à porter trop d'outils et de règles, confiez-en une partie à un deuxième agent, et choisissez comment les deux travaillent ensemble.
-
-Un agent, puis une équipe, puis, pas à pas, toute une entreprise IA. Découvrez [les équipes IA dans Agentivity](/fr/teams/).
+Reprenez maintenant les trois questions, avec un travail de votre semaine. Si vous n'avez pas encore d'agent, [construisez-en un sans code](/fr/blog/build-ai-agent-team-without-code/) et confiez-lui une partie de ce travail. Quand vous voudrez en ajouter un deuxième, vous saurez déjà comment les deux doivent travailler ensemble. Vous pouvez voir de telles équipes sur notre page consacrée aux [équipes IA](/fr/teams/).
