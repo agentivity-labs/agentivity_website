@@ -525,6 +525,10 @@
           {
             "label": "vs Make",
             "href": "/fr/compare/agentivity-vs-make"
+          },
+          {
+            "label": "vs ChatGPT, Claude et Gemini",
+            "href": "/fr/compare/agentivity-vs-chatgpt"
           }
         ]
       }

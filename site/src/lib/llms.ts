@@ -80,6 +80,7 @@ const optional = [
   ['Agentivity vs n8n', '/compare/agentivity-vs-n8n/'],
   ['Agentivity vs Dify', '/compare/agentivity-vs-dify/'],
   ['Agentivity vs Make', '/compare/agentivity-vs-make/'],
+  ['Agentivity vs ChatGPT, Claude & Gemini', '/compare/agentivity-vs-chatgpt/'],
   ['n8n alternatives for AI agents', '/alternatives/n8n/'],
   ['Make.com alternatives for AI agents', '/alternatives/make/'],
   ['Zapier alternatives for AI agents', '/alternatives/zapier/'],

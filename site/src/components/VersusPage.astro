@@ -1,0 +1,331 @@
+---
+// One comparison page, the same template for every tool (data in src/data/versus.ts, chosen 2026-12-26): the difference
+// in one sentence with the tool and Agentivity said in one line each, the real product large; a short verdict; the
+// differences shown with real captures, the other tool's way in one grey line under each; the table grouped by what
+// buyers check, with its sources and date; real Solutions as proof; questions; the call; the other comparisons.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import StartFree from './StartFree.astro';
+import type { VersusPage, VersusCell } from '../data/versus';
+
+interface Props { page: VersusPage; lang?: 'en' | 'fr'; }
+const { page, lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? '/fr' : '';
+// The words of the template itself; each page brings its own text.
+const t = fr ? {
+  is: 'est', are: 'sont', us: 'Agentivity est', full: 'Voir la comparaison complète', shortEy: 'La réponse courte', shortH: 'Prenez celui', shortEm: 'qui va avec le travail.',
+  stay: (x: string) => `Restez sur ${x} si…`, choose: 'Choisissez Agentivity si…', trial: 'Démarrer votre essai', diffEy: 'Les différences', inTool: (x: string) => `Chez ${x}`,
+  sideEy: 'Côte à côte', feature: 'Fonction', sources: 'Sources', seeEy: 'Au travail', faq: 'Questions', finalH: 'Construisez votre première', finalEm: 'équipe d’agents.',
+  finalSub: 'Venez avec votre processus, ou partez d’une Solution.', more: 'Autres comparaisons', yes: 'Oui', part: 'En partie', no: 'Non',
+} : {
+  is: 'is', are: 'are', us: 'Agentivity is', full: 'See the full comparison', shortEy: 'The short answer', shortH: 'Pick the one', shortEm: 'that fits the work.',
+  stay: (x: string) => `Stay with ${x} if…`, choose: 'Choose Agentivity if…', trial: 'Start your trial', diffEy: 'The differences', inTool: (x: string) => `In ${x}`,
+  sideEy: 'Side by side', feature: 'Feature', sources: 'Sources', seeEy: 'See it at work', faq: 'Questions', finalH: 'Build your first', finalEm: 'agent team.',
+  finalSub: 'Bring your process, or start from a Solution.', more: 'More comparisons', yes: 'Yes', part: 'In part', no: 'No',
+};
+// One column for the other tool, or one for each (ChatGPT, Claude, Gemini).
+const cols = page.columns ?? [page.tool];
+const cells = (c: VersusCell | VersusCell[]) => (Array.isArray(c) ? c : [c]);
+
+const solutions = await Promise.all(page.proof.solutions.map(async (slug) => {
+  const data = (await import(`../content/solutions/${lang}/${slug}.json`)).default;
+  const [name, rest] = String(data.page.meta.title).split('|')[0].trim().split(/,\s*/);
+  return { slug, name, rest, eyebrow: String(data.page.eyebrow).replace(/^Solutions\s*·\s*/, ''), href: `${p}/solutions/${slug}` };
+}));
+
+const markLabel = (c: VersusCell) => c.label ?? (c.mark === 'yes' ? t.yes : c.mark === 'partial' ? t.part : t.no);
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: `Agentivity vs ${page.tool}`, description: page.meta.description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={page.meta.title} description={page.meta.description} lang={lang} schema={schema} look="editorial">
+<SiteHeader lang={lang} />
+
+<main class="ed-page vs">
+
+  <!-- 1. The difference in one sentence, each tool in one line, the real product large -->
+  <section class="ed-wrap vs-hero">
+    <p class="ed-eyebrow">{page.hero.eyebrow}</p>
+    <h1>{page.hero.h1} <em>{page.hero.accent}</em></h1>
+    <p class="vs-hero-sub">{page.hero.sub}</p>
+    <dl class="vs-defs">
+      <div><dt>{page.tool} {cols.length > 1 ? t.are : t.is}</dt><dd>{page.hero.them}</dd></div>
+      <div class="vs-defs-us"><dt>{t.us}</dt><dd>{page.hero.us}</dd></div>
+    </dl>
+    <div class="vs-actions">
+      <StartFree lang={lang} note={false} />
+      <a class="ed-link" href="#side-by-side">{t.full}</a>
+    </div>
+    <figure class="ed-shot vs-hero-shot">
+      <div class="ed-shot-frame ed-shot-frame--lift">
+        <img src={page.hero.shot.src} alt={page.hero.shot.alt} width={page.hero.shot.width} height={page.hero.shot.height} />
+      </div>
+    </figure>
+  </section>
+
+  <!-- 2. The short verdict -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{t.shortEy}</p>
+        <h2 class="ed-h2 ed-h2--md">{t.shortH} <em>{t.shortEm}</em></h2>
+      </header>
+      <div class="vs-verdict">
+        <article>
+          <h3>{t.stay(page.tool)}</h3>
+          <ul>{page.verdict.stay.map((x) => <li>{x}</li>)}</ul>
+        </article>
+        <article class="vs-verdict-us">
+          <h3>{t.choose}</h3>
+          <ul>{page.verdict.choose.map((x) => <li>{x}</li>)}</ul>
+          <a class="ed-btn ed-btn--yellow ed-btn--sm" href={`${p}/start`}>{t.trial}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The differences, each with the real product and the other tool's way in one line -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{t.diffEy}</p>
+      <h2 class="ed-h2">{page.differences.h2} <em>{page.differences.accent}</em></h2>
+    </header>
+    <ol class="vs-diffs">
+      {page.differences.items.map((d, i) => (
+        <li class:list={['vs-diff', { 'vs-diff--flip': i % 2 === 1 && !d.phones, 'vs-diff--wide': d.phones }]}>
+          <div class="vs-diff-text">
+            <p class="ed-eyebrow">{d.eyebrow}</p>
+            <h3>{d.title}</h3>
+            <p>{d.body}</p>
+            <p class="vs-them"><b>{t.inTool(page.tool)}</b>{d.them}</p>
+          </div>
+          {d.phones ? (
+          <figure class="vs-wall">
+            <img class="vs-wall-back" src={d.shot.src} alt={d.shot.alt} width={d.shot.width} height={d.shot.height} loading="lazy" decoding="async" />
+            {d.phones.map((p, k) => <img class={`vs-wall-phone vs-wall-phone--${k}`} src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />)}
+          </figure>
+          ) : (
+          <figure class:list={['ed-shot', { 'vs-duo': d.phone }]}>
+            <div class="ed-shot-frame ed-shot-frame--lift">
+              <img src={d.shot.src} alt={d.shot.alt} width={d.shot.width} height={d.shot.height} loading="lazy" decoding="async" />
+            </div>
+            {d.phone && <img class="vs-phone" src={d.phone.src} alt={d.phone.alt} width={d.phone.width} height={d.phone.height} loading="lazy" decoding="async" />}
+          </figure>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 4. The table, grouped by what buyers check -->
+  <section class="ed-band--mist" id="side-by-side">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{t.sideEy}</p>
+        <h2 class="ed-h2 ed-h2--md">{page.table.h2} <em>{page.table.accent}</em></h2>
+      </header>
+      <div class="vs-table-wrap">
+        <table class:list={['vs-table', { 'vs-table--multi': cols.length > 1 }]}>
+          <thead><tr><th scope="col"><span class="sr">{t.feature}</span></th><th scope="col" class="vs-col-us">Agentivity</th>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          {page.table.groups.map((g) => (
+            <tbody>
+              <tr class="vs-group"><th scope="colgroup" colspan={cols.length + 2}>{g.name}</th></tr>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row"><b>{r.feature}</b>{r.detail && <span class="vs-detail">{r.detail}</span>}</th>
+                  {[r.us, ...cells(r.them)].map((c, j) => (
+                    <td class:list={{ 'vs-col-us': j === 0 }} data-col={j === 0 ? 'Agentivity' : cols[j - 1]}>
+                      <span class={`vs-mark vs-mark--${c.mark}`}><i aria-hidden="true"></i>{markLabel(c)}</span>
+                      {c.note && <small>{c.note}</small>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="vs-checked">{page.table.checked} {t.sources}: {page.table.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}.</p>
+    </div>
+  </section>
+
+  <!-- 5. Proof: real Solutions -->
+  <section class="ed-wrap ed-sec">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{t.seeEy}</p>
+      <h2 class="ed-h2 ed-h2--md">{page.proof.h2} <em>{page.proof.accent}</em></h2>
+      <p class="ed-sec-sub">{page.proof.sub}</p>
+    </header>
+    <ul class="vs-solutions">
+      {solutions.map((s) => (
+        <li>
+          <a href={s.href}>
+            <img src={`/media/process/${s.slug}-card.webp`} alt="" width="1418" height="770" loading="lazy" decoding="async" />
+            <span class="vs-sol-dept">{s.eyebrow}</span>
+            <strong>{s.name}</strong>
+            {s.rest && <span>{s.rest}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 6. Questions -->
+  <section class="ed-band--mist">
+    <div class="ed-wrap ed-sec vs-faq">
+      <h2 class="ed-h2 ed-h2--md">{t.faq}</h2>
+      <div>
+        {page.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The call, then the other comparisons -->
+  <section class="ed-wrap ed-final">
+    <h2>{t.finalH} <em>{t.finalEm}</em></h2>
+    <p class="ed-final-sub">{t.finalSub}</p>
+    <StartFree lang={lang} />
+    <p class="vs-others">{t.more}: {page.others.map((o, i) => <>{i > 0 && ' · '}<a href={o.href}>{o.label}</a></>)}</p>
+  </section>
+</main>
+
+<SiteFooter lang={lang} />
+</Base>
+
+<style>
+/* 1. hero */
+.vs-hero { padding-top: clamp(48px, 7vw, 96px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.vs-hero h1 { font-family: var(--ed-serif); font-size: clamp(48px, 6.4vw, 96px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.vs-hero h1 em { display: block; font-style: italic; }
+.vs-hero-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
+.vs-defs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(980px, 100%); margin: 6px 0 0; text-align: left; }
+.vs-defs > div { padding: 22px 24px; border: 1px solid var(--ed-line-2); border-radius: 16px; background: #fff; }
+.vs-defs dt { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+.vs-defs dd { margin: 0; color: var(--ed-ink-2); font-size: 16.5px; line-height: 1.5; }
+.vs-defs .vs-defs-us { border-color: var(--ed-navy); box-shadow: inset 0 0 0 1px var(--ed-navy); }
+.vs-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; }
+.vs-hero-shot { width: 100%; margin-top: clamp(24px, 4vw, 48px); margin-bottom: clamp(56px, 7vw, 96px); }
+.vs-hero-shot img { display: block; width: 100%; height: auto; }
+
+/* 2. verdict */
+.vs-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vs-verdict article { display: flex; flex-direction: column; gap: 16px; padding: clamp(26px, 3vw, 36px); border-radius: 20px; background: #fff; border: 1px solid var(--ed-line-2); }
+.vs-verdict h3 { font-family: var(--ed-serif); font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; }
+.vs-verdict li { position: relative; padding: 10px 0 10px 28px; border-top: 1px solid var(--ed-line); color: var(--ed-ink-2); }
+.vs-verdict li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ed-ink-3); }
+.vs-verdict-us { background: var(--ed-navy) !important; border-color: var(--ed-navy) !important; color: #fff; }
+.vs-verdict-us li { color: var(--ed-on-navy); border-color: var(--ed-navy-line); }
+.vs-verdict-us li::before { border: 0; background: var(--ed-yellow); }
+.vs-verdict-us .ed-btn { align-self: flex-start; margin-top: 6px; }
+
+/* 3. differences */
+.vs-diffs { display: flex; flex-direction: column; gap: clamp(56px, 7vw, 96px); }
+.vs-diff { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.vs-diff--flip .vs-diff-text { order: 2; }
+.vs-diff-text { display: flex; flex-direction: column; gap: 14px; }
+.vs-diff-text h3 { font-family: var(--ed-serif); font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; letter-spacing: -.01em; }
+.vs-diff-text > p:not(.ed-eyebrow):not(.vs-them) { font-size: 18px; color: var(--ed-ink-2); }
+.vs-them { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 14px 16px; border-left: 3px solid var(--ed-line-2); background: var(--ed-mist); border-radius: 0 12px 12px 0; font-size: 15.5px; color: var(--ed-ink-3); }
+.vs-them b { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ed-ink-2); }
+.vs-diff img { display: block; width: 100%; height: auto; }
+/* A wall of widgets, full width: a board behind, three phones in front, each a widget made for the job. */
+.vs-diff--wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); row-gap: 40px; }
+.vs-diff--wide .vs-diff-text { display: contents; }
+.vs-diff--wide .vs-diff-text > .ed-eyebrow, .vs-diff--wide .vs-diff-text > h3 { grid-column: 1; }
+.vs-diff--wide .vs-diff-text > .ed-eyebrow { align-self: end; margin-bottom: -26px; }
+.vs-diff--wide .vs-diff-text > p:not(.ed-eyebrow) { grid-column: 2; }
+.vs-diff--wide .vs-diff-text > h3 { grid-row: 2; }
+.vs-diff--wide .vs-diff-text > p:nth-of-type(2) { grid-row: 2; align-self: center; }
+.vs-diff--wide .vs-them { grid-row: 3; margin-top: -24px; }
+.vs-diff--wide .vs-wall { grid-column: 1 / -1; grid-row: 4; }
+.vs-wall { position: relative; aspect-ratio: 2.15; margin: 0; padding: 0; }
+.vs-wall .vs-wall-back { position: absolute; left: 0; top: 4%; width: 56%; height: auto; border-radius: 16px; border: 1px solid var(--ed-line-2); box-shadow: 0 30px 50px -30px rgba(16, 26, 46, .5); }
+.vs-wall .vs-wall-phone { position: absolute; width: 19.5%; height: auto; border-radius: 24px; border: 6px solid var(--ed-ink); background: #fff; box-shadow: 0 30px 60px -24px rgba(16, 26, 46, .6); }
+.vs-wall .vs-wall-phone--0 { left: 46%; top: 6%; }
+.vs-wall .vs-wall-phone--1 { left: 63%; top: 0; z-index: 2; }
+.vs-wall .vs-wall-phone--2 { left: 80.5%; top: 9%; }
+.vs-duo { position: relative; padding: 0 12% 12% 0; }
+.vs-duo .vs-phone { position: absolute; right: 0; bottom: 0; width: 27%; border-radius: 22px; border: 6px solid var(--ed-ink); box-shadow: 0 30px 60px -24px rgba(16, 26, 46, .55); background: #fff; }
+
+/* 4. table */
+.vs-table-wrap { overflow-x: auto; border-radius: 20px; border: 1px solid var(--ed-line-2); background: #fff; }
+.vs-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.vs-table thead th { position: sticky; top: 0; padding: 18px 20px; font-size: 15px; font-weight: 700; text-align: left; background: #fff; border-bottom: 1px solid var(--ed-line-2); }
+.vs-table th[scope='row'] { vertical-align: top; padding: 16px 20px; text-align: left; font-weight: 500; color: var(--ed-ink); width: 46%; }
+.vs-table td { padding: 16px 20px; vertical-align: top; width: 27%; }
+.vs-table--multi th[scope='row'] { width: 31%; }
+.vs-table--multi td { width: 17.25%; padding: 16px 14px; }
+.vs-table tbody tr + tr > * { border-top: 1px solid var(--ed-line); }
+.vs-group th { padding: 14px 20px; font-family: var(--ed-serif); font-size: 26px; font-weight: 400; line-height: 1.1; text-align: left; color: #fff; background: var(--ed-navy); }
+.vs-table tbody + tbody .vs-group th { border-top: 0; }
+.vs-table th[scope='row'] b { display: block; font-weight: 650; }
+.vs-detail { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; font-weight: 400; color: var(--ed-ink-3); }
+.vs-col-us { background: #F7F9FD; }
+thead .vs-col-us { color: var(--ed-navy); }
+.vs-mark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+.vs-mark i { flex: none; width: 18px; height: 18px; border-radius: 50%; }
+.vs-mark--yes i { background: var(--ed-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.vs-mark--partial i { background: linear-gradient(90deg, var(--ed-ink-3) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--ed-ink-3); }
+.vs-mark--no i { box-shadow: inset 0 0 0 2px var(--ed-line-2); }
+.vs-mark--no { color: var(--ed-ink-3); font-weight: 500; }
+.vs-table small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--ed-ink-3); }
+.vs-checked { margin-top: 16px; font-size: 14.5px; color: var(--ed-ink-3); }
+.vs-checked a { text-decoration: underline; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* 5. solutions */
+.vs-solutions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.vs-solutions a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 0 0 20px; border: 1px solid var(--ed-line-2); border-radius: 18px; overflow: hidden; background: #fff; transition: transform .15s ease, box-shadow .15s ease; }
+.vs-solutions a:hover { transform: translateY(-2px); box-shadow: 0 24px 40px -28px rgba(16, 26, 46, .5); }
+.vs-solutions img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-bottom: 1px solid var(--ed-line); }
+.vs-solutions a > span, .vs-solutions strong { padding-inline: 20px; }
+.vs-sol-dept { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ed-ink-3); }
+.vs-solutions strong { font-family: var(--ed-serif); font-size: 28px; font-weight: 400; line-height: 1.05; }
+.vs-solutions a > span:last-child:not(.vs-sol-dept) { color: var(--ed-ink-2); font-size: 16px; }
+
+/* 6. faq */
+.vs-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 64px); }
+.vs-faq details { border-top: 1px solid var(--ed-line-2); padding: 20px 0; }
+.vs-faq details:last-child { border-bottom: 1px solid var(--ed-line-2); }
+.vs-faq summary { cursor: pointer; font-size: 19px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.vs-faq summary::after { content: '+'; font-size: 24px; line-height: 1; color: var(--ed-ink-3); }
+.vs-faq details[open] summary::after { content: '–'; }
+.vs-faq details p { margin-top: 10px; color: var(--ed-ink-2); }
+
+/* 7. call */
+.ed-final h2 em { font-style: italic; }
+.vs-others { font-size: 15.5px; color: var(--ed-ink-3); }
+.vs-others a { color: var(--ed-ink); font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 640px) {
+  /* The feature on its own line, the two answers side by side under it. */
+  .vs-table thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .vs-table thead th:first-child { display: none; }
+  .vs-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .vs-table tbody tr > th[scope='row'] { grid-column: 1 / -1; width: auto; padding: 14px 14px 4px; font-weight: 600; }
+  .vs-table tbody tr > td { width: auto; padding: 6px 14px 14px; }
+  .vs-table tbody tr + tr > td { border-top: 0; }
+  .vs-table tbody tr.vs-group > th { display: block; grid-column: 1 / -1; }
+  .vs-col-us { background: transparent; }
+  .vs-table td::before { content: attr(data-col); display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ed-ink-3); }
+  .vs-table thead { display: none; }
+}
+@media (max-width: 860px) {
+  .vs-defs, .vs-verdict, .vs-diff, .vs-solutions, .vs-faq { grid-template-columns: 1fr; }
+  .vs-diff--flip .vs-diff-text { order: 0; }
+  .vs-diff--wide .vs-diff-text { display: flex; }
+  .vs-diff--wide .vs-diff-text > * { grid-column: auto; grid-row: auto; margin: 0; }
+  .vs-diff--wide .vs-wall { grid-column: auto; grid-row: auto; aspect-ratio: 1.05; }
+  .vs-wall .vs-wall-back { width: 100%; top: 0; }
+  .vs-wall .vs-wall-phone { width: 32%; top: auto !important; bottom: 0; border-width: 4px; border-radius: 16px; }
+  .vs-wall .vs-wall-phone--0 { left: 0; }
+  .vs-wall .vs-wall-phone--1 { left: 34%; }
+  .vs-wall .vs-wall-phone--2 { left: 68%; }
+  .vs-table th[scope='row'], .vs-table td { padding: 14px 12px; }
+  .vs-table { font-size: 15px; }
+}
+</style>

@@ -391,6 +391,7 @@
           { "label": "vs n8n",         "href": "/compare/agentivity-vs-n8n" },
           { "label": "vs Dify",        "href": "/compare/agentivity-vs-dify" },
           { "label": "vs Make",        "href": "/compare/agentivity-vs-make" },
+          { "label": "vs ChatGPT, Claude & Gemini", "href": "/compare/agentivity-vs-chatgpt" },
           { "label": "n8n alternatives",  "href": "/alternatives/n8n/" },
           { "label": "Make alternatives", "href": "/alternatives/make/" },
           { "label": "Zapier alternatives", "href": "/alternatives/zapier/" },
