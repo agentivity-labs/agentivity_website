@@ -15,14 +15,14 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/starlight": "^0.42.8",
+    "@astrojs/starlight": "^0.43.2",
     "astro": "^7.5.1",
-    "three": "0.160.0"
+    "three": "0.187.0"
   },
   "overrides": {
     "css-what": "^8.1.0"
   },
   "devDependencies": {
-    "js-yaml": "^4.3.3"
+    "js-yaml": "^5.5.1"
   }
 }
