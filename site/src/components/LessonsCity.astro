@@ -1,0 +1,378 @@
+---
+// The city at the top of "What 2026 taught us about AI agents" (2026-12-26, Media's spec city-3d-spec/SPEC.md): one slab of
+// 4 x 2 districts, one per lesson, drawn in an isometric view on a canvas, with no 3D library. It turns slowly by itself and
+// with the mouse or a finger (the founder's ask, 2026-12-26); the glow breathes and the spheres rise. A district's
+// "heat" gives the height and the number of lit towers; it is decorative and shows no data. Hover or focus shows the lesson,
+// a click goes to its section. The same lessons are plain links under the city (keyboard, screen readers, phones), and the
+// article reads in full without it. Reduced motion: the city stands still. No script: Media's still image.
+interface Props { lessons: { name: string; href: string }[]; label: string; }
+const { lessons, label } = Astro.props;
+const fallback = '/media/blog/lessons-2026/city-fallback.webp';
+---
+<figure class="lc" data-lessons={JSON.stringify(lessons)}>
+  <div class="lc-stage">
+    <canvas class="lc-canvas" role="img" aria-label={label}></canvas>
+    <noscript><img src={fallback} alt={label} width="1600" height="900" /></noscript>
+    <p class="lc-tip" hidden></p>
+  </div>
+  <ol class="lc-list">
+    {lessons.map((lesson, i) => (
+      <li><a href={lesson.href} data-i={i}><span>{String(i + 1).padStart(2, '0')}</span>{lesson.name}</a></li>
+    ))}
+  </ol>
+</figure>
+
+<script>
+type Lesson = { name: string; href: string };
+type Box = { x: number; y: number; w: number; d: number; h: number; lit: boolean; district: number };
+
+const C = {
+  slabTop: '#23292D', slabRight: '#1D2226', slabLeft: '#15191C',
+  unlit: ['#3A4247', '#30373C', '#262C30'], lit: ['#7FF3DE', '#16B8A6', '#12988A'], hot: ['#B9FFF1', '#2EE6C5', '#1FC7AE'],
+  dimUnlit: ['#22282C', '#1C2125', '#171B1E'], dimLit: ['#2F7A70', '#1F5E57', '#194E48'],
+  teal: '#2EE6C5', ink: '#0C0F11', text: '#E8F7F4',
+};
+const HEAT = [0.95, 0.75, 0.55, 0.85, 0.45, 0.65, 0.35, 0.6];
+const SIDE = 400; // the slab, in world units, centred on 0
+const PITCH = (32 * Math.PI) / 180;
+const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);
+
+// The same city at every visit: a small seeded random.
+function seeded(seed: number) { return () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296); }
+
+function buildCity(): { boxes: Box[]; districts: { x: number; y: number; w: number; d: number }[] } {
+  const rand = seeded(7);
+  const boxes: Box[] = [];
+  const districts = [];
+  const dw = SIDE / 4, dd = SIDE / 2, pad = 9, gap = 7;
+  for (let k = 0; k < 8; k++) {
+    const col = k % 4, row = k < 4 ? 0 : 1; // 01 to 04 at the back, 05 to 08 in front
+    const x0 = -SIDE / 2 + col * dw, y0 = -SIDE / 2 + row * dd;
+    districts.push({ x: x0, y: y0, w: dw, d: dd });
+    const tw = (dw - 2 * pad - gap) / 2, td = (dd - 2 * pad - 3 * gap) / 4;
+    const cells = [];
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) cells.push([i, j]);
+    const litCount = Math.round(cells.length * HEAT[k] * 0.7);
+    const order = cells.map((_, n) => n).sort(() => rand() - 0.5);
+    cells.forEach(([i, j], n) => {
+      const h = 14 + rand() * 26 + HEAT[k] * 110 * (0.35 + rand() * 0.65);
+      boxes.push({ x: x0 + pad + i * (tw + gap), y: y0 + pad + j * (td + gap), w: tw, d: td, h, lit: order.indexOf(n) < litCount, district: k });
+    });
+  }
+  return { boxes, districts };
+}
+
+function init(fig: HTMLElement) {
+  const lessons: Lesson[] = JSON.parse(fig.dataset.lessons || '[]');
+  const stage = fig.querySelector('.lc-stage') as HTMLElement;
+  const canvas = fig.querySelector('canvas') as HTMLCanvasElement;
+  const tip = fig.querySelector('.lc-tip') as HTMLElement;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  fig.classList.add('is-live');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { boxes, districts } = buildCity();
+  const rand = seeded(11);
+  const spheres = Array.from({ length: 26 }, () => ({
+    x: (rand() - 0.5) * SIDE * 0.9, y: (rand() - 0.5) * SIDE * 0.9,
+    r: 3 + rand() * 7, period: 10000 + rand() * 10000, phase: rand(),
+  }));
+
+  let W = 0, H = 0, scale = 1, cx = 0, cy = 0, dpr = 1;
+  let hover = -1, start = 0, visible = false, raf = 0;
+  // The city turns by itself, one turn in 75 s, and the reader can turn it by dragging; the turn waits 3 s after a drag.
+  const TURN = (Math.PI * 2) / 75000;
+  let angle = Math.PI / 4, last = 0, dragging = false, dragX = 0, moved = 0, resumeAt = 0;
+  let pins: { x: number; y: number }[] = [];
+
+  // The pins: the back row higher, the front row lower, so that no two circles touch.
+  const PIN = (k: number) => (k < 4 ? 78 : 34);
+  const topOf = (k: number) => Math.max(...boxes.filter((b) => b.district === k).map((b) => b.h));
+
+  function resize() {
+    const w = stage.clientWidth;
+    const narrow = w < 480;
+    const h = Math.round(narrow ? w * 0.95 : w > 900 ? w * 0.5 : w * 0.62);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.height = h + 'px';
+    // Fit the whole city, from the slab's lowest corner to the highest pin, then centre it.
+    // It turns, so the frame holds it at every angle.
+    const th = SIDE * 0.06, half = SIDE / 2;
+    const pts: [number, number, number][] = [];
+    for (const [x, y] of [[-half, -half], [half, -half], [half, half], [-half, half]]) pts.push([x, y, -th]);
+    districts.forEach((dist, k) => pts.push([dist.x + dist.w / 2, dist.y + dist.d / 2, topOf(k) + PIN(k) + 22]));
+    const sx: number[] = [], sy: number[] = [];
+    for (let n = 0; n < 24; n++) {
+      const a = (n / 24) * Math.PI * 2;
+      for (const [x, y, z] of pts) {
+        sx.push(x * Math.cos(a) - y * Math.sin(a));
+        sy.push((x * Math.sin(a) + y * Math.cos(a)) * SIN - z * COS);
+      }
+    }
+    const minX = Math.min(...sx), maxX = Math.max(...sx), minY = Math.min(...sy), maxY = Math.max(...sy);
+    scale = Math.min((w * (narrow ? 0.96 : 0.74)) / (maxX - minX), (h * 0.9) / (maxY - minY));
+    cx = w / 2 - ((minX + maxX) / 2) * scale;
+    cy = h / 2 - ((minY + maxY) / 2) * scale;
+    draw(performance.now());
+  }
+
+  const project = (x: number, y: number, z: number, a: number) => {
+    const xr = x * Math.cos(a) - y * Math.sin(a);
+    const yr = x * Math.sin(a) + y * Math.cos(a);
+    return { x: cx + xr * scale, y: cy + (yr * SIN - z * COS) * scale, depth: yr };
+  };
+
+  function poly(points: { x: number; y: number }[], fill: string) {
+    ctx!.beginPath();
+    points.forEach((p, i) => (i ? ctx!.lineTo(p.x, p.y) : ctx!.moveTo(p.x, p.y)));
+    ctx!.closePath();
+    ctx!.fillStyle = fill;
+    ctx!.fill();
+  }
+
+  // A box: its top and the two sides that face the reader, the right one lighter.
+  function drawBox(x: number, y: number, w: number, d: number, z0: number, z1: number, colors: string[], a: number) {
+    const corners = [[x, y], [x + w, y], [x + w, y + d], [x, y + d]];
+    const low = corners.map(([px, py]) => project(px, py, z0, a));
+    const high = corners.map(([px, py]) => project(px, py, z1, a));
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      const ex = corners[j][0] - corners[i][0], ey = corners[j][1] - corners[i][1];
+      const nx = ey, ny = -ex; // outward normal of this side
+      const nyr = nx * Math.sin(a) + ny * Math.cos(a);
+      if (nyr <= 0) continue;
+      const nxr = nx * Math.cos(a) - ny * Math.sin(a);
+      poly([low[i], low[j], high[j], high[i]], nxr > 0 ? colors[1] : colors[2]);
+    }
+    poly(high, colors[0]);
+  }
+
+  function draw(now: number) {
+    const t = still ? 0 : now - start;
+    const a = angle;
+    const breathe = still ? 0.5 : 0.5 + 0.5 * Math.sin((t / 5000) * Math.PI * 2);
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx!.clearRect(0, 0, W, H);
+
+    // The slab and the glow of each district.
+    const th = SIDE * 0.06, h = SIDE / 2;
+    drawBox(-h, -h, SIDE, SIDE, -th, 0, [C.slabTop, C.slabRight, C.slabLeft], a);
+    ctx!.save();
+    ctx!.filter = 'blur(6px)';
+    districts.forEach((dist, k) => {
+      ctx!.globalAlpha = hover === k ? 0.9 : hover >= 0 ? 0.08 : 0.1 + HEAT[k] * 0.45;
+      const m = 6;
+      poly([[dist.x + m, dist.y + m], [dist.x + dist.w - m, dist.y + m], [dist.x + dist.w - m, dist.y + dist.d - m], [dist.x + m, dist.y + dist.d - m]]
+        .map(([px, py]) => project(px, py, 0, a)), C.teal);
+    });
+    ctx!.restore();
+
+    // The towers, the farthest first. On the first view they rise one district after the other.
+    const rise = (k: number) => (still ? 1 : Math.min(1, Math.max(0, (t - k * 280) / 900)));
+    const sorted = boxes
+      .map((b) => ({ b, depth: project(b.x + b.w / 2, b.y + b.d / 2, 0, a).depth }))
+      .sort((p, q) => p.depth - q.depth);
+    for (const { b } of sorted) {
+      const grow = rise(b.district);
+      const eased = 1 - Math.pow(1 - grow, 3);
+      const height = Math.max(1, b.h * eased);
+      const on = hover === b.district;
+      const lit = b.lit || on;
+      // While a district is pointed at, the others darken and stay solid.
+      const dim = hover >= 0 && !on;
+      ctx!.save();
+      if (lit && !dim) {
+        ctx!.shadowColor = C.teal;
+        ctx!.shadowBlur = (on ? 18 : 6 + breathe * 10) * dpr * 0.5;
+      }
+      drawBox(b.x, b.y, b.w, b.d, 0, height, on ? C.hot : dim ? (lit ? C.dimLit : C.dimUnlit) : lit ? C.lit : C.unlit, a);
+      ctx!.restore();
+    }
+
+    // The spheres rise slowly, and start again.
+    for (const s of spheres) {
+      const f = still ? s.phase : ((t / s.period + s.phase) % 1);
+      const p = project(s.x, s.y, 40 + f * 260, a);
+      const alpha = Math.sin(f * Math.PI);
+      const r = s.r * scale * 1.6;
+      const g = ctx!.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      g.addColorStop(0, `rgba(255,255,255,${0.95 * alpha})`);
+      g.addColorStop(0.45, `rgba(127,243,222,${0.85 * alpha})`);
+      g.addColorStop(1, 'rgba(46,230,197,0)');
+      ctx!.fillStyle = g;
+      ctx!.beginPath(); ctx!.arc(p.x, p.y, r, 0, Math.PI * 2); ctx!.fill();
+    }
+
+    // The numbered pins, above the tallest tower of each district.
+    const heads = districts.map((dist, k) => {
+      const top = topOf(k) * rise(k);
+      const base = project(dist.x + dist.w / 2, dist.y + dist.d / 2, top, a);
+      const head = project(dist.x + dist.w / 2, dist.y + dist.d / 2, top + PIN(k), a);
+      return { k, base, head: { x: head.x, y: head.y }, depth: base.depth };
+    });
+    const r0 = W < 480 ? 13 : 15;
+    // No two circles touch: the one behind moves up.
+    for (let pass = 0; pass < 6; pass++) {
+      for (const p of heads) for (const q of heads) {
+        if (p === q || p.depth > q.depth) continue;
+        const dx = p.head.x - q.head.x, dy = p.head.y - q.head.y;
+        const gap = 2 * r0 + 6;
+        if (Math.abs(dx) < gap && Math.abs(dy) < gap) p.head.y = q.head.y - gap;
+      }
+    }
+    pins = heads.sort((p, q) => p.depth - q.depth).map(({ base, head, k }) => {
+      if (rise(k) < 1) return { k, x: -999, y: -999 };
+      ctx!.save();
+      ctx!.strokeStyle = C.teal; ctx!.lineWidth = 1.2; ctx!.setLineDash([2, 4]);
+      ctx!.beginPath(); ctx!.moveTo(base.x, base.y); ctx!.lineTo(head.x, head.y); ctx!.stroke();
+      ctx!.restore();
+      const r = r0 * (hover === k ? 1.2 : 1);
+      ctx!.beginPath(); ctx!.arc(head.x, head.y, r, 0, Math.PI * 2);
+      ctx!.fillStyle = C.ink; ctx!.fill();
+      ctx!.lineWidth = 1.6; ctx!.strokeStyle = C.teal; ctx!.stroke();
+      ctx!.fillStyle = C.teal; ctx!.font = `600 ${Math.round(r * 0.78)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx!.textAlign = 'center'; ctx!.textBaseline = 'middle';
+      ctx!.fillText(String(k + 1).padStart(2, '0'), head.x, head.y + 0.5);
+      return { k, x: head.x, y: head.y };
+    }).sort((p, q) => p.k - q.k).map(({ x, y }) => ({ x, y }));
+
+    // The district the mouse is on: its outline on the slab, so that the target is plain.
+    if (hover >= 0) {
+      const dist = districts[hover];
+      ctx!.beginPath();
+      [[dist.x, dist.y], [dist.x + dist.w, dist.y], [dist.x + dist.w, dist.y + dist.d], [dist.x, dist.y + dist.d]]
+        .map(([px, py]) => project(px, py, 0, a))
+        .forEach((p, i) => (i ? ctx!.lineTo(p.x, p.y) : ctx!.moveTo(p.x, p.y)));
+      ctx!.closePath(); ctx!.strokeStyle = C.teal; ctx!.lineWidth = 1.3; ctx!.stroke();
+    }
+    placeTip();
+  }
+
+  function loop(now: number) {
+    if (!start) start = now;
+    const dt = last ? Math.min(now - last, 100) : 0;
+    last = now;
+    if (!dragging && now >= resumeAt) angle += dt * TURN;
+    draw(now);
+    raf = visible && !still ? requestAnimationFrame(loop) : 0;
+  }
+  const wake = () => { if (!raf && visible && !still) { last = 0; raf = requestAnimationFrame(loop); } else if (still) draw(performance.now()); };
+
+  // Which district is under a point: a pin first, then the district's ground.
+  function districtAt(px: number, py: number) {
+    for (let k = 0; k < pins.length; k++) if (Math.hypot(px - pins[k].x, py - pins[k].y) < 20) return k;
+    const a = angle;
+    for (let k = 0; k < districts.length; k++) {
+      const dist = districts[k];
+      const quad = [[dist.x, dist.y], [dist.x + dist.w, dist.y], [dist.x + dist.w, dist.y + dist.d], [dist.x, dist.y + dist.d]].map(([x, y]) => project(x, y, 0, a));
+      let inside = false;
+      for (let i = 0, j = 3; i < 4; j = i++) {
+        if ((quad[i].y > py) !== (quad[j].y > py) && px < ((quad[j].x - quad[i].x) * (py - quad[i].y)) / (quad[j].y - quad[i].y) + quad[i].x) inside = !inside;
+      }
+      if (inside) return k;
+    }
+    return -1;
+  }
+
+  function placeTip() {
+    if (hover < 0 || !pins[hover] || pins[hover].x < 0) { tip.hidden = true; return; }
+    tip.hidden = false;
+    tip.textContent = `${String(hover + 1).padStart(2, '0')} · ${lessons[hover]?.name ?? ''}`;
+    // Beside the district's own pin, never over another pin above it; inside the frame.
+    const r = (W < 480 ? 13 : 15) * 1.2, tw = tip.offsetWidth, pin = pins[hover];
+    const right = pin.x + r + 8 + tw <= W - 8;
+    let x = right ? pin.x + r + 8 : pin.x - r - 8 - tw;
+    x = Math.max(8, Math.min(x, W - 8 - tw));
+    const y = Math.max(8 + tip.offsetHeight / 2, pin.y);
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+
+  function setHover(k: number) {
+    if (k === hover) return;
+    hover = k;
+    canvas.style.cursor = k >= 0 ? 'pointer' : 'grab';
+    fig.querySelectorAll('.lc-list a').forEach((link, i) => link.classList.toggle('is-on', i === k));
+    if (!raf) draw(performance.now());
+  }
+
+  function go(k: number) {
+    const lesson = lessons[k];
+    if (!lesson) return;
+    const target = document.getElementById(lesson.href.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', lesson.href);
+    }
+  }
+
+  const point = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  let touchArmed = -1;
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; dragX = e.clientX; moved = 0; });
+  canvas.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      moved += Math.abs(dx);
+      if (moved > 6) {
+        canvas.setPointerCapture?.(e.pointerId);
+        angle -= dx * 0.005; // the near side follows the hand
+        resumeAt = performance.now() + 3000;
+        canvas.style.cursor = 'grabbing';
+        if (!raf) draw(performance.now());
+        return;
+      }
+    }
+    if (e.pointerType === 'mouse') { const p = point(e); setHover(districtAt(p.x, p.y)); }
+  });
+  canvas.addEventListener('pointercancel', () => { dragging = false; resumeAt = performance.now() + 3000; });
+  canvas.addEventListener('pointerup', (e) => {
+    dragging = false;
+    if (moved > 6) { resumeAt = performance.now() + 3000; canvas.style.cursor = hover >= 0 ? 'pointer' : 'grab'; return; }
+    const p = point(e);
+    const k = districtAt(p.x, p.y);
+    if (e.pointerType === 'mouse') { if (k >= 0) go(k); return; }
+    // On a phone: the first tap shows the lesson, the second goes to it.
+    if (k >= 0 && k === touchArmed) { go(k); touchArmed = -1; } else { touchArmed = k; setHover(k); }
+  });
+  canvas.addEventListener('pointerleave', () => setHover(-1));
+  fig.querySelectorAll('.lc-list a').forEach((link, i) => {
+    link.addEventListener('mouseenter', () => setHover(i));
+    link.addEventListener('mouseleave', () => setHover(-1));
+    link.addEventListener('focus', () => setHover(i));
+    link.addEventListener('blur', () => setHover(-1));
+  });
+
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }, { threshold: 0.05 }).observe(stage);
+  resize();
+}
+
+document.querySelectorAll<HTMLElement>('.lc').forEach(init);
+</script>
+
+<style>
+.lc { margin: 0 0 clamp(32px, 4vw, 48px); padding: 0; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(46, 230, 197, .16), rgba(46, 230, 197, 0) 70%), #0C0F11; }
+.lc-stage { position: relative; }
+.lc-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: grab; }
+.lc noscript img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+.lc:not(.is-live) .lc-canvas { display: none; }
+.lc-tip { position: absolute; transform: translateY(-50%); margin: 0 !important; padding: 6px 12px; white-space: nowrap; pointer-events: none;
+  background: rgba(12, 15, 17, .88); border: 1.3px solid #2EE6C5; border-radius: 10px; color: #E8F7F4; font-size: 14px; line-height: 1.3; }
+.lc-list { list-style: none !important; margin: 0 !important; padding: 4px clamp(18px, 3vw, 28px) clamp(18px, 3vw, 26px) !important;
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px !important; counter-reset: none; }
+.lc-list li { margin: 0 !important; padding: 0 !important; }
+.lc-list li::before { content: none !important; }
+.lc-list li::marker { content: ''; }
+.lc-list a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; color: #E8F7F4 !important; text-decoration: none !important; font-size: 15px; line-height: 1.4; }
+.lc-list a span { color: #2EE6C5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; }
+.lc-list a:hover, .lc-list a:focus-visible, .lc-list a.is-on { color: #2EE6C5 !important; }
+.lc-list a:focus-visible { outline: 2px solid #2EE6C5; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 520px) {
+  .lc-canvas { aspect-ratio: 20 / 19; }
+  .lc-list { grid-template-columns: minmax(0, 1fr); }
+}
+</style>

@@ -8,6 +8,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import GitHubIcon from './GitHubIcon.astro';
 import SolutionsSignup from './SolutionsSignup.astro';
+import LessonsCity from './LessonsCity.astro';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 import { blogSlug, isLang } from '../lib/blog';
@@ -33,6 +34,15 @@ const sameTopic = (other: typeof post) => other.data.tags.some((tag) => post.dat
 const related = [...newest.filter(sameTopic), ...newest.filter((other) => !sameTopic(other))].slice(0, 3);
 // A short article reads without a summary.
 const toc = headings.filter((heading) => heading.depth === 2);
+// The lessons article opens on a city with one district per numbered lesson (2026-12-26).
+// The districts carry Content's short names (LESSON-NAMES.md), in the order of the article; each one opens its lesson.
+const CITY_NAMES = {
+  en: ['Ideal process, one owner', 'Gaps between departments', 'Orchestration of the case', 'Work nobody has time to do', 'A mandate for each agent', 'Orders hidden in documents', 'A new model is a migration', 'The operating model'],
+  fr: ['Processus idéal, un responsable', 'Trous entre les départements', 'Orchestration du dossier', 'Le travail jamais fait', 'Un mandat par agent', 'Ordres cachés dans les documents', 'Changer de modèle, une migration', "Le modèle d'organisation"],
+};
+const city = blogSlug(post.id) === 'what-2026-taught-us-about-ai-agents'
+  ? toc.filter((heading) => /^\d+\.\s/.test(heading.text)).map((heading, i) => ({ name: CITY_NAMES[lang === 'fr' ? 'fr' : 'en'][i] ?? heading.text.replace(/^\d+\.\s*/, ''), href: '#' + heading.slug }))
+  : [];
 
 const posting = {
   '@context': 'https://schema.org',
@@ -96,6 +106,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
   </header>
 
   <div class="ed-wrap bp-layout">
+    {city.length > 0 && <div class="bp-full"><LessonsCity lessons={city} label={lang === 'fr' ? "Une ville de huit quartiers, un par leçon de cet article." : "A city of eight districts, one per lesson of this article."} /></div>}
     <article class="bp-prose">
       <Content />
       <p class="bp-follow">{p.follow.before}<a href={t.site.linkedin_href} target="_blank" rel="noopener">{p.follow.link}</a>{p.follow.after}</p>
@@ -184,6 +195,9 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 
 /* ---------- article and aside ---------- */
 .bp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 5vw, 80px); align-items: start; padding-bottom: clamp(64px, 8vw, 112px); }
+/* A piece above both columns, the text and the side column (the lessons city). */
+.bp-full { grid-column: 1 / -1; }
+.bp-full :global(.lc) { width: 100%; margin: 0; }
 .bp-prose { max-width: 44em; padding-top: clamp(28px, 3vw, 40px); border-top: 2px solid var(--ed-ink); font-size: 19px; line-height: 1.7; color: var(--ed-ink-2); }
 .bp-prose :global(h2) { scroll-margin-top: 104px; margin: 56px 0 16px; font-family: var(--ed-serif); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; color: var(--ed-ink); }
 .bp-prose :global(h3) { margin: 36px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--ed-ink); }
