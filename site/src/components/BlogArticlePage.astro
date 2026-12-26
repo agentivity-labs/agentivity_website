@@ -106,7 +106,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
   </header>
 
   <div class="ed-wrap bp-layout">
-    {city.length > 0 && <div class="bp-full"><LessonsCity lessons={city} label={lang === 'fr' ? "Une ville de huit quartiers, un par leçon de cet article." : "A city of eight districts, one per lesson of this article."} /></div>}
+    {city.length > 0 && <div class="bp-full"><LessonsCity lessons={city} lang={lang === 'fr' ? 'fr' : 'en'} label={lang === 'fr' ? "Une ville de huit quartiers, un par leçon de cet article." : "A city of eight districts, one per lesson of this article."} /></div>}
     <article class="bp-prose">
       <Content />
       <p class="bp-follow">{p.follow.before}<a href={t.site.linkedin_href} target="_blank" rel="noopener">{p.follow.link}</a>{p.follow.after}</p>

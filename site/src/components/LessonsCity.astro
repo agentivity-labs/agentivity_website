@@ -5,9 +5,9 @@
 // "heat" gives the height and the number of lit towers; it is decorative and shows no data. Hover or focus shows the lesson,
 // a click goes to its section. The same lessons are plain links under the city (keyboard, screen readers, phones), and the
 // article reads in full without it. Reduced motion: the city stands still. No script: Media's still image.
-interface Props { lessons: { name: string; href: string }[]; label: string; }
-const { lessons, label } = Astro.props;
-const fallback = '/media/blog/lessons-2026/city-fallback.webp';
+interface Props { lessons: { name: string; href: string }[]; label: string; lang?: 'en' | 'fr'; }
+const { lessons, label, lang = 'en' } = Astro.props;
+const fallback = lang === 'fr' ? '/media/blog/lessons-2026/city-fallback-fr.webp' : '/media/blog/lessons-2026/city-fallback.webp';
 ---
 <figure class="lc" data-lessons={JSON.stringify(lessons)}>
   <div class="lc-stage">
