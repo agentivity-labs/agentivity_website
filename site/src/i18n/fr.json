@@ -12150,8 +12150,8 @@
       "kicker": "D'une IA que vous subissez à une IA que vous pilotez.",
       "article": "Pourquoi un seul Desk pour tous ? Lire l'article",
       "article_href": "/blog/shared-ai-toolbox-for-the-company",
-      "image_alt": "Le Desk avec l'espace commun de l'entreprise ouvert, les nouvelles de la semaine et un champ pour demander, et devant, les équipes IA que chacun peut lancer depuis cet espace : demander au Front Desk, vérifier un contrat, créer un visuel, trier un CV.",
-      "caption": "Un seul espace commun pour toute l'entreprise, et les équipes IA que chacun peut y lancer."
+      "image_alt": "Le Service Desk sur le Desk : les équipes IA qui le font tourner, un champ pour dire ce qui se passe, des demandes toutes prêtes pour lancer ou traiter un ticket, la file telle qu'elle est, et qui appeler.",
+      "caption": "Un seul espace pour toute l'entreprise. Ici, le Service Desk : ses équipes IA, ses demandes toutes prêtes et la file telle qu'elle est."
     },
     "problem": {
       "eyebrow": "Le problème",
@@ -12250,11 +12250,11 @@
           "Bien utiliser l'IA aujourd'hui, c'est écrire un prompt, choisir un outil, coller le document, puis corriger la réponse et recommencer. Sur le Desk, ce travail est déjà fait : les personnes qui construisent vos équipes IA les mettent en place et les testent sur des cas réels avant de les publier.",
           "Vos collaborateurs choisissent ce dont ils ont besoin, demandent en langage courant, et gardent la décision."
         ],
-        "image": "/media/desk/desk-ask.webp",
-        "width": 1600,
-        "height": 1000,
-        "image_alt": "La page Service Desk sur le Desk : un champ pour dire au Front Desk ce qui se passe, et quatre demandes toutes prêtes : signaler un incident, demander un accès, commander du matériel, poser une question à l'informatique.",
-        "caption": "Dites ce qui se passe, ou lancez une demande toute prête : le Service Desk informatique, sur le Desk."
+        "image": "/media/desk/cockpit-marketing.webp",
+        "width": 2000,
+        "height": 1100,
+        "image_alt": "La page Marketing sur le Desk : ses trois équipes IA, un champ pour dire de quoi il s'agit, trois demandes toutes prêtes (écrire un post, faire un visuel, relancer un prospect), ce qui sort ce mois-ci, et les questions qui attendent la personne.",
+        "caption": "Dites de quoi il s'agit, ou lancez une demande toute prête : le Marketing, sur le Desk."
       },
       "best": {
         "h3": "La méthode de votre meilleur élément, entre les mains de tous.",
@@ -12262,10 +12262,10 @@
           "Le processus vit dans l'équipe IA, pas dans le prompt de chacun. Lundi, mercredi et vendredi reçoivent la même réponse. Quand une règle change, elle change à un seul endroit, et les nouveaux venus travaillent à votre façon dès leur premier jour.",
           "Quand quelqu'un trouve une meilleure façon de faire, l'équipe IA est améliorée une fois, et chacun utilise la version améliorée dès sa prochaine demande. Quand une personne part, sa façon de travailler avec l'IA ne part pas avec elle."
         ],
-        "image": "/media/desk/desk-playbook.webp",
-        "width": 1600,
-        "height": 1000,
-        "image_alt": "La page Contracts sur le Desk : des contrats fournisseurs vérifiés selon le Contract Playbook de l'entreprise, avec les chiffres des revues : niveau élevé, lignes rouges relevées, modifications demandées, validés tels quels.",
+        "image": "/media/desk/cockpit-contracts.webp",
+        "width": 2000,
+        "height": 1100,
+        "image_alt": "La page Contracts sur le Desk : des contrats fournisseurs vérifiés selon le Contract Playbook de l'entreprise, les revues du mois, les lignes rouges relevées récemment, et la valeur des contrats par fournisseur et par risque.",
         "caption": "Chaque contrat fournisseur est lu selon le même référentiel, quel que soit son expéditeur."
       },
       "flow": {
@@ -12321,11 +12321,11 @@
           "Chaque service peut avoir sa propre page sur le Desk, un cockpit : ses équipes IA, ce qui attend chaque personne, les nouvelles à partager, et des chiffres et graphiques tirés de vos propres données. Vous choisissez qui peut le modifier.",
           "Avec le travail d'IA réuni en un seul endroit, vous voyez, équipe par équipe et domaine par domaine, où il aide déjà, et quelles équipes ont besoin d'une nouvelle équipe IA, d'une formation ou d'un accompagnement. Le regard porte sur les équipes et les domaines, jamais sur les individus."
         ],
-        "image": "/media/desk/desk-cockpits.webp",
-        "width": 1600,
+        "image": "/media/desk/cockpit-quotes.webp",
+        "width": 2000,
         "height": 1100,
-        "image_alt": "Trois cockpits sur le Desk : Marketing avec ses demandes toutes prêtes et ses pages de marque, Service Desk avec ses tickets ouverts et un graphique des tickets par semaine, et Quotes avec le montant des devis du mois, la marge et l'issue des devis.",
-        "caption": "Trois services, trois cockpits : Marketing, Service Desk, Quotes."
+        "image_alt": "La page Quotes sur le Desk : le montant devisé et la marge moyenne sur trente jours, les devis qui attendent une validation, les devis par client et par issue, et comment ils se sont terminés, le tout lu dans les données de l'entreprise.",
+        "caption": "Chaque service a son propre cockpit. Ici, Quotes, avec ses chiffres lus dans vos propres données."
       },
       "control": {
         "h3": "Fini l'IA fantôme : chaque action tracée, chaque étape sensible validée.",
