@@ -12401,8 +12401,8 @@
     },
     "build": {
       "eyebrow": "How you build it",
-      "title": "Build it without code.",
-      "sub": "Describe what you need in plain words. You can change every part later, still without code.",
+      "title": "Describe the job. The Assistant builds it.",
+      "sub": "Then you change any part yourself: an automation, a team, an app.",
       "views": [
         {
           "title": "The Assistant.",

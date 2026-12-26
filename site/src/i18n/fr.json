@@ -11668,8 +11668,8 @@
     },
     "build": {
       "eyebrow": "Comment vous le construisez",
-      "title": "Construisez-le sans code.",
-      "sub": "Décrivez votre besoin avec vos mots. Vous pourrez changer chaque partie ensuite, toujours sans code.",
+      "title": "Décrivez le travail. L'Assistant le construit.",
+      "sub": "Ensuite, vous changez vous-même chaque partie : une automatisation, une équipe, une application.",
       "views": [
         {
           "title": "L'Assistant.",

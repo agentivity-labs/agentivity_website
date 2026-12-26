@@ -17,6 +17,7 @@ const p = t.featured_page;
 <HomeV3Page lang={lang} noindex="follow">
 
   <section class="ed-wrap fe-sec" id="featured">
+    <!-- The whole width of the page: the list keeps growing (2026-12-26). -->
     <h2>{p.hero.h1}</h2>
     <p class="fe-sub">{p.hero.sub}</p>
     <ul class="fe-grid">
@@ -29,10 +30,10 @@ const p = t.featured_page;
 </HomeV3Page>
 
 <style>
-.fe-sec { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-block: clamp(64px, 8vw, 112px); }
+.fe-sec { max-width: none; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-block: clamp(64px, 8vw, 112px); }
 .fe-sec h2 { font-family: var(--ed-serif); font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.02em; }
 .fe-sub { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--ed-ink-2); max-width: 34em; margin-bottom: 16px; }
-.fe-grid { display: grid; grid-template-columns: repeat(auto-fit, min(260px, 100%)); justify-content: center; gap: 20px; width: 100%; max-width: 1100px; }
-.fe-grid li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fff; }
+.fe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; width: 100%; }
+.fe-grid li { display: flex; align-items: center; justify-content: center; min-height: 100px; padding: 20px; border: 1px solid var(--ed-line-2); border-radius: 20px; background: #fff; }
 .fe-grid li :global(img) { display: block; max-width: 100%; height: auto; }
 </style>

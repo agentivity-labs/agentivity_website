@@ -24,6 +24,15 @@ const t = useTranslations(lang);
 const h = t.home_v3;
 const steps = h.ladder.steps;
 const company = steps[steps.length - 1];
+// On a phone, each ladder screenshot is shown as a crop of the part that matters: the whole capture, shrunk to the
+// width of a phone, could no longer be read (2026-12-26).
+const phoneCrops: Record<string, { src: string; width: number; height: number }> = {
+  '/media/home/studio-agent-helper.jpg': { src: '/media/home/studio-agent-helper-mobile.jpg', width: 720, height: 380 },
+  '/media/studio-team.jpg': { src: '/media/studio-team-mobile.jpg', width: 720, height: 514 },
+  '/media/home/northmoor-customer-care.webp': { src: '/media/home/northmoor-customer-care-mobile.webp', width: 720, height: 762 },
+  '/media/home/northmoor-observation.webp': { src: '/media/home/northmoor-observation-mobile.webp', width: 720, height: 668 },
+};
+const phoneCrop = (src: string) => phoneCrops[src];
 // The connections strip: the apps, best-known first as connections.ts lists them, then the AI models.
 const onHome = connections.filter((item) => item.home);
 const apps = onHome.filter((item) => item.group === 'apps');
@@ -73,7 +82,7 @@ const schema = {
         {steps.slice(0, -1).map((step, i) => (
           <li>
             <figure class="h3-shot">
-              <div class="ed-shot-frame"><img src={step.image} alt={step.caption} width={step.width} height={step.height} loading="lazy" /></div>
+              <div class="ed-shot-frame"><picture>{phoneCrop(step.image) && <source media="(max-width: 640px)" srcset={phoneCrop(step.image).src} width={phoneCrop(step.image).width} height={phoneCrop(step.image).height} />}<img src={step.image} alt={step.caption} width={step.width} height={step.height} loading="lazy" /></picture></div>
             </figure>
             <p class="h3-step-tag"><span>{i + 1}</span> {step.tag}</p>
             <h3>{step.title}</h3>
@@ -89,7 +98,7 @@ const schema = {
           <p>{company.body}</p>
         </div>
         <figure class="h3-shot">
-          <div class="ed-shot-frame"><img src={company.image} alt={company.caption} width={company.width} height={company.height} loading="lazy" /></div>
+          <div class="ed-shot-frame"><picture>{phoneCrop(company.image) && <source media="(max-width: 640px)" srcset={phoneCrop(company.image).src} width={phoneCrop(company.image).width} height={phoneCrop(company.image).height} />}<img src={company.image} alt={company.caption} width={company.width} height={company.height} loading="lazy" /></picture></div>
           <figcaption>{company.caption}</figcaption>
         </figure>
       </div>

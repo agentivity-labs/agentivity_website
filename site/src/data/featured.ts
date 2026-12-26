@@ -189,4 +189,9 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'directree',
     html: `<a href="https://www.directree.io" target="_blank" rel="noopener"><img src="https://www.directree.io/badge/directree-badge-lightmode.svg" alt="Verified on directree" width="200" height="37" /></a>`,
   },
+  {
+    // Their own image, light (KB-0806): their check looks for their badge image inside a link back to them.
+    name: 'LaunchBuck',
+    html: `<a href="https://launchbuck.com/p/agentivity" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/card-light.png" alt="Agentivity — Featured on LaunchBuck" width="190" height="58" /></a>`,
+  },
 ];
