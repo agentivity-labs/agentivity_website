@@ -14,9 +14,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const s = t.start_page;
 const pricing = lang === 'fr' ? '/fr/pricing/' : '/pricing/';
-const termsHref = lang === 'fr' ? '/fr/legal/terms' : '/legal/terms';
+const termsHref = lang === 'fr' ? '/fr/legal/terms/' : '/legal/terms/';
 const privacyHref = lang === 'fr' ? '/fr/legal/privacy/' : '/legal/privacy/';
-const termsOfSaleHref = lang === 'fr' ? '/fr/legal/terms-of-sale' : '/legal/terms-of-sale';
+const termsOfSaleHref = lang === 'fr' ? '/fr/legal/terms-of-sale/' : '/legal/terms-of-sale/';
 
 const accountsUrl = (import.meta.env.PUBLIC_ACCOUNTS_URL || 'https://agentivity-accounts-service.fly.dev').replace(/\/$/, '');
 // Cloudflare's test key (always passes) while developing; the real key comes with the build of the site.

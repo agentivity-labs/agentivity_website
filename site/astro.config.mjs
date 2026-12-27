@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lastmods } from './src/lib/lastmod.mjs';
+import { indexNow } from './src/lib/indexnow.mjs';
 
 // The menu of the documentation comes from agentivity_docs (docs.json), through tools/docs.mjs.
 // Pages marked draft are shown by the local server (astro dev) and left out of the build: the published site lists
@@ -109,6 +110,11 @@ export default defineConfig({
         return date ? { ...item, lastmod: date } : item;
       },
     }),
+    // After the sitemaps: tell the IndexNow engines which pages changed (production builds only, src/lib/indexnow.mjs).
+    {
+      name: 'indexnow',
+      hooks: { 'astro:build:done': async ({ dir }) => { await indexNow(fileURLToPath(dir)); } },
+    },
   ],
 
   output: 'static',
