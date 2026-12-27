@@ -20,7 +20,7 @@ const { Content, headings } = await render(post);
 const lang = (post.data.lang ?? 'en') as Lang;
 const t = useTranslations(lang);
 const p = t.blog_page;
-const blogRoot = lang === 'fr' ? '/fr/blog' : '/blog';
+const blogRoot = lang === 'fr' ? '/fr/blog/' : '/blog/';
 const formatDate = (date: Date) => date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 const all = await getCollection('blog', ({ data }) => !data.draft);
@@ -53,8 +53,15 @@ const posting = {
   ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
   inLanguage: lang,
   author: { '@type': 'Organization', name: post.data.author },
-  publisher: { '@type': 'Organization', name: 'Agentivity', url: 'https://www.agentivity.io' },
-  url: 'https://www.agentivity.io' + blogRoot + '/' + blogSlug(post.id),
+  image: new URL(post.data.image ?? post.data.thumb ?? '/og/site-ai-teams-inside.png', 'https://www.agentivity.io').href,
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://www.agentivity.io/#organization',
+    name: 'Agentivity',
+    url: 'https://www.agentivity.io/',
+    logo: { '@type': 'ImageObject', url: 'https://www.agentivity.io/apple-touch-icon.png' },
+  },
+  url: 'https://www.agentivity.io' + blogRoot + blogSlug(post.id) + '/',
 };
 const faq = post.data.faq;
 // The video, with each chapter as a key moment (a Clip that starts at its time and ends at the next one).
@@ -87,7 +94,7 @@ const faqPage = faq.length === 0 ? undefined : {
 const extra = [videoObject, faqPage].filter(Boolean);
 const schema = extra.length === 0 ? posting : [posting, ...extra];
 ---
-<Base title={(post.data.seoTitle ?? post.data.title) + ' | Agentivity'} description={post.data.description} ogImage={post.data.image ?? post.data.thumb} schema={schema} lang={lang} alternates={hasOther} look="editorial">
+<Base title={(post.data.seoTitle ?? post.data.title) + ' | Agentivity'} description={post.data.seoDescription ?? post.data.description} ogImage={post.data.image ?? post.data.thumb} schema={schema} lang={lang} alternates={hasOther} look="editorial">
 
 <SiteHeader lang={lang} />
 
@@ -159,7 +166,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
         <ul class="bp-related">
           {related.map((other) => (
             <li>
-              <a href={blogRoot + '/' + blogSlug(other.id)}>
+              <a href={blogRoot + blogSlug(other.id) + '/'}>
                 <time datetime={other.data.pubDate.toISOString()}>{formatDate(other.data.pubDate)}</time>
                 <strong>{other.data.title}</strong>
                 <span>{p.read}</span>

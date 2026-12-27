@@ -65,7 +65,8 @@ export default defineConfig({
 
   integrations: [
     starlight({
-      title: { en: 'Agentivity documentation', fr: 'Documentation Agentivity' },
+      // The end of every documentation <title>, kept short for search results; the header of the docs shows its own name.
+      title: { en: 'Agentivity Docs', fr: 'Docs Agentivity' },
       description: 'How to install Agentivity, connect an AI model and build agents, teams and workflows.',
       // The languages come from the i18n block of Astro below (English at the root, French under /fr).
       favicon: '/favicon.svg',

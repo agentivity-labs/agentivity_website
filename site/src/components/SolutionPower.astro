@@ -7,9 +7,13 @@
 //   connect  the tools around it, as a hub with groups on each side
 //   company  what a real company makes of it, as cards
 import { brandLogos, brandFiles } from '../data/brand-logos';
+import { linkApp } from '../lib/links';
 
 interface Props { pw: any; icons: Record<string, string>; }
-const { pw, icons } = Astro.props;
+const { pw, icons, appPages } = Astro.props;
+// An app of a "Ready today" box, its name linked to its connection page when it has one.
+const escapeHtml = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const appName = (id: string, name: string) => { const app = appPages?.get(id); return app ? linkApp(escapeHtml(name), app.name, app.href)[0] : escapeHtml(name); };
 
 // SVG text does not wrap: lines of at most n characters, cut between words.
 const wrap = (text: string, n: number) => (text ?? '').split(' ').reduce((lines: string[], w: string) => {
@@ -208,7 +212,7 @@ const hubLines = groups.map((_: any, gi: number) => {
         {pw.knowledge.apps && (
           <ul class="pw-apps">
             {pw.knowledge.apps.map(([id, name, status]: string[]) => (
-              <li class={'is-' + status}><Fragment set:html={mark(id)} /><span>{name}</span><em>{labels[status]}</em></li>
+              <li class={'is-' + status}><Fragment set:html={mark(id)} /><span set:html={appName(id, name)} /><em>{labels[status]}</em></li>
             ))}
           </ul>
         )}
@@ -234,7 +238,7 @@ const hubLines = groups.map((_: any, gi: number) => {
           <h3 class="pw-h3">{g.title}</h3>
           <ul class="pw-apps">
             {g.items.map(([id, name, status]: string[]) => (
-              <li class={'is-' + status}><Fragment set:html={mark(id)} /><span>{name}</span><em>{labels[status]}</em></li>
+              <li class={'is-' + status}><Fragment set:html={mark(id)} /><span set:html={appName(id, name)} /><em>{labels[status]}</em></li>
             ))}
           </ul>
         </div>
@@ -388,4 +392,6 @@ const hubLines = groups.map((_: any, gi: number) => {
   .pw-levels:not(:has(.pw-hand)) { gap: 14px; }
   .pw-hand { display: flex; height: 74px; }
 }
+/* Links written into a text (set:html): underlined like the links of the articles. */
+.pw-apps span :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

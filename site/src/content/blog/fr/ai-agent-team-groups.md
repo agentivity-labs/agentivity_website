@@ -100,7 +100,7 @@ Une longue automatisation a le même problème qu'une grande équipe. Vous voyez
 <figcaption>Une automatisation de factures : Intake (réception) d'un côté, Finance de l'autre, et la règle entre les deux.</figcaption>
 </figure>
 
-Ici, les groupes suivent l'ordre du travail. Dans notre exemple CV Screening, ce sont la réception, l'analyse, la relecture humaine et la décision. Un recruteur lit ces quatre noms et sait à quel endroit une personne décide.
+Ici, les groupes suivent l'ordre du travail. Dans notre exemple CV Screening, ce sont la réception, l'analyse, la relecture humaine et la décision. Un recruteur lit ces quatre noms et sait [à quel endroit une personne décide](/fr/blog/human-in-the-loop-ai/).
 
 ## Un groupe, ou une équipe dans une équipe : comment choisir
 

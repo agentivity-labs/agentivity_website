@@ -1,6 +1,7 @@
 ---
 title: "Real life never goes to plan. This app adapts."
 description: "We built Momentum, a fitness app with a team of AI coaches behind it, to show what a VibeApp does better than a traditional app: it adapts, easily, to every situation, even the ones nobody planned for. And how to build one for your clients."
+seoDescription: "Momentum is a fitness app with a team of AI coaches behind it. It adapts to situations nobody planned for. See how, and how to build one for your clients."
 pubDate: 2026-11-05
 author: "Agentivity Team"
 tags: ["vibeapps", "use-cases", "teams"]
@@ -28,7 +29,7 @@ faq:
 
 ## An app that adapts to you, not the other way round
 
-We built Momentum, a fitness app, to show what a [VibeApp](/blog/what-is-a-vibeapp) does better than a traditional app. A VibeApp is an app with a team of AI experts behind it that you simply talk to. And that team shapes the app around your life, instead of asking you to fit into it.
+We built Momentum, a fitness app, to show what a [VibeApp](/blog/what-is-a-vibeapp/) does better than a traditional app. A VibeApp is an app with a team of AI experts behind it that you simply talk to. And that team shapes the app around your life, instead of asking you to fit into it.
 
 We all know traditional fitness apps. There's a questionnaire at the start, then settings, screens and menus. If your knee starts to hurt, or the machine you need is taken, you have to go back through the screens, the buttons and the settings. It's tedious, it's tiring and it takes time, often for a disappointing result. Some of us simply give up along the way.
 
@@ -89,12 +90,12 @@ And it isn't only for teams. What Momentum shows, an AI that judges, rules it fo
 
 **Also in the control centre**
 
-- **[The Assistant](/assistant)**: describe what you need, and it builds your agents, teams and automations, then fixes them when you ask.
-- **[Teams with roles](/teams)**: a manager hands the work to specialists, or they work side by side.
-- **[Automations](/workflows)**: AI steps and fixed steps, on demand, or on a schedule on the hosted plans, with a person approving when it matters.
-- **[Your knowledge and data](/knowledge-and-data)**: give your agents your documents and your tables.
-- **[Prompt Studio](/prompt-studio)**: write, test and refine each agent's instructions.
-- **[Executions, errors and tokens in one place](/blog/ai-company-observation)**: every execution and every error, the tokens of each agent and model (Pro plans and up), and the model you choose for each job.
+- **[The Assistant](/assistant/)**: describe what you need, and it builds your agents, teams and automations, then fixes them when you ask.
+- **[Teams with roles](/teams/)**: a manager hands the work to specialists, or they work side by side.
+- **[Automations](/workflows/)**: AI steps and fixed steps, on demand, or on a schedule on the hosted plans, with a person approving when it matters.
+- **[Your knowledge and data](/knowledge-and-data/)**: give your agents your documents and your tables.
+- **[Prompt Studio](/prompt-studio/)**: write, test and refine each agent's instructions.
+- **[Executions, errors and tokens in one place](/blog/ai-company-observation/)**: every execution and every error, the tokens of each agent and model (Pro plans and up), and the model you choose for each job.
 
 ## What if you built one for your clients?
 

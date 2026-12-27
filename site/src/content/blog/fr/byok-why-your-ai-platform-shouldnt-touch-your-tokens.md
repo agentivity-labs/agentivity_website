@@ -25,7 +25,7 @@ faq:
     a: "Vos agents ne peuvent plus appeler le modèle d'IA, donc leur travail s'arrête avec une erreur. Les agents eux-mêmes ne sont pas supprimés. Connectez une nouvelle clé, et ils peuvent reprendre."
 ---
 
-En IA, BYOK signifie « bring your own key » : apportez votre propre clé. Vos agents IA utilisent votre clé API, celle de votre compte chez le fournisseur d'IA, et non celle de la plateforme. C'est donc vous qui décidez des modèles qu'ils utilisent, de la quantité, et du moment où tout s'arrête. Mais votre clé ne protège pas tout.
+BYOK pour l'IA signifie « bring your own key » : apportez votre propre clé. Vos agents IA utilisent votre clé API, celle de votre compte chez le fournisseur d'IA, et non celle de la plateforme. C'est donc vous qui décidez des modèles qu'ils utilisent, de la quantité, et du moment où tout s'arrête. Mais votre clé ne protège pas tout.
 
 Si vous travaillez dans la sécurité du cloud, vous connaissez peut-être un autre BYOK, qui concerne les clés de chiffrement. Ici, nous parlons de la clé qui permet à un programme d'utiliser un modèle d'IA.
 
@@ -33,7 +33,7 @@ Si vous travaillez dans la sécurité du cloud, vous connaissez peut-être un au
 
 Une clé API est un long code secret qu'un programme présente à un service, comme un badge à l'entrée d'un bureau. Le fournisseur d'IA la lit et sait quel compte utiliser. Il ne sait pas qui tient le badge. Notre Academy a une courte leçon sur [ce qu'est une clé API](/fr/academy/providers-models-and-keys/).
 
-Un agent IA a besoin de ce badge chaque fois qu'il réfléchit, car le modèle d'IA n'est pas dans l'agent. Il tourne chez un fournisseur, comme OpenAI, Anthropic ou Google. Il y a donc toujours une clé quelque part. La question est de savoir à qui elle appartient.
+Un agent IA a besoin de ce badge chaque fois qu'il réfléchit, car [le modèle d'IA](/fr/academy/what-is-an-llm/) n'est pas dans l'agent. Il tourne chez un fournisseur, comme OpenAI, Anthropic ou Google. Il y a donc toujours une clé quelque part. La question est de savoir à qui elle appartient.
 
 | | La plateforme utilise sa propre clé API | Vous apportez votre propre clé API |
 |---|---|---|

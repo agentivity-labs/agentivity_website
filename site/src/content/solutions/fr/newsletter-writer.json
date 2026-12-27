@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Rédacteur de newsletter : une newsletter de pro | Agentivity",
-      "description": "Votre newsletter menée par votre équipe marketing et une équipe d'IA : chaque partie validée à part, vérifiée, testée, envoyée, et changée en prospects."
+      "title": "Newsletter avec l'IA : une newsletter de pro | Agentivity",
+      "card_title": "Rédacteur de newsletter : une newsletter de pro",
+      "description": "Une newsletter avec l'IA, menée par votre équipe marketing et une équipe IA : chaque partie validée à part, vérifiée, testée, envoyée, et changée en prospects."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-24 (2), wording to review with marketing-content",
     "slug": "newsletter-writer",
     "eyebrow": "Solutions · Marketing · Rédacteur de newsletter",
     "title": "Une newsletter qu'on lit, <em>à chaque numéro, à l'heure.</em>",
-    "lead": "Une entreprise de 500 personnes vend son logiciel à d'autres entreprises. Toutes les deux semaines, sa newsletter part à environ 18 000 clients et prospects inscrits : les nouveautés du produit pour les clients, des raisons de l'essayer pour les prospects. L'entreprise a déjà ses outils : HubSpot pour envoyer les e-mails et tenir les listes, Salesforce pour les ventes. Agentivity travaille dedans : chaque partie du numéro est faite en même temps et validée par son responsable, chaque lien et chaque boîte de réception sont vérifiés, l'objet est testé, et les réponses des prospects intéressés arrivent aux ventes. Votre équipe valide et décide.",
+    "lead": "Une newsletter avec l'IA, faite par votre équipe marketing et une équipe IA : chaque partie est validée par son responsable avant l'envoi. Ici, une entreprise de 500 personnes vend son logiciel à d'autres entreprises. Toutes les deux semaines, sa newsletter part à environ 18 000 clients et prospects inscrits : les nouveautés du produit pour les clients, des raisons de l'essayer pour les prospects. L'entreprise a déjà ses outils : HubSpot pour envoyer les e-mails et tenir les listes, Salesforce pour les ventes. Agentivity travaille dedans : chaque partie du numéro est faite en même temps et validée par son responsable, chaque lien et chaque boîte de réception sont vérifiés, l'objet est testé, et les réponses des prospects intéressés arrivent aux ventes. Votre équipe valide et décide.",
     "cta": {
       "label": "Demander une étude de votre newsletter",
       "href": "/contact/?topic=newsletter",

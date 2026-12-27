@@ -9,7 +9,7 @@ import type { Lang } from '../i18n/utils';
 type Section = CollectionEntry<'landings'>['data']['sections'][number];
 interface Props { s: Section; lang: Lang; note: boolean; plan?: string; }
 const { s, lang, note, plan } = Astro.props;
-const start = (lang === 'fr' ? '/fr/start' : '/start') + (plan ? '?plan=' + plan : '');
+const start = (lang === 'fr' ? '/fr/start/' : '/start/') + (plan ? '?plan=' + plan : '');
 ---
 {s.type === 'sales-hero' && (
   <section class="ls-hero-band">

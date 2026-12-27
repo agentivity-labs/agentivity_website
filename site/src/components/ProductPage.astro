@@ -3,6 +3,7 @@
 // Its texts, links and media come from "product_pages.<page>" in the translation files. The page is a hero, then a list of
 // blocks drawn in order, then questions and the free-trial call. The Teams page has its own component, for its five ways of working.
 import Base from '../layouts/Base.astro';
+import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import VideoAutoplay from './VideoAutoplay.astro';
@@ -48,11 +49,11 @@ const schema = {
 
   <!-- Hero: what it does for you, then the real screen -->
   <section class="ed-wrap pp-hero">
-    <p class="pp-crumb"><a href={prefix + '/how-it-works'}>{all.crumb}</a> · {p.hero.name}</p>
+    <p class="pp-crumb"><a href={prefix + '/how-it-works/'}>{all.crumb}</a> · {p.hero.name}</p>
     <h1>{p.hero.h1} <em class="ed-mark">{p.hero.h1_accent}</em></h1>
     <p class="pp-hero-sub">{p.hero.sub}</p>
     <div class="pp-actions">
-      <a class="ed-btn ed-btn--navy" href={prefix + '/start'}>{all.start}</a>
+      <a class="ed-btn ed-btn--navy" href={prefix + '/start/'}>{all.start}</a>
       <a class="ed-btn ed-btn--line" href={p.hero.secondary.href}>{p.hero.secondary.label}</a>
     </div>
     <TrialNote lang={lang} />
@@ -66,7 +67,7 @@ const schema = {
           <img src={p.hero.media.src} alt={p.hero.media.alt} width={p.hero.media.width} height={p.hero.media.height} />
         )}
       </div>
-      {p.hero.media.caption && <figcaption>{p.hero.media.caption}</figcaption>}
+      {p.hero.media.caption && <figcaption set:html={linkHtml(p.hero.media.caption)} />}
     </figure>
   </section>
 
@@ -83,7 +84,7 @@ const schema = {
               {block.link && <a class="pp-link" href={block.link.href}>{block.link.label} →</a>}
             </div>
             <ol class="pp-beats">
-              {block.steps.map((step) => <li>{step}</li>)}
+              {block.steps.map((step) => <li set:html={linkHtml(step)} />)}
             </ol>
           </header>
           {block.media && (
@@ -115,7 +116,7 @@ const schema = {
               <li>
                 {item.tag && <span class="pp-tag">{item.tag}</span>}
                 <strong>{item.title}</strong>
-                <span>{item.body}</span>
+                <span set:html={linkHtml(item.body)} />
                 {item.link && <a href={item.link.href}>{item.link.label}</a>}
               </li>
             ))}
@@ -146,7 +147,7 @@ const schema = {
                 </div>
                 <figcaption>
                   <strong>{item.title}</strong>
-                  <span>{item.body}</span>
+                  <span set:html={linkHtml(item.body)} />
                 </figcaption>
               </figure>
             ))}
@@ -284,4 +285,6 @@ main section[id] { scroll-margin-top: 78px; }
 @media (max-width: 560px) {
   .pp-faq summary { font-size: 19px; }
 }
+/* Links written into a text (set:html): underlined like the links of the articles. */
+figcaption :global(a), li :global(a:not([class])), span :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

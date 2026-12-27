@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Studio réseaux sociaux : chaque réseau, sa chaîne | Agentivity",
-      "description": "Vos contenus menés par votre équipe marketing et une équipe IA : une idée commune, puis la chaîne, le responsable et le calendrier propres à chaque canal."
+      "title": "Réseaux sociaux avec l'IA : chaque réseau, sa chaîne | Agentivity",
+      "card_title": "Studio réseaux sociaux : chaque réseau, sa chaîne",
+      "description": "Vos réseaux sociaux avec l'IA, menés par votre équipe marketing : une idée commune, puis la chaîne, le responsable et le calendrier propres à chaque canal."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "social-media-studio",
     "eyebrow": "Solutions · Marketing · Studio réseaux sociaux",
     "title": "Des contenus qui tournent, <em>avec votre équipe marketing aux commandes.</em>",
-    "lead": "Pour une équipe marketing d’une dizaine de personnes. L’idée, la recherche et le contenu pilier sont communs. Ensuite, chaque canal avance à son rythme : son propre responsable, parfois une autre équipe ou une agence, son ton et son format, ses visuels ou sa vidéo, son jour et son heure, ses commentaires et ses résultats. Agentivity fait le travail dans chaque chaîne ; le responsable de chaque canal valide et décide.",
+    "lead": "Les réseaux sociaux avec l’IA, une chaîne par réseau, pour une équipe marketing d’une dizaine de personnes. L’idée, la recherche et le contenu pilier sont communs. Ensuite, chaque canal avance à son rythme : son propre responsable, parfois une autre équipe ou une agence, son ton et son format, ses visuels ou sa vidéo, son jour et son heure, ses commentaires et ses résultats. Agentivity fait le travail dans chaque chaîne ; le responsable de chaque canal valide et décide.",
     "cta": {
       "label": "Demander une étude de vos réseaux sociaux",
       "href": "/contact/?topic=social-media",

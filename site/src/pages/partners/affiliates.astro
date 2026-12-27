@@ -16,15 +16,15 @@ import PartnerClips from '../../components/partners/PartnerClips.astro';
 // The program's join link on Endorsely (founder's dashboard), the same as on the creators page, opened in a new tab.
 const JOIN_LINK = 'https://agentivity-6349.endorsely.com';
 const join = JOIN_LINK;
-const contact = '/services#contact';
-const terms = '/legal/affiliate-terms';
+const contact = '/services/#contact';
+const terms = '/legal/affiliate-terms/';
 
 const audiences = [
   ['YouTubers and streamers', 'who show AI, automation or no-code tools.'],
   ['Newsletter and blog writers', 'who review tools and show how they work.'],
   ['Builders and consultants', 'who set up automations for others and want to recommend the platform they use.'],
 ];
-const pages = ['/lp/ai-teams', '/lp/solo', '/lp/automations', '/lp/agencies', '/lp/desk'];
+const pages = ['/lp/ai-teams/', '/lp/solo/', '/lp/automations/', '/lp/agencies/', '/lp/desk/'];
 const faq = [
   ['Do I need to be a customer?', 'No. It helps to try Agentivity first, so you can show it honestly.'],
   ['What does my link earn on?', 'Subscriptions to an Agentivity plan, for 12 months per customer. Run packs and extra seats earn nothing.'],
@@ -67,7 +67,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
       <p class="ed-sec-sub">Not one AI agent: everything to build AI at work, connect it to your tools and data, run it and watch it. Up to a whole AI company, with departments, managers and specialists.</p>
     </header>
     <PartnerProductMap />
-    <p class="cr-lead">You describe what you want, and Winston, the builder inside Agentivity, builds it with you. No code. Or start from a ready-made <a href="/solutions">Solution</a> for a whole business process.</p>
+    <p class="cr-lead">You describe what you want, and Winston, the builder inside Agentivity, builds it with you. No code. Or start from a ready-made <a href="/solutions/">Solution</a> for a whole business process.</p>
   </section>
 
   <!-- 2b. The product moving: four loops filmed in agl (founder, 2026-12-09) -->
@@ -147,7 +147,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
         <details><summary>Can I send my link to any page?</summary><p>Yes, any page of agentivity.io. Five pages are made for a first visit: {pages.map((p, i) => <Fragment>{i ? ', ' : ''}<a href={p}>{p}</a></Fragment>)}.</p></details>
         {faq.slice(5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
         <details><summary>Who do I contact?</summary><p>Krys, the founder. <a href={contact}>Write to us</a>.</p></details>
-        <details><summary>I make videos or write. Do you have ideas?</summary><p>Yes: <a href="/partners/creators">ideas for creators</a>.</p></details>
+        <details><summary>I make videos or write. Do you have ideas?</summary><p>Yes: <a href="/partners/creators/">ideas for creators</a>.</p></details>
       </div>
     </div>
   </section>

@@ -25,6 +25,40 @@ if (route.isFallback) {
   }
 }
 
+// Every documentation page shares the image of the site when it is shared on a network (Starlight gives none).
+const shareImage = new URL('/og/site-ai-teams-inside.png', Astro.site).href;
+if (!route.head.some((entry) => entry.tag === 'meta' && entry.attrs?.property === 'og:image')) {
+  route.head.push({ tag: 'meta', attrs: { property: 'og:image', content: shareImage } });
+  route.head.push({ tag: 'meta', attrs: { name: 'twitter:image', content: shareImage } });
+}
+
+// Structured data of a documentation page: a TechArticle of the site, and where it sits (Docs, then the page).
+{
+  const site = Astro.site!.href.replace(/\/$/, '');
+  const canonical = route.head.find((entry) => entry.tag === 'link' && entry.attrs?.rel === 'canonical')?.attrs?.href;
+  const url = typeof canonical === 'string' ? canonical : new URL(Astro.url.pathname, Astro.site).href;
+  const lang = route.lang ?? (route.id.startsWith('fr/') ? 'fr' : 'en');
+  const docsHome = new URL(lang === 'fr' && !route.isFallback ? '/fr/docs/' : '/docs/', Astro.site).href;
+  const title = route.entry.data.title;
+  const graph: object[] = [{
+    '@type': 'TechArticle',
+    headline: title,
+    ...(route.entry.data.description ? { description: route.entry.data.description } : {}),
+    url,
+    inLanguage: lang,
+    ...(route.lastUpdated ? { dateModified: route.lastUpdated.toISOString() } : {}),
+    isPartOf: { '@id': `${site}/#website` },
+    publisher: { '@id': `${site}/#organization` },
+  }];
+  if (url !== docsHome) {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'fr' ? 'Docs Agentivity' : 'Agentivity Docs', item: docsHome },
+      { '@type': 'ListItem', position: 2, name: title },
+    ] });
+  }
+  route.head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) });
+}
+
 const GTM_ID = import.meta.env.PUBLIC_GTM_ID ?? '';
 const fontsHref = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@500;600&display=swap';
 ---

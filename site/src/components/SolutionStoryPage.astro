@@ -12,6 +12,8 @@ import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { brandLogos } from '../data/brand-logos';
 import '../styles/scroll-player.css';
 import { solutionArticles } from '../data/solution-articles';
+import { appPagesById } from '../lib/integrations';
+import { linkHtml, linkApp } from '../lib/links';
 
 // Plain icons for the blocks that are not an app ("@schedule", "@desk", "@email" in a card's logos).
 const icons: Record<string, string> = {
@@ -45,8 +47,19 @@ const tall = item.height > item.width;
 const more = st.get.more == null ? [] : Array.isArray(st.get.more) ? st.get.more : [{ link: st.get.more, href: st.get.more_href }];
 const bold = (text: string) => text.split('**').map((part: string, i: number) => (i % 2 ? `<strong>${part}</strong>` : part)).join('');
 const pw = st.power;
+// The boxes of "Make it yours": each app they show (by its logo) is linked to its connection page at its first use.
+const appPages = await appPagesById(lang);
+const furtherItems = (st.yours?.further?.items ?? []).map((it: any) => {
+  const f = [linkHtml(it.title), linkHtml(it.body), linkHtml(it.uses)];
+  for (const id of it.logos ?? []) {
+    const app = appPages.get(id);
+    if (!app) continue;
+    for (let i = 0; i < f.length; i++) { const [html, done] = linkApp(f[i], app.name, app.href); if (done) { f[i] = html; break; } }
+  }
+  return { ...it, titleHtml: f[0], bodyHtml: f[1], usesHtml: f[2] };
+});
 ---
-<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.summary} schema={faq} lang={lang} look="editorial">
+<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.meta_description ?? item.summary} schema={faq} lang={lang} look="editorial">
 
 <SiteHeader lang={lang} ctaHref={st.cta.href} />
 
@@ -67,7 +80,7 @@ const pw = st.power;
   </section>
 
   <!-- 1b. What the system is, before the examples (pages that carry a "power" block) -->
-  {pw && <SolutionPower pw={pw} icons={icons} />}
+  {pw && <SolutionPower pw={pw} icons={icons} appPages={appPages} />}
 
   <!-- 2. See it decide: an easy case and the hard ones -->
   {!st.decide.compact && (
@@ -188,7 +201,7 @@ const pw = st.power;
         <h3 class="sx-h3">{st.yours.further.h3}</h3>
         <p class="sx-further-intro">{st.yours.further.intro}</p>
         <ul class="sx-ups">
-          {st.yours.further.items.map((it: any) => (
+          {furtherItems.map((it: any) => (
             <li class="sx-up">
               <div class="sx-up-top">
                 <span class="sx-up-marks">
@@ -198,9 +211,9 @@ const pw = st.power;
                 </span>
                 <span class={'sx-up-tag is-' + it.status}>{st.yours.further.labels[it.status]}</span>
               </div>
-              <strong>{it.title}</strong>
-              <span>{it.body}</span>
-              <small class="sx-up-uses">{it.uses}</small>
+              <strong set:html={it.titleHtml} />
+              <span set:html={it.bodyHtml} />
+              <small class="sx-up-uses" set:html={it.usesHtml} />
             </li>
           ))}
         </ul>
@@ -411,4 +424,6 @@ const pw = st.power;
   .sx-versus th, .sx-versus td { padding: 14px 12px; font-size: 15.5px; }
   .sx-versus thead th { font-size: 12.5px; }
 }
+/* Links written into a text (set:html): underlined like the links of the articles. */
+.sx-up :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

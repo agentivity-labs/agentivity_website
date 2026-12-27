@@ -27,7 +27,7 @@ const faq = {
 // An article only in English is announced as such on a French page.
 const readLabel = item.article && lang === 'fr' && !item.article.startsWith('/fr/') ? l.read_en : l.read;
 ---
-<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.summary} schema={faq} lang={lang} alternates={lang === 'fr'} look="editorial">
+<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.meta_description ?? item.summary} schema={faq} lang={lang} alternates={lang === 'fr'} look="editorial">
 
 <SiteHeader lang={lang} />
 

@@ -14,7 +14,7 @@ trialNote: false
 github: false
 header:
   label: Build my first client project
-  href: /start
+  href: /start/
 
 sections:
   - type: sales-hero
@@ -145,7 +145,7 @@ sections:
     note: No code. Your first AI team in minutes.
     link:
       label: See the plans →
-      href: /pricing
+      href: /pricing/
 
   - type: faq
     title: Questions

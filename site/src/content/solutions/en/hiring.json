@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Hiring, from the request to day one | Agentivity",
-      "description": "Your hiring process run with an AI team: people decide in the Desk, Agentivity does the work between, in Workday, D365 and Microsoft 365."
+      "title": "Hiring With an AI Team, From the Request to Day One | Agentivity",
+      "card_title": "Hiring, from the request to day one",
+      "description": "Hiring with an AI team: your people decide in the Desk, and the AI team does the work between, in Workday, D365, LinkedIn and Microsoft 365."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "hiring",
     "eyebrow": "Solutions · People",
     "title": "Every hire, from the request <em>to day one.</em>",
-    "lead": "Agentivity runs the work between the decisions of your hiring process: it reads the requests and the CVs, checks the budget, drafts, schedules and keeps Workday, Dynamics 365, LinkedIn and Microsoft 365 up to date. Your people decide, every time.",
+    "lead": "Hiring with an AI team, where your people make every decision: Agentivity runs the work between them. It reads the requests and the CVs, checks the budget, drafts, schedules and keeps Workday, Dynamics 365, LinkedIn and Microsoft 365 up to date.",
     "cta": {
       "label": "Ask for a study of your hiring process",
       "href": "/contact/?topic=hiring",

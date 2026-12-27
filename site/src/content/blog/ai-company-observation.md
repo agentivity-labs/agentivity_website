@@ -1,6 +1,8 @@
 ---
 title: "Observation in the Studio: what your AI company really does, and where its tokens go"
 description: "The Observation tab shows a whole organisation on one screen. Go down department by department to the member that consumes the tokens. How it works, step by step."
+seoTitle: "See What Your AI Agents Do and Where Tokens Go"
+seoDescription: "The Observation tab shows a whole organisation on one screen. Go down, department by department, to the member that uses the tokens. Step by step."
 pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
@@ -132,6 +134,6 @@ It gives the group, the calls to a model, the errors, the tokens, the usual time
 
 Start from the whole organisation, read Tokens on the first level, open the branch that stands out, and repeat until you reach the member. Then click it and read the card.
 
-You can see how a team is built on [how it works](/how-it-works), and how groups give a graph its shape in [our article on groups](/blog/ai-agent-team-groups).
+You can see how a team is built on [how it works](/how-it-works/), and how groups give a graph its shape in [our article on groups](/blog/ai-agent-team-groups/).
 
 **[Start a trial](/start/)**: 14 days, no card.

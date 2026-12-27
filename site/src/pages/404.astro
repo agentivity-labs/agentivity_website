@@ -7,11 +7,11 @@ import { withAcademy } from '../lib/academy';
 
 const lang = 'en';
 const links = withAcademy([
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Solutions', href: '/solutions/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Academy', href: '/academy/' },
-  { label: 'Services', href: '/services' },
+  { label: 'Services', href: '/services/' },
 ]);
 ---
 <Base title="Page not found | Agentivity" description="This page does not exist, or it has moved." lang={lang} noindex={true} look="editorial">
@@ -26,7 +26,7 @@ const links = withAcademy([
     <p class="nf-sub">It does not exist, or it has moved. Here is the way back.</p>
     <div class="nf-actions">
       <a class="ed-btn ed-btn--navy" href="/">Back to home</a>
-      <a class="ed-btn ed-btn--line" href="/how-it-works">See how it works</a>
+      <a class="ed-btn ed-btn--line" href="/how-it-works/">See how it works</a>
     </div>
     <ul class="nf-links">
       {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}

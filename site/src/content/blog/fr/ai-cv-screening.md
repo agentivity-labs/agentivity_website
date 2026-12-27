@@ -1,7 +1,8 @@
 ---
 title: "Une automatisation IA, pas à pas : comment nous en avons construit une qui trie des CV"
-seoTitle: "Exemple d'automatisation IA : trier un CV, pas à pas"
+seoTitle: "Tri de CV par IA, pas à pas : un exemple d'automatisation"
 description: "Une vraie automatisation IA, ouverte étape par étape : ce que l'IA lit, ce qu'un programme calcule, où une personne décide. Le CV n'est que l'exemple."
+seoDescription: "Le tri de CV par IA, ouvert étape par étape : ce que l'IA lit, ce qu'un programme calcule, où une personne décide. Un vrai exemple d'automatisation."
 pubDate: 2026-10-10
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -24,7 +25,7 @@ faq:
     a: "Oui. Gardez la même forme et changez trois choses : le document, les points que l'IA juge et les limites. Cela marche pour une facture et sa commande, une offre et un appel d'offres, ou une demande et une règle interne."
 ---
 
-Une automatisation IA a un point faible : l'IA qu'elle contient. Donnez-lui deux fois le même CV, et elle peut vous donner deux notes différentes. Cet article ouvre une vraie automatisation qui trie des CV, et montre comment nous l'avons construite autour de ce défaut.
+Une automatisation IA a un point faible : l'IA qu'elle contient. Donnez-lui deux fois le même CV, et elle peut vous donner deux notes différentes. Cet article ouvre une vraie automatisation de tri de CV par IA, et montre comment nous l'avons construite autour de ce défaut, pour qu'elle reste juste et facile à vérifier.
 
 Une automatisation IA est une suite d'étapes fixes, avec de l'IA dans certaines d'entre elles. Les étapes sont les mêmes pour chaque cas, mais la réponse de l'IA peut changer un peu à chaque fois. Quand l'IA écrit un brouillon, ce n'est pas grave. Quand sa réponse décide qui aura un entretien, c'est un problème.
 
@@ -32,7 +33,7 @@ Nous avons choisi les CV comme exemple d'automatisation IA parce qu'une erreur y
 
 ## Pourquoi l'IA donne deux notes différentes au même CV
 
-Un modèle d'IA ne va pas chercher une note dans un tableau. Il l'écrit, comme il écrit une phrase, et la fois suivante il peut l'écrire un peu autrement. Vous ne le voyez que si vous lui donnez deux fois le même document.
+[Un modèle d'IA](/fr/academy/what-is-an-llm/) ne va pas chercher une note dans un tableau. Il l'écrit, comme il écrit une phrase, et la fois suivante il peut l'écrire un peu autrement. Vous ne le voyez que si vous lui donnez deux fois le même document.
 
 Vous n'avez rien fait de mal, et votre modèle n'est pas le seul. En 2026, [une étude](https://arxiv.org/abs/2603.04417) a demandé à cinq modèles connus de noter plusieurs fois les mêmes réponses. Les notes ont changé, même avec le réglage qui devrait rendre un modèle stable.
 

@@ -27,7 +27,7 @@ An AI agent uses much more energy than a question to a chatbot, because it calls
 
 How much energy does AI use for one question? [Google published a figure](https://arxiv.org/abs/2508.15734) in August 2025. A typical text question to its Gemini app used 0.24 watt-hours, about the same as nine seconds of television. That is very little. But an agent does not ask one question.
 
-To reduce AI energy consumption, you do not need to know about data centres. You need fewer calls, shorter texts, and less work done twice. You decide these things yourself when you build the agent.
+To reduce AI energy consumption, and the environmental impact of AI that comes with it, you do not need to know about data centres. You need fewer calls, shorter texts, and less work done twice. You decide these things yourself when you build the agent.
 
 ## How much more energy an AI agent uses than a chatbot
 

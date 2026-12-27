@@ -47,7 +47,20 @@ const fontsHref = ownFonts ? ownFonts : look === 'editorial'
 // The canonical and the hreflang links use that form, so each page has one address only.
 const pagePath      = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const canonicalURL  = new URL(pagePath, Astro.site);
-const schemaJson    = schema ? JSON.stringify(schema) : null;
+// A page that gives no structured data of its own still says what it is: a WebPage of the site, by the company that
+// the home page describes (#website, #organization). A page that is not indexed gives none.
+const site = Astro.site!.href.replace(/\/$/, '');
+const pageSchema    = schema ?? (noindex ? undefined : {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonicalURL.href,
+  inLanguage: lang,
+  isPartOf: { '@id': `${site}/#website` },
+  publisher: { '@id': `${site}/#organization` },
+});
+const schemaJson    = pageSchema ? JSON.stringify(pageSchema) : null;
 
 // hreflang: derive alternate URLs
 const pathWithoutLang = pagePath.replace(/^\/fr(?=\/)/, '');

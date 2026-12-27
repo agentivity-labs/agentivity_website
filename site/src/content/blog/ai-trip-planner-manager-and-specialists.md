@@ -1,6 +1,8 @@
 ---
 title: "AI trip planner: how a manager and twelve AI agents plan a whole trip with you"
 description: "A trip means flights, a hotel, transfers, a dinner and a budget that holds. Here is how a manager and twelve AI experts plan it together, while the traveller decides at each step."
+seoTitle: "AI Trip Planner: One Manager and Twelve AI Agents"
+seoDescription: "Flights, a hotel, transfers, a dinner and a budget that holds: how a manager and twelve AI experts plan a trip while the traveller decides at each step."
 updated: 2026-12-23
 pubDate: 2026-10-29
 author: "Agentivity Team"
@@ -82,7 +84,7 @@ Each member has a role of one sentence and its own instructions. The manager cho
 
 ## How they pass the work
 
-The team is **Manager-led**: the manager sends the request to one specialist at a time, reads what comes back, then decides who works next or gives the final answer. It is one of the [five ways AI experts work together](/blog/how-ai-agents-work-together), and the right one when no two requests need the same steps.
+The team is **Manager-led**: the manager sends the request to one specialist at a time, reads what comes back, then decides who works next or gives the final answer. It is one of the [five ways AI experts work together](/blog/how-ai-agents-work-together/), and the right one when no two requests need the same steps.
 
 <figure>
 <video controls muted loop playsinline preload="none" poster="/media/studio-trip-run.jpg" width="1600" height="900">
@@ -91,7 +93,7 @@ The team is **Manager-led**: the manager sends the request to one specialist at 
 <figcaption>The same team, seen in the Studio: the manager hands the trip to each specialist in turn, and the traveller answers in the chat beside it at each step. Recorded from the product, played faster.</figcaption>
 </figure>
 
-That is the difference with [Shopping Lab](/blog/ai-agents-compare-products-shopping-lab), whose nine experts always work in the same order: the comparison of a product always has the same steps, a trip does not. A weekend away and a month abroad do not call on the same specialists, and the manager adapts the plan to each request.
+That is the difference with [Shopping Lab](/blog/ai-agents-compare-products-shopping-lab/), whose nine experts always work in the same order: the comparison of a product always has the same steps, a trip does not. A weekend away and a month abroad do not call on the same specialists, and the manager adapts the plan to each request.
 
 The team keeps the trip in **two data tables**: one row per trip (destination, dates, travellers, budget, itinerary), and one row per booking with its kind and its status. After an execution, you can open them and see what was planned and recorded.
 
@@ -105,7 +107,7 @@ Every member of the team can show something to the traveller or ask a question. 
 4. **Getting there, and dinner.** The transfer and the table for dinner, each one proposed and then chosen.
 5. **Payment, then reservations.** The payment agent handles a simulated payment. Once it is authorised, the reservation agent records each booking, and the traveller gets a recap of the trip.
 
-The team does the searching and the arithmetic; the person keeps every choice that matters to them. Where a person should stay in the loop, and where they need not, is covered in [human in the loop](/blog/human-in-the-loop-ai).
+The team does the searching and the arithmetic; the person keeps every choice that matters to them. Where a person should stay in the loop, and where they need not, is covered in [human in the loop](/blog/human-in-the-loop-ai/).
 
 ## What you would change for your own case
 
@@ -116,14 +118,14 @@ Trip Manager Team is a shape as much as a demo: **one manager, specialists with 
 - **An offer for a client.** Specialists for each part of the offer, a budget adviser, and an approval before anything is sent.
 - **The arrival of a new employee.** Equipment, accounts, a first-week programme, each handled by its own expert.
 
-Keep the roles narrow and clear: the manager chooses who works from them, so a vague role is handed work badly. If you are not sure your job needs a team at all, start with [chatbot, agent, team or workflow: which one do you need?](/blog/chatbot-agent-team-or-workflow)
+Keep the roles narrow and clear: the manager chooses who works from them, so a vague role is handed work badly. If you are not sure your job needs a team at all, start with [chatbot, agent, team or workflow: which one do you need?](/blog/chatbot-agent-team-or-workflow/)
 
 ## Good to know
 
 - **Bookings and payment are simulated.** Each specialist plays the part of a booking service. No real flight, hotel or table is booked, no money is charged, and the confirmation codes are invented.
 - **It costs model calls.** The manager and each specialist that works use the AI model, so a trip uses more calls than one question to an assistant.
 - **It is an example.** Read its roles and instructions before you adapt it to real work.
-- **It can become an app.** [Trip Agency](/apps/trip-agency/) is an example app built on this team, for the advisers of a travel agency, with a card for each choice. Its code is open source for developers; see [what a VibeApp is](/blog/what-is-a-vibeapp).
+- **It can become an app.** [Trip Agency](/apps/trip-agency/) is an example app built on this team, for the advisers of a travel agency, with a card for each choice. Its code is open source for developers; see [what a VibeApp is](/blog/what-is-a-vibeapp/).
 
 ## Try it
 

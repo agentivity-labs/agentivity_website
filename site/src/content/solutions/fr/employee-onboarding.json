@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "L’intégration des salariés | Agentivity",
-      "description": "Votre intégration avec une équipe IA : vos équipes décident dans le Desk, Agentivity prépare les comptes, le matériel, la paie et les formations."
+      "title": "Intégration des nouveaux salariés, avec l’IA | Agentivity",
+      "card_title": "L’intégration des salariés",
+      "description": "L’intégration des nouveaux salariés avec une équipe IA : vos équipes décident dans le Desk, Agentivity prépare comptes, matériel, paie et formations."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "employee-onboarding",
     "eyebrow": "Solutions · Ressources humaines",
     "title": "Chaque nouvel arrivant, du contrat <em>à l’équipe.</em>",
-    "lead": "Agentivity fait le travail entre les décisions de votre intégration : il crée le salarié, réunit les documents, prépare la paie, le compte, les accès et le matériel, planifie la première semaine, suit les formations et la période d’essai, et tient Workday et Microsoft 365 à jour. Vos équipes décident, à chaque fois.",
+    "lead": "L’intégration des nouveaux salariés, avec une personne à chaque décision. Agentivity fait le travail entre les décisions de votre intégration : il crée le salarié, réunit les documents, prépare la paie, le compte, les accès et le matériel, planifie la première semaine, suit les formations et la période d’essai, et tient Workday et Microsoft 365 à jour. Vos équipes décident, à chaque fois.",
     "cta": {
       "label": "Demander une étude de votre intégration",
       "href": "/contact/?topic=employee-onboarding",

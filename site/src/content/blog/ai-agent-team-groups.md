@@ -100,7 +100,7 @@ A long automation has the same problem as a large team. You see many small boxes
 <figcaption>An invoice automation: Intake on one side, Finance on the other, and the rule between them.</figcaption>
 </figure>
 
-Here the groups follow the order of the work. In our CV Screening example, they are Intake, Analysis, Human review and Decision. A recruiter reads these four words and knows where a person decides.
+Here the groups follow the order of the work. In our CV Screening example, they are Intake, Analysis, Human review and Decision. A recruiter reads these four words and knows [where a person decides](/blog/human-in-the-loop-ai/).
 
 ## Group or team inside a team: how to choose
 

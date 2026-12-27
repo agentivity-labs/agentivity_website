@@ -7,7 +7,7 @@ noindex: true
 ogImage: /og/producthunt.png
 header:
   label: Build your first team
-  href: /start
+  href: /start/
 
 sections:
   - type: banner
@@ -24,7 +24,7 @@ sections:
       fine: "For Product Hunt: the first 20 get an AI team built for them."
     secondary:
       label: Install the Community edition
-      href: /community
+      href: /community/
     note: The Community edition costs nothing, and runs on your own server.
     film:
       video: /media/hero-film-en.mp4
@@ -43,7 +43,7 @@ sections:
         body: Your hosted workspace for 14 days, no credit card. Nothing to install, nothing to run.
         action:
           label: Build your first team
-          href: /start
+          href: /start/
       - title: Your first AI team, built for you
         body: "The first 20: tell us what you want an AI team to do. Within 48 hours, we send you a ready-made team for it, as a Template you import in one click in the Community edition."
         action:
@@ -101,7 +101,7 @@ sections:
         body: "Add the key of the provider you use: OpenAI, Anthropic, Gemini, DeepSeek, xAI or AWS Bedrock. Then create your first agent and run it."
     link:
       label: Full install guide
-      href: /community
+      href: /community/
 
   - type: faq
     title: Questions
@@ -122,4 +122,4 @@ sections:
     submit: Build your first team
     secondary:
       label: Self-hosting? The Community edition is free.
-      href: /community
+      href: /community/

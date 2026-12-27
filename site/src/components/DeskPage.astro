@@ -4,6 +4,7 @@
 // colleague does, each gain in detail beside a real screen of the Desk, the plans and the questions. No price, seat number
 // or tier on this page: the seats link to /pricing.
 import Base from '../layouts/Base.astro';
+import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import TrialNote from './TrialNote.astro';
@@ -141,7 +142,7 @@ const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
         </ol>
         <figure class="ed-shot">
           <div class="ed-shot-frame ed-shot-frame--lift">
-            <img src="/media/home/home-desk-result.png" width="1600" height="1342" alt={d.people.result_alt} loading="lazy" />
+            <img src="/media/home/home-desk-result.webp" width="1600" height="1342" alt={d.people.result_alt} loading="lazy" />
           </div>
           <figcaption>{d.people.result_caption}</figcaption>
         </figure>
@@ -162,7 +163,7 @@ const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
         <div class="desk-row-text">
           <span class="desk-gain-n">{n2(i + 1)}</span>
           <h3>{gain.h3}</h3>
-          {gain.body.map((para: string) => <p>{para}</p>)}
+          {gain.body.map((para: string) => <p set:html={linkHtml(para)} />)}
         </div>
         <figure class="desk-shot">
           <img src={gain.image} width={gain.width} height={gain.height} alt={gain.image_alt} loading="lazy" />
@@ -212,7 +213,7 @@ const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
       <div class="desk-row-text">
         <span class="desk-gain-n">06</span>
         <h3>{g.control.h3}</h3>
-        {g.control.body.map((para: string) => <p>{para}</p>)}
+        {g.control.body.map((para: string) => <p set:html={linkHtml(para)} />)}
       </div>
       <ul class="desk-access">
         {g.control.items.map((item: any) => <li><strong>{item.title}</strong> <span>{item.body}</span></li>)}
@@ -365,4 +366,6 @@ const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
   .desk-row--flip .desk-row-text { order: 0; }
 }
 @media (max-width: 600px) { .desk-six, .desk-access { grid-template-columns: minmax(0, 1fr); } }
+/* Links written into a text (set:html): underlined like the links of the articles. */
+p :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

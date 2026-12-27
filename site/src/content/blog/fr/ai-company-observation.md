@@ -1,6 +1,8 @@
 ---
 title: "L'Observation dans le Studio : ce que fait vraiment votre entreprise agentique, et où vont ses tokens"
 description: "L'onglet Observation montre toute une organisation sur un seul écran. Descendez département par département jusqu'au membre qui consomme. Le fonctionnement, pas à pas."
+seoTitle: "Ce que font vos agents IA, et où vont les tokens"
+seoDescription: "L'onglet Observation montre toute une organisation sur un seul écran. Descendez, département par département, jusqu'au membre qui consomme. Pas à pas."
 pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
@@ -132,6 +134,6 @@ Elle donne le groupe, les appels à un modèle, les erreurs, les tokens, le temp
 
 Partez de toute l'organisation, lisez Tokens au premier niveau, ouvrez la branche qui se détache, et recommencez jusqu'au membre. Cliquez alors dessus et lisez la fiche.
 
-Vous pouvez voir comment une équipe se construit sur [Comment ça marche](/fr/how-it-works).
+Vous pouvez voir comment une équipe se construit sur [Comment ça marche](/fr/how-it-works/).
 
 **[Commencer un essai](/fr/start/)** : 14 jours, sans carte.

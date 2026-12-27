@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "De l’achat au paiement | Agentivity",
-      "description": "Votre processus achat-paiement avec une équipe IA : vos équipes valident et paient dans le Desk, Agentivity fait le travail entre, dans Dynamics 365."
+      "title": "De la demande d’achat au paiement, avec l’IA | Agentivity",
+      "card_title": "De l’achat au paiement",
+      "description": "De la demande d’achat au paiement avec une équipe IA : vos équipes valident et paient dans le Desk, Agentivity fait le travail entre, dans Dynamics 365."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "purchase-to-pay",
     "eyebrow": "Solutions · Finance",
     "title": "Chaque achat, de la demande <em>au paiement.</em>",
-    "lead": "Agentivity fait le travail entre les décisions de votre processus achat-paiement : il lit les demandes et les factures, vérifie le budget et les contrats, crée les commandes, rapproche ce qui a été commandé, reçu et facturé, et tient Dynamics 365 à jour. Vos équipes valident et paient, à chaque fois.",
+    "lead": "De la demande d’achat au paiement, avec une personne à chaque décision. Agentivity fait le travail entre ces décisions : il lit les demandes et les factures, vérifie le budget et les contrats, crée les commandes, rapproche ce qui a été commandé, reçu et facturé, et tient Dynamics 365 à jour. Vos équipes valident et paient, à chaque fois.",
     "cta": {
       "label": "Demander une étude de vos achats",
       "href": "/contact/?topic=purchase-to-pay",

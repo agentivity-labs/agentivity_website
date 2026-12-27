@@ -18,39 +18,39 @@ import PartnerClips from '../../components/partners/PartnerClips.astro';
 // The program's join link on Endorsely (founder's dashboard, Affiliates > Affiliate sign-up link), opened in a new tab.
 const JOIN_LINK = 'https://agentivity-6349.endorsely.com';
 const join = JOIN_LINK;
-const contact = '/services#contact';
-const terms = '/legal/affiliate-terms';
+const contact = '/services/#contact';
+const terms = '/legal/affiliate-terms/';
 
 const ideas = [
   { id: 'video', tab: 'A long video', items: [
-    { title: 'I built an AI company from one sentence', show: 'You type one sentence, a team is built in front of you, then you grow it into departments.', page: '/lp/ai-teams' },
-    { title: 'Who really does the work in an AI company?', show: 'You open the whole organisation, send one request, then show which agents worked, what it cost and where it was slow.', page: '/lp/ai-teams' },
-    { title: 'I gave my week to an AI team', show: 'The jobs you do alone, handed over one by one. What worked, and what did not.', page: '/lp/solo' },
-    { title: 'I automated the task I hate most', show: 'You build the automation, and you show the step where it stops and asks you.', page: '/lp/automations' },
+    { title: 'I built an AI company from one sentence', show: 'You type one sentence, a team is built in front of you, then you grow it into departments.', page: '/lp/ai-teams/' },
+    { title: 'Who really does the work in an AI company?', show: 'You open the whole organisation, send one request, then show which agents worked, what it cost and where it was slow.', page: '/lp/ai-teams/' },
+    { title: 'I gave my week to an AI team', show: 'The jobs you do alone, handed over one by one. What worked, and what did not.', page: '/lp/solo/' },
+    { title: 'I automated the task I hate most', show: 'You build the automation, and you show the step where it stops and asks you.', page: '/lp/automations/' },
   ] },
   { id: 'article', tab: 'An article or a blog post', items: [
-    { title: 'How to build an AI team that writes a blog article every week', show: 'A step-by-step guide, with your own screens.', page: '/lp/solo' },
-    { title: 'How to check invoices with an automation that asks before it acts', show: 'A guide to one process, from the invoice to the approval.', page: '/lp/automations' },
-    { title: "Your company's AI lives in personal accounts. Here is another way", show: 'An opinion piece for leaders, with one example.', page: '/lp/desk' },
+    { title: 'How to build an AI team that writes a blog article every week', show: 'A step-by-step guide, with your own screens.', page: '/lp/solo/' },
+    { title: 'How to check invoices with an automation that asks before it acts', show: 'A guide to one process, from the invoice to the approval.', page: '/lp/automations/' },
+    { title: "Your company's AI lives in personal accounts. Here is another way", show: 'An opinion piece for leaders, with one example.', page: '/lp/desk/' },
     { title: 'Agentivity after one week: what works and what does not', show: 'An honest review.', page: '' },
   ] },
   { id: 'newsletter', tab: 'A newsletter', items: [
-    { title: 'The tool of the week', show: 'One picture of the organisation and three lines.', page: '/lp/ai-teams' },
-    { title: 'The job I no longer do', show: 'A short story: one task, before and after.', page: '/lp/solo' },
+    { title: 'The tool of the week', show: 'One picture of the organisation and three lines.', page: '/lp/ai-teams/' },
+    { title: 'The job I no longer do', show: 'A short story: one task, before and after.', page: '/lp/solo/' },
   ] },
   { id: 'short', tab: 'A short video or a post', items: [
-    { title: 'One sentence in, a whole team out', show: 'Thirty seconds of screen: the sentence, then the team.', page: '/lp/ai-teams' },
-    { title: 'Watch an AI team work', show: 'A team that lights up on one real request, with the result.', page: '/lp/ai-teams' },
-    { title: 'What I can now deliver to clients without developers', show: 'A post for agencies and consultants.', page: '/lp/agencies' },
+    { title: 'One sentence in, a whole team out', show: 'Thirty seconds of screen: the sentence, then the team.', page: '/lp/ai-teams/' },
+    { title: 'Watch an AI team work', show: 'A team that lights up on one real request, with the result.', page: '/lp/ai-teams/' },
+    { title: 'What I can now deliver to clients without developers', show: 'A post for agencies and consultants.', page: '/lp/agencies/' },
   ] },
 ];
 
 const audiences = [
-  ['People curious about AI who want to build something', '/lp/ai-teams'],
-  ['Freelancers and people who work alone', '/lp/solo'],
-  ['People who automate tasks at work', '/lp/automations'],
-  ['Agencies and consultants', '/lp/agencies'],
-  ['Company leaders and IT', '/lp/desk'],
+  ['People curious about AI who want to build something', '/lp/ai-teams/'],
+  ['Freelancers and people who work alone', '/lp/solo/'],
+  ['People who automate tasks at work', '/lp/automations/'],
+  ['Agencies and consultants', '/lp/agencies/'],
+  ['Company leaders and IT', '/lp/desk/'],
 ];
 
 const faq = [
@@ -153,7 +153,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true
     <ul class="cr-boxes cr-boxes--4">
       <li><strong>A demo space.</strong><span>A space ready for you, with a whole AI company already built inside. Open it, try it, film it. <a href={contact}>Ask Krys for yours.</a></span></li>
       <li><strong>Room to build your own.</strong><span>Build your own team from one sentence, on camera if you want.</span></li>
-      <li><strong>Films and images.</strong><span>Our logo and pictures: see the <a href="/brand">brand page</a>.</span></li>
+      <li><strong>Films and images.</strong><span>Our logo and pictures: see the <a href="/brand/">brand page</a>.</span></li>
       <li><strong>A person who answers.</strong><span>Krys, the founder, answers your questions himself. <a href={contact}>Write to Krys.</a></span></li>
     </ul>
   </section>

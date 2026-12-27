@@ -14,6 +14,7 @@ import StudyContact from './StudyContact.astro';
 import { useTranslations, getLocalePath, type Lang } from '../../i18n/utils';
 import { solutionStrings } from './strings';
 import { solutionArticles } from '../../data/solution-articles';
+import { appPagesById } from '../../lib/integrations';
 
 interface CaseHero { eyebrow: string; h1: string; h1_accent: string; lead: string; facts: { label: string; value: string }[] }
 interface Props {
@@ -54,6 +55,8 @@ const description = Astro.props.description ?? pg.meta?.description ?? firstSent
 const media = (path: string) => '/media/process/' + path;
 const people = pr.people.filter((p: any) => !p.outside);
 const agentSteps = pr.nodes.filter((n: any) => n.kind === 'agent');
+// Each app of the page, its name linked to its connection page when it has one.
+const appPages = await appPagesById(lang === 'fr' ? 'fr' : 'en');
 const appsUse: Record<string, [string, string][]> = {};
 agentSteps.forEach((n: any) => (n.sys ?? []).forEach(([sid, what, rw]: string[]) => (appsUse[sid] ??= []).push([what, rw])));
 const g = pg.gains;
@@ -69,9 +72,10 @@ const script = {
   tip: { without: s.tip('', '§W', '§A') },
 };
 const isCase = frame === 'case';
+// A case of /services/work exists in English only: no hreflang to a French page that does not exist.
 const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/fr' : ''}/solutions/${pg.slug}/`;
 ---
-<Base title={title} description={description} lang={lang} look="editorial">
+<Base title={title} description={description} lang={lang} look="editorial" alternates={!isCase}>
 
 <SiteHeader lang={lang} ctaHref="#study" ctaLabel={s.form.submit} />
 
@@ -222,7 +226,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
             <ul class="sp-apps">
               {pr.systems.filter((x: any) => appsUse[x.id]).map((x: any) => (
                 <li>
-                  <div class="sp-app-h"><img src={media(x.logo)} alt="" width="30" height="30" /><h3>{x.label}</h3></div>
+                  <div class="sp-app-h"><img src={media(x.logo)} alt="" width="30" height="30" /><h3>{appPages.get(x.id) ? <a href={appPages.get(x.id)!.href}>{x.label}</a> : x.label}</h3></div>
                   <ul>{appsUse[x.id].map(([what, rw]) => <li><i>{rw === 'write' ? '↓' : '↑'}</i> {what}</li>)}</ul>
                   {pg.apps_how[x.id] && <span class="sp-how">{pg.apps_how[x.id]}</span>}
                 </li>
@@ -445,4 +449,6 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
   .sp-facts > div { border-right: 0; border-bottom: 1px solid var(--ed-line); }
   .sp-facts > div:last-child { border-bottom: 0; }
 }
+/* Links written into a text (set:html): underlined like the links of the articles. */
+.sp-app-h h3 :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

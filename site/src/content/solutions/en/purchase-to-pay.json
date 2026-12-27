@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Purchase to pay, from the request to the payment | Agentivity",
-      "description": "Your purchase-to-pay process run with an AI team: people approve and pay in the Desk, Agentivity does the work between, in Dynamics 365."
+      "title": "Procure to Pay (Purchase to Pay) With AI Agents | Agentivity",
+      "card_title": "Purchase to pay, from the request to the payment",
+      "description": "Procure to pay with an AI team: people approve and pay in the Desk, Agentivity does the work between, in Dynamics 365, from the request to the payment."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "purchase-to-pay",
     "eyebrow": "Solutions · Finance",
     "title": "Every purchase, from the request <em>to the payment.</em>",
-    "lead": "Agentivity runs the work between the decisions of your purchase-to-pay process: it reads the requests and the invoices, checks the budget and the contracts, creates the orders, matches what was ordered, received and billed, and keeps Dynamics 365 up to date. Your people approve and pay, every time.",
+    "lead": "Procure to pay, also called purchase to pay, with a person at each decision. Agentivity runs the work between those decisions: it reads the requests and the invoices, checks the budget and the contracts, creates the orders, matches what was ordered, received and billed, and keeps Dynamics 365 up to date. Your people approve and pay, every time.",
     "cta": {
       "label": "Ask for a study of your purchase process",
       "href": "/contact/?topic=purchase-to-pay",

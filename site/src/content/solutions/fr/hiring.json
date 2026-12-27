@@ -1,7 +1,8 @@
 {
   "page": {
     "meta": {
-      "title": "Recrutement, de la demande au premier jour | Agentivity",
+      "title": "Recruter avec une équipe IA, de la demande au premier jour",
+      "card_title": "Recrutement, de la demande au premier jour",
       "description": "Votre recrutement avec Agentivity entre les décisions : demandes, CV, entretiens, offre et premier jour, dans vos applications. Une personne décide."
     },
     "format": "solution-with-process",
@@ -9,7 +10,7 @@
     "slug": "hiring",
     "eyebrow": "Solutions · Ressources humaines",
     "title": "Chaque recrutement, de la demande <em>au premier jour.</em>",
-    "lead": "Agentivity fait le travail entre les décisions de votre processus de recrutement : il lit les demandes et les CV, vérifie le budget, rédige, planifie, et tient à jour Workday, Dynamics 365, LinkedIn et Microsoft 365. Vos équipes décident, à chaque fois.",
+    "lead": "Recruter avec une équipe IA, où vos équipes prennent chaque décision : Agentivity fait le travail entre elles. Il lit les demandes et les CV, vérifie le budget, rédige, planifie, et tient à jour Workday, Dynamics 365, LinkedIn et Microsoft 365.",
     "cta": {
       "label": "Demander une étude de votre recrutement",
       "href": "/contact/?topic=hiring",

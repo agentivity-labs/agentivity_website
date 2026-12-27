@@ -17,7 +17,7 @@ export const make: VersusPair = {
     tool: 'Make',
     meta: {
       title: 'Agentivity vs Make: Teams of AI Agents or Scenarios? | Agentivity',
-      description: 'Make connects your apps in visual scenarios, with AI agents on the canvas. Agentivity builds teams of AI agents that your colleagues use from one Desk. What each does best, checked on Make’s own pages.',
+      description: 'Make connects your apps in visual scenarios. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, with sources.',
     },
     hero: {
       eyebrow: 'Compare',
@@ -171,7 +171,7 @@ export const make: VersusPair = {
     tool: 'Make',
     meta: {
       title: 'Agentivity vs Make : équipes d’agents IA ou scénarios ? | Agentivity',
-      description: 'Make relie vos applications dans des scénarios visuels, avec des agents IA sur le même canevas. Agentivity construit des équipes d’agents IA que vos collègues utilisent depuis un seul Desk. Ce que chacun fait le mieux, vérifié sur les pages de Make.',
+      description: 'Make relie vos applications dans des scénarios. Agentivity construit des équipes d’agents IA que vos collègues utilisent depuis un Desk. Avec les sources.',
     },
     hero: {
       eyebrow: 'Comparer',

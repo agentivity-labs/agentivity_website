@@ -1,7 +1,8 @@
 ---
 title: "An AI automation, step by step: how we built one that screens CVs"
-seoTitle: "AI Automation Example: Screening a CV, Step by Step"
+seoTitle: "AI CV Screening, Step by Step: an Automation Example"
 description: "A real AI automation, opened step by step: what the AI reads, what a program computes, where a person decides, and why. The CV is only the example."
+seoDescription: "AI CV screening, opened step by step: what the AI reads, what a program computes, where a person decides, and why. A real automation example."
 pubDate: 2026-10-10
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -24,7 +25,7 @@ faq:
     a: "Yes. Keep the shape and change three things: the document, the points the AI judges, and the thresholds. It fits an invoice against an order, an offer against a call for tenders, or a request against a policy."
 ---
 
-An AI automation has one weak point: the AI inside it. Give it the same CV twice, and it can give you two different scores. This article opens a real automation that screens CVs, and shows how we built around that.
+An AI automation has one weak point: the AI inside it. Give it the same CV twice, and it can give you two different scores. This article opens a real AI CV screening automation, and shows how we built around that, so that it stays fair and simple to check.
 
 An AI automation is a fixed series of steps, with AI inside some of them. The steps are the same for every case, but the AI's answer can change a little each time. This is not a problem when the AI writes a draft. It is a problem when the answer decides who gets an interview.
 
@@ -32,7 +33,7 @@ We chose CVs for this AI automation example because a mistake has a real effect 
 
 ## Why AI gives the same CV two different scores
 
-An AI model does not find a score in a table. It writes one, as it writes a sentence. The next time, it may write it a little differently. You only see this if you give it the same document twice.
+[An AI model](/academy/what-is-an-llm/) does not find a score in a table. It writes one, as it writes a sentence. The next time, it may write it a little differently. You only see this if you give it the same document twice.
 
 You did nothing wrong, and your model is not the only one. In 2026, [a study](https://arxiv.org/abs/2603.04417) asked five well-known models to score the same answers again and again. The scores changed, even with the setting that should keep a model stable.
 

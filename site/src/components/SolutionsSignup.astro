@@ -9,7 +9,7 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const text = useTranslations(lang).solutions_signup;
 
-const privacyHref = lang === 'fr' ? '/fr/legal/privacy' : '/legal/privacy';
+const privacyHref = lang === 'fr' ? '/fr/legal/privacy/' : '/legal/privacy/';
 const [consentBefore, consentAfter] = text.consent.split('{privacy}');
 const messages = {
   submit: text.submit,

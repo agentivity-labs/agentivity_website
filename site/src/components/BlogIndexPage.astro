@@ -25,7 +25,7 @@ const posts = all
   .filter((post) => isLang(post, 'en'))
   .map((post) => (lang === 'en' ? post : translated(post) ?? post))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const href = (post: Post) => (isLang(post, 'fr') ? '/fr/blog/' : '/blog/') + blogSlug(post.id);
+const href = (post: Post) => (isLang(post, 'fr') ? '/fr/blog/' : '/blog/') + blogSlug(post.id) + '/';
 const thumb = (post: Post) => post.data.thumb ?? post.data.image ?? '/og/site-ai-teams-inside.png';
 const startHere = START_HERE.map((slug) => posts.find((post) => blogSlug(post.id) === slug)).filter((post) => post !== undefined);
 const topics = BLOG_TAGS.filter((tag) => posts.some((post) => post.data.tags.includes(tag)));
@@ -38,7 +38,7 @@ const schema = {
   '@type': 'Blog',
   name: 'Agentivity Blog',
   description: p.meta.description,
-  url: 'https://www.agentivity.io' + (lang === 'fr' ? '/fr/blog' : '/blog'),
+  url: 'https://www.agentivity.io' + (lang === 'fr' ? '/fr/blog/' : '/blog/'),
 };
 ---
 <Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} look="editorial">

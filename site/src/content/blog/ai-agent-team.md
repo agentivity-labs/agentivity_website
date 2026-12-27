@@ -1,6 +1,7 @@
 ---
 title: "When one AI agent isn't enough: how AI agent teams work"
 description: "What an AI agent team is, why one agent with every tool plays a wrong note, how a manager leads specialists, the five reasons for a team and the five ways it can work."
+seoDescription: "What an AI agent team is, why one agent with every tool plays a wrong note, how a manager leads specialists, and the five ways a team can work."
 updated: 2026-12-23
 pubDate: 2026-12-07
 author: "Agentivity Team"

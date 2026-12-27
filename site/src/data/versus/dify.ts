@@ -17,7 +17,7 @@ export const dify: VersusPair = {
     tool: 'Dify',
     meta: {
       title: 'Agentivity vs Dify: Teams of AI Agents or AI Apps? | Agentivity',
-      description: 'Dify builds AI apps and workflows you publish as a web app, an embed or an API. Agentivity builds teams of AI agents that your colleagues use from one Desk. What each does best, checked on Dify’s own documentation.',
+      description: 'Dify builds AI apps you publish. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, checked on Dify\'s own docs.',
     },
     hero: {
       eyebrow: 'Compare',
@@ -170,8 +170,8 @@ export const dify: VersusPair = {
     slug: 'dify',
     tool: 'Dify',
     meta: {
-      title: 'Agentivity vs Dify : équipes d’agents IA ou applications IA ? | Agentivity',
-      description: 'Dify construit des applications IA et des workflows que vous publiez en application web, en intégration ou en API. Agentivity construit des équipes d’agents IA que vos collègues utilisent depuis un seul Desk. Ce que chacun fait le mieux, vérifié dans la documentation de Dify.',
+      title: 'Agentivity vs Dify : équipes d’agents ou applis IA ? | Agentivity',
+      description: 'Dify construit des applications IA à publier. Agentivity construit des équipes d’agents IA que vos collègues utilisent depuis un seul Desk. Avec les sources.',
     },
     hero: {
       eyebrow: 'Comparer',

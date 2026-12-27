@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Newsletter Writer: your newsletter, made like a pro | Agentivity",
-      "description": "Your newsletter run by your marketing team and an AI team: each part made and approved on its own, checked before it goes, tested, sent, and turned into leads."
+      "title": "AI Newsletter Writer: Your Newsletter, Made Like a Pro | Agentivity",
+      "card_title": "Newsletter Writer: your newsletter, made like a pro",
+      "description": "An AI newsletter run by your marketing team and an AI team: each part made and approved on its own, checked, tested, sent, and turned into leads."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-24 (2), wording to review with marketing-content",
     "slug": "newsletter-writer",
     "eyebrow": "Solutions · Marketing · Newsletter Writer",
     "title": "A newsletter people read, <em>every issue, on time.</em>",
-    "lead": "A 500-person company sells its software to other businesses. Every two weeks, its newsletter goes to about 18,000 customers and prospects who signed up: product news for customers, reasons to try it for prospects. The company already has its tools: HubSpot to send the emails and keep the lists, Salesforce for sales. Agentivity works in them: each part of the issue is made at the same time and approved by its owner, every link and inbox is checked, the subject line is tested, and replies from interested prospects reach sales. Your team approves and decides.",
+    "lead": "An AI newsletter made by your marketing team and an AI team: each part is approved by its owner before it goes. Here, a 500-person company sells its software to other businesses. Every two weeks, its newsletter goes to about 18,000 customers and prospects who signed up: product news for customers, reasons to try it for prospects. The company already has its tools: HubSpot to send the emails and keep the lists, Salesforce for sales. Agentivity works in them: each part of the issue is made at the same time and approved by its owner, every link and inbox is checked, the subject line is tested, and replies from interested prospects reach sales. Your team approves and decides.",
     "cta": {
       "label": "Ask for a study of your newsletter",
       "href": "/contact/?topic=newsletter",

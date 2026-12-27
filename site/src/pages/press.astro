@@ -13,7 +13,7 @@ import VideoAutoplay from '../components/VideoAutoplay.astro';
 import plansData from '../data/plans.json';
 import { partnerClips, clipSrc } from '../data/partner-clips';
 
-const contact = '/services#contact';
+const contact = '/services/#contact';
 const eur = (n: number) => `€${n}`;
 const plans = plansData.plans.map((p) => `${p.name} ${eur(p.monthly)}`).join(', ');
 const trial = plansData.trial;

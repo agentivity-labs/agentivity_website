@@ -27,7 +27,7 @@ faq:
 
 Vous utilisez déjà un chatbot. Vous demandez, il répond, et ensuite le travail est toujours pour vous : vous copiez la réponse, vous la vérifiez, vous la collez ailleurs, et vous revenez avec la question suivante.
 
-Maintenant, tous les outils parlent d'agents IA, d'équipes d'agents et d'automatisations, et ce ne sont pas quatre noms pour la même chose. Un chatbot répond à des questions. Un agent IA fait une tâche avec des outils. Une équipe IA partage un travail plus large entre plusieurs agents, chacun avec son rôle. Une automatisation suit les étapes que vous avez dessinées, de la même manière à chaque fois. Dans la plupart des cas réels, on les combine.
+Maintenant, tous les outils parlent d'agents IA, d'équipes d'agents et d'automatisations, et ce ne sont pas quatre noms pour la même chose. Un chatbot répond à des questions. [Un agent IA](/fr/academy/what-is-an-ai-agent/) fait une tâche avec des outils. Une équipe IA partage un travail plus large entre plusieurs agents, chacun avec son rôle. Une automatisation suit les étapes que vous avez dessinées, de la même manière à chaque fois. Dans la plupart des cas réels, on les combine.
 
 Ce guide distingue les quatre avec des mots simples. Il se termine par cinq questions qui vous aident à choisir le bon pour le travail que vous avez en tête.
 

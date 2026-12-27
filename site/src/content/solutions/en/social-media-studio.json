@@ -1,15 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Social Media Studio: each network, its own pipeline | Agentivity",
-      "description": "Your content run by your marketing team and an AI team: one shared idea, then each channel's own pipeline, owner and schedule, from the website to TikTok."
+      "title": "AI Social Media Studio: Each Network, Its Own Pipeline | Agentivity",
+      "card_title": "Social Media Studio: each network, its own pipeline",
+      "description": "AI social media run by your marketing team and an AI team: one shared idea, then each channel's own pipeline, owner and schedule, from the website to TikTok."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "social-media-studio",
     "eyebrow": "Solutions · Marketing · Social Media Studio",
     "title": "Content that runs itself, <em>with your marketing team in charge.</em>",
-    "lead": "For a marketing team of about ten people. The idea, the research and the pillar piece are shared. After that, each channel runs on its own: its own owner, sometimes another team or an agency, its own tone and format, its own visuals or video, its own day and time, its own comments and results. Agentivity does the work in each pipeline; the owner of each channel approves and decides.",
+    "lead": "AI social media work, one pipeline per network, for a marketing team of about ten people. The idea, the research and the pillar piece are shared. After that, each channel runs on its own: its own owner, sometimes another team or an agency, its own tone and format, its own visuals or video, its own day and time, its own comments and results. Agentivity does the work in each pipeline; the owner of each channel approves and decides.",
     "cta": {
       "label": "Ask for a study of your social media",
       "href": "/contact/?topic=social-media",

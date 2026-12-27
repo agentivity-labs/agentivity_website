@@ -45,7 +45,7 @@ faq:
 
 Un agent IA peut faire beaucoup. Mais quand un travail demande plusieurs agents, il faut décider qui commence, qui vérifie et qui a le dernier mot. Cet article montre cinq façons de les organiser, et comment choisir la vôtre.
 
-Les gens du métier parlent d'orchestration d'agents IA. Le mot est lourd, mais l'idée est simple. Les agents peuvent travailler l'un après l'autre, ou tous en même temps. Ils peuvent passer une demande au bon spécialiste, en discuter ensemble, ou suivre un manager. Ces cinq façons couvrent la plupart des équipes d'agents, et vous pouvez les mélanger.
+Les gens du métier parlent d'orchestration d'agents IA. Le mot est lourd, mais l'idée est simple. Les agents peuvent travailler l'un après l'autre, ou tous en même temps. Ils peuvent passer une demande au bon spécialiste, en discuter ensemble, ou suivre un manager. Ces cinq façons couvrent la plupart des équipes d'agents, et vous pouvez les mélanger. Dans Agentivity, [l'orchestration](/fr/orchestration/) fait aussi avancer le travail entre les personnes et entre vos apps.
 
 <figure>
 <img src="/media/blog/five-ways/fr-overview.png" alt="Les cinq façons d'orchestrer des agents IA côte à côte : Sequential, Concurrent, Handoff, Group Chat et Manager-led." width="1920" height="1080" />

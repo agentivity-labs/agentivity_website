@@ -31,9 +31,9 @@ Ce guide montre de quoi sont faits les membres d'une telle équipe, donne trois 
 
 ## Qu'est-ce qu'un agent IA ?
 
-L'agent IA est la brique de base. C'est un modèle d'IA à qui l'on a confié un métier : un rôle écrit avec des mots simples, des instructions, des outils qu'il peut utiliser, parfois des connaissances comme votre grille de tarifs, et un objectif.
+[L'agent IA](/fr/academy/what-is-an-ai-agent/) est la brique de base. C'est un modèle d'IA à qui l'on a confié un métier : un rôle écrit avec des mots simples, des instructions, des outils qu'il peut utiliser, parfois des connaissances comme votre grille de tarifs, et un objectif.
 
-C'est ce qui le distingue d'un chatbot. Un chatbot répond à votre question et vous laisse le travail. Un agent travaille jusqu'au résultat. Un agent chargé des factures fournisseurs n'explique pas comment vérifier une facture : il lit les factures, vérifie les chiffres et donne les totaux. Nous comparons les deux, et les autres options, dans [chatbot, agent, équipe ou automatisation](/fr/blog/chatbot-agent-team-or-workflow/).
+C'est ce qui le distingue d'un chatbot. Un chatbot répond à votre question et vous laisse le travail. Un agent travaille jusqu'au résultat. Un [agent chargé des factures fournisseurs](/fr/blog/ai-invoice-processing-one-agent/) n'explique pas comment vérifier une facture : il lit les factures, vérifie les chiffres et donne les totaux. Nous comparons les deux, et les autres options, dans [chatbot, agent, équipe ou automatisation](/fr/blog/chatbot-agent-team-or-workflow/).
 
 Un seul agent peut aller loin. Avec des instructions claires et les bons outils, il mène seul un travail long et difficile.
 

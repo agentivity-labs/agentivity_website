@@ -113,7 +113,7 @@ Passez à une équipe quand le travail a des parties distinctes qui demandent de
 
 Ils répondent à des problèmes différents, et vous pouvez les combiner.
 
-Un **workflow** suit le chemin que vous avez tracé, de la même façon à chaque fois. Il convient aux processus qui doivent être réguliers et faciles à contrôler. L'[exemple de CV screening](/fr/solutions/cv-screener) est un workflow : chaque CV passe par les mêmes étapes.
+Un **workflow** suit le chemin que vous avez tracé, de la même façon à chaque fois. Il convient aux processus qui doivent être réguliers et faciles à contrôler. L'[exemple de CV screening](/fr/solutions/cv-screener/) est un workflow : chaque CV passe par les mêmes étapes.
 
 Une **équipe** choisit elle-même son chemin, dans le cadre des rôles que vous lui avez donnés. Elle convient au travail où chaque demande est différente.
 
@@ -127,4 +127,4 @@ Une combinaison courante : un workflow dont l'une des étapes est une équipe. L
 4. **Choisissez comment ils travaillent ensemble.** En cas de doute, commencez par Sequential : c'est le plus facile à suivre.
 5. **Décidez où une personne valide**, puis faites tourner l'équipe sur des cas réels et ajustez.
 
-[Comment ça marche](/fr/how-it-works) montre ces étapes dans le Studio d'Agentivity, en trois courts clips. Quand l'équipe est prête, vous pouvez aussi la placer derrière une application : c'est ce que nous appelons une [VibeApp](/fr/blog/what-is-a-vibeapp).
+[Comment ça marche](/fr/how-it-works/) montre ces étapes dans le Studio d'Agentivity, en trois courts clips. Quand l'équipe est prête, vous pouvez aussi la placer derrière une application : c'est ce que nous appelons une [VibeApp](/fr/blog/what-is-a-vibeapp/).

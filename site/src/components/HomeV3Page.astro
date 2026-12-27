@@ -38,11 +38,79 @@ const onHome = connections.filter((item) => item.home);
 const apps = onHome.filter((item) => item.group === 'apps');
 const models = onHome.filter((item) => item.group === 'models');
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: h.faq.items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
-};
+// Who makes Agentivity, the site and the product, for search engines and AI answers (marketing-seo, 2026-12-27): the same
+// @ids on both homes, the prices from plans.json as on the pricing page, no rating (we have none to declare). Then the FAQ.
+const site = 'https://www.agentivity.io/';
+const pricingUrl = new URL(getLocalePath(lang, '/pricing/'), site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': site + '#organization',
+        name: 'Agentivity',
+        alternateName: 'Agentivity.io',
+        legalName: 'SMART PIXEL BV',
+        url: site,
+        logo: site + 'apple-touch-icon.png',
+        sameAs: [
+          'https://github.com/agentivity-labs/agentivity',
+          'https://www.linkedin.com/company/agentivity-labs/',
+          'https://www.youtube.com/@agentivity',
+          'https://x.com/agentivity_io',
+          'https://www.instagram.com/agentivity.io/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': site + '#website',
+        name: 'Agentivity',
+        url: site,
+        inLanguage: ['en', 'fr'],
+        publisher: { '@id': site + '#organization' },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': site + '#software',
+        name: 'Agentivity',
+        alternateName: 'Agentivity.io',
+        url: site,
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'AI agent platform',
+        operatingSystem: 'Web, Docker',
+        description: lang === 'fr'
+          ? "Agentivity est une plateforme no-code pour créer des agents IA, des équipes d'agents IA et des automatisations, avec une personne qui valide là où c'est important."
+          : 'Agentivity is a no-code platform to build AI agents, teams of AI agents and automations, with a person who approves where it matters.',
+        image: site + 'og/site-ai-teams-inside.png',
+        publisher: { '@id': site + '#organization' },
+        offers: [
+          { '@type': 'Offer', name: 'Community', price: '0', priceCurrency: plans.currency, url: pricingUrl },
+          ...plans.plans.map((plan) => ({
+            '@type': 'Offer',
+            name: plan.name,
+            price: String(plan.monthly),
+            priceCurrency: plans.currency,
+            url: pricingUrl,
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: plan.monthly,
+              priceCurrency: plans.currency,
+              unitText: 'MONTH',
+              billingDuration: 'P1M',
+              valueAddedTaxIncluded: false,
+            },
+          })),
+        ],
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: h.faq.items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  },
+];
 ---
 <Base title={h.meta.title} ogTitle={h.meta.og_title} description={h.meta.description} lang={lang} schema={noindex ? undefined : schema} noindex={noindex} look="editorial">
 
@@ -281,7 +349,7 @@ const schema = {
           <h2 class="h3-price-title"><span class="ed-mark">{h.pricing.price}</span> <em>{h.pricing.rest}</em></h2>
           <p class="ed-sec-sub">{h.pricing.sub}</p>
         </div>
-        <a class="ed-link" href={getLocalePath(lang, '/pricing')}>{h.pricing.link}</a>
+        <a class="ed-link" href={getLocalePath(lang, '/pricing/')}>{h.pricing.link}</a>
       </header>
       <ul class="h3-tiers">
         {h.pricing.tiers.map((tier: any) => (

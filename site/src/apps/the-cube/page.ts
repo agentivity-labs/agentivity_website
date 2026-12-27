@@ -15,7 +15,7 @@ const member = (key: string, initials: string, name: string, color: string, tag:
 export const theCube: AppPage = {
   slug: 'the-cube',
   name: 'theCube',
-  title: 'theCube: ask your data a question, a team of AI agents builds the analysis',
+  title: 'theCube: Ask Your Data, a Team of AI Agents Builds the Analysis',
   description:
     'Ask a business question in plain words. Five AI agents plan, query, check and draw the analysis on the spot. No dashboard to build in advance.',
   ogImage: '/media/apps/the-cube/og.jpg',

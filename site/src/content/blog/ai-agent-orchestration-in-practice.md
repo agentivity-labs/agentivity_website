@@ -22,7 +22,7 @@ faq:
     a: "Winston, the assistant built into Agentivity, from a one-page brief: the problems to solve, a typical week of requests, the rules that matter and what exists in the space. You can change any agent afterwards in the Studio."
 ---
 
-It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning, and it is where AI agent orchestration earns its place: one assistant reads every request and hands it to the right agent, and the owner only decides. The example here is a bakery.
+It is 2:40 in the morning. The night baker texts that he has a fever. The flour delivery came in short. The butter supplier announces a price increase. And by the afternoon, an office will want 40 pastries delivered at 8 the next morning. Any small business owner knows this kind of morning, and it is where [AI agent orchestration](/blog/how-ai-agents-work-together/) earns its place: one assistant reads every request and hands it to the right agent, and the owner only decides. The example here is a bakery.
 
 Here is the same bakery at 5:30 the next morning.
 

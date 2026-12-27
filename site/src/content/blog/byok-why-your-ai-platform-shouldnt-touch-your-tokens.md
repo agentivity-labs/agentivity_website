@@ -25,7 +25,7 @@ faq:
     a: "Your agents can no longer call the AI model, so their work stops with an error. The agents themselves are not deleted. Connect a new key, and they can work again."
 ---
 
-In AI, BYOK means "bring your own key". Your AI agents use your own API key, from your own account at the AI provider, and not the key of the platform. So you decide which AI models they use, how much they can use, and when it all stops. But your key does not protect everything.
+BYOK for AI means "bring your own key". Your AI agents use your own API key, from your own account at the AI provider, and not the key of the platform. So you decide which AI models they use, how much they can use, and when it all stops. But your key does not protect everything.
 
 If you work in cloud security, you may know another BYOK, which is about encryption keys. Here, we talk about the key that lets a program use an AI model.
 
@@ -33,7 +33,7 @@ If you work in cloud security, you may know another BYOK, which is about encrypt
 
 An API key is a long secret code that a program shows to a service, like a badge at the door of an office. The AI provider reads it and knows whose account to use. It does not know who is holding the badge. Our Academy has a short lesson with [what an API key is, explained](/academy/providers-models-and-keys/).
 
-An AI agent needs this badge each time it thinks, because the AI model is not inside the agent. It runs at a provider, such as OpenAI, Anthropic or Google. So there is always a key somewhere. The question is whose key it is.
+An AI agent needs this badge each time it thinks, because [the AI model](/academy/what-is-an-llm/) is not inside the agent. It runs at a provider, such as OpenAI, Anthropic or Google. So there is always a key somewhere. The question is whose key it is.
 
 | | The platform uses its own API key | You bring your own API key |
 |---|---|---|

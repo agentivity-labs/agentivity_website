@@ -2,6 +2,7 @@
 title: "Traitement des factures par IA : comment un seul agent lit, vérifie et classe vos factures fournisseurs"
 seoTitle: "Traitement des factures par IA : un agent qui vérifie"
 description: "Un agent IA lit chaque facture fournisseur, vérifie le total avec une calculatrice et repère les doublons. Une personne contrôle avant de payer."
+seoDescription: "Traitement des factures par IA : un agent lit chaque facture fournisseur, vérifie le total avec une calculatrice et repère les doublons avant paiement."
 pubDate: 2026-10-30
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -49,7 +50,7 @@ Si la facture n'indique pas de date d'échéance, la case reste vide. L'agent ne
 
 ## Pourquoi l'IA ne doit pas faire l'addition elle-même
 
-Un modèle d'IA lit très bien une facture, mais il est moins sûr quand il additionne. Il peut écrire un total faux avec la même assurance qu'un total juste. Nous avons donc donné une calculatrice à l'agent, avec une règle claire : ne calcule jamais toi-même.
+[Un modèle d'IA](/fr/academy/what-is-an-llm/) lit très bien une facture, mais il est moins sûr quand il additionne. Il peut écrire un total faux avec la même assurance qu'un total juste. Nous avons donc donné une calculatrice à l'agent, avec une règle claire : ne calcule jamais toi-même.
 
 Cette règle est bonne pour tous les agents. Laissez à l'IA ce qui demande de comprendre, et confiez les parties exactes à un outil. C'est aussi [une façon simple de consommer moins d'énergie](/fr/blog/how-to-make-ai-agents-use-less-energy/), car une calculatrice n'en demande presque pas.
 

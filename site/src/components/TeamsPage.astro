@@ -49,11 +49,11 @@ const schema = {
 
   <!-- Hero: the line, then a team at work -->
   <section class="ed-wrap tm-hero">
-    <p class="tm-crumb"><a href={prefix + '/how-it-works'}>{p.hero.crumb}</a> · {p.hero.name}</p>
+    <p class="tm-crumb"><a href={prefix + '/how-it-works/'}>{p.hero.crumb}</a> · {p.hero.name}</p>
     <h1>{p.hero.h1} <em class="ed-mark">{p.hero.h1_accent}</em></h1>
     <p class="tm-hero-sub">{p.hero.sub}</p>
     <div class="tm-actions">
-      <a class="ed-btn ed-btn--navy" href={prefix + '/start'}>{p.hero.cta}</a>
+      <a class="ed-btn ed-btn--navy" href={prefix + '/start/'}>{p.hero.cta}</a>
       <a class="ed-btn ed-btn--line" href="#ready">{p.hero.cta_secondary}</a>
     </div>
     <TrialNote lang={lang} />
@@ -75,7 +75,7 @@ const schema = {
           <p class="ed-eyebrow">{p.build.eyebrow}</p>
           <h2 class="ed-h2 ed-h2--md">{p.build.h2} <em>{p.build.h2_accent}</em></h2>
           <p class="ed-sec-sub">{p.build.lead}</p>
-          <a class="tm-link" href={prefix + '/assistant'}>{p.build.link} →</a>
+          <a class="tm-link" href={prefix + '/assistant/'}>{p.build.link} →</a>
         </div>
         <ol class="tm-beats">
           {p.build.steps.map((step: string) => <li>{step}</li>)}

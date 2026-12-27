@@ -4,8 +4,8 @@
 interface Props { lang: string; }
 const pageLang = Astro.props.lang === 'fr' ? 'fr' : 'en';
 const cookieCopy = pageLang === 'fr'
-  ? { label: 'Consentement aux cookies', text: "Nous utilisons des cookies pour comprendre comment vous utilisez Agentivity et améliorer l'expérience.", link: 'Politique de confidentialité', href: '/fr/legal/privacy', decline: 'Refuser', accept: 'Accepter' }
-  : { label: 'Cookie consent', text: 'We use cookies to understand how you use Agentivity and improve the experience.', link: 'Privacy policy', href: '/legal/privacy', decline: 'Decline', accept: 'Accept' };
+  ? { label: 'Consentement aux cookies', text: "Nous utilisons des cookies pour comprendre comment vous utilisez Agentivity et améliorer l'expérience.", link: 'Politique de confidentialité', href: '/fr/legal/privacy/', decline: 'Refuser', accept: 'Accepter' }
+  : { label: 'Cookie consent', text: 'We use cookies to understand how you use Agentivity and improve the experience.', link: 'Privacy policy', href: '/legal/privacy/', decline: 'Decline', accept: 'Accept' };
 ---
   <!-- Cookie consent banner -->
   <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label={cookieCopy.label} aria-live="polite" hidden>

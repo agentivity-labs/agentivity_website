@@ -113,7 +113,7 @@ Move to a team when the job has distinct parts that need different know-how, whe
 
 They solve different problems, and you can mix them.
 
-A **workflow** follows the path you drew, the same way every time. It suits processes that must be consistent and easy to audit. The [CV screening example](/solutions/cv-screener) is a workflow: every CV goes through the same steps.
+A **workflow** follows the path you drew, the same way every time. It suits processes that must be consistent and easy to audit. The [CV screening example](/solutions/cv-screener/) is a workflow: every CV goes through the same steps.
 
 A **team** decides its own path, within the roles you gave it. It suits work where each request is different.
 
@@ -127,4 +127,4 @@ A common mix is a workflow with a team as one of its steps: the workflow guarant
 4. **Choose how they work together.** If in doubt, start sequential: it is the easiest to follow.
 5. **Decide where a person approves**, then run it on real cases and adjust.
 
-[How it works](/how-it-works) shows these steps in the Agentivity Studio, in three short clips. When the team is ready, you can also put it behind an application: that is what we call a [VibeApp](/blog/what-is-a-vibeapp).
+[How it works](/how-it-works/) shows these steps in the Agentivity Studio, in three short clips. When the team is ready, you can also put it behind an application: that is what we call a [VibeApp](/blog/what-is-a-vibeapp/).

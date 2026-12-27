@@ -12,11 +12,11 @@ const intro = `# Agentivity
 > Agentivity is a platform to build teams of AI agents, without code. You describe each AI specialist in plain words, choose how they work together, and hand them the job. The team does the work and comes back to a person for every decision that is theirs. The Community edition is free forever and runs on your own server (Docker), with your own key from your AI model provider (bring your own key). The hosted cloud edition starts with a ${plans.trial.days}-day trial, no credit card.`;
 
 const facts = [
-  'A chatbot answers. A team does the work. Agentivity builds teams of AI agents, workflows with human approval, and VibeApps: applications that adapt to the person who uses them, with a team behind.',
+  'A chatbot answers. A team does the work. Agentivity builds teams of AI agents, automations with human approval, and VibeApps: applications that adapt to the person who uses them, with a team behind.',
   'Built in the Studio, in the browser: by describing what you need to the Assistant, or by hand on a canvas. No code.',
-  'Five ways for a team to work together: Sequential, Concurrent, Handoff, Group chat and Manager-led. A team can have another team or a workflow as a member.',
-  'Workflows: fixed steps (forms, conditions, loops, approvals by a person, AI steps). AI works only in the steps you choose.',
-  'Knowledge Bases (your own texts, searched by meaning) and Data Tables (rows your agents and workflows read and fill).',
+  'Five ways for a team to work together: Sequential, Concurrent, Handoff, Group chat and Manager-led. A team can have another team or an automation as a member.',
+  'Automations (built as workflows in the Studio): fixed steps (forms, conditions, loops, approvals by a person, AI steps). AI works only in the steps you choose.',
+  'Knowledge Bases (your own texts, searched by meaning) and Data Tables (rows your agents and automations read and fill).',
   'Prompt Studio: write, test and improve the instructions of an agent.',
   'Desk by Agentivity: where the whole team uses the AI teams built in the Studio. People ask for the work, approve where it matters and find their conversations again; an administrator chooses which AI teams each person can use. On the Pro and Business plans.',
   'AI model providers: Anthropic, OpenAI, Google Gemini, xAI, DeepSeek and AWS Bedrock, each with your own key. No markup on tokens.',
@@ -61,18 +61,20 @@ const product = [
   ['How it works', '/how-it-works/', 'describe a team to the Assistant, or build it by hand in the Studio'],
   ['Teams', '/teams/', 'AI specialists that work together, and the five ways of working'],
   ['Agents', '/agents/', 'one AI specialist with a role, its tools, its knowledge and its model'],
-  ['Workflows', '/workflows/', 'the same steps every time, with a person who approves'],
+  ['Workflows', '/workflows/', 'the Studio tool for automations: the same steps every time, with a person who approves'],
+  ['Orchestration', '/orchestration/', 'how the work moves by itself between the agents of a team, between colleagues of different departments, and between your apps'],
   ['Connections', '/connections/', 'the apps and AI models that automations and agents work with, today and coming soon'],
   ['Prompt Studio', '/prompt-studio/', 'test and improve the instructions of an agent'],
   ['Knowledge & Data', '/knowledge-and-data/', 'Knowledge Bases and Data Tables for your agents'],
-  ['Monitoring', '/monitoring/', 'the tokens, traces and errors of every agent, team and workflow, in Business and Enterprise'],
+  ['Monitoring', '/monitoring/', 'the tokens, traces and errors of every agent, team and automation, in Business and Enterprise'],
   ['VibeApps', '/vibeapps/', 'applications that adapt to the person, with an AI team behind them'],
-  ['Assistant', '/assistant/', 'build an agent, a team or a workflow by describing it'],
-  ['Desk by Agentivity', '/desk/', "your company's AI agents, teams and workflows in one place, following your rules; everyone uses the same proven tools instead of building their own"],
+  ['Assistant', '/assistant/', 'build an agent, a team or an automation by describing it'],
+  ['Desk by Agentivity', '/desk/', "your company's AI agents, teams and automations in one place, following your rules; everyone uses the same proven tools instead of building their own"],
   ['For your own projects', '/solutions/your-own-projects/', 'automate your own work and side projects, with AI where it takes judgment'],
   ['For freelancers and agencies', '/solutions/freelancers-and-agencies/', 'deliver automations and AI to your clients, each in their own space'],
   ['Pricing', '/pricing/', 'the Community edition is free forever, the hosted plans start with a trial'],
   ['Start your trial', '/start/', 'a hosted workspace of your own, no credit card'],
+  ['Agentivity Academy', '/academy/', 'short tutorials that each end with something that works: an agent, a team, an automation, an app'],
   ['Install the Community edition', '/community/', 'Docker, on your own server'],
 ];
 
@@ -106,17 +108,20 @@ export async function sources() {
   const docs = await getCollection('docs', (page) => !page.data.draft);
   const docsById = new Map(docs.map((page) => [page.id.replace(/^docs\//, ''), page]));
   const key = keyDocs.map((id) => docsById.get(id)).filter((page) => page !== undefined);
-  return { useCases, articles, key };
+  // The solutions that run a whole process (hiring, purchase to pay...), each on its own page under /solutions/.
+  const processes = (await getCollection('solutions', (entry) => entry.id.startsWith('en/'))).map((entry) => (entry.data as any).page);
+  return { useCases, articles, key, processes };
 }
 
 export async function llmsTxt() {
-  const { useCases, articles, key } = await sources();
+  const { useCases, articles, key, processes } = await sources();
   return [
     intro,
     'Key facts:\n\n' + facts.map((fact) => '- ' + fact).join('\n'),
     '## Plans\n\n' + planLines().map((line) => '- ' + line).join('\n'),
     '## Product\n\n' + product.map(([title, path, note]) => link(title, path, note)).join('\n'),
     '## Ready-made solutions\n\n' + useCases.map((item) => link(item.title, `/solutions/${item.slug}/`, item.summary)).join('\n'),
+    '## Solutions for a whole process\n\n' + processes.map((page) => link(page.meta.title.replace(/ \| Agentivity$/, ''), `/solutions/${page.slug}/`, page.meta.description)).join('\n'),
     '## Documentation\n\n' + key.map((page) => link(page.data.title, `/${page.id}/`)).join('\n'),
     '## Articles\n\n' + articles.map((post) => link(post.data.title, `/blog/${blogSlug(post.id)}/`, post.data.description)).join('\n'),
     '## Optional\n\n' + [link('Everything above in full text', '/llms-full.txt'), ...optional.map(([title, path]) => link(title, path))].join('\n'),

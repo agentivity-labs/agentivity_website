@@ -20,7 +20,7 @@ interface Props {
 }
 const { lang, label, align = 'center', plan, note = true, tone = 'navy' } = Astro.props;
 const t = useTranslations(lang);
-const href = (lang === 'fr' ? '/fr/start' : '/start') + (plan ? '?plan=' + plan : '');
+const href = (lang === 'fr' ? '/fr/start/' : '/start/') + (plan ? '?plan=' + plan : '');
 ---
 <div class:list={['start-free', { 'start-free--start': align === 'start' }]}>
   <a class:list={['ed-btn', 'ed-btn--' + tone]} href={href}>{label ?? t.start_cta.label}</a>

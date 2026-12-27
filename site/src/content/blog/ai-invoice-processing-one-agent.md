@@ -2,6 +2,7 @@
 title: "AI invoice processing: how one agent reads, checks and files every supplier invoice"
 seoTitle: "AI Invoice Processing Agent: Read, Check, Find Duplicates"
 description: "One AI agent reads each supplier invoice, checks the total with a calculator and finds duplicates. A person checks the amounts before anything is paid."
+seoDescription: "AI invoice processing with one agent: it reads each supplier invoice, checks the total with a calculator and finds duplicates. A person checks before payment."
 pubDate: 2026-10-30
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -49,7 +50,7 @@ If the invoice does not show a due date, the box stays empty. The agent does not
 
 ## Why the AI should not add up the figures itself
 
-An AI model is good at reading an invoice, and less safe at adding it up. It can write a wrong total with the same confidence as a right one. So we gave the agent a calculator, and one clear rule: never do the sum yourself.
+[An AI model](/academy/what-is-an-llm/) is good at reading an invoice, and less safe at adding it up. It can write a wrong total with the same confidence as a right one. So we gave the agent a calculator, and one clear rule: never do the sum yourself.
 
 This is a good rule for any agent. Let the AI do what needs understanding, and give the exact part to a tool. It is also [a simple way to use less energy](/blog/how-to-make-ai-agents-use-less-energy/), because a calculator needs almost none.
 

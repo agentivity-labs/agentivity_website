@@ -102,7 +102,7 @@ Une phrase ne suffit pas. Écrivez un mandat pour chaque agent :
 <a href="/media/blog/lessons-2026/fr-mandate-v5.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en grand"><picture><source media="(max-width: 700px)" srcset="/media/blog/lessons-2026/fr-mandate-v5-mobile.svg" width="600" height="954" /><img src="/media/blog/lessons-2026/fr-mandate-v5.svg" alt="Un agent tente plusieurs actions. Seule passe celle que son rôle, ses accès, les règles et les garde-fous autorisent tous." width="1200" height="560" loading="lazy" decoding="async" /></picture></a>
 </figure>
 
-Une action passe seulement si tout le mandat l'autorise, et ce n'est pas l'agent qui en décide. L'endroit où l'on place l'autorisation compte aussi. Un agent qui lit les factures n'a aucune raison de pouvoir les payer.
+Une action passe seulement si tout le mandat l'autorise, et ce n'est pas l'agent qui en décide. L'endroit où l'on place l'autorisation compte aussi. Un [agent qui lit les factures](/fr/blog/ai-invoice-processing-one-agent/) n'a aucune raison de pouvoir les payer.
 
 ## 6. Chaque document est désormais une porte d'entrée
 

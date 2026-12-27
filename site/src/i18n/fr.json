@@ -7,14 +7,14 @@
       },
       {
         "label": "Services",
-        "href": "/fr/services"
+        "href": "/fr/services/"
       },
       {
         "menu": "learn"
       },
       {
         "label": "Tarifs",
-        "href": "/fr/pricing"
+        "href": "/fr/pricing/"
       }
     ],
     "learn": {
@@ -30,13 +30,13 @@
           "icon": "docs",
           "label": "Docs",
           "body": "La référence de chaque fonction",
-          "href": "/fr/docs"
+          "href": "/fr/docs/"
         },
         {
           "icon": "blog",
           "label": "Blog",
           "body": "Articles et guides",
-          "href": "/fr/blog"
+          "href": "/fr/blog/"
         }
       ]
     },
@@ -46,7 +46,7 @@
         "title": "Comment ça marche",
         "body": "La vue d'ensemble : décrivez votre besoin à l'Assistant, ou construisez à la main dans le Studio. Sans code.",
         "link": "Voir comment ça marche",
-        "href": "/fr/how-it-works"
+        "href": "/fr/how-it-works/"
       },
       "groups": [
         {
@@ -56,25 +56,31 @@
               "icon": "team",
               "label": "Équipes",
               "body": "Des spécialistes IA qui travaillent ensemble",
-              "href": "/fr/teams"
+              "href": "/fr/teams/"
             },
             {
               "icon": "agent",
               "label": "Agents",
               "body": "Un spécialiste, un rôle, ses propres outils",
-              "href": "/fr/agents"
+              "href": "/fr/agents/"
             },
             {
               "icon": "workflow",
               "label": "Workflows",
               "body": "Des étapes fixes, avec une personne qui valide",
-              "href": "/fr/workflows"
+              "href": "/fr/workflows/"
+            },
+            {
+              "icon": "handoff",
+              "label": "Orchestration",
+              "body": "Le travail passe des agents aux personnes",
+              "href": "/fr/orchestration/"
             },
             {
               "icon": "plug",
               "label": "Connexions",
               "body": "Les applications et les modèles d'IA compatibles",
-              "href": "/fr/connections"
+              "href": "/fr/connections/"
             }
           ]
         },
@@ -85,19 +91,19 @@
               "icon": "prompt",
               "label": "Prompt Studio",
               "body": "Testez et améliorez les consignes de vos agents",
-              "href": "/fr/prompt-studio"
+              "href": "/fr/prompt-studio/"
             },
             {
               "icon": "data",
               "label": "Knowledge Bases et Data Tables",
               "body": "Vos documents et vos tableaux, pour vos agents",
-              "href": "/fr/knowledge-and-data"
+              "href": "/fr/knowledge-and-data/"
             },
             {
               "icon": "monitor",
               "label": "Monitoring",
               "body": "Tokens, traces et erreurs de tout votre travail",
-              "href": "/fr/monitoring"
+              "href": "/fr/monitoring/"
             }
           ]
         },
@@ -108,19 +114,19 @@
               "icon": "app",
               "label": "VibeApps",
               "body": "Des applications à qui vos utilisateurs parlent",
-              "href": "/fr/vibeapps"
+              "href": "/fr/vibeapps/"
             },
             {
               "icon": "assistant",
               "label": "Assistant",
               "body": "Construisez en décrivant votre besoin",
-              "href": "/fr/assistant"
+              "href": "/fr/assistant/"
             },
             {
               "icon": "desk",
               "label": "Desk",
               "body": "Là où toute votre équipe utilise vos équipes IA",
-              "href": "/fr/desk"
+              "href": "/fr/desk/"
             }
           ]
         }
@@ -132,7 +138,7 @@
         },
         {
           "label": "Démarrer l'essai de 14 jours",
-          "href": "/fr/start"
+          "href": "/fr/start/"
         }
       ]
     },
@@ -148,7 +154,7 @@
           "items": [
             {
               "label": "Du devis à l’encaissement",
-              "href": "/fr/solutions/quote-to-cash",
+              "href": "/fr/solutions/quote-to-cash/",
               "live": true
             },
             {
@@ -156,12 +162,12 @@
             },
             {
               "label": "Quote Desk",
-              "href": "/fr/solutions/quote-desk",
+              "href": "/fr/solutions/quote-desk/",
               "live": true
             },
             {
               "label": "Product Compare Team",
-              "href": "/fr/solutions/product-compare-team",
+              "href": "/fr/solutions/product-compare-team/",
               "live": true
             },
             {
@@ -174,12 +180,12 @@
           "items": [
             {
               "label": "Traitement des réclamations",
-              "href": "/fr/solutions/complaint-handling",
+              "href": "/fr/solutions/complaint-handling/",
               "live": true
             },
             {
               "label": "Service Desk",
-              "href": "/fr/solutions/service-desk",
+              "href": "/fr/solutions/service-desk/",
               "live": true
             },
             {
@@ -195,17 +201,17 @@
           "items": [
             {
               "label": "De l’achat au paiement",
-              "href": "/fr/solutions/purchase-to-pay",
+              "href": "/fr/solutions/purchase-to-pay/",
               "live": true
             },
             {
               "label": "Clôture mensuelle",
-              "href": "/fr/solutions/month-end-close",
+              "href": "/fr/solutions/month-end-close/",
               "live": true
             },
             {
               "label": "Invoice Clerk",
-              "href": "/fr/solutions/invoice-clerk",
+              "href": "/fr/solutions/invoice-clerk/",
               "live": true
             },
             {
@@ -213,17 +219,17 @@
             },
             {
               "label": "Contract Checker",
-              "href": "/fr/solutions/contract-checker",
+              "href": "/fr/solutions/contract-checker/",
               "live": true
             },
             {
               "label": "Expense Checker",
-              "href": "/fr/solutions/expense-checker",
+              "href": "/fr/solutions/expense-checker/",
               "live": true
             },
             {
               "label": "Purchase Request Desk",
-              "href": "/fr/solutions/purchase-request-desk",
+              "href": "/fr/solutions/purchase-request-desk/",
               "live": true
             }
           ]
@@ -233,22 +239,22 @@
           "items": [
             {
               "label": "Recrutement",
-              "href": "/fr/solutions/hiring",
+              "href": "/fr/solutions/hiring/",
               "live": true
             },
             {
               "label": "Intégration des salariés",
-              "href": "/fr/solutions/employee-onboarding",
+              "href": "/fr/solutions/employee-onboarding/",
               "live": true
             },
             {
               "label": "Départs des salariés",
-              "href": "/fr/solutions/employee-offboarding",
+              "href": "/fr/solutions/employee-offboarding/",
               "live": true
             },
             {
               "label": "CV Screener",
-              "href": "/fr/solutions/cv-screener",
+              "href": "/fr/solutions/cv-screener/",
               "live": true
             },
             {
@@ -261,17 +267,17 @@
           "items": [
             {
               "label": "Studio réseaux sociaux",
-              "href": "/fr/solutions/social-media-studio",
+              "href": "/fr/solutions/social-media-studio/",
               "live": true
             },
             {
               "label": "Rédacteur de newsletter",
-              "href": "/fr/solutions/newsletter-writer",
+              "href": "/fr/solutions/newsletter-writer/",
               "live": true
             },
             {
               "label": "Image Creator",
-              "href": "/fr/solutions/image-creator",
+              "href": "/fr/solutions/image-creator/",
               "live": true
             },
             {
@@ -304,12 +310,12 @@
           "items": [
             {
               "label": "Trip Planner",
-              "href": "/fr/solutions/trip-planner",
+              "href": "/fr/solutions/trip-planner/",
               "live": true
             },
             {
               "label": "Training Coach",
-              "href": "/fr/solutions/training-coach",
+              "href": "/fr/solutions/training-coach/",
               "live": true
             },
             {
@@ -347,19 +353,19 @@
             "icon": "maker",
             "label": "Vos propres projets",
             "body": "Automatisez votre propre travail et vos projets perso",
-            "href": "/fr/solutions/your-own-projects"
+            "href": "/fr/solutions/your-own-projects/"
           },
           {
             "icon": "agency",
             "label": "Freelances et agences",
             "body": "Livrez des automatisations et de l'IA à vos clients",
-            "href": "/fr/solutions/freelancers-and-agencies"
+            "href": "/fr/solutions/freelancers-and-agencies/"
           },
           {
             "icon": "desk",
             "label": "Entreprises",
             "body": "Votre meilleure façon de travailler, utilisée par tous",
-            "href": "/fr/desk"
+            "href": "/fr/desk/"
           }
         ]
       }
@@ -374,55 +380,55 @@
         "links": [
           {
             "label": "Comment ça marche",
-            "href": "/fr/how-it-works"
+            "href": "/fr/how-it-works/"
           },
           {
             "label": "Assistant",
-            "href": "/fr/assistant"
+            "href": "/fr/assistant/"
           },
           {
             "label": "Équipes",
-            "href": "/fr/teams"
+            "href": "/fr/teams/"
           },
           {
             "label": "Agents",
-            "href": "/fr/agents"
+            "href": "/fr/agents/"
           },
           {
             "label": "Workflows",
-            "href": "/fr/workflows"
+            "href": "/fr/workflows/"
           },
           {
             "label": "Prompt Studio",
-            "href": "/fr/prompt-studio"
+            "href": "/fr/prompt-studio/"
           },
           {
             "label": "Connaissances et données",
-            "href": "/fr/knowledge-and-data"
+            "href": "/fr/knowledge-and-data/"
           },
           {
             "label": "Monitoring",
-            "href": "/fr/monitoring"
+            "href": "/fr/monitoring/"
           },
           {
             "label": "VibeApps",
-            "href": "/fr/vibeapps"
+            "href": "/fr/vibeapps/"
           },
           {
             "label": "Cas d'usage",
-            "href": "/fr/solutions"
+            "href": "/fr/solutions/"
           },
           {
             "label": "Services",
-            "href": "/fr/services"
+            "href": "/fr/services/"
           },
           {
             "label": "Tarifs",
-            "href": "/fr/pricing"
+            "href": "/fr/pricing/"
           },
           {
             "label": "Docs",
-            "href": "/fr/docs"
+            "href": "/fr/docs/"
           },
           {
             "label": "Academy",
@@ -455,15 +461,15 @@
           },
           {
             "label": "Blog",
-            "href": "/fr/blog"
+            "href": "/fr/blog/"
           },
           {
             "label": "Services",
-            "href": "/fr/services"
+            "href": "/fr/services/"
           },
           {
             "label": "Climat",
-            "href": "/fr/climate"
+            "href": "/fr/climate/"
           },
           {
             "label": "Contact",
@@ -471,43 +477,43 @@
           },
           {
             "label": "Confidentialité",
-            "href": "/fr/legal/privacy"
+            "href": "/fr/legal/privacy/"
           },
           {
             "label": "CGU",
-            "href": "/fr/legal/terms"
+            "href": "/fr/legal/terms/"
           },
           {
             "label": "Conditions de vente",
-            "href": "/fr/legal/terms-of-sale"
+            "href": "/fr/legal/terms-of-sale/"
           },
           {
             "label": "Disclaimer",
-            "href": "/fr/legal/disclaimer"
+            "href": "/fr/legal/disclaimer/"
           },
           {
             "label": "Brand Kit",
-            "href": "/fr/brand"
+            "href": "/fr/brand/"
           },
           {
             "label": "À propos",
-            "href": "/about"
+            "href": "/about/"
           },
           {
             "label": "Presse",
-            "href": "/press"
+            "href": "/press/"
           },
           {
             "label": "Référencé sur",
-            "href": "/fr/featured"
+            "href": "/fr/featured/"
           },
           {
             "label": "Partenaires",
-            "href": "/partners"
+            "href": "/partners/"
           },
           {
             "label": "Affiliation",
-            "href": "/partners/affiliates"
+            "href": "/partners/affiliates/"
           }
         ]
       },
@@ -516,19 +522,19 @@
         "links": [
           {
             "label": "vs n8n",
-            "href": "/fr/compare/agentivity-vs-n8n"
+            "href": "/fr/compare/agentivity-vs-n8n/"
           },
           {
             "label": "vs Dify",
-            "href": "/fr/compare/agentivity-vs-dify"
+            "href": "/fr/compare/agentivity-vs-dify/"
           },
           {
             "label": "vs Make",
-            "href": "/fr/compare/agentivity-vs-make"
+            "href": "/fr/compare/agentivity-vs-make/"
           },
           {
             "label": "vs ChatGPT, Claude et Gemini",
-            "href": "/fr/compare/agentivity-vs-chatgpt"
+            "href": "/fr/compare/agentivity-vs-chatgpt/"
           }
         ]
       }
@@ -560,7 +566,7 @@
     "facebook_href": "https://www.facebook.com/profile.php?id=1498676346667811",
     "facebook_label": "Agentivity sur Facebook",
     "docker_hub_href": "https://hub.docker.com/r/agentivitylabs/agentivity",
-    "install_href": "/fr/community",
+    "install_href": "/fr/community/",
     "footer_tagline": "Construisez votre équipe IA. À vous de l'étendre."
   },
   "home": {
@@ -808,25 +814,25 @@
           "title": "Invoice Clerk",
           "body": "Lit les factures fournisseurs que vous déposez, classe chacune, vérifie ses chiffres et trace les totaux.",
           "meta": "Finance · un agent",
-          "href": "/fr/docs/showcases/invoice-clerk"
+          "href": "/fr/docs/showcases/invoice-clerk/"
         },
         {
           "title": "Shopping Lab",
           "body": "Compare un produit dans deux magasins et rédige un rapport avec les meilleurs choix.",
           "meta": "Achats · équipe de 9",
-          "href": "/fr/docs/showcases/shopping-lab"
+          "href": "/fr/docs/showcases/shopping-lab/"
         },
         {
           "title": "Trip Manager Team",
           "body": "Planifie un voyage complet avec le voyageur, qui décide à chaque étape. Les réservations et le paiement sont simulés.",
           "meta": "Voyage · équipe de 13",
-          "href": "/fr/docs/showcases/trip-manager-team"
+          "href": "/fr/docs/showcases/trip-manager-team/"
         },
         {
           "title": "CV Screening",
           "body": "Compare un CV à une offre d'emploi et propose la suite à donner.",
           "meta": "RH · un workflow",
-          "href": "/fr/solutions/cv-screener"
+          "href": "/fr/solutions/cv-screener/"
         }
       ]
     },
@@ -842,14 +848,14 @@
           "badge": "Gratuit pour toujours",
           "desc": "Agents, équipes et Studio, sur votre propre serveur.",
           "cta": "L'installer",
-          "href": "/fr/community"
+          "href": "/fr/community/"
         },
         {
           "name": "Personal",
           "badge": "Cloud",
           "desc": "Hébergé pour vous. Aucune installation : connectez-vous et créez votre première équipe.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=personal",
+          "href": "/fr/start/?plan=personal",
           "featured": true
         },
         {
@@ -857,14 +863,14 @@
           "badge": "Cloud",
           "desc": "Des exécutions plus nombreuses et plus longues, et une exécution prioritaire.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=pro"
+          "href": "/fr/start/?plan=pro"
         },
         {
           "name": "Business",
           "badge": "Équipes",
           "desc": "Espaces de travail partagés. Tout le monde construit, tout le monde en profite.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=business"
+          "href": "/fr/start/?plan=business"
         },
         {
           "name": "Enterprise",
@@ -886,8 +892,8 @@
   },
   "how_page": {
     "meta": {
-      "title": "Comment fonctionne Agentivity — décrivez une équipe à l'Assistant, ou construisez-la à la main",
-      "description": "Dites à l'Assistant ce dont vous avez besoin et regardez-le construire une équipe, un workflow ou un agent. Ou construisez à la main dans le Studio, avec un contrôle total. Sans code."
+      "title": "Créer des agents IA et des équipes sans code | Agentivity",
+      "description": "Dites à l'Assistant ce dont vous avez besoin : il construit une équipe, une automatisation ou un agent. Ou construisez à la main dans le Studio. Sans code."
     },
     "hero": {
       "eyebrow": "Comment ça marche",
@@ -1173,13 +1179,13 @@
   "services_page": {
     "meta": {
       "title": "Agentivity Services — stratégie IA, transformation et exécution",
-      "description": "De la stratégie IA aux systèmes en production : Agentivity Services aide les grandes organisations à décider où l'IA a sa place, à repenser le travail autour d'elle et à la livrer."
+      "description": "De la stratégie IA aux systèmes en production : nous aidons les grandes organisations à décider où l'IA a sa place, à repenser le travail et à la livrer."
     },
     "hero": {
       "eyebrow": "Agentivity Services",
       "h1": "De la stratégie",
       "h1_accent": "à l'exécution.",
-      "sub": "Agentivity Services accompagne les grandes organisations pour définir leur ambition en matière d'IA, transformer leur fonctionnement et livrer les systèmes qui la concrétisent.",
+      "sub": "Agentivity Services accompagne les grandes organisations dans leur stratégie IA : où l'IA a sa place, comment leur fonctionnement change, et les systèmes qui la concrétisent.",
       "cta": "Nous contacter"
     },
     "experience": {
@@ -1409,7 +1415,7 @@
   },
   "pricing_page": {
     "meta": {
-      "title": "Tarifs Agentivity — édition Community gratuite, offres cloud et Enterprise",
+      "title": "Tarifs : édition gratuite, offres cloud et Enterprise | Agentivity",
       "description": "L'édition Community est gratuite pour toujours, sur votre serveur. Offres hébergées dès {from} par mois, avec un essai de {trial_days} jours. Enterprise sur devis."
     },
     "hero": {
@@ -1418,7 +1424,7 @@
       "rest": "par mois pour commencer.",
       "sub": "Chaque offre hébergée commence par un essai de {trial_days} jours, sans carte. Votre espace tourne dans le navigateur : rien à installer.",
       "primary": "Créer votre première équipe",
-      "primary_href": "/fr/start",
+      "primary_href": "/fr/start/",
       "secondary": "Voir les offres",
       "secondary_href": "#editions"
     },
@@ -1440,10 +1446,10 @@
         "trial": "Essai de {trial_days} jours, sans carte, avec les fonctionnalités de l'offre choisie ({trial_executions} exécutions pendant l'essai). L'usage de l'IA est facturé par votre fournisseur d'IA.",
         "sale_before": "Soumis à nos",
         "sale_link": "conditions de vente",
-        "sale_href": "/fr/legal/terms-of-sale",
+        "sale_href": "/fr/legal/terms-of-sale/",
         "climate": "1 % de notre chiffre d'affaires finance le retrait de carbone.",
         "climate_link": "Notre engagement climat",
-        "climate_href": "/fr/climate"
+        "climate_href": "/fr/climate/"
       },
       "limits": {
         "studio": [
@@ -1534,7 +1540,7 @@
           "for": "une personne : un indépendant, un commerçant, un freelance",
           "desc": "Hébergé pour vous. Rien à installer : connectez-vous et créez votre première équipe.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=personal"
+          "href": "/fr/start/?plan=personal"
         },
         {
           "name": "Pro",
@@ -1542,7 +1548,7 @@
           "for": "un professionnel qui s'en sert tous les jours",
           "desc": "Des exécutions plus nombreuses et plus longues, une exécution prioritaire et l'Observation, pour voir où vont vos tokens.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=pro"
+          "href": "/fr/start/?plan=pro"
         },
         {
           "name": "Business",
@@ -1550,7 +1556,7 @@
           "for": "une équipe ou un service",
           "desc": "Des espaces de travail partagés : une personne construit, tout le monde en profite.",
           "cta": "Créer votre première équipe",
-          "href": "/fr/start?plan=business"
+          "href": "/fr/start/?plan=business"
         },
         {
           "name": "Enterprise",
@@ -1714,7 +1720,7 @@
           "q": "Pouvez-vous nous aider à le déployer dans notre organisation ?",
           "a": "Oui. Agentivity Services accompagne les organisations, de la stratégie au déploiement.",
           "link": "Découvrir nos services",
-          "href": "/fr/services"
+          "href": "/fr/services/"
         }
       ]
     },
@@ -1747,7 +1753,7 @@
   "use_cases_page": {
     "meta": {
       "title": "Des solutions IA prêtes à l'emploi, par service | Agentivity",
-      "description": "Des agents, des équipes et des automatisations IA prêts à l'emploi pour la vente, le support client, la finance, les RH et le marketing, et pour vos propres projets. Ouvrez-en un dans un essai de 14 jours, sans carte."
+      "description": "Des agents, des équipes et des automatisations IA prêts à l'emploi : vente, support, finance, RH, marketing. Ouvrez-en un en essai de 14 jours, sans carte."
     },
     "labels": {
       "for": "Pour",
@@ -1776,7 +1782,7 @@
       "h1_accent": "pour chaque partie de votre travail.",
       "sub": "Chaque solution fait un vrai travail, comme répondre aux clients ou vérifier des factures. Ouvrez-la dans votre essai et regardez-la faire ce travail. Puis demandez à l'Assistant de la modifier pour vous.",
       "cta": "Démarrer votre essai",
-      "cta_href": "/fr/start?plan=pro"
+      "cta_href": "/fr/start/?plan=pro"
     },
     "cases": [
       {
@@ -1784,7 +1790,7 @@
         "story": {
           "cta": {
             "label": "Essayez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Une démonstration : rien n'est réellement réservé ni payé."
           },
           "decide": {
@@ -2004,7 +2010,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Le modifier avec des mots simples"
             },
             "items": [
@@ -2033,13 +2039,13 @@
                 "title": "Une équipe derrière chaque porte.",
                 "body": "Vos agents de voyages l'utilisent sur le Desk : vos clients, dans votre application. La même équipe répond aux deux.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "Construisez l'application que voient vos clients.",
                 "body": "Celle-ci est une VibeApp : une application sur votre propre site, faite pour un seul métier, avec l'équipe derrière.",
                 "link": "Ce qu'est une VibeApp",
-                "href": "/fr/blog/what-is-a-vibeapp"
+                "href": "/fr/blog/what-is-a-vibeapp/"
               },
               {
                 "title": "Un seul endroit pour valider et suivre.",
@@ -2051,17 +2057,17 @@
               {
                 "title": "Training Coach",
                 "body": "Un plan d'entraînement qui suit votre semaine.",
-                "href": "/fr/solutions/training-coach"
+                "href": "/fr/solutions/training-coach/"
               },
               {
                 "title": "Product Compare Team",
                 "body": "Un produit comparé entre plusieurs boutiques, avec les sources.",
-                "href": "/fr/solutions/product-compare-team"
+                "href": "/fr/solutions/product-compare-team/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec des mots simples.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -2069,7 +2075,7 @@
             "h2": "L'obtenir",
             "body": "Ouvrez l'équipe derrière Trip Planner dans votre essai et demandez un voyage en une phrase. L'application Trip Planner elle-même est un code public sur GitHub, pour un développeur.",
             "button": "L'ouvrir dans votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Trip Manager Team** puis sélectionnez **Add it**.",
             "more": [
               {
@@ -2608,7 +2614,7 @@
         "get": {
           "body": "Ouvrez l'équipe derrière Trip Planner dans votre essai et demandez un voyage en une phrase. L'application Trip Planner elle-même est un code public sur GitHub, pour un développeur.",
           "link": "L'ouvrir dans votre essai",
-          "href": "/fr/start?plan=pro",
+          "href": "/fr/start/?plan=pro",
           "trial": true,
           "guide": "Dans le guide de bienvenue, choisissez **Trip Manager Team** puis sélectionnez **Add it**.",
           "more": [
@@ -2624,14 +2630,14 @@
             }
           ]
         },
-        "meta_title": "Trip Planner : tout un voyage organisé par une équipe d'agents IA | Agentivity"
+        "meta_title": "Trip Planner : un voyage organisé par des agents IA | Agentivity"
       },
       {
         "slug": "product-compare-team",
         "story": {
           "cta": {
             "label": "Testez-la pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Telle que livrée, elle lit deux magasins américains, en anglais."
           },
           "decide": {
@@ -2837,7 +2843,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-la en mots simples"
             },
             "items": [
@@ -2862,7 +2868,7 @@
                 "title": "Vos collaborateurs l'utilisent depuis le Desk.",
                 "body": "Partagée par toute l'équipe, pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas la modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "La prochaine équipe part de plus loin.",
@@ -2878,17 +2884,17 @@
               {
                 "title": "Invoice Clerk",
                 "body": "Vos factures fournisseurs lues, classées, et chaque total vérifié.",
-                "href": "/fr/solutions/invoice-clerk"
+                "href": "/fr/solutions/invoice-clerk/"
               },
               {
                 "title": "Trip Planner",
                 "body": "Un voyage entier préparé avec le voyageur, à partir d'une phrase.",
-                "href": "/fr/solutions/trip-planner"
+                "href": "/fr/solutions/trip-planner/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, en mots simples.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -2896,7 +2902,7 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Product Compare Team dans votre essai et demandez un produit avec un budget. L'équipe lit deux magasins américains et rédige votre rapport.",
             "button": "Ouvrez-la dans votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Shopping Lab** puis sélectionnez **Add it**.",
             "more": [
               {
@@ -3342,7 +3348,7 @@
         "get": {
           "body": "Ouvrez Product Compare Team dans votre essai et demandez un produit avec un budget. L'équipe lit deux magasins américains et rédige votre rapport.",
           "link": "Ouvrez-la dans votre essai",
-          "href": "/fr/start?plan=pro",
+          "href": "/fr/start/?plan=pro",
           "trial": true,
           "guide": "Dans le guide de bienvenue, choisissez **Shopping Lab** puis sélectionnez **Add it**.",
           "more": [
@@ -3358,14 +3364,14 @@
             }
           ]
         },
-        "meta_title": "Product Compare Team : une IA qui compare les produits entre magasins | Agentivity"
+        "meta_title": "Product Compare Team : l'IA qui compare les produits | Agentivity"
       },
       {
         "slug": "cv-screener",
         "story": {
           "cta": {
             "label": "Testez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · consommation d'IA facturée par votre fournisseur. Essayez-le avec des CV fictifs."
           },
           "decide": {
@@ -3565,7 +3571,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec vos mots"
             },
             "items": [
@@ -3590,7 +3596,7 @@
                 "title": "Vos collaborateurs l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'équipe, pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "Workflows et équipes, côte à côte.",
@@ -3606,17 +3612,17 @@
               {
                 "title": "Invoice Clerk",
                 "body": "Vos factures fournisseurs lues, classées, et chaque total vérifié.",
-                "href": "/fr/solutions/invoice-clerk"
+                "href": "/fr/solutions/invoice-clerk/"
               },
               {
                 "title": "Service Desk",
                 "body": "Résolvez un problème une fois, et le prochain salarié qui demande a la réponse en quelques secondes.",
-                "href": "/fr/solutions/service-desk"
+                "href": "/fr/solutions/service-desk/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec vos mots.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -3624,7 +3630,7 @@
             "h2": "L'obtenir",
             "body": "Ouvrez CV Screener pendant votre essai et donnez-lui un CV et une offre. Essayez-le avec des CV fictifs.",
             "button": "L'ouvrir dans votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **CV Screening** puis sélectionnez **Add it**.",
             "more": [
               {
@@ -3953,11 +3959,11 @@
         "size": "Workflow",
         "title": "CV Screener",
         "for": "un recruteur, une équipe RH",
-        "summary": "Un CV et une offre en entrée. Un score, les raisons, et une voie : présélection, refus, ou examen par un recruteur.",
+        "summary": "Tri de CV par IA : un CV et une offre en entrée ; un score, les raisons et une voie en sortie : présélection, refus, ou examen par un recruteur.",
         "alt": "Un enregistrement du Studio montrant le workflow CV Screening : des boîtes pour lire le fichier, lire la page, évaluer l'adéquation et interroger une personne, reliées de gauche à droite",
         "h1": "Chaque CV lu de la même façon.",
         "h1_accent": "L'IA juge, des règles fixes orientent, une personne décide.",
-        "lead": "Pas un filtre par mots-clés qui cache des candidats : une chaîne de tri que vous pouvez expliquer. L'IA lit chaque CV face à l'offre et note six points, chacun avec sa preuve. Un programme en fait un seul score, pondéré selon ce que demande l'offre. Des seuils fixes choisissent la voie, et chaque cas douteux attend un recruteur. Rien ne part vers un candidat, chaque étape reste consignée, et il se branche sur les formulaires et les tableurs que votre équipe de recrutement utilise déjà.",
+        "lead": "Un tri de CV par IA que vous pouvez expliquer : pas un filtre par mots-clés qui cache des candidats. L'IA lit chaque CV face à l'offre et note six points, chacun avec sa preuve. Un programme en fait un seul score, pondéré selon ce que demande l'offre. Des seuils fixes choisissent la voie, et chaque cas douteux attend un recruteur. Rien ne part vers un candidat, chaque étape reste consignée, et il se branche sur les formulaires et les tableurs que votre équipe de recrutement utilise déjà.",
         "facts": {
           "for": "Un recruteur ou une équipe RH",
           "use": "Un formulaire pour déposer le CV, et le résultat à l'écran",
@@ -4038,7 +4044,7 @@
         "get": {
           "body": "Ouvrez CV Screener pendant votre essai et lancez-le sur un CV et une offre. Essayez-le avec des CV fictifs.",
           "link": "L'ouvrir dans votre essai",
-          "href": "/fr/start?plan=pro",
+          "href": "/fr/start/?plan=pro",
           "trial": true,
           "guide": "Dans le guide de bienvenue, choisissez **CV Screening** puis sélectionnez **Add it**.",
           "more": [
@@ -4056,7 +4062,7 @@
         "story": {
           "cta": {
             "label": "Essayez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur d'IA"
           },
           "decide": {
@@ -4240,7 +4246,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec des mots simples"
             },
             "items": [
@@ -4265,7 +4271,7 @@
                 "title": "Vos collaborateurs l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'équipe, pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'étape suivante est prête.",
@@ -4281,17 +4287,17 @@
               {
                 "title": "CV Screener",
                 "body": "Chaque CV noté au regard du poste, avec les raisons.",
-                "href": "/fr/solutions/cv-screener"
+                "href": "/fr/solutions/cv-screener/"
               },
               {
                 "title": "Service Desk",
                 "body": "Résolvez un problème une fois, et le prochain employé qui pose la question a la réponse en quelques secondes.",
-                "href": "/fr/solutions/service-desk"
+                "href": "/fr/solutions/service-desk/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec des mots simples.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -4299,7 +4305,7 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Invoice Clerk pendant votre essai et déposez une facture fournisseur. Elle est lue, vérifiée et classée dans sa table.",
             "button": "L'ouvrir pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Invoice Clerk** puis sélectionnez **Add it**.",
             "more": [
               {
@@ -4641,11 +4647,11 @@
         "size": "Un agent",
         "title": "Invoice Clerk",
         "for": "une équipe comptable, un office manager",
-        "summary": "Déposez une facture fournisseur. Un agent la lit, la classe, vérifie chaque total avec une calculatrice, repère les doublons et trace les dépenses.",
+        "summary": "Traitement des factures par IA : un agent lit et classe chaque facture fournisseur, vérifie chaque total avec une calculatrice et repère les doublons.",
         "alt": "Un enregistrement d'Invoice Clerk dans le portail : des factures fournisseurs déposées une à une, chacune classée avec son total et sa catégorie, un avertissement quand un total ne tombe pas juste, une relance reconnue comme doublon, et un graphique des dépenses par catégorie",
         "h1": "Chaque facture lue, vérifiée et classée.",
         "h1_accent": "Un écart est signalé, jamais corrigé.",
-        "lead": "Plus que de la saisie : un comptable qui vérifie. Un agent lit chaque facture fournisseur, additionne chaque ligne et chaque total avec une calculatrice, reconnaît une relance déjà classée, et garde le total imprimé à côté de sa propre somme. Quand les chiffres ne tombent pas juste, il vous le dit et vous laisse la décision. Branchez-le ensuite sur les outils que la finance utilise déjà, ou ajoutez une étape de validation avant paiement.",
+        "lead": "Un traitement des factures par IA qui va plus loin que la saisie : un comptable qui vérifie. Un agent lit chaque facture fournisseur, additionne chaque ligne et chaque total avec une calculatrice, reconnaît une relance déjà classée, et garde le total imprimé à côté de sa propre somme. Quand les chiffres ne tombent pas juste, il vous le dit et vous laisse la décision. Branchez-le ensuite sur les outils que la finance utilise déjà, ou ajoutez une étape de validation avant paiement.",
         "facts": {
           "for": "Une équipe comptable, un office manager, une petite entreprise",
           "use": "Le portail prêt à l'emploi, sans application à construire",
@@ -4722,7 +4728,7 @@
         "get": {
           "body": "Ouvrez Invoice Clerk pendant votre essai et déposez une facture fournisseur. Elle est lue, vérifiée et classée dans sa table.",
           "link": "L'ouvrir pendant votre essai",
-          "href": "/fr/start?plan=pro",
+          "href": "/fr/start/?plan=pro",
           "trial": true,
           "guide": "Dans le guide de bienvenue, choisissez **Invoice Clerk** puis sélectionnez **Add it**.",
           "more": [
@@ -4742,6 +4748,7 @@
       },
       {
         "slug": "service-desk",
+        "meta_title": "Service desk IA : support IT du L0 au L2 | Agentivity",
         "image": "/media/service-desk-cockpit-desk.webp",
         "width": 2048,
         "height": 1536,
@@ -4750,10 +4757,11 @@
         "title": "Service Desk",
         "for": "un Service Desk interne",
         "summary": "Vos salariés posent leur question sur le Desk. Le Front Desk répond à partir de vos articles d'aide et ouvre un ticket clair quand une personne doit intervenir. Votre Service Desk reçoit le contexte et un brouillon de réponse.",
+        "meta_description": "Un service desk IA pour le support IT : l'IA répond à vos salariés à partir de vos articles d'aide et ouvre un ticket clair quand une personne doit intervenir.",
         "alt": "Service Desk sur le Desk : un salarié interroge le Front Desk, et le Service Desk traite ses tickets avec la Resolution Team.",
         "h1": "Un vrai Service Desk, de L0 à L2.",
         "h1_accent": "L'IA en première ligne, et elle apprend de chaque correction.",
-        "lead": "Pas un chatbot : un Service Desk organisé comme le vôtre. Un Front Desk IA répond à vos salariés à partir de vos connaissances et ouvre des tickets clairs. Votre Service Desk les résout avec une équipe IA à ses côtés. Vos experts reçoivent un cas déjà travaillé. Chaque correction devient un article : la prochaine personne qui pose la question a la réponse en quelques secondes. Et il se branche sur les outils que vous utilisez déjà.",
+        "lead": "Un service desk IA pour votre support IT, organisé comme le vôtre : pas un chatbot. Un Front Desk IA répond à vos salariés à partir de vos articles d'aide et ouvre un ticket clair quand une personne doit intervenir. Votre Service Desk les résout avec une équipe IA à ses côtés. Vos experts reçoivent un cas déjà travaillé. Chaque correction devient un article : la prochaine personne qui pose la question a la réponse en quelques secondes. Et il se branche sur les outils que vous utilisez déjà.",
         "facts": {
           "for": "Le responsable informatique ou des opérations d'une entreprise qui répond aux questions de ses propres équipes",
           "use": "Sur le Desk : les salariés interrogent le Front Desk, votre Service Desk travaille depuis sa propre vue",
@@ -4763,7 +4771,7 @@
           "_comment": "The page as the Solution page playbook (KB-0330) orders it. Text of marketing-content, 2026-11-12 (service-desk/page-text.md); the approved-article loop is the headline (founder, 2026-11-12).",
           "cta": {
             "label": "Essayez-le pendant l'essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Il est livré avec une entreprise de démonstration : vous jouez vous-même le salarié et le Service Desk. Ni Slack ni e-mail à configurer."
           },
           "decide": {
@@ -4973,7 +4981,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec vos mots"
             },
             "items": [
@@ -5006,7 +5014,7 @@
                 "title": "Toute l'entreprise l'utilise depuis le Desk.",
                 "body": "Les salariés interrogent le Front Desk. Votre Service Desk travaille depuis sa propre vue, avec la file et la Resolution Team. Ils utilisent ces équipes ; ils ne peuvent pas les modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part avec de l'avance.",
@@ -5022,17 +5030,17 @@
               {
                 "title": "Invoice Clerk",
                 "body": "Vos factures fournisseurs lues, classées, et chaque total vérifié.",
-                "href": "/fr/solutions/invoice-clerk"
+                "href": "/fr/solutions/invoice-clerk/"
               },
               {
                 "title": "CV Screener",
                 "body": "Chaque CV noté par rapport au poste, avec les raisons.",
-                "href": "/fr/solutions/cv-screener"
+                "href": "/fr/solutions/cv-screener/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec vos mots.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -5040,10 +5048,10 @@
             "h2": "Obtenez-le",
             "body": "Ouvrez Service Desk pendant votre essai. Il est livré avec une entreprise de démonstration, Brightwell Logistics, avec ses articles d'aide, ses salariés, ses experts et ses tickets ouverts. Interrogez le Front Desk comme un salarié, puis ouvrez la file comme le Service Desk : une seule personne peut essayer chaque niveau.",
             "button": "Ouvrez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Service Desk** et sélectionnez **Add it**.",
             "more": "Voyez comment vos équipes l'utiliseraient sur le Desk",
-            "more_href": "/fr/desk",
+            "more_href": "/fr/desk/",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur"
           },
           "power": {
@@ -5459,6 +5467,7 @@
       },
       {
         "slug": "contract-checker",
+        "meta_title": "Analyse de contrat par IA avant signature | Agentivity",
         "width": 2048,
         "height": 1536,
         "tag": "Sans application",
@@ -5466,10 +5475,11 @@
         "title": "Contract Checker",
         "for": "le juridique, la finance ou les achats",
         "summary": "Donnez-lui un contrat fournisseur. Il vérifie chaque clause par rapport à vos propres règles, cite ce qui s'en écarte, et le juridique décide de ce qu'il accepte et de ce qu'il demande au fournisseur de changer.",
+        "meta_description": "Analyse de contrat par IA : chaque clause d'un contrat fournisseur est vérifiée selon vos règles, et ce qui s'en écarte est cité. Le juridique décide.",
         "alt": "Contract Checker sur le Desk : un contrat fournisseur analysé par rapport aux règles de l'entreprise, chaque écart cité, avec la décision du juridique.",
         "h1": "Vos propres règles, appliquées à chaque contrat fournisseur.",
         "h1_accent": "Le juridique lit les écarts, pas les vingt pages.",
-        "lead": "Votre propre Contract Playbook, appliqué de la même façon à chaque contrat fournisseur, quel que soit l'expéditeur. Contract Checker cite chaque clause qui s'écarte de vos règles et dit de combien, les lignes rouges d'abord, avec ce que vous avez déjà accepté de ce fournisseur. Le juridique décide, avec le directeur financier au-dessus de votre seuil, et reçoit le message au fournisseur prêt à copier. Chaque décision est gardée pour l'analyse suivante. Et il se branche sur les outils que vous utilisez déjà.",
+        "lead": "Une analyse de contrat par IA selon vos propres règles : chaque clause d'un contrat fournisseur est vérifiée, quel que soit l'expéditeur, et le juridique décide. Contract Checker cite chaque clause qui s'écarte de vos règles et dit de combien, les lignes rouges d'abord, avec ce que vous avez déjà accepté de ce fournisseur. Le juridique décide, avec le directeur financier au-dessus de votre seuil, et reçoit le message au fournisseur prêt à copier. Chaque décision est gardée pour l'analyse suivante. Et il se branche sur les outils que vous utilisez déjà.",
         "notice": "Il signale ; le juridique décide. Contract Checker compare les contrats avec vos propres règles et ne donne aucun conseil juridique.",
         "facts": {
           "for": "Le juriste d'entreprise, le directeur financier ou le responsable des achats qui signe les contrats fournisseurs",
@@ -5479,7 +5489,7 @@
         "story": {
           "cta": {
             "label": "Essayez-le pendant l'essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · consommation d'IA facturée par votre fournisseur. Il est livré avec une entreprise de démonstration et quatre contrats d'exemple. Aucune connexion à configurer."
           },
           "decide": {
@@ -5659,7 +5669,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec des mots simples"
             },
             "items": [
@@ -5688,7 +5698,7 @@
                 "title": "Le juridique et les achats l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'équipe, pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part de plus loin.",
@@ -5704,17 +5714,17 @@
               {
                 "title": "Invoice Clerk",
                 "body": "Vos factures fournisseurs lues, classées, et chaque total vérifié.",
-                "href": "/fr/solutions/invoice-clerk"
+                "href": "/fr/solutions/invoice-clerk/"
               },
               {
                 "title": "Service Desk",
                 "body": "Résolvez un problème une fois, et le prochain salarié qui le pose a la réponse en quelques secondes.",
-                "href": "/fr/solutions/service-desk"
+                "href": "/fr/solutions/service-desk/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec des mots simples.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -5722,12 +5732,12 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Contract Checker pendant votre essai. Il est livré avec une entreprise de démonstration, Orlenne Kitchens, avec son Contract Playbook, ses fournisseurs, trois analyses passées et quatre contrats d'exemple. Donnez-lui un contrat, puis décidez à la place du juridique : une seule personne peut essayer les deux côtés.",
             "button": "L'ouvrir pendant l'essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Contract Checker** puis **Add it**.",
             "more": [
               {
                 "link": "Voir comment vos équipes l'utiliseraient sur le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "link": "Le voir sur Synergi",
@@ -6140,10 +6150,11 @@
       },
       {
         "slug": "expense-checker",
+        "meta_title": "Contrôle des notes de frais par IA | Agentivity",
         "story": {
           "cta": {
             "label": "Essayez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Il arrive avec une entreprise de démonstration, sa politique de frais et ses plafonds par ville. Aucune connexion à configurer."
           },
           "decide": {
@@ -6343,7 +6354,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec des mots simples"
             },
             "items": [
@@ -6372,7 +6383,7 @@
                 "title": "Tous ceux qui se déplacent l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'entreprise, ce n'est pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part avec de l'avance.",
@@ -6388,17 +6399,17 @@
               {
                 "title": "Invoice Clerk",
                 "body": "Vos factures fournisseurs lues, classées et chaque total vérifié.",
-                "href": "/fr/solutions/invoice-clerk"
+                "href": "/fr/solutions/invoice-clerk/"
               },
               {
                 "title": "Contract Checker",
                 "body": "Les contrats fournisseurs vérifiés selon vos règles ; le juridique décide.",
-                "href": "/fr/solutions/contract-checker"
+                "href": "/fr/solutions/contract-checker/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec vos mots.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -6406,12 +6417,12 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Expense Checker pendant votre essai. Il arrive avec une entreprise de démonstration, Brennix Components, un fabricant de pièces dans l'Ohio, avec sa politique de frais, ses plafonds par ville, ses employés et leurs managers, et des notes déjà remboursées. Envoyez une note en tant que l'un de ses employés, avec vos reçus en PDF, puis décidez en tant que manager : une seule personne peut essayer les deux côtés.",
             "button": "Ouvrez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le Studio, ouvrez **Templates**, choisissez **Expense Checker** puis sélectionnez **Import**. Sur le Desk, il s'appelle **Expense Report Checker**.",
             "more": [
               {
                 "link": "Voir comment vos équipes l'utiliseraient sur le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "link": "Le voir sur Synergi",
@@ -6750,6 +6761,7 @@
         "title": "Expense Checker",
         "for": "la comptabilité d'une entreprise dont les équipes se déplacent",
         "summary": "Un employé envoie ses reçus sur le Desk. Chaque ligne est vérifiée selon votre politique de frais, chaque plafond et doublon est calculé en code, et le manager ne décide que des lignes hors politique. Il donne le total pour la paie ; il ne paie rien.",
+        "meta_description": "Un employé envoie ses reçus. Chaque ligne est vérifiée selon votre politique de frais, et le manager ne décide que des lignes hors politique.",
         "alt": "Expense Checker : un hôtel à 292,33 $ la nuit pour un plafond de 225 $, 67,33 $ de trop sur chacune des deux nuits, et la carte du manager sur le Desk avec la section 4 de la politique.",
         "h1": "Chaque ligne de frais vérifiée selon votre politique.",
         "h1_accent": "Les managers ne décident que des exceptions.",
@@ -6799,10 +6811,11 @@
       },
       {
         "slug": "purchase-request-desk",
+        "meta_title": "Demandes d'achat par IA : vérifiées et validées | Agentivity",
         "story": {
           "cta": {
             "label": "Essayez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Il arrive avec une entreprise de démonstration, ses budgets, ses fournisseurs et sa politique d'achat. Aucune connexion à configurer."
           },
           "decide": {
@@ -7002,7 +7015,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec des mots simples"
             },
             "items": [
@@ -7031,7 +7044,7 @@
                 "title": "Chacun fait sa demande depuis le Desk.",
                 "body": "Partagé par toute l'entreprise, ce n'est pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part avec de l'avance.",
@@ -7047,17 +7060,17 @@
               {
                 "title": "Expense Checker",
                 "body": "Chaque ligne de frais vérifiée selon votre politique ; le manager décide des exceptions.",
-                "href": "/fr/solutions/expense-checker"
+                "href": "/fr/solutions/expense-checker/"
               },
               {
                 "title": "Contract Checker",
                 "body": "Les contrats fournisseurs vérifiés selon vos règles ; le juridique décide.",
-                "href": "/fr/solutions/contract-checker"
+                "href": "/fr/solutions/contract-checker/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec vos mots.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -7065,12 +7078,12 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Purchase Request Desk pendant votre essai. Il arrive avec une entreprise de démonstration, Brennix Components, un fabricant de pièces dans l'Ohio, avec cinq services et leurs budgets, ses fournisseurs, sa politique d'achat et quatre demandes passées. Faites une demande avec vos devis en PDF, puis décidez en tant que manager : une seule personne peut essayer les deux côtés.",
             "button": "Ouvrez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le Studio, ouvrez **Templates**, choisissez **Purchase Request Desk** puis sélectionnez **Import**. Il apparaît ensuite sur le Desk.",
             "more": [
               {
                 "link": "Voir comment vos équipes l'utiliseraient sur le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "link": "Le voir sur Synergi",
@@ -7404,6 +7417,7 @@
         "title": "Purchase Request Desk",
         "for": "une entreprise où chacun peut avoir besoin d'acheter",
         "summary": "Chacun fait sa demande d'achat sur le Desk avec les devis fournisseurs. Il les compare selon les mêmes critères, calcule le budget restant en code et vérifie votre politique d'achat. Dans vos règles, c'est approuvé ; au-delà, le manager décide, puis la finance. Rien n'est commandé.",
+        "meta_description": "Une demande d'achat avec ses devis : il les compare, calcule le budget restant et vérifie votre politique d'achat. Au-delà des règles, le manager décide.",
         "alt": "Purchase Request Desk : trois devis d'imprimante comparés selon les mêmes critères, le moins cher sans installation, et l'offre recommandée approuvée par le manager.",
         "h1": "Chaque achat vérifié selon votre budget et votre politique.",
         "h1_accent": "La bonne personne valide, les devis comparés.",
@@ -7453,10 +7467,11 @@
       },
       {
         "slug": "quote-desk",
+        "meta_title": "Agent IA pour devis : chiffrés et validés | Agentivity",
         "story": {
           "cta": {
             "label": "Essayez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur. Il arrive avec une entreprise de démonstration, sa grille tarifaire et ses règles de devis. Aucune connexion à configurer."
           },
           "decide": {
@@ -7673,7 +7688,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le avec vos mots"
             },
             "items": [
@@ -7702,7 +7717,7 @@
                 "title": "Vos commerciaux l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'équipe, ce n'est pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part avec de l'avance.",
@@ -7718,17 +7733,17 @@
               {
                 "title": "Product Compare Team",
                 "body": "Un produit comparé entre plusieurs magasins, avec un rapport visuel.",
-                "href": "/fr/solutions/product-compare-team"
+                "href": "/fr/solutions/product-compare-team/"
               },
               {
                 "title": "Contract Checker",
                 "body": "Les contrats fournisseurs vérifiés selon vos règles ; le juridique décide.",
-                "href": "/fr/solutions/contract-checker"
+                "href": "/fr/solutions/contract-checker/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec vos mots.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -7736,12 +7751,12 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Quote Desk pendant votre essai. Il arrive avec une entreprise de démonstration, Vellacor Signs, un fabricant d'enseignes, avec sa grille tarifaire, ses clients, ses règles de devis et trois devis passés. Lancez un devis en tant que commercial, puis décidez en tant que directrice commerciale : une seule personne peut essayer les deux côtés.",
             "button": "Ouvrez-le pendant votre essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Quote Desk** puis sélectionnez **Add it**.",
             "more": [
               {
                 "link": "Voir comment vos équipes l'utiliseraient sur le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "link": "Le voir sur Synergi",
@@ -8098,12 +8113,13 @@
         "title": "Quote Desk",
         "for": "une équipe commerciale qui fait des devis chaque semaine",
         "summary": "Collez la demande d'un client sur le Desk. Il prend les lignes dans votre grille tarifaire, demande quand il manque quelque chose, chiffre en code et applique vos règles de remise. Au-delà, votre directrice commerciale décide ; rien n'est envoyé au client.",
+        "meta_description": "Un agent IA pour devis : collez la demande d'un client, il chiffre avec votre grille tarifaire et vos règles de remise. Au-delà, votre directrice décide.",
         "alt": "Quote Desk sur le Desk : le devis d'un client, avec les fournitures issues de la grille tarifaire, la remise permise par les règles, les prestations à plein tarif et les totaux.",
         "h1": "Chaque commercial chiffre à votre façon.",
         "h1_accent": "L'IA lit la demande. Votre grille et vos règles fixent chaque prix.",
         "hero_image": "/media/quote-desk-hero.webp",
         "hero_image_alt": "Agentivity Quote Desk : la carte du devis de Halvorsen Logistics, avec 5 300 € de fournitures, une remise de 16 %, les prestations non remisées et le statut « Approved within the rules ».",
-        "lead": "Pas une IA qui devine les prix : un service devis organisé comme votre processus commercial. Une IA lit la demande du client, prend les lignes dans votre grille tarifaire, et demande au commercial quand il manque une taille ou un modèle. Le code chiffre chaque ligne et applique vos règles de remise, de la même façon pour chaque commercial. Ce qui les dépasse attend votre directrice commerciale, avec le motif. Chaque devis est enregistré avec qui a décidé, et toute l'équipe les voit dans une seule vue sur le Desk.",
+        "lead": "Pas une IA qui devine les prix : un agent IA pour devis, organisé comme votre processus commercial. Une IA lit la demande du client, prend les lignes dans votre grille tarifaire, et demande au commercial quand il manque une taille ou un modèle. Le code chiffre chaque ligne et applique vos règles de remise, de la même façon pour chaque commercial. Ce qui les dépasse attend votre directrice commerciale, avec le motif. Chaque devis est enregistré avec qui a décidé, et toute l'équipe les voit dans une seule vue sur le Desk.",
         "notice": "Il chiffre ; vos équipes envoient. Chaque prix vient de votre grille, et rien n'arrive au client sans une personne.",
         "facts": {
           "for": "Les commerciaux et la direction commerciale d'une entreprise qui fait des devis chaque semaine",
@@ -8143,10 +8159,11 @@
       },
       {
         "slug": "image-creator",
+        "meta_title": "Création d'images par IA, à votre marque | Agentivity",
         "story": {
           "cta": {
             "label": "L'essayer pendant l'essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "note": "Essai de 14 jours · sans carte · usage de l'IA facturé par votre fournisseur ; images facturées par Recraft, avec votre propre clé."
           },
           "decide": {
@@ -8349,7 +8366,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Modifiez-le en langage courant"
             },
             "items": [
@@ -8374,7 +8391,7 @@
                 "title": "Vos collègues l'utilisent depuis le Desk.",
                 "body": "Partagé par toute l'équipe, pas l'assistant d'une seule personne : ils l'utilisent, ils ne peuvent pas le modifier.",
                 "link": "Comment fonctionne le Desk",
-                "href": "/fr/desk"
+                "href": "/fr/desk/"
               },
               {
                 "title": "L'équipe suivante part de plus loin.",
@@ -8390,17 +8407,17 @@
               {
                 "title": "Contract Checker",
                 "body": "Les contrats fournisseurs vérifiés d'après vos règles ; le juridique décide.",
-                "href": "/fr/solutions/contract-checker"
+                "href": "/fr/solutions/contract-checker/"
               },
               {
                 "title": "Service Desk",
                 "body": "Un problème résolu une fois, et le prochain salarié qui le pose a la réponse en quelques secondes.",
-                "href": "/fr/solutions/service-desk"
+                "href": "/fr/solutions/service-desk/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, en langage courant.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -8408,7 +8425,7 @@
             "h2": "L'obtenir",
             "body": "Ouvrez Image Creator dans votre essai et ajoutez votre clé Recraft. Il est fourni avec une marque de démonstration, Northbeam Coffee, sa charte de marque et les formats de chaque réseau. Demandez un visuel, puis validez-le en tant que responsable de marque : une seule personne peut essayer les deux côtés.",
             "button": "L'ouvrir dans l'essai",
-            "href": "/fr/start?plan=pro",
+            "href": "/fr/start/?plan=pro",
             "guide": "Dans le guide de bienvenue, choisissez **Image Creator** puis sélectionnez **Add it**.",
             "more": [
               {
@@ -8809,6 +8826,7 @@
         "title": "Image Creator",
         "for": "une équipe marketing sans graphiste",
         "summary": "Demandez un visuel dans un court formulaire. Un directeur artistique propose des pistes à partir de votre charte de marque, vous en choisissez une, et chaque image est contrôlée d'après votre marque avant que vous la voyiez. Votre responsable de marque valide ; rien n'est publié.",
+        "meta_description": "Demandez un visuel, choisissez une piste créative : chaque image est contrôlée d'après votre marque avant que vous la voyiez. Rien n'est publié.",
         "alt": "Quatre exemples d'images créées avec Recraft : l'affiche d'une soirée jazz dans un parc, une photo produit d'un mug et de grains de café, une table de boulangerie pour un post sur les réseaux, et une illustration en aplat d'une équipe qui planifie devant un tableau",
         "h1": "Un service artistique à votre marque.",
         "hero_image": "/media/image-creator-hero.webp",
@@ -8853,6 +8871,7 @@
       },
       {
         "slug": "training-coach",
+        "meta_title": "Coach d'entraînement IA : un plan qui s'adapte | Agentivity",
         "story": {
           "cta": {
             "label": "Parcourir l'application",
@@ -9047,7 +9066,7 @@
                 }
               ],
               "link": "Voir toutes les connexions",
-              "href": "/fr/connections",
+              "href": "/fr/connections/",
               "adapt": "Le modifier avec des mots simples"
             },
             "items": [
@@ -9072,7 +9091,7 @@
                 "title": "Construisez l'application que voient vos clients.",
                 "body": "Celle-ci est une VibeApp : une application sur votre propre site, faite pour un seul métier, avec l'équipe derrière.",
                 "link": "Ce qu'est une VibeApp",
-                "href": "/fr/blog/what-is-a-vibeapp"
+                "href": "/fr/blog/what-is-a-vibeapp/"
               },
               {
                 "title": "Modifié sur un brouillon.",
@@ -9088,17 +9107,17 @@
               {
                 "title": "Trip Planner",
                 "body": "Tout un voyage organisé avec le voyageur, à partir d'une phrase.",
-                "href": "/fr/solutions/trip-planner"
+                "href": "/fr/solutions/trip-planner/"
               },
               {
                 "title": "Image Creator",
                 "body": "L'image dont vous avez besoin, à partir d'une phrase.",
-                "href": "/fr/solutions/image-creator"
+                "href": "/fr/solutions/image-creator/"
               },
               {
                 "title": "Votre propre équipe",
                 "body": "Décrivez-la à l'Assistant, avec des mots simples.",
-                "href": "/fr/assistant"
+                "href": "/fr/assistant/"
               }
             ]
           },
@@ -9460,6 +9479,7 @@
         "title": "Training Coach",
         "for": "une personne, et les développeurs qui créent des applications pour leurs clients",
         "summary": "L'équipe de coachs derrière Momentum. Donnez-lui votre objectif et votre semaine : cinq coachs construisent votre plan d'entraînement et vos repas, et les changent quand la vie change. Chaque changement attend votre oui.",
+        "meta_description": "Donnez votre objectif et votre semaine : cinq coachs IA construisent votre plan d'entraînement et vos repas. Chaque changement attend votre oui.",
         "alt": "Un enregistrement de l'application Momentum : la personne dit que la machine est prise, et deux autres exercices apparaissent en 3D pendant que le reste de la séance ne bouge pas",
         "caption": "L'application Momentum, construite sur cette équipe.",
         "h1": "Cinq coachs derrière une application.",
@@ -9672,25 +9692,25 @@
       "h2": "Est-ce pour vous ?",
       "h2_accent": "Choisissez votre chemin.",
       "company_link": "Voir toute une entreprise IA au travail",
-      "company_href": "/fr/blog/ai-company-observation"
+      "company_href": "/fr/blog/ai-company-observation/"
     },
     "cta": {
       "h2": "Commencez par une solution.",
       "h2_accent": "Faites-la vôtre.",
       "sub": "Ouvrez n'importe quelle solution disponible dans votre essai et regardez-la travailler avant de changer quoi que ce soit. Puis décrivez vos changements à l'Assistant.",
       "primary": "Démarrer votre essai",
-      "primary_href": "/fr/start?plan=pro",
+      "primary_href": "/fr/start/?plan=pro",
       "secondary": "Ou décrivez la vôtre à l'Assistant",
-      "secondary_href": "/fr/assistant",
+      "secondary_href": "/fr/assistant/",
       "services": "Un projet plus large dans votre organisation ?",
       "services_link": "Découvrir nos services",
-      "services_href": "/fr/services"
+      "services_href": "/fr/services/"
     }
   },
   "blog_page": {
     "meta": {
       "title": "Blog Agentivity — les équipes d'IA expliquées simplement",
-      "description": "Des guides et des explications pour construire des équipes de spécialistes IA : comment elles travaillent ensemble, où l'humain garde la main, et les points de vigilance."
+      "description": "Des guides pour construire des équipes de spécialistes IA : comment elles travaillent ensemble, où l'humain garde la main, et les points de vigilance."
     },
     "hero": {
       "eyebrow": "Blog",
@@ -9731,7 +9751,7 @@
       "label": "À propos d'Agentivity",
       "body": "Une plateforme sans code pour construire des équipes de spécialistes IA qui travaillent avec vos équipes.",
       "how": "Voir comment ça marche",
-      "how_href": "/fr/how-it-works"
+      "how_href": "/fr/how-it-works/"
     },
     "follow": {
       "before": "Suivez ",
@@ -9742,7 +9762,7 @@
   "assistant_page": {
     "meta": {
       "title": "Assistant de création d'agents IA : décrivez, il construit",
-      "description": "Dites à l'Assistant ce dont vous avez besoin, avec vos mots. Il pose ses questions, présente un plan, puis construit un brouillon que vous modifiez et enregistrez. Inclus dans toutes les offres."
+      "description": "Dites à l'Assistant ce dont vous avez besoin, avec vos mots. Il pose ses questions, présente un plan, puis construit un brouillon que vous modifiez."
     },
     "hero": {
       "eyebrow": "L'Assistant",
@@ -9903,15 +9923,15 @@
   },
   "teams_page": {
     "meta": {
-      "title": "Équipes d'agents IA : des spécialistes qui travaillent ensemble | Agentivity",
-      "description": "Réunissez des spécialistes IA, choisissez comment ils travaillent en équipe et confiez-leur le travail avec vos mots. Cinq façons de travailler ensemble, sans code."
+      "title": "Équipe d'agents IA : des spécialistes qui travaillent ensemble",
+      "description": "Créez une équipe d'agents IA sans code : des spécialistes IA qui travaillent ensemble de cinq façons, et vous gardez chaque décision."
     },
     "hero": {
       "crumb": "Produit",
       "name": "Équipes",
       "h1": "Un assistant d'IA vous aide.",
       "h1_accent": "Une équipe d'IA travaille pour tout le monde.",
-      "sub": "Réunissez des spécialistes IA, choisissez comment ils travaillent en équipe et confiez-leur le travail avec vos mots. Ils se répartissent le travail et reviennent vers vous pour chaque décision qui vous revient.",
+      "sub": "Créez une équipe d'agents IA : chacun est un spécialiste, et vous choisissez comment ils travaillent ensemble. Confiez-leur le travail avec vos mots : ils se le répartissent et reviennent vers vous pour chaque décision qui vous revient.",
       "cta": "Créer votre première équipe",
       "cta_secondary": "Voir des équipes prêtes à l'emploi",
       "caption": "L'équipe Trip Manager au travail dans le Studio. Enregistré depuis le produit, accéléré.",
@@ -10012,19 +10032,19 @@
           "title": "Une équipe peut avoir une équipe comme membre",
           "body": "Ou un workflow. Construisez une grande solution à partir de petites parties déjà testées.",
           "link": "Mettre une équipe dans une équipe",
-          "href": "/fr/docs/teams/put-a-team-in-a-team"
+          "href": "/fr/docs/teams/put-a-team-in-a-team/"
         },
         {
           "title": "Un workflow peut appeler une équipe",
           "body": "Une étape de votre processus confie la partie ouverte du travail à toute une équipe.",
           "link": "Utiliser un agent ou une équipe dans un workflow",
-          "href": "/fr/docs/workflows/use-an-agent-or-a-team"
+          "href": "/fr/docs/workflows/use-an-agent-or-a-team/"
         },
         {
           "title": "Vos utilisateurs lui parlent",
           "body": "Placez une équipe derrière une VibeApp : vos utilisateurs demandent avec leurs mots, l'équipe fait le travail.",
           "link": "Ce qu'est une VibeApp",
-          "href": "/fr/docs/vibeapps/what-a-vibeapp-is"
+          "href": "/fr/docs/vibeapps/what-a-vibeapp-is/"
         }
       ]
     },
@@ -10039,25 +10059,25 @@
           "tag": "Un agent",
           "title": "Invoice Clerk",
           "body": "Un agent équipé de trois outils lit les factures fournisseurs que vous déposez, classe chacune, vérifie ses chiffres et trace les totaux.",
-          "href": "/fr/docs/showcases/invoice-clerk"
+          "href": "/fr/docs/showcases/invoice-clerk/"
         },
         {
           "tag": "Sequential",
           "title": "Shopping Lab",
           "body": "Neuf spécialistes, l'un après l'autre, comparent un produit dans deux magasins et rédigent un rapport avec les meilleurs choix.",
-          "href": "/fr/docs/showcases/shopping-lab"
+          "href": "/fr/docs/showcases/shopping-lab/"
         },
         {
           "tag": "Manager-led",
           "title": "Trip Manager",
           "body": "Un manager et douze spécialistes planifient, réservent et paient un voyage, et demandent au voyageur à chaque décision.",
-          "href": "/fr/docs/showcases/trip-manager-team"
+          "href": "/fr/docs/showcases/trip-manager-team/"
         },
         {
           "tag": "Workflow",
           "title": "CV Screening",
           "body": "Des étapes fixes, des étapes d'IA et une validation comparent un CV à une offre d'emploi et proposent la suite à donner.",
-          "href": "/fr/solutions/cv-screener"
+          "href": "/fr/solutions/cv-screener/"
         }
       ]
     },
@@ -10103,17 +10123,17 @@
     },
     "agents": {
       "meta": {
-        "title": "Agents IA : un spécialiste, un rôle | Agentivity",
-        "description": "Un agent est un spécialiste IA avec un rôle. Décrivez-le avec vos mots, puis donnez-lui les outils, les connaissances et le modèle dont il a besoin. Sans code."
+        "title": "Créer un agent IA sans code : un spécialiste, un rôle | Agentivity",
+        "description": "Créer un agent IA sans code : décrivez un spécialiste IA avec vos mots, puis donnez-lui les outils, les connaissances et le modèle dont il a besoin."
       },
       "hero": {
         "name": "Agents",
         "h1": "Un spécialiste IA.",
         "h1_accent": "Briefez-le comme un collègue.",
-        "sub": "Un agent est un spécialiste IA avec un rôle. Vous décrivez ce qu'il sait faire et comment il doit travailler, avec vos mots. Puis vous lui donnez les outils et les connaissances dont le travail a besoin.",
+        "sub": "Pour créer un agent IA sans code, vous décrivez le travail avec vos mots, et vous testez l'agent avant que quiconque s'en serve. Un agent est un spécialiste IA avec un rôle : vous lui donnez les outils et les connaissances dont le travail a besoin.",
         "secondary": {
           "label": "Le construire avec l'Assistant",
-          "href": "/fr/assistant"
+          "href": "/fr/assistant/"
         },
         "media": {
           "kind": "video",
@@ -10165,7 +10185,7 @@
               "body": "Vos propres textes, dans une Knowledge Base. L'agent ne reçoit que les passages qui répondent à sa question.",
               "link": {
                 "label": "Connaissances et données",
-                "href": "/fr/knowledge-and-data"
+                "href": "/fr/knowledge-and-data/"
               }
             },
             {
@@ -10203,7 +10223,7 @@
                 "alt": "L'agent Invoice Clerk dans le Studio, avec son modèle d'IA, un canal de chat, une session et trois outils : une Data Table, une calculatrice et un lecteur de documents"
               },
               "title": "Un agent et ses outils",
-              "body": "Invoice Clerk lit les factures fournisseurs que vous déposez, classe chacune et vérifie ses montants."
+              "body": "Invoice Clerk [lit les factures fournisseurs](/fr/blog/ai-invoice-processing-one-agent/) que vous déposez, classe chacune et vérifie ses montants."
             },
             {
               "media": {
@@ -10234,7 +10254,7 @@
               "body": "Il devient membre, à côté d'autres spécialistes. L'équipe lit son rôle pour décider quand faire appel à lui.",
               "link": {
                 "label": "Équipes",
-                "href": "/fr/teams"
+                "href": "/fr/teams/"
               }
             },
             {
@@ -10242,7 +10262,7 @@
               "body": "Il devient une étape parmi des étapes fixes. L'IA travaille seulement là où vous la placez.",
               "link": {
                 "label": "Workflows",
-                "href": "/fr/workflows"
+                "href": "/fr/workflows/"
               }
             }
           ]
@@ -10271,17 +10291,17 @@
     },
     "workflows": {
       "meta": {
-        "title": "Workflows IA avec validation humaine | Agentivity",
-        "description": "Dessinez les étapes à l'avance : un formulaire, une règle, une validation, une étape IA. Le même chemin à chaque fois, et une personne décide là où ça compte."
+        "title": "Automatisation IA avec validation humaine, sans code | Agentivity",
+        "description": "L'automatisation IA des étapes que vous répétez : dessinez-les une fois (formulaire, règle, étape IA, validation), et une personne décide là où ça compte."
       },
       "hero": {
         "name": "Workflows",
         "h1": "Les mêmes étapes,",
         "h1_accent": "à chaque fois.",
-        "sub": "Dessinez les étapes à l'avance : un formulaire, une règle, une validation, une étape IA. Le workflow les suit dans l'ordre que vous avez dessiné, et attend une personne là où la décision lui revient. L'IA travaille seulement dans les étapes que vous choisissez.",
+        "sub": "L'automatisation IA des étapes que vous répétez : l'IA seulement là où il faut du jugement, et votre validation là où ça compte. Dessinez-les à l'avance (un formulaire, une règle, une validation, une étape IA), et l'automatisation les suit dans cet ordre.",
         "secondary": {
           "label": "Voir l'exemple CV Screening",
-          "href": "/fr/solutions/cv-screener"
+          "href": "/fr/solutions/cv-screener/"
         },
         "media": {
           "kind": "video",
@@ -10305,7 +10325,7 @@
           "steps": [
             "Les mêmes étapes, à chaque fois",
             "Des règles qui donnent toujours le même résultat",
-            "Une personne qui valide avant que le travail continue",
+            "[Une personne qui valide](/fr/blog/human-in-the-loop-ai/) avant que le travail continue",
             "L'IA seulement là où vous la voulez"
           ],
           "media": {
@@ -10345,7 +10365,7 @@
               "body": "Laisser un agent, ou toute une équipe, faire la partie ouverte du travail.",
               "link": {
                 "label": "Équipes",
-                "href": "/fr/teams"
+                "href": "/fr/teams/"
               }
             },
             {
@@ -10353,7 +10373,7 @@
               "body": "Lire, ajouter, modifier ou supprimer des lignes d'une Data Table.",
               "link": {
                 "label": "Connaissances et données",
-                "href": "/fr/knowledge-and-data"
+                "href": "/fr/knowledge-and-data/"
               }
             }
           ]
@@ -10416,7 +10436,7 @@
               "body": "Une étape de votre processus confie la partie ouverte du travail à toute une équipe.",
               "link": {
                 "label": "Équipes",
-                "href": "/fr/teams"
+                "href": "/fr/teams/"
               }
             },
             {
@@ -10428,7 +10448,7 @@
               "body": "Une personne le lance dans le Studio, ou une application le demande.",
               "link": {
                 "label": "VibeApps",
-                "href": "/fr/vibeapps"
+                "href": "/fr/vibeapps/"
               }
             }
           ]
@@ -10457,17 +10477,17 @@
     },
     "prompt_studio": {
       "meta": {
-        "title": "Prompt Studio : testez et améliorez les consignes | Agentivity",
-        "description": "Les consignes d'un agent font la qualité de son travail. Écrivez-les, essayez-les, vérifiez-les sur des cas enregistrés, et obtenez une meilleure version."
+        "title": "Tester un prompt dans Prompt Studio avant de publier | Agentivity",
+        "description": "Tester un prompt sur vos cas enregistrés : chaque version reçoit un score, et vous gardez la meilleure. Les consignes d'un agent font la qualité de son travail."
       },
       "hero": {
         "name": "Prompt Studio",
         "h1": "De meilleures consignes,",
         "h1_accent": "de meilleurs agents.",
-        "sub": "Les consignes d'un agent font la qualité de son travail. Prompt Studio vous permet d'y travailler à part : écrire, essayer, vérifier sur des cas enregistrés, et obtenir une meilleure version.",
+        "sub": "Tester un prompt sur les cas que vous avez enregistrés : chaque version reçoit un score, et vous gardez celle qui marche le mieux. Les consignes d'un agent font la qualité de son travail : Prompt Studio vous permet d'y travailler à part.",
         "secondary": {
           "label": "Lire le guide",
-          "href": "/fr/docs/prompts/what-prompt-studio-is"
+          "href": "/fr/docs/prompts/what-prompt-studio-is/"
         },
         "media": {
           "kind": "video",
@@ -10548,7 +10568,7 @@
               "body": "Collez-le dans les consignes d'un agent.",
               "link": {
                 "label": "Agents",
-                "href": "/fr/agents"
+                "href": "/fr/agents/"
               }
             },
             {
@@ -10556,7 +10576,7 @@
               "body": "Utilisez-le dans une étape IA, parmi vos étapes fixes.",
               "link": {
                 "label": "Workflows",
-                "href": "/fr/workflows"
+                "href": "/fr/workflows/"
               }
             }
           ]
@@ -10585,17 +10605,17 @@
     },
     "knowledge": {
       "meta": {
-        "title": "Knowledge Bases et Data Tables pour vos agents IA | Agentivity",
-        "description": "Bases de connaissances : texte, fichiers Markdown, HTML ou JSON, pages web, sitemaps, flux RSS, API et lignes SQL. Les Data Tables gardent le reste."
+        "title": "Base de connaissances IA et Data Tables pour vos agents | Agentivity",
+        "description": "Une base de connaissances IA pour vos agents : texte, fichiers Markdown, HTML ou JSON, pages web, sitemaps, flux RSS, API et lignes SQL. Data Tables en plus."
       },
       "hero": {
         "name": "Connaissances et données",
         "h1": "Vos documents, vos données.",
         "h1_accent": "Prêts pour vos agents.",
-        "sub": "Un modèle d'IA ne connaît pas votre entreprise. Donnez à vos agents vos propres textes à consulter, et des tableaux à lire et à remplir.",
+        "sub": "Faites de vos documents une base de connaissances IA : vos agents répondent à partir de vos propres textes. Un modèle d'IA ne connaît pas votre entreprise ; donnez aussi à vos agents des tableaux à lire et à remplir.",
         "secondary": {
           "label": "Lire le guide",
-          "href": "/fr/docs/knowledge-bases/what-a-knowledge-base-is"
+          "href": "/fr/docs/knowledge-bases/what-a-knowledge-base-is/"
         },
         "media": {
           "kind": "image",
@@ -10603,7 +10623,7 @@
           "width": 926,
           "height": 708,
           "alt": "Une Knowledge Base nommée Payment terms dans le Studio : une question saisie dans Try a search, et les passages les plus proches par le sens, chacun avec sa note",
-          "caption": "Une Knowledge Base dans le Studio : une question, et les passages les plus proches par le sens."
+          "caption": "Une Knowledge Base dans le Studio : une question, et les passages les plus proches par le sens. Cette méthode s'appelle le [RAG](/fr/academy/what-is-rag/) (génération augmentée par la recherche)."
         }
       },
       "blocks": [
@@ -10617,7 +10637,7 @@
           "lead": "Une base lit une source et la garde découpée en courts passages. Quand un agent pose une question, il ne reçoit que les quelques passages qui conviennent.",
           "link": {
             "label": "Créer une Knowledge Base",
-            "href": "/fr/docs/knowledge-bases/create-a-knowledge-base"
+            "href": "/fr/docs/knowledge-bases/create-a-knowledge-base/"
           },
           "steps": [
             "Elle trouve par le sens : une question sur le renvoi d'un ordinateur trouve le passage intitulé Retours",
@@ -10685,7 +10705,7 @@
           "lead": "Un agent ou un workflow oublie tout à la fin de son exécution. Une Data Table le garde, en lignes et en colonnes que vous pouvez ouvrir et filtrer dans le Studio.",
           "link": {
             "label": "Créer une Data Table",
-            "href": "/fr/docs/data-tables/create-a-data-table"
+            "href": "/fr/docs/data-tables/create-a-data-table/"
           },
           "steps": [
             "Garder ce qui a été fait : les relances envoyées, les factures lues",
@@ -10722,7 +10742,7 @@
               "body": "Une session, branchée sur l'agent.",
               "link": {
                 "label": "Agents",
-                "href": "/fr/agents"
+                "href": "/fr/agents/"
               }
             }
           ]
@@ -10751,17 +10771,17 @@
     },
     "monitoring": {
       "meta": {
-        "title": "Monitoring des agents IA : tokens et erreurs | Agentivity",
-        "description": "Voyez ce que fait chaque agent, équipe et workflow : les tokens utilisés, où ça échoue, où c'est lent. Traces, erreurs, tableaux de bord et budgets. Sans code."
+        "title": "Observabilité de l'IA : agents, tokens et erreurs | Agentivity",
+        "description": "L'observabilité de l'IA pour chaque agent, équipe et automatisation : tokens utilisés, échecs, lenteurs. Traces, erreurs, tableaux de bord et budgets."
       },
       "hero": {
         "name": "Monitoring",
         "h1": "Sachez ce que fait votre entreprise IA.",
         "h1_accent": "Chaque agent, chaque token, chaque erreur.",
-        "sub": "Chaque agent, équipe et workflow sur un seul écran : ce qui a tourné, les tokens utilisés, où ça a échoué et où c'était lent. Ouvrez n'importe quelle exécution et voyez chaque étape.",
+        "sub": "L'observabilité de l'IA pour toute l'équipe, sur un seul écran : ce qui a tourné, les tokens utilisés, où ça a échoué et où c'était lent. Ouvrez n'importe quelle exécution et voyez chaque étape.",
         "secondary": {
           "label": "Voir les offres",
-          "href": "/fr/pricing"
+          "href": "/fr/pricing/"
         },
         "plan": "Dans les offres Business et Enterprise. Rien à installer, rien à coder.",
         "media": {
@@ -11104,7 +11124,7 @@
             "body": "Les huit vues, pour chaque agent, équipe et workflow de votre instance.",
             "link": {
               "label": "Voir les offres",
-              "href": "/fr/pricing"
+              "href": "/fr/pricing/"
             }
           },
           {
@@ -11113,7 +11133,7 @@
             "body": "L'onglet Observation d'une équipe ou d'un workflow : l'un d'eux au travail, et les tokens qu'il a utilisés.",
             "link": {
               "label": "Lire sur l'Observation",
-              "href": "/fr/blog/ai-company-observation"
+              "href": "/fr/blog/ai-company-observation/"
             }
           }
         ]
@@ -11149,7 +11169,7 @@
     },
     "vibeapps": {
       "meta": {
-        "title": "VibeApps : des applications qui s'adaptent, avec une équipe IA | Agentivity",
+        "title": "VibeApps : des applis qui s'adaptent, avec une équipe IA | Agentivity",
         "description": "Une VibeApp s'adapte à la personne qui l'utilise. Derrière elle, une équipe de spécialistes IA fait le travail et demande chaque décision qui lui revient."
       },
       "hero": {
@@ -11159,7 +11179,7 @@
         "sub": "Une application qui s'adapte à la personne qui l'utilise. Derrière elle, une équipe de spécialistes IA fait le travail.",
         "secondary": {
           "label": "Voir les cas d'usage",
-          "href": "/fr/solutions"
+          "href": "/fr/solutions/"
         },
         "media": {
           "kind": "video",
@@ -11402,8 +11422,8 @@
   },
   "climate_page": {
     "meta": {
-      "title": "Notre engagement climat : 1 % du chiffre d'affaires pour le retrait de carbone | Agentivity",
-      "description": "Agentivity consacre 1 % de son chiffre d'affaires au retrait de carbone de l'atmosphère. Un premier pas, ce que nous faisons déjà, et ce que nous ne prétendons pas."
+      "title": "Engagement climat : 1 % pour le retrait de carbone | Agentivity",
+      "description": "Agentivity consacre 1 % de son chiffre d'affaires au retrait de carbone. Un premier pas, ce que nous faisons déjà, et ce que nous ne prétendons pas."
     },
     "hero": {
       "eyebrow": "Climat",
@@ -11458,13 +11478,13 @@
       "title": "Pourquoi vos agents IA consomment autant d'énergie, et comment en consommer moins",
       "body": "Ce que des chercheurs ont mesuré, et quels appels à l'IA vous pouvez supprimer.",
       "link": "Lire le guide",
-      "href": "/fr/blog/how-to-make-ai-agents-use-less-energy"
+      "href": "/fr/blog/how-to-make-ai-agents-use-less-energy/"
     },
     "cta": {
       "h2": "Des équipes IA sobres,",
       "h2_accent": "sans code.",
       "primary": "Voir les offres",
-      "primary_href": "/fr/pricing",
+      "primary_href": "/fr/pricing/",
       "secondary": "Démarrer l'essai"
     }
   },
@@ -11480,18 +11500,18 @@
   },
   "home_v3": {
     "meta": {
-      "title": "Commencez par une automatisation, allez jusqu'à une entreprise IA | Agentivity",
-      "description": "Des agents IA qui font du vrai travail. Commencez par une tâche, puis une équipe, puis toute une entreprise IA que vous voyez au travail. Essai de 14 jours, sans carte.",
+      "title": "Plateforme d'agents IA : créez et pilotez votre équipe | Agentivity",
+      "description": "Une plateforme d'agents IA pour du vrai travail : commencez par une tâche, puis une équipe, puis toute une entreprise IA. Essai de 14 jours, sans carte.",
       "og_title": "Commencez par une automatisation. Allez jusqu'à toute une entreprise IA."
     },
     "trial": {
       "label": "Démarrer votre essai",
-      "href": "/fr/start?plan=pro"
+      "href": "/fr/start/?plan=pro"
     },
     "hero": {
       "h1": "Commencez par une automatisation.",
       "h1_accent": "Allez jusqu'à toute une entreprise IA.",
-      "sub": "Des agents IA qui font le vrai travail, d'une seule tâche à toute une entreprise.",
+      "sub": "Des agents IA qui font le vrai travail, d'une seule tâche à toute une entreprise. Agentivity est une plateforme d'agents IA : créez des agents IA, des équipes d'agents IA et des automatisations, sans code.",
       "trial_note": "Essai de {trial_days} jours · sans carte",
       "video_alt": "Le film d'Agentivity : et si vous pouviez construire votre entreprise IA rien qu'en la décrivant ? Des agents et des équipes, le Desk où chaque employé travaille avec vos agents, et les VibeApps qu'utilisent vos clients.",
       "play_label": "Lancer le film, 1 min 26 s, avec le son",
@@ -11557,7 +11577,7 @@
             "Apprend de chaque cas"
           ],
           "meta": "Support · deux équipes",
-          "href": "/fr/solutions/service-desk",
+          "href": "/fr/solutions/service-desk/",
           "image": "/media/home/cards/service-desk.webp"
         },
         {
@@ -11583,7 +11603,7 @@
             "Une personne valide"
           ],
           "meta": "Marketing · une automatisation",
-          "href": "/fr/solutions/image-creator",
+          "href": "/fr/solutions/image-creator/",
           "image": "/media/home/cards/image-creator.webp"
         },
         {
@@ -11609,7 +11629,7 @@
             "Recruteur en cas de doute"
           ],
           "meta": "RH · un workflow",
-          "href": "/fr/solutions/cv-screener",
+          "href": "/fr/solutions/cv-screener/",
           "image": "/media/home/cards/cv-screener.webp"
         },
         {
@@ -11635,7 +11655,7 @@
             "Le juridique décide"
           ],
           "meta": "Finance · un agent",
-          "href": "/fr/solutions/contract-checker",
+          "href": "/fr/solutions/contract-checker/",
           "image": "/media/contract-checker-decision.webp"
         },
         {
@@ -11667,7 +11687,7 @@
       ],
       "all": {
         "label": "Voir toutes les solutions",
-        "href": "/fr/solutions"
+        "href": "/fr/solutions/"
       },
       "title_accent": "Prêtes dès le premier jour, à vous de les adapter."
     },
@@ -11957,7 +11977,7 @@
       ],
       "link": {
         "label": "Voir comment ça marche",
-        "href": "/fr/how-it-works"
+        "href": "/fr/how-it-works/"
       }
     },
     "observation": {
@@ -11967,7 +11987,7 @@
       "line": "Dans Pro et Business, et dans leur essai de 14 jours.",
       "link": {
         "label": "Comment lire votre entreprise IA",
-        "href": "/fr/blog/ai-company-observation"
+        "href": "/fr/blog/ai-company-observation/"
       },
       "caption": "Northmoor Coffee Roasters, une entreprise d'exemple construite dans le produit : un directeur général, six départements, 34 agents.",
       "alt": "Northmoor Coffee Roasters dans Observation : le directeur général, six départements et leurs équipes d'agents, sur un seul écran"
@@ -12012,11 +12032,11 @@
       "links": [
         {
           "label": "Pourquoi un seul Desk pour tout le monde ? Lire l'article (en anglais)",
-          "href": "/blog/shared-ai-toolbox-for-the-company"
+          "href": "/blog/shared-ai-toolbox-for-the-company/"
         },
         {
           "label": "Voir le Desk",
-          "href": "/fr/desk"
+          "href": "/fr/desk/"
         }
       ]
     },
@@ -12027,7 +12047,7 @@
       "models_label": "Et le modèle d'IA que vous choisissez",
       "link": {
         "label": "Voir toutes les connexions, et ce qui marche aujourd'hui",
-        "href": "/fr/connections"
+        "href": "/fr/connections/"
       }
     },
     "built_for": {
@@ -12040,7 +12060,7 @@
           "photo_alt": "Un homme travaille sur un ordinateur portable à une table en bois, chez lui, avec des plantes et une tasse de café",
           "body": "Confiez à des agents IA les petites tâches que vous faites encore vous-même.",
           "link": "Pour vos propres projets",
-          "href": "/fr/solutions/your-own-projects"
+          "href": "/fr/solutions/your-own-projects/"
         },
         {
           "title": "Vos clients.",
@@ -12048,7 +12068,7 @@
           "photo_alt": "Deux femmes discutent de part et d'autre d'une table avec un ordinateur portable, dans un petit bureau",
           "body": "Construisez-le une fois, puis donnez à chaque client son propre espace : une application, un portail ou son propre Desk.",
           "link": "Pour vos clients",
-          "href": "/fr/solutions/freelancers-and-agencies"
+          "href": "/fr/solutions/freelancers-and-agencies/"
         },
         {
           "title": "Votre entreprise.",
@@ -12056,7 +12076,7 @@
           "photo_alt": "Une équipe réunie autour d'un ordinateur portable, dans un bureau",
           "body": "Une bonne façon de travailler, utilisée par chaque équipe, depuis son propre Desk.",
           "link": "Pour votre entreprise",
-          "href": "/fr/desk"
+          "href": "/fr/desk/"
         }
       ]
     },
@@ -12072,14 +12092,14 @@
           "badge": "Cloud",
           "desc": "Hébergé pour vous. Aucune installation : connectez-vous et créez votre première équipe.",
           "cta": "Démarrer votre essai",
-          "href": "/fr/start?plan=personal"
+          "href": "/fr/start/?plan=personal"
         },
         {
           "name": "Pro",
           "badge": "Cloud",
           "desc": "Des exécutions plus nombreuses et plus longues, une exécution prioritaire et l'Observation, pour voir où vont vos tokens.",
           "cta": "Démarrer votre essai",
-          "href": "/fr/start?plan=pro",
+          "href": "/fr/start/?plan=pro",
           "featured": true
         },
         {
@@ -12087,7 +12107,7 @@
           "badge": "Équipes",
           "desc": "Espaces de travail partagés : une personne construit, tout le monde en profite.",
           "cta": "Démarrer votre essai",
-          "href": "/fr/start?plan=business"
+          "href": "/fr/start/?plan=business"
         },
         {
           "name": "Enterprise",
@@ -12132,7 +12152,7 @@
       "links": [
         {
           "label": "Vous construisez pour des clients ? La marque blanche est comprise dans Enterprise.",
-          "href": "/fr/solutions/freelancers-and-agencies"
+          "href": "/fr/solutions/freelancers-and-agencies/"
         }
       ]
     }
@@ -12140,20 +12160,20 @@
   "desk_page": {
     "_comment": "Desk by Agentivity (/desk), English only (KB-0147). Text v6, 2026-11-18: the raison d'etre and the six gains of the strategy (KB-0250, KB-0252, _strategy/04-pitchs.md), images of the cockpits of agl. No price, seat number or tier on this page: the detail stays on /pricing. No gain figure: the pilots will measure them.",
     "meta": {
-      "title": "Desk by Agentivity : votre meilleure façon de travailler, utilisée par tous",
-      "description": "Desk by Agentivity réunit en un seul endroit les équipes IA éprouvées de votre entreprise, réglées sur vos processus et vos règles. Chacun s'en sert en langage courant, au lieu de construire la sienne dans son coin. En Pro et Business, avec un essai de 14 jours."
+      "title": "L'IA au travail : un Desk pour vos meilleures équipes IA | Agentivity",
+      "description": "L'IA au travail, de la même façon pour tous : les équipes IA éprouvées de votre entreprise en un seul endroit, réglées sur vos règles. Essai de 14 jours."
     },
     "trial": {
       "label": "Commencer votre essai",
-      "href": "/fr/start?plan=pro"
+      "href": "/fr/start/?plan=pro"
     },
     "hero": {
       "eyebrow": "Desk by Agentivity",
       "h1": "Votre meilleure façon de travailler, utilisée par tous.",
-      "sub": "Le Desk donne à chacun les équipes IA de votre entreprise, en un seul endroit : construites une fois, testées sur des cas réels et réglées sur vos processus et vos règles. Vos collaborateurs demandent en langage courant et reçoivent le travail fait, à la manière de l'entreprise, au lieu que chacun construise sa propre IA.",
+      "sub": "L'IA au travail, de la même façon pour tous : le Desk donne à chacun les équipes IA de votre entreprise en un seul endroit, construites une fois, testées sur des cas réels et réglées sur vos règles. Vos collaborateurs demandent en langage courant et reçoivent le travail fait, à la manière de l'entreprise, au lieu que chacun construise sa propre IA.",
       "kicker": "D'une IA que vous subissez à une IA que vous pilotez.",
       "article": "Pourquoi un seul Desk pour tous ? Lire l'article",
-      "article_href": "/blog/shared-ai-toolbox-for-the-company",
+      "article_href": "/blog/shared-ai-toolbox-for-the-company/",
       "image_alt": "Le Service Desk sur le Desk : les équipes IA qui le font tourner, un champ pour dire ce qui se passe, des demandes toutes prêtes pour lancer ou traiter un ticket, la file telle qu'elle est, et qui appeler.",
       "caption": "Un seul espace pour toute l'entreprise. Ici, le Service Desk : ses équipes IA, ses demandes toutes prêtes et la file telle qu'elle est."
     },
@@ -12275,7 +12295,7 @@
       "flow": {
         "h3": "Un travail d'équipe plus rapide : les passages de relais se font tout seuls.",
         "body": [
-          "Une demande part d'une personne et suit votre processus : l'une prépare, une autre vérifie, une troisième valide. L'équipe IA sollicite la bonne personne à chaque étape, et ce qui attend quelqu'un arrive dans son « Waiting for you ».",
+          "Une demande part d'une personne et suit votre processus : l'une prépare, une autre vérifie, une troisième valide. L'équipe IA [sollicite la bonne personne](/fr/blog/human-in-the-loop-ai/) à chaque étape, et ce qui attend quelqu'un arrive dans son « Waiting for you ».",
           "Une conversation peut être partagée avec un collègue, en lecture ou pour qu'il réponde. Personne ne court après un dossier par e-mail pour savoir où il en est."
         ],
         "image": "/media/desk/desk-decision.webp",
@@ -12314,7 +12334,7 @@
           "line": "Selon notre estimation, voici de combien baisse la part d'usage de la facture d'IA pour cette tâche quand les gens la partagent via un seul agent, au lieu d'utiliser chacun leur propre chat.",
           "small": "En dessous d'une dizaine de personnes, l'agent tourne trop rarement pour garder ses instructions prêtes, et l'économie peut disparaître. Nous ne comptons que la facture d'IA : le temps des personnes et les sièges ne sont pas comptés, et nous supposons que la qualité du travail est la même. C'est une estimation faite à partir d'hypothèses simples, pas une mesure.",
           "link": "Comment nous l'avons estimé",
-          "href": "/blog/shared-ai-toolbox-for-the-company#what-it-costs-on-the-ai-bill",
+          "href": "/blog/shared-ai-toolbox-for-the-company/#what-it-costs-on-the-ai-bill",
           "chart_alt": "Histogramme du milieu de notre estimation de la part d'usage de la facture d'IA économisée sur une tâche quand les gens partagent un seul agent au lieu d'utiliser chacun leur propre chat ou agent personnel : entre 15 % et 43 % avec 10 personnes, entre 29 % et 55 % avec 20, entre 36 % et 61 % avec 50, et entre 39 % et 63 % avec 500. Une estimation faite à partir d'hypothèses simples, pas une mesure.",
           "chart_caption": "Les 30 % centraux de notre estimation, d'après les prix publics."
         }
@@ -12375,7 +12395,7 @@
       "h2": "Pour les équipes et les entreprises, en Pro et Business.",
       "body": "Inclus dans Pro et Business, et dans leur essai de 14 jours, sans carte. Un siège Studio est pour une personne qui construit les équipes IA et s'en occupe ; un siège Desk est pour une personne qui les utilise, sans construire.",
       "link": "Voir les offres et les sièges",
-      "href": "/fr/pricing"
+      "href": "/fr/pricing/"
     },
     "faq": {
       "h2": "Les questions des dirigeants",
@@ -12469,8 +12489,8 @@
     "app_page": { "crumb": "Connexions", "crumbs_label": "Fil d'Ariane", "back": "Voir toutes les connexions", "pair": "{app} et Agentivity", "in_words": "{app}, en ses propres mots", "flow_alt": "L’exemple dessiné en automatisation, étape par étape", "publisher": "Vous éditez {app} ? Dites-nous le cas d’usage à montrer ici.", "publisher_link": "Pour les éditeurs d’applications", "starts": "Lance le travail", "steps": "Ce que vos agents peuvent faire", "ops_title": "Ce que vos agents font dans {app}", "setup": "La mise en place", "clip_h2": "Une automatisation, dans le Studio.", "clip_sub": "Ici une autre automatisation construite dans le Studio : un agent IA note chaque nouveau lead, puis d’autres applications prennent la suite. La vôtre avec {app} se construit de la même façon, étape par étape.", "related": "Connexions liées", "jobs_title": "Des missions pour un agent IA {app}", "job_starts": "Démarre", "job_does": "Fait", "job_approves": "Une personne valide", "job_note": "Bon à savoir", "job_example": "L’exemple ci-dessous, étape par étape.", "see_also": "Voir aussi", "hub": {"in_app":"Dans {app}","start":"Le point de départ","in_tools":"Dans vos outils","tagline":"L’usine à IA dans le cloud","workflow":"Automatisation","kb":"Base de connaissances","kb_sub":"répond avec vos documents","desk":"Desk","desk_card":"Réponse à vérifier","approve":"Approuver","edit":"Modifier","desk_b":"Vous validez","desk_t":"ce que l’agent a préparé.","data":"Data Tables","data_b":"Chaque demande gardée,","data_t":"triée, prête à chercher.","monitoring":"Monitoring","traced":"Tracé","alerts":"Alertes","mon_b":"Chaque exécution tracée ;","mon_t":"une alerte si une étape échoue."} },
     "_comment": "The Connections page (/connections and /fr/connections), refounded on value (2026-11-19): what changes for the customer's teams first, the integrations in sliding rows with \"and many more\", three plain steps, one line of trust. No feature explanation (step or tool, AI models): that is for the docs. The list itself is in src/data/connections.ts.",
     "meta": {
-      "title": "Connexions : le travail entre vos applications, fait pour vous | Agentivity",
-      "description": "Vos agents IA travaillent dans les applications que vous utilisez déjà : Google, Slack, HubSpot, Stripe, Shopify, Zendesk et bien d'autres. Les petites tâches entre vos outils se font, et vos équipes gardent les décisions."
+      "title": "Connexions : vos agents IA dans vos applications | Agentivity",
+      "description": "Vos agents IA travaillent dans les applications que vous utilisez déjà : Google, Slack, HubSpot, Stripe, Zendesk… Vos équipes gardent les décisions."
     },
     "hero": {
       "eyebrow": "Connexions",
@@ -12478,7 +12498,7 @@
       "h1_accent": "fait pour vous.",
       "sub": "Recopier une commande dans un tableau, mettre à jour un client, prévenir l'équipe : les petites tâches entre vos outils prennent des heures chaque semaine. Connectez vos applications une fois, et vos agents IA s'en chargent, dans les outils que vous utilisez déjà. Vous gardez les décisions.",
       "cta": "Démarrer l'essai",
-      "cta_href": "/fr/start?plan=pro",
+      "cta_href": "/fr/start/?plan=pro",
       "secondary": "Voir les applications",
       "secondary_href": "#apps",
       "loop": {
@@ -12667,7 +12687,7 @@
     "trust": {
       "body": "Vous décidez ce qu'un agent peut modifier : au départ, il ne fait que lire. Vos clés restent chiffrées dans votre espace.",
       "link": "Comment nous protégeons vos données",
-      "href": "/fr/legal/dpa"
+      "href": "/fr/legal/dpa/"
     },
     "cta": {
       "h2": "Confiez les petites tâches à vos agents IA",
@@ -12679,14 +12699,14 @@
     "_comment": "The Solutions pages by who the visitor is (KB-0320, plan of 2026-11-09), English only. Texts v1.1 of Content & CRO (2026-11-09), not reviewed yet. For companies is the Desk page (/desk).",
     "builders": {
       "meta": {
-        "title": "Livrez des automatisations et de l'IA à vos clients | Agentivity",
-        "description": "Construisez une fois automatisations, agents IA et équipes d'agents IA, gardez chaque client dans son propre espace, et donnez à ses équipes une application ou un portail. Essai de 14 jours, sans carte."
+        "title": "Agence d'automatisation IA ou freelance : servez vos clients",
+        "description": "Pour une agence d'automatisation IA ou un freelance : construisez une fois, et gardez chaque client dans son propre espace. Essai de 14 jours, sans carte."
       },
       "hero": {
         "eyebrow": "Freelances et agences",
         "h1": "Livrez des automatisations et de l'IA à vos clients,",
         "h1_accent": "sous votre nom.",
-        "sub": "Construisez une fois automatisations, agents IA et équipes d'agents IA, gardez chaque client dans son propre espace, et donnez à ses équipes une application ou un portail qu'elles peuvent utiliser.",
+        "sub": "Pour une agence d'automatisation IA ou un freelance : construisez une fois automatisations, agents IA et équipes d'agents IA, gardez chaque client dans son propre espace, et donnez à ses équipes une application ou un portail.",
         "cta": "Démarrer l'essai",
         "secondary": "Parlez-nous de la marque blanche",
         "secondary_href": "/fr/services/#contact"
@@ -12850,13 +12870,13 @@
       "cross": {
         "text": "Vous automatisez aussi vos propres projets ?",
         "link": "Voir Vos propres projets",
-        "href": "/fr/solutions/your-own-projects"
+        "href": "/fr/solutions/your-own-projects/"
       }
     },
     "makers": {
       "meta": {
         "title": "Automatisez vos propres projets avec l'IA | Agentivity",
-        "description": "Automatisations, agents IA et équipes d'agents IA pour vos propres projets : vos règles là où elles s'appliquent, l'IA là où il faut du jugement. Essai de 14 jours, sans carte."
+        "description": "Automatisations, agents IA et équipes d'agents IA pour vos propres projets : vos règles, et l'IA là où il faut du jugement. Essai de 14 jours, sans carte."
       },
       "hero": {
         "eyebrow": "Vos propres projets",
@@ -12865,7 +12885,7 @@
         "sub": "Automatisations, agents IA et équipes d'agents IA au même endroit, qui tournent selon votre planning ou quand vous les lancez, avec vos propres règles.",
         "cta": "Démarrer l'essai",
         "secondary": "Voir les offres",
-        "secondary_href": "/fr/pricing"
+        "secondary_href": "/fr/pricing/"
       },
       "sections": [
         {
@@ -12985,8 +13005,258 @@
       "cross": {
         "text": "Vous construisez aussi pour des clients ?",
         "link": "Voir Freelances et agences",
-        "href": "/fr/solutions/freelancers-and-agencies"
+        "href": "/fr/solutions/freelancers-and-agencies/"
       }
+    }
+  },
+  "orchestration_page": {
+    "meta": {
+      "title": "Orchestration IA : chaque étape au bon agent ou collègue | Agentivity",
+      "description": "L'orchestration IA confie chaque étape au bon agent IA ou à la bonne personne : entre les agents d'une équipe, entre services et entre vos apps. Sans code."
+    },
+    "trial": {
+      "label": "Commencer votre essai",
+      "href": "/fr/start/?plan=pro"
+    },
+    "hero": {
+      "eyebrow": "Orchestration",
+      "h1": "Chaque étape va au bon agent",
+      "h1_accent": "ou à la bonne personne.",
+      "sub": "L'orchestration IA, c'est la façon dont Agentivity fait avancer le travail : entre les agents d'une équipe, entre collègues de services différents, et entre vos apps. Personne ne le transmet à la main, et rien n'attend sans qu'on le voie.",
+      "diagram": {
+        "src": "/media/orchestration/path-fr.svg",
+        "still": "/media/orchestration/path-fr.webp",
+        "width": 1600,
+        "height": 800,
+        "alt": "Un travail suit un chemin qui se divise. Une demande va à une personne des Ventes, puis à une équipe d’agents, puis à la Finance, au Juridique et aux Opérations en même temps. Le Juridique pose une question aux agents et reçoit la réponse. Les branches se rejoignent : personnes et agents finissent ensemble le même document, et le travail est terminé.",
+        "caption": "Suivez un travail : il passe par des personnes et des agents, plusieurs à la fois, jusqu’au bout.",
+        "mobile": {
+          "src": "/media/orchestration/path-fr-mobile.svg",
+          "still": "/media/orchestration/path-fr-mobile.webp",
+          "width": 800,
+          "height": 1000
+        }
+      }
+    },
+    "overview": {
+      "eyebrow": "Quatre formes d'orchestration",
+      "h2": "Un moteur, quatre façons",
+      "h2_accent": "de faire avancer le travail.",
+      "items": [
+        {
+          "id": "agents",
+          "title": "Entre agents",
+          "body": "De quelques agents à des milliers, selon vos règles."
+        },
+        {
+          "id": "people",
+          "title": "Entre personnes",
+          "body": "Un outil collaboratif où chacun participe."
+        },
+        {
+          "id": "departments",
+          "title": "Entre services",
+          "body": "Le dossier avance tout seul, sans que personne le transmette."
+        },
+        {
+          "id": "systems",
+          "title": "Entre systèmes",
+          "body": "Le Desk, vos apps, Slack, l'e-mail, les assistants IA."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "agents",
+        "eyebrow": "Entre agents",
+        "h2": "De quelques agents à des milliers,",
+        "h2_accent": "qui collaborent tout seuls.",
+        "lead": "L'orchestration gère les échanges entre les agents, selon vos règles et vos critères, pour atteindre les objectifs que vous fixez.",
+        "features": [
+          {
+            "title": "Vos règles",
+            "body": "Dans un passage de main, vous choisissez qui peut passer le travail à qui."
+          },
+          {
+            "title": "Des équipes d'équipes",
+            "body": "Un membre peut être un agent, une équipe ou un workflow, jusqu'à toute une AI company avec ses services."
+          },
+          {
+            "title": "Chaque partie rend son résultat",
+            "body": "Un membre rend sa réponse et ses sorties nommées à celui qui l'a appelé."
+          },
+          {
+            "title": "Rien de perdu pendant une pause",
+            "body": "Une exécution garde tout. Une réponse réveille l'étape qui avait demandé, puis celles au-dessus, même après un redémarrage."
+          }
+        ],
+        "media": {
+          "src": "/media/orchestration/ai-company.webp",
+          "width": 1400,
+          "height": 900,
+          "alt": "Une AI company dans le Studio : un agent Chief Executive au centre, et autour les services (Sales, Customer, Operations, Finance, People, Marketing), chacun une équipe menée par son responsable avec ses propres agents.",
+          "caption": "Des équipes d'équipes : une AI company, ses services, et les agents de chacun."
+        },
+        "link": {
+          "label": "Comment travaillent les équipes",
+          "href": "/fr/teams/"
+        },
+        "more": {
+          "label": "Les cinq façons dont des agents IA travaillent ensemble",
+          "href": "/fr/blog/how-ai-agents-work-together/"
+        }
+      },
+      {
+        "id": "people",
+        "eyebrow": "Entre personnes",
+        "h2": "Un outil collaboratif,",
+        "h2_accent": "où chacun participe.",
+        "lead": "Vos collègues prennent part au travail : invités dans une conversation, sollicités pour leur partie, prévenus quand vient leur tour. Chacun participe depuis là où il est, en même temps ou à son moment.",
+        "features": [
+          {
+            "title": "Inviter un collègue",
+            "body": "Partagez une conversation par e-mail, en lecture ou en réponse. Elle se met à jour en direct pour tous."
+          },
+          {
+            "title": "Assigné automatiquement",
+            "body": "Chaque question va d'elle-même à la personne, ou aux personnes, que l'étape désigne : fixées à l'avance, ou lues dans le dossier, comme le responsable du compte. La première réponse compte, et les autres voient qui l'a donnée."
+          },
+          {
+            "title": "Waiting for you",
+            "body": "Une seule liste de ce qui vous attend, un compteur dans la barre latérale, un bloc dans chaque cockpit, et un e-mail si ça attend encore."
+          }
+        ],
+        "link": {
+          "label": "Desk",
+          "href": "/fr/desk/"
+        },
+        "diagram": {
+          "src": "/media/orchestration/people-fr.svg",
+          "still": "/media/orchestration/people-fr.webp",
+          "width": 1000,
+          "height": 625,
+          "alt": "Une conversation partagée par trois collègues. Une question va à deux d’entre eux ; la première réponse la ferme pour les deux. La question suivante va au troisième collègue.",
+          "caption": "Tout le monde travaille dans la même conversation. Chaque question va aux personnes désignées, et la première réponse compte.",
+          "mobile": {
+            "src": "/media/orchestration/people-fr-mobile.svg",
+            "still": "/media/orchestration/people-fr-mobile.webp",
+            "width": 800,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "departments",
+        "eyebrow": "Entre services",
+        "h2": "Le dossier avance tout seul,",
+        "h2_accent": "d'un service à l'autre.",
+        "lead": "Personne ne transfère d'e-mail ni ne court après un dossier : chaque étape sait qui vient ensuite.",
+        "features": [
+          {
+            "title": "L'un prépare, un autre vérifie, un troisième valide",
+            "body": "Chacun reçoit sa partie dans sa liste Waiting for you, quand vient son tour."
+          },
+          {
+            "title": "Lancé par des événements",
+            "body": "Les déclencheurs lancent le travail sur un planning, depuis un webhook, ou quand il se passe quelque chose dans vos apps, au nom de la personne qui les a réglés."
+          },
+          {
+            "title": "Des étapes fixes et des étapes libres",
+            "body": "Un workflow confie une étape à une équipe ; une équipe se sert d'un workflow pour la partie qui ne doit jamais changer."
+          },
+          {
+            "title": "Jamais orpheline",
+            "body": "Une question d'un travail que personne n'a lancé à la main, sans personne de nommé, va à tout l'espace."
+          }
+        ],
+        "link": {
+          "label": "Workflows",
+          "href": "/fr/workflows/"
+        },
+        "diagram": {
+          "src": "/media/orchestration/departments-fr.svg",
+          "still": "/media/orchestration/departments-fr.webp",
+          "width": 1000,
+          "height": 625,
+          "alt": "Un déclencheur lance le travail. Le dossier va tout seul des Ventes à la Finance puis au Juridique, porté par un agent puis par une équipe, et attend dans la liste de chaque personne à son tour.",
+          "caption": "Le dossier passe des Ventes à la Finance, puis au Juridique, sans que personne le transmette.",
+          "mobile": {
+            "src": "/media/orchestration/departments-fr-mobile.svg",
+            "still": "/media/orchestration/departments-fr-mobile.webp",
+            "width": 800,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "systems",
+        "eyebrow": "Entre systèmes",
+        "h2": "Là où arrive le travail,",
+        "h2_accent": "la même orchestration.",
+        "lead": "Les personnes et les outils lancent le travail, le suivent et répondent depuis là où ils sont déjà.",
+        "features": [
+          {
+            "title": "Desk",
+            "body": "Vos collègues demandent du travail, répondent et suivent leurs dossiers."
+          },
+          {
+            "title": "VibeApps",
+            "body": "Une app à qui vos utilisateurs parlent lance le travail ; une question pour votre équipe lui arrive dans le Desk."
+          },
+          {
+            "title": "Slack et e-mail",
+            "body": "On répond dans Slack, ou on est prévenu par e-mail qu'une réponse est attendue."
+          },
+          {
+            "title": "API, SDK et assistants IA",
+            "body": "Vos apps lancent et suivent le travail par l'API et les SDK. Un assistant IA le demande par MCP, et c'est toujours une personne qui valide."
+          }
+        ],
+        "link": {
+          "label": "VibeApps",
+          "href": "/fr/vibeapps/"
+        },
+        "diagram": {
+          "src": "/media/orchestration/systems-fr.svg",
+          "still": "/media/orchestration/systems-fr.webp",
+          "width": 1000,
+          "height": 625,
+          "alt": "Le Desk, une VibeApp, l’API, Slack, l’e-mail et un assistant IA autour de la même orchestration d’agents et de personnes. Chacun envoie du travail, reçoit une réponse, ou est prévenu qu’une réponse est attendue.",
+          "caption": "Le travail arrive du Desk, de vos apps ou d’un assistant IA. Les mêmes agents et les mêmes personnes le traitent.",
+          "mobile": {
+            "src": "/media/orchestration/systems-fr-mobile.svg",
+            "still": "/media/orchestration/systems-fr-mobile.webp",
+            "width": 800,
+            "height": 1000
+          }
+        }
+      }
+    ],
+    "faq": {
+      "h2": "Questions",
+      "items": [
+        {
+          "q": "L'orchestration est-elle un produit à part ?",
+          "a": "Non. C'est la façon dont fonctionnent tous les agents, équipes et workflows d'Agentivity, dans le Studio comme dans le Desk."
+        },
+        {
+          "q": "Qui peut répondre à une question ?",
+          "a": "Les personnes que l'étape nomme, par leur e-mail ou d'après le dossier. Seules elles répondent, et la première réponse compte. Quand elle ne nomme personne, c'est la personne qui a lancé le travail qui répond."
+        },
+        {
+          "q": "Plusieurs personnes peuvent-elles travailler dans la même conversation ?",
+          "a": "Oui : partagez-la avec chaque collègue, en lecture ou en réponse. Chacun garde ses propres titres, dossiers et archives."
+        },
+        {
+          "q": "Faut-il savoir coder ?",
+          "a": "Non. Vous dessinez les étapes et les équipes dans le Studio, ou vous décrivez ce qu'il vous faut à l'Assistant."
+        }
+      ]
+    },
+    "final": {
+      "h2": "Commencez par une automatisation.",
+      "h2_accent": "Allez jusqu'à toute une entreprise IA.",
+      "sub": "Des agents IA qui font le vrai travail, d'une seule tâche à toute une entreprise."
     }
   }
 }

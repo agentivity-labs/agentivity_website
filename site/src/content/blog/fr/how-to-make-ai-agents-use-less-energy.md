@@ -27,7 +27,7 @@ Un agent IA consomme bien plus d'énergie qu'une question à un chatbot, parce q
 
 Combien d'énergie l'IA consomme-t-elle pour une question ? [Google a publié un chiffre](https://arxiv.org/abs/2508.15734) en août 2025. Une question écrite classique à son application Gemini demandait 0,24 wattheure, à peu près autant que neuf secondes de télévision. C'est très peu. Mais un agent ne pose pas une seule question.
 
-Pour réduire la consommation d'énergie de l'IA, vous n'avez pas besoin de connaître les centres de données. Il vous faut moins d'appels, des textes plus courts et moins de travail fait deux fois. Et tout cela, c'est vous qui le décidez quand vous construisez l'agent.
+Pour réduire la consommation d'énergie de l'IA, et l'impact environnemental de l'IA qui va avec, vous n'avez pas besoin de connaître les centres de données. Il vous faut moins d'appels, des textes plus courts et moins de travail fait deux fois. Et tout cela, c'est vous qui le décidez quand vous construisez l'agent.
 
 ## Combien d'énergie un agent IA consomme de plus qu'un chatbot
 

@@ -21,3 +21,15 @@ export async function integrationHrefs(lang: 'en' | 'fr'): Promise<Map<string, s
   const prefix = lang === 'fr' ? '/fr' : '';
   return new Map((await integrationPages(lang)).map((page) => [page.data.app, `${prefix}/connections/${page.slug}/`]));
 }
+
+/** The app of each connection page in that language, by its slug (the id the solution pages give an app): its name and address. */
+export async function appPagesById(lang: 'en' | 'fr'): Promise<Map<string, { name: string; href: string }>> {
+  const prefix = lang === 'fr' ? '/fr' : '';
+  const byId = new Map<string, { name: string; href: string }>();
+  for (const page of await integrationPages(lang)) {
+    const app = { name: page.data.app, href: `${prefix}/connections/${page.slug}/` };
+    byId.set(page.slug, app);
+    byId.set(page.slug.replace(/-/g, ''), app); // the logos write some ids without the dash (googlesheets)
+  }
+  return byId;
+}

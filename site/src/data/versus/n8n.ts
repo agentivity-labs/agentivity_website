@@ -19,7 +19,7 @@ export const n8n: VersusPair = {
     tool: 'n8n',
     meta: {
       title: 'Agentivity vs n8n: Teams of AI Agents or Workflows? | Agentivity',
-      description: 'n8n builds workflows, with AI agents as steps in them. Agentivity builds teams of AI agents that your colleagues use from one Desk. What each does best, checked on n8n’s own documentation.',
+      description: 'n8n builds workflows with AI agents as steps. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, with sources.',
     },
     hero: {
       eyebrow: 'Compare',
@@ -173,7 +173,7 @@ export const n8n: VersusPair = {
     tool: 'n8n',
     meta: {
       title: 'Agentivity vs n8n : équipes d’agents IA ou workflows ? | Agentivity',
-      description: 'n8n construit des workflows, avec des agents IA comme étapes. Agentivity construit des équipes d’agents IA que vos collègues utilisent depuis un seul Desk. Ce que chacun fait le mieux, vérifié dans la documentation de n8n.',
+      description: 'n8n construit des workflows avec des agents IA comme étapes. Agentivity construit des équipes d’agents IA, utilisées depuis un seul Desk. Avec les sources.',
     },
     hero: {
       eyebrow: 'Comparer',

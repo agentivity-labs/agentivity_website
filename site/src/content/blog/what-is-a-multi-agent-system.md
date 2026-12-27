@@ -31,9 +31,9 @@ This guide shows what the members of such a team are, gives three real examples,
 
 ## What is an AI agent?
 
-An AI agent is the building block. It is an AI model that has been given a job: a role written in plain words, instructions, tools it may use, sometimes knowledge such as your price list, and a goal.
+[An AI agent](/academy/what-is-an-ai-agent/) is the building block. It is an AI model that has been given a job: a role written in plain words, instructions, tools it may use, sometimes knowledge such as your price list, and a goal.
 
-This is what separates it from a chatbot. A chatbot answers your question and leaves the work with you. An agent works towards a result. An agent in charge of supplier invoices does not explain how to check an invoice: it reads the invoices, checks the figures and reports the totals. We compare the two, and the other options, in [chatbot, agent, team or automation](/blog/chatbot-agent-team-or-workflow/).
+This is what separates it from a chatbot. A chatbot answers your question and leaves the work with you. An agent works towards a result. An [agent in charge of supplier invoices](/blog/ai-invoice-processing-one-agent/) does not explain how to check an invoice: it reads the invoices, checks the figures and reports the totals. We compare the two, and the other options, in [chatbot, agent, team or automation](/blog/chatbot-agent-team-or-workflow/).
 
 One agent can go far. With clear instructions and the right tools, it can work alone on a long and difficult task.
 

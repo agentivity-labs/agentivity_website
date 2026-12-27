@@ -19,7 +19,7 @@ github: false
 plan: pro
 header:
   label: Start with one process
-  href: /start?plan=pro
+  href: /start/?plan=pro
 
 sections:
   - type: sales-hero
@@ -172,7 +172,7 @@ sections:
     note: Set up once. Used by everyone.
     link:
       label: Talk to us first →
-      href: /services
+      href: /services/
 
   - type: faq
     title: Questions

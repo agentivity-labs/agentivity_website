@@ -27,7 +27,7 @@ faq:
 
 You already use a chatbot. You ask, it answers, and then the work is still yours: you copy the answer, you check it, you paste it somewhere, and you come back with the next question.
 
-Now every tool speaks of AI agents, teams of agents and automations, and they are not four names for the same thing. A chatbot answers questions. An AI agent does a task with tools. An AI team shares a bigger job between several agents, each with its own role. An automation follows the steps you drew, the same way every time. Most real work mixes them.
+Now every tool speaks of AI agents, teams of agents and automations, and they are not four names for the same thing. A chatbot answers questions. [An AI agent](/academy/what-is-an-ai-agent/) does a task with tools. An AI team shares a bigger job between several agents, each with its own role. An automation follows the steps you drew, the same way every time. Most real work mixes them.
 
 This guide tells the four apart in plain words. It ends with five questions that help you pick the right one for the job you have in mind.
 

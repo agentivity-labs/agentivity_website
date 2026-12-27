@@ -1,6 +1,8 @@
 ---
 title: "Quand un seul agent d'IA ne suffit plus : comment fonctionne une équipe d'agents"
 description: "Ce qu'est une équipe d'agents d'IA, pourquoi un agent qui a tous les outils finit par jouer faux, comment un manager guide des spécialistes, cinq raisons et cinq façons de travailler."
+seoTitle: "Équipe d'agents IA : pourquoi et comment ça marche"
+seoDescription: "Ce qu'est une équipe d'agents IA, pourquoi un agent qui a tous les outils joue faux, comment un manager guide des spécialistes, et cinq façons de travailler."
 updated: 2026-12-23
 pubDate: 2026-12-07
 author: "Agentivity Team"

@@ -1,6 +1,8 @@
 ---
 title: "Qu'est-ce qu'une VibeApp ? L'application qui s'adapte à chacun"
 description: "Une VibeApp est une application avec une équipe de spécialistes de l'IA derrière elle. Vous fixez l'objectif, elle s'adapte et avance avec vous. Définition et exemples."
+seoTitle: "Qu'est-ce qu'une VibeApp ? L'app qui s'adapte à vous"
+seoDescription: "Une VibeApp est une application avec une équipe de spécialistes IA derrière elle. Vous fixez l'objectif, elle s'adapte à vous. Définition et exemples."
 pubDate: 2026-10-10
 updated: 2026-12-23
 author: "Agentivity Team"
@@ -70,7 +72,7 @@ Trip Agency a une équipe de treize : le Trip Manager, et des spécialistes des 
 
 C'est ce qui permet à une VibeApp d'apporter « les bonnes compétences, au bon moment ». Un week-end près de chez soi n'a peut-être pas besoin du spécialiste des visas. Un voyage sur un autre continent, si. Le manager décide qui est nécessaire, demande par demande.
 
-Si l'idée de spécialistes de l'IA qui travaillent en équipe est nouvelle pour vous, commencez par [ce qu'est un système multi-agents](/fr/blog/what-is-a-multi-agent-system).
+Si l'idée de spécialistes de l'IA qui travaillent en équipe est nouvelle pour vous, commencez par [ce qu'est un système multi-agents](/fr/blog/what-is-a-multi-agent-system/).
 
 ## Une VibeApp est-elle un chatbot ?
 
@@ -85,16 +87,16 @@ Une VibeApp fait le travail. Une équipe cherche, compare, vérifie et prépare,
 Elle convient aux situations où les demandes diffèrent d'une personne à l'autre et où plusieurs savoir-faire sont nécessaires pour bien répondre :
 
 - **Vendre quelque chose qui comporte de nombreuses parties.** Un voyage, un contrat d'assurance, un produit configuré. Une seule demande touche plusieurs spécialités.
-- **Conseiller un choix.** Dans l'[exemple Shopping Lab](/fr/solutions/product-compare-team), un acheteur décrit un besoin, et neuf spécialistes lisent ce que publient les magasins, comparent ce qui est comparable et rendent un rapport illustré, avec ses sources.
+- **Conseiller un choix.** Dans l'[exemple Shopping Lab](/fr/solutions/product-compare-team/), un acheteur décrit un besoin, et neuf spécialistes lisent ce que publient les magasins, comparent ce qui est comparable et rendent un rapport illustré, avec ses sources.
 - **Traiter des demandes qui ont leurs exceptions.** Recrutement, demandes de clients, services internes : le cas habituel est de la routine, et c'est le cas inhabituel qui fait perdre du temps.
 
-Il est juste aussi de dire quand vous n'en avez pas besoin. Bien souvent, une équipe n'a pas besoin d'application du tout : vous la lancez, elle fait son travail, et elle vous contacte par e-mail, sur Slack ou dans un formulaire quand une décision vous revient. La [page des cas d'usage](/fr/solutions#ways) décrit les trois façons dont on peut parler à une équipe.
+Il est juste aussi de dire quand vous n'en avez pas besoin. Bien souvent, une équipe n'a pas besoin d'application du tout : vous la lancez, elle fait son travail, et elle vous contacte par e-mail, sur Slack ou dans un formulaire quand une décision vous revient. La [page des cas d'usage](/fr/solutions/#ways) décrit les trois façons dont on peut parler à une équipe.
 
 ## Comment construire une VibeApp ?
 
 En deux parties.
 
-**L'équipe.** Vous la construisez dans le Studio d'Agentivity, dans votre navigateur, sans code. Vous créez chaque spécialiste en lui donnant un nom et en décrivant son rôle avec vos mots, puis vous les réunissez dans une équipe et vous choisissez comment ils travaillent ensemble. [Comment ça marche](/fr/how-it-works) le montre en trois courts clips.
+**L'équipe.** Vous la construisez dans le Studio d'Agentivity, dans votre navigateur, sans code. Vous créez chaque spécialiste en lui donnant un nom et en décrivant son rôle avec vos mots, puis vous les réunissez dans une équipe et vous choisissez comment ils travaillent ensemble. [Comment ça marche](/fr/how-it-works/) le montre en trois courts clips.
 
 **L'application.** Vous avez deux options :
 
@@ -111,4 +113,4 @@ Vous pouvez commencer par le portail et passer à une application à vous quand 
 
 ## En bref
 
-Une VibeApp est une application qui se comporte moins comme un outil et davantage comme une équipe compétente : vous fixez l'objectif, elle s'adapte à ce que vous expliquez, et elle avance avec vous quand votre besoin évolue. La façon la plus claire de comprendre, c'est d'en regarder une : [voyez Trip Agency](https://synergi.agentivity.io/vibeapps/trip-agency), puis [voyez comment une équipe se construit](/fr/how-it-works).
+Une VibeApp est une application qui se comporte moins comme un outil et davantage comme une équipe compétente : vous fixez l'objectif, elle s'adapte à ce que vous expliquez, et elle avance avec vous quand votre besoin évolue. La façon la plus claire de comprendre, c'est d'en regarder une : [voyez Trip Agency](https://synergi.agentivity.io/vibeapps/trip-agency), puis [voyez comment une équipe se construit](/fr/how-it-works/).

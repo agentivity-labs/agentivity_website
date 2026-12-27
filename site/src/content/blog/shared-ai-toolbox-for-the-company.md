@@ -172,7 +172,7 @@ in one click. When an AI team needs a check or a sign-off, the request waits in 
 conversations stay, with search, and they share one with a colleague when they choose.
 
 <figure>
-  <img src="/media/blog/desk/desk-product-shot-1.png" width="1600" height="1342" loading="lazy" alt="The Desk app in dark mode: a sidebar of teams and conversations, a conversation with the Media Content Creator team, and the photorealistic office image it generated, also shown in the result panel on the right." />
+  <img src="/media/blog/desk/desk-product-shot-1.webp" width="1600" height="1342" loading="lazy" alt="The Desk app in dark mode: a sidebar of teams and conversations, a conversation with the Media Content Creator team, and the photorealistic office image it generated, also shown in the result panel on the right." />
 </figure>
 
 The AI teams themselves are set up by someone on your team, or by a partner you work with. They describe the task in plain

@@ -21,8 +21,8 @@ export const chatgpt: VersusPair = {
     tool: 'ChatGPT, Claude and Gemini',
     columns: ['ChatGPT', 'Claude', 'Gemini'],
     meta: {
-      title: 'Agentivity vs ChatGPT, Claude and Gemini: AI Assistants or Agent Teams? | Agentivity',
-      description: 'ChatGPT, Claude and Gemini are AI assistants that now act, run tasks and share agents. Agentivity runs your company’s processes with teams of AI agents, any model, and a Desk for everyone. An honest comparison.',
+      title: 'Agentivity vs ChatGPT, Claude and Gemini: Which One? | Agentivity',
+      description: 'ChatGPT, Claude and Gemini are AI assistants. Agentivity runs your company\'s processes with teams of AI agents, on any model. An honest comparison.',
     },
     hero: {
       eyebrow: 'Compare',
@@ -175,8 +175,8 @@ export const chatgpt: VersusPair = {
     tool: 'ChatGPT, Claude et Gemini',
     columns: ['ChatGPT', 'Claude', 'Gemini'],
     meta: {
-      title: 'Agentivity vs ChatGPT, Claude et Gemini : assistants IA ou équipes d’agents ? | Agentivity',
-      description: 'ChatGPT, Claude et Gemini sont des assistants IA qui agissent, lancent des tâches et partagent des agents. Agentivity fait tourner les processus de votre entreprise avec des équipes d’agents IA, le modèle de votre choix, et un Desk pour tous. Une comparaison honnête.',
+      title: 'Agentivity vs ChatGPT, Claude et Gemini : que choisir ? | Agentivity',
+      description: 'ChatGPT, Claude et Gemini sont des assistants IA. Agentivity fait tourner vos processus avec des équipes d’agents IA. Une comparaison honnête.',
     },
     hero: {
       eyebrow: 'Comparer',

@@ -58,8 +58,10 @@ const schema = [
     description: d.description,
     inLanguage: lang,
     about: [
-      { '@type': 'SoftwareApplication', name: d.app, ...(d.about ? { url: d.about.source } : {}) },
-      { '@type': 'SoftwareApplication', name: 'Agentivity', url: site.href, applicationCategory: 'BusinessApplication' },
+      // The app as a plain Thing: a SoftwareApplication without price or rating is an error for Google, and we invent none.
+      // Agentivity is the software described once on the home page.
+      { '@type': 'Thing', name: d.app, ...(d.about ? { url: d.about.source } : {}) },
+      { '@id': 'https://www.agentivity.io/#software' },
     ],
     ...(d.ops ? { mainEntity: { '@type': 'ItemList', name: fill(a.ops_title), itemListElement: [...d.ops.trigger, ...d.ops.actions.flatMap((g) => g.items)].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, description: x.body })) } } : {}),
   },

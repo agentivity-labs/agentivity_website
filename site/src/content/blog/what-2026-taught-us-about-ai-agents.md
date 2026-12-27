@@ -102,7 +102,7 @@ A sentence is not enough. Write a mandate for each agent:
 <a href="/media/blog/lessons-2026/mandate-v5.svg" target="_blank" rel="noopener" title="Open the diagram larger"><picture><source media="(max-width: 700px)" srcset="/media/blog/lessons-2026/mandate-v5-mobile.svg" width="600" height="954" /><img src="/media/blog/lessons-2026/mandate-v5.svg" alt="An agent tries several actions. Only the one that passes its role, access, policies and guardrails goes through." width="1200" height="560" loading="lazy" decoding="async" /></picture></a>
 </figure>
 
-An action goes through only when the whole mandate allows it, and the agent does not decide this itself. The place of the authorisation matters too. An agent that reads invoices has no reason to be able to pay them.
+An action goes through only when the whole mandate allows it, and the agent does not decide this itself. The place of the authorisation matters too. An [agent that reads invoices](/blog/ai-invoice-processing-one-agent/) has no reason to be able to pay them.
 
 ## 6. Every document is now a way in
 

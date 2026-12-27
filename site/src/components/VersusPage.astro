@@ -31,8 +31,8 @@ const cells = (c: VersusCell | VersusCell[]) => (Array.isArray(c) ? c : [c]);
 
 const solutions = await Promise.all(page.proof.solutions.map(async (slug) => {
   const data = (await import(`../content/solutions/${lang}/${slug}.json`)).default;
-  const [name, rest] = String(data.page.meta.title).split('|')[0].trim().split(/,\s*/);
-  return { slug, name, rest, eyebrow: String(data.page.eyebrow).replace(/^Solutions\s*·\s*/, ''), href: `${p}/solutions/${slug}` };
+  const [name, rest] = String(data.page.meta.card_title ?? data.page.meta.title).split('|')[0].trim().split(/,\s*/);
+  return { slug, name, rest, eyebrow: String(data.page.eyebrow).replace(/^Solutions\s*·\s*/, ''), href: `${p}/solutions/${slug}/` };
 }));
 
 const markLabel = (c: VersusCell) => c.label ?? (c.mark === 'yes' ? t.yes : c.mark === 'partial' ? t.part : t.no);
@@ -82,7 +82,7 @@ const schema = [
         <article class="vs-verdict-us">
           <h3>{t.choose}</h3>
           <ul>{page.verdict.choose.map((x) => <li>{x}</li>)}</ul>
-          <a class="ed-btn ed-btn--yellow ed-btn--sm" href={`${p}/start`}>{t.trial}</a>
+          <a class="ed-btn ed-btn--yellow ed-btn--sm" href={`${p}/start/`}>{t.trial}</a>
         </article>
       </div>
     </div>

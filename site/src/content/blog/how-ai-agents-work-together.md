@@ -45,7 +45,7 @@ faq:
 
 One AI agent can do a lot. But when a job needs several agents, you have to decide who works first, who checks, and who has the last word. This article shows five ways to organise them, and how to choose yours.
 
-People who build these systems call this multi-agent orchestration. The word is heavy, but the idea is simple. The agents can work one after another, or all at the same time. They can pass a request to the right specialist, discuss it together, or follow a manager. These five ways cover most teams of agents, and you can mix them.
+People who build these systems call this multi-agent orchestration. The word is heavy, but the idea is simple. The agents can work one after another, or all at the same time. They can pass a request to the right specialist, discuss it together, or follow a manager. These five ways cover most teams of agents, and you can mix them. In Agentivity, [orchestration](/orchestration/) also moves the work between people and between your apps.
 
 <figure>
 <img src="/media/blog/five-ways/overview.png" alt="The five ways AI agents work together, side by side: sequential, concurrent, handoff, group chat and manager-led." width="1920" height="1080" />

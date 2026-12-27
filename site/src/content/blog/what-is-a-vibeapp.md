@@ -70,7 +70,7 @@ Trip Agency has a team of thirteen: the Trip Manager, and specialists for flight
 
 This is what lets a VibeApp bring "the right skills, at the right moment". A weekend close to home may not need the visa specialist. A trip to another continent does. The manager decides who is needed, request by request.
 
-If the idea of AI specialists working as a team is new to you, start with [what a multi-agent system is](/blog/what-is-a-multi-agent-system).
+If the idea of AI specialists working as a team is new to you, start with [what a multi-agent system is](/blog/what-is-a-multi-agent-system/).
 
 ## Is a VibeApp a chatbot?
 
@@ -85,16 +85,16 @@ A VibeApp does the work. A team researches, compares, checks and prepares, then 
 It fits situations where requests differ from one person to the next and where several kinds of know-how are needed to answer well:
 
 - **Selling something with many parts.** A trip, an insurance policy, a configured product. One request touches several specialities.
-- **Advising a choice.** In the [Shopping Lab example](/solutions/product-compare-team), a shopper describes a need, and nine specialists read what the stores publish, compare like with like and hand back an illustrated report with its sources.
+- **Advising a choice.** In the [Shopping Lab example](/solutions/product-compare-team/), a shopper describes a need, and nine specialists read what the stores publish, compare like with like and hand back an illustrated report with its sources.
 - **Handling requests with exceptions.** Hiring, customer requests, internal services: the usual case is routine, and the unusual one is where time is lost.
 
-It is also fair to say when you do not need one. Much of the time a team needs no app at all: you start it, it does its work, and it reaches you by email, on Slack or in a form when a decision is yours. The [use cases page](/solutions) describes the three ways people talk to a team.
+It is also fair to say when you do not need one. Much of the time a team needs no app at all: you start it, it does its work, and it reaches you by email, on Slack or in a form when a decision is yours. The [use cases page](/solutions/) describes the three ways people talk to a team.
 
 ## How do you build a VibeApp?
 
 In two parts.
 
-**The team.** You build it in the Agentivity Studio, in your browser, without code. You create each specialist by giving it a name and describing its role in plain words, then you put them in a team and choose how they work together. [How it works](/how-it-works) shows this in three short clips.
+**The team.** You [build it in the Agentivity Studio, in your browser, without code](/agents/). You create each specialist by giving it a name and describing its role in plain words, then you put them in a team and choose how they work together. [How it works](/how-it-works/) shows this in three short clips.
 
 **The app.** You have two options:
 
@@ -111,4 +111,4 @@ You can begin with the portal and move to an app of your own once you know what 
 
 ## In short
 
-A VibeApp is an app that behaves less like a tool and more like a capable team: you set the goal, it adapts to what you explain, and it moves forward with you as your need changes. The clearest way to understand it is to watch one: [see Trip Agency](https://synergi.agentivity.io/vibeapps/trip-agency), then [see how a team is built](/how-it-works).
+A VibeApp is an app that behaves less like a tool and more like a capable team: you set the goal, it adapts to what you explain, and it moves forward with you as your need changes. The clearest way to understand it is to watch one: [see Trip Agency](https://synergi.agentivity.io/vibeapps/trip-agency), then [see how a team is built](/how-it-works/).

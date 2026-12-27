@@ -19,9 +19,9 @@ const member = (key: string, initials: string, name: string, color: string, tag:
 export const tripAgency: AppPage = {
   slug: 'trip-agency',
   name: 'Trip Agency',
-  title: 'Trip Agency: a travel agency whose advisers work with a team of 13 AI agents',
+  title: 'Trip Agency: a Travel Agency App With a Team of 13 AI Agents',
   description:
-    'The desktop app of a travel agency’s advisers, with a team of 13 AI agents behind it. The team plans; the adviser and the client decide. Get the code or the team.',
+    'The desktop app of a travel agency’s advisers, with 13 AI agents behind it. The team plans; the adviser and the client decide. Get the code or the team.',
   ogImage: '/media/apps/trip-agency/og.jpg',
   theme: {
     scheme: 'light',
