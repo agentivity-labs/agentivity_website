@@ -1,0 +1,90 @@
+/* The site's look since 2026-12-27, chosen by the founder from the style tests of the home ("S2 · electric blue",
+   bands, the quiet pixel hero): graphite and one signal colour, an electric blue; bold grotesk headings; square corners;
+   mono labels with a short band of blues. Style only: colours, type, corners, lines; no layout change.
+   It applies to every editorial page (html body.ed); an app's own product page (its own body class) keeps its art direction. */
+
+html body.ed {
+  /* the signal colour: bright on dark, darker for text on white, its RGB for glows, its hover, the text on it */
+  --sig: #4D8DFF;
+  --sig-ink: #1F5FD6;
+  --sig-rgb: 77, 141, 255;
+  --sig-hover: #75A7FF;
+  --sig-on: #fff;
+  --t-bands: linear-gradient(#9CC2FF 0 25%, #4D8DFF 25% 50%, #2F63E8 50% 75%, #1E3FA8 75% 100%);
+
+  --ed-navy: #0F1114;
+  --ed-navy-2: #16191D;
+  --ed-navy-line: #2A2D33;
+  --ed-ink: #0B0C0F;
+  --ed-ink-2: #3A3D45;
+  --ed-ink-3: #5C606A;
+  --ed-on-navy: #C9CBD1;
+  --ed-on-navy-2: #A3A7B0;
+  --ed-line: #E5E6E9;
+  --ed-line-2: #D5D7DC;
+  --ed-mist: #F4F5F7;
+  --ed-yellow: var(--sig);
+  /* the display face is now the grotesk: every heading that used the serif takes it */
+  --ed-serif: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ed-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html body.ed ::selection { background: var(--sig); color: var(--sig-on); }
+html body.ed :focus-visible { outline-color: var(--sig-ink); border-radius: 3px; }
+
+/* ---------- headings: bold grotesk, tight; the accent in blue, never in italics ---------- */
+html body.ed h1, html body.ed h2, html body.ed .ed-h2 { font-weight: 700; letter-spacing: -.04em; }
+html body.ed h3 { letter-spacing: -.02em; }
+html body.ed h1 em, html body.ed h2 em, html body.ed h3 em, html body.ed .ed-h2 em { font-style: normal; color: var(--sig-ink); }
+html body.ed .ed-band--navy h1 em, html body.ed .ed-band--navy h2 em, html body.ed .ed-band--navy h3 em,
+html body.ed .ed-final h2 em, html body.ed .h3-build h2 em, html body.ed .h3-observation h2 em, html body.ed .h3-hero h1 em { color: var(--sig); }
+html body.ed .ed-mark { background-image: linear-gradient(transparent 62%, rgba(var(--sig-rgb), .45) 62%, rgba(var(--sig-rgb), .45) 90%, transparent 90%); }
+
+/* ---------- labels: mono, with a short band of blues ---------- */
+html body.ed .ed-eyebrow { font-family: var(--ed-mono); font-size: 12px; letter-spacing: .04em; color: var(--sig-ink); }
+html body.ed .ed-band--navy .ed-eyebrow, html body.ed .h3-build .ed-eyebrow, html body.ed .h3-observation .ed-eyebrow { color: var(--sig); }
+html body.ed .ed-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 10px; margin-right: 12px; vertical-align: 0; background: var(--t-bands); }
+html body.ed .h3-step-tag, html body.ed .h3-card-meta, html body.ed .h3-compare-head, html body.ed .h3-conn-label, html body.ed .h3-tier-badge { font-family: var(--ed-mono); letter-spacing: .04em; font-size: 12px; }
+
+/* ---------- header: graphite, the logo in white ---------- */
+html body.ed .sh { background: var(--ed-navy); border-bottom-color: var(--ed-navy-line); }
+html body.ed .sh .sh-brand, html body.ed .sh .sh-links > a, html body.ed .sh .sh-links > .pm-trigger, html body.ed .sh .lm-wrap > .pm-trigger { color: #fff; }
+html body.ed .sh .sh-links > a:hover, html body.ed .sh .sh-links > .pm-trigger:hover, html body.ed .sh .lm-wrap > .pm-trigger:hover { color: var(--sig-hover); }
+html body.ed .sh .sh-github { color: var(--ed-on-navy); border-color: var(--ed-navy-line); }
+html body.ed .sh .sh-github:hover { color: #fff; border-color: #fff; }
+html body.ed .sh .sh-burger span { background: #fff; }
+html body.ed .sh .sh-brand img { filter: brightness(0) invert(1); }
+
+/* ---------- buttons: square; the main ones in blue ---------- */
+html body.ed .ed-btn, html body.ed [class*="sh-cta"], html body.ed .sh-trial { border-radius: 4px; }
+html body.ed .ed-btn--navy { background: var(--ed-ink); }
+html body.ed .ed-btn--navy:hover { background: #24272E; }
+html body.ed .ed-btn--yellow, html body.ed .ed-band--navy .ed-btn--navy, html body.ed .ed-final .ed-btn--navy, html body.ed .sh .ed-btn--navy,
+html body.ed .h3-hero .ed-btn--navy { background: var(--sig); color: var(--sig-on); font-weight: 700; }
+html body.ed .ed-btn--yellow:hover, html body.ed .ed-band--navy .ed-btn--navy:hover, html body.ed .ed-final .ed-btn--navy:hover, html body.ed .sh .ed-btn--navy:hover,
+html body.ed .h3-hero .ed-btn--navy:hover { background: var(--sig-hover); }
+html body.ed .ed-band--yellow { background: var(--sig); color: var(--sig-on); }
+
+/* ---------- home: the hero on graphite with the quiet pixel mosaic, the bands under it and over the last section ---------- */
+html body.ed .h3-hero { position: relative; color: #fff; }
+html body.ed .h3-hero::before {
+  content: ""; position: absolute; inset: -80px calc(50% - 50vw) 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(var(--sig-rgb), .2), transparent 70%),
+    linear-gradient(rgba(15, 17, 20, .45), rgba(15, 17, 20, .45)),
+    radial-gradient(ellipse 75% 85% at 50% 18%, transparent 45%, var(--ed-navy) 95%),
+    url(/media/brand/pixels.svg) 0 0 / 240px 240px,
+    var(--ed-navy);
+}
+html body.ed .h3-hero::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: 0; height: 24px; z-index: -1; background: var(--t-bands); }
+html body.ed .h3-hero .h3-lead, html body.ed .h3-hero .trial-note { color: var(--ed-on-navy); }
+html body.ed .h3-film { box-shadow: 0 0 0 1px rgba(var(--sig-rgb), .28), 0 40px 80px -40px rgba(var(--sig-rgb), .4); }
+html body.ed .h3-film-play-icon { background: var(--sig); color: var(--sig-on); }
+html body.ed .h3-final { position: relative; background: linear-gradient(rgba(11, 12, 15, .84), rgba(11, 12, 15, .84)), url(/media/home/photos/final-call.webp) center / cover no-repeat, var(--ed-navy); }
+html body.ed .h3-final::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--t-bands); }
+html body.ed .h3-build { background-color: var(--ed-navy); }
+html body.ed .h3-observation { background-image: radial-gradient(50% 60% at 100% 0%, rgba(var(--sig-rgb), .12), transparent 70%), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: auto, 48px 48px, 48px 48px; }
+html body.ed .h3-card, html body.ed .h3-doors-cards a, html body.ed .h3-tier { box-shadow: none; }
+html body.ed .h3-card:hover, html body.ed .h3-doors-cards a:hover { border-color: var(--ed-ink); box-shadow: none; }
+html body.ed .h3-step-tag span { border-radius: 3px; }
+html body.ed .h3-step-tag span.is-lit, html body.ed .h3-tier--featured .h3-tier-badge { background: var(--sig); color: var(--sig-on); }
+html body.ed .h3-tier--featured .h3-tier-cta, html body.ed .h3-compare-col--desk .h3-compare-head, html body.ed .h3-compare-col--desk li::before { color: var(--sig); }

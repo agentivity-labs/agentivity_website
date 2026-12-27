@@ -51,11 +51,11 @@ const ICON: Record<string, string> = {
 </div>
 
 <style>
-.cf { position: relative; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); border-radius: 22px; background-color: #151A23; background-image: radial-gradient(rgba(255, 255, 255, .07) 1.4px, transparent 1.4px); background-size: 24px 24px; color: #fff; }
+.cf { position: relative; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); border-radius: 4px; background-color: #151A23; background-image: radial-gradient(rgba(255, 255, 255, .07) 1.4px, transparent 1.4px); background-size: 24px 24px; color: #fff; }
 .cf-row { display: grid; grid-template-columns: minmax(0, var(--a)) minmax(0, var(--b)); align-items: stretch; }
 .cf-row--in { grid-template-columns: minmax(0, 1fr); }
 .cf-out { padding-top: 58px; }
-.cf-zone { position: relative; padding: 18px 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, .045); border: 1.5px solid rgba(255, 200, 61, .45); }
+.cf-zone { position: relative; padding: 18px 20px 22px; border-radius: 4px; background: rgba(255, 255, 255, .045); border: 1.5px solid rgba(255, 200, 61, .45); }
 .cf-zone-h { margin: 0 0 18px; height: 30px; }
 .cf-zone-h img { height: 28px; width: auto; display: block; }
 .cf-list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -63,7 +63,7 @@ const ICON: Record<string, string> = {
 .cf-out .cf-link { right: -22px; }
 .cf-step { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding-right: 18px; }
 .cf-node { position: relative; height: 84px; }
-.cf-box, .cf-halo { position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 22px; }
+.cf-box, .cf-halo { position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 4px; }
 .cf-halo { background: var(--ed-yellow); filter: blur(14px); opacity: 0; transition: opacity .4s ease; }
 .cf-box { display: grid; place-items: center; background: #222833; border: 1.5px solid rgba(255, 255, 255, .14); transition: background .4s ease, border-color .4s ease, transform .4s ease; }
 .cf-box svg { width: 40px; height: 40px; fill: rgba(255, 255, 255, .85); transition: fill .4s ease; }
@@ -93,7 +93,7 @@ const ICON: Record<string, string> = {
   .cf-zone { padding: 16px 14px 0; }
   .cf-step { flex-direction: row; gap: 16px; padding: 0 0 22px; }
   .cf-node { flex: none; width: 64px; height: auto; }
-  .cf-box, .cf-halo { width: 64px; height: 64px; border-radius: 18px; }
+  .cf-box, .cf-halo { width: 64px; height: 64px; border-radius: 4px; }
   .cf-box svg { width: 32px; height: 32px; }
   .cf-box img { width: 32px; height: 32px; }
   .cf-link { left: 31px; right: auto; top: 74px; bottom: -12px; width: 2px; height: auto; }

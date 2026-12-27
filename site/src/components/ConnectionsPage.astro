@@ -159,12 +159,12 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
 .cn-act { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
 /* The hero: the agent among the apps, played on the Studio's dark canvas. */
-.cn-hub { width: 100%; margin-top: 12px; aspect-ratio: 1400 / 600; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(16, 26, 46, .6); }
+.cn-hub { width: 100%; margin-top: 12px; aspect-ratio: 1400 / 600; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(16, 26, 46, .6); }
 @media (max-width: 640px) { .cn-hub { aspect-ratio: 600 / 860; } }
 
 /* What changes for each team. */
 .cn-teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.cn-teams li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
+.cn-teams li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
 .cn-teams strong { font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--ed-ink); }
 .cn-teams-logos { display: flex; gap: 10px; }
 .cn-teams-logos svg { width: 22px; height: 22px; fill: var(--ed-ink-3); }
@@ -176,11 +176,11 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
 .cn-marquee-track { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0 10px 0 0; list-style: none; animation: cn-slide 90s linear infinite; }
 .cn-marquee-row:nth-child(even) .cn-marquee-track { animation-direction: reverse; }
 .cn-marquee:hover .cn-marquee-track { animation-play-state: paused; }
-.cn-marquee-track li { position: relative; flex: none; display: flex; align-items: center; gap: 10px; width: 200px; min-height: 56px; padding: 10px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; font-weight: 600; color: var(--ed-ink-2); }
+.cn-marquee-track li { position: relative; flex: none; display: flex; align-items: center; gap: 10px; width: 200px; min-height: 56px; padding: 10px 14px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; font-weight: 600; color: var(--ed-ink-2); }
 .cn-tile-link { position: absolute; inset: 0; border-radius: inherit; }
 .cn-tile-link:hover { box-shadow: 0 0 0 2px var(--ed-navy); }
 .cn-marquee-track svg { flex: none; width: 22px; height: 22px; fill: var(--ed-ink-3); }
-.cn-marquee-track b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--ed-mist); font-size: 13px; color: var(--ed-ink-3); }
+.cn-marquee-track b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ed-mist); font-size: 13px; color: var(--ed-ink-3); }
 .cn-file { flex: none; display: block; width: 22px; height: 22px; object-fit: contain; }
 .cn-more-line { margin-top: clamp(24px, 3vw, 36px); text-align: center; }
 .cn-more-line span { display: inline-block; padding: .05em .35em; background: var(--ed-yellow); color: var(--ed-ink); font-family: var(--ed-serif); font-style: italic; font-size: clamp(36px, 5vw, 64px); line-height: 1.1; }
@@ -190,9 +190,9 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
   .cn-marquee-track li[aria-hidden] { display: none; }
   .cn-marquee-row { -webkit-mask-image: none; mask-image: none; }
 }
-.cn-clip { margin: 0; overflow: hidden; border-radius: 24px; border: 1px solid var(--ed-line); background: #0B0E13; }
+.cn-clip { margin: 0; overflow: hidden; border-radius: 4px; border: 1px solid var(--ed-line); background: #0B0E13; }
 .cn-clip video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 672; }
-.cn-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 40px; padding: 24px 28px; border-radius: 20px; background: #fff; border: 1px solid var(--ed-line); }
+.cn-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 40px; padding: 24px 28px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); }
 .cn-ask div { display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: var(--ed-ink-2); }
 .cn-ask strong { font-size: 19px; color: var(--ed-ink); }
 

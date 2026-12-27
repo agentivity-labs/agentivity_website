@@ -247,14 +247,14 @@ const schema = {
 
 /* ---------- five ways ---------- */
 .tm-ways { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.tm-way { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px 22px; border: 1px solid var(--ed-line); border-radius: 20px; background: #fff; }
+.tm-way { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px 22px; border: 1px solid var(--ed-line); border-radius: 4px; background: #fff; }
 .tm-way svg { width: 100%; height: 86px; }
 .tm-way h3 { font-family: var(--ed-sans); font-size: 18px; font-weight: 700; color: var(--ed-ink); }
 .tm-way p { font-size: 15.5px; line-height: 1.45; color: var(--ed-ink-2); }
 .tm-way .tm-good { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ed-line); font-size: 14px; color: var(--ed-ink-3); }
 .tm-good b { font-weight: 600; color: var(--ed-ink); }
 .tm-loops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px; margin-top: clamp(36px, 4vw, 52px); }
-.tm-loop { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ed-line); border-radius: 24px; background: #fff; }
+.tm-loop { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ed-line); border-radius: 4px; background: #fff; }
 .tm-loop-media { display: flex; justify-content: center; padding: 20px; border-bottom: 1px solid var(--ed-line); }
 .tm-loop-media video { display: block; width: 100%; height: clamp(280px, 30vw, 400px); object-fit: contain; background: #fff; }
 .tm-loop figcaption { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; color: var(--ed-ink-2); }
@@ -264,13 +264,13 @@ const schema = {
 /* ---------- you stay in charge ---------- */
 .tm-on-navy-eyebrow { color: var(--ed-yellow); }
 .tm-control { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
-.tm-control li { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; border: 1px solid var(--ed-navy-line); border-radius: 20px; background: var(--ed-navy-2); color: var(--ed-on-navy-2); }
+.tm-control li { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; border: 1px solid var(--ed-navy-line); border-radius: 4px; background: var(--ed-navy-2); color: var(--ed-on-navy-2); }
 .tm-control strong { font-size: 19px; line-height: 1.25; color: #fff; }
 .tm-control span { font-size: 16.5px; line-height: 1.5; }
 
 /* ---------- teams and workflows ---------- */
 .tm-mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-.tm-mix li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 20px; }
+.tm-mix li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line-2); border-radius: 4px; }
 .tm-mix strong { font-size: 19px; line-height: 1.25; color: var(--ed-ink); }
 .tm-mix span { color: var(--ed-ink-2); }
 .tm-mix a { align-self: flex-start; margin-top: auto; padding-top: 6px; font-weight: 700; border-bottom: 1.5px solid currentColor; }
@@ -278,10 +278,10 @@ const schema = {
 
 /* ---------- ready-made teams ---------- */
 .tm-ready { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-.tm-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 24px; border: 1px solid var(--ed-line); border-radius: 20px; background: #fff; }
+.tm-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 24px; border: 1px solid var(--ed-line); border-radius: 4px; background: #fff; }
 .tm-card--link { transition: border-color .15s ease, transform .15s ease; }
 .tm-card--link:hover { border-color: var(--ed-ink); transform: translateY(-2px); }
-.tm-tag { align-self: flex-start; padding: 5px 9px; border-radius: 6px; background: var(--ed-mist); color: var(--ed-navy); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tm-tag { align-self: flex-start; padding: 5px 9px; border-radius: 3px; background: var(--ed-mist); color: var(--ed-navy); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .tm-card strong { font-family: var(--ed-serif); font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--ed-ink); }
 .tm-card span:not(.tm-tag) { color: var(--ed-ink-2); }
 

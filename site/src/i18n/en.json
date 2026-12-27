@@ -12288,20 +12288,20 @@
           ],
           "meta": "Support · two teams",
           "href": "/solutions/service-desk",
-          "image": "/media/service-desk-cockpit-desk.webp"
+          "image": "/media/home/cards/service-desk.webp"
         },
         {
-          "name": "Invoice Clerk",
-          "gain": "Every invoice read, checked and filed.",
-          "body": "Each supplier invoice is read, every line and total added up, and a reminder already filed is recognised. A gap is flagged, never fixed.",
+          "name": "theCube",
+          "gain": "A team of agents builds the analysis.",
+          "body": "Ask a business question in plain words. Five AI agents plan, query, check and draw the analysis on the spot. No dashboard to build in advance.",
           "points": [
-            "Totals recalculated",
-            "Duplicates caught",
-            "You decide on gaps"
+            "Five AI agents",
+            "Every number from SQL",
+            "No dashboard to build"
           ],
-          "meta": "Finance · one agent",
-          "href": "/solutions/invoice-clerk",
-          "image": "/media/invoice-clerk.jpg"
+          "meta": "Data · a VibeApp, 5 AI agents",
+          "href": "/apps/the-cube/",
+          "image": "/media/home/cards/the-cube.webp"
         },
         {
           "name": "Image Creator",
@@ -12314,33 +12314,20 @@
           ],
           "meta": "Marketing · an automation",
           "href": "/solutions/image-creator",
-          "image": "/media/image-creator-hero.webp"
+          "image": "/media/home/cards/image-creator.webp"
         },
         {
-          "name": "Trip Planner",
-          "gain": "A whole trip, planned by a team.",
-          "body": "One sentence in. A Trip Manager calls the specialists the trip needs, and the traveller picks every part. A demo: nothing is really booked or paid.",
+          "name": "Trip Agency",
+          "gain": "A travel agency, with a team of 13 AI agents.",
+          "body": "The adviser types the trip as the client said it. The agents ask, search, propose and file the trip; the adviser only picks.",
           "points": [
-            "A team of 13",
-            "Inside your own app",
-            "The traveller chooses"
+            "13 AI agents",
+            "Ten trips at the same time",
+            "The adviser decides"
           ],
-          "meta": "Personal · a team of 13",
-          "href": "/solutions/trip-planner",
-          "image": "/media/trip-planner.jpg"
-        },
-        {
-          "name": "Quote Desk",
-          "gain": "Every rep quotes your way.",
-          "body": "AI reads the client's request. Your price list and your discount rules set every price, and what goes beyond them waits for your sales manager.",
-          "points": [
-            "Your price list",
-            "Your discount rules",
-            "Approval beyond them"
-          ],
-          "meta": "Sales · an automation",
-          "href": "/solutions/quote-desk",
-          "image": "/media/quote-desk-hero.webp"
+          "meta": "Travel · a VibeApp, 13 AI agents",
+          "href": "/apps/trip-agency/",
+          "image": "/media/home/cards/trip-agency.webp"
         },
         {
           "name": "CV Screener",
@@ -12353,7 +12340,20 @@
           ],
           "meta": "HR · a workflow",
           "href": "/solutions/cv-screener",
-          "image": "/media/cv-screening.jpg"
+          "image": "/media/home/cards/cv-screener.webp"
+        },
+        {
+          "name": "Shopping Lab",
+          "gain": "Buy the right one, with a team of 9 AI agents.",
+          "body": "Say what you want to buy. Nine AI agents read the stores, match the same product, read the reviews and score each one.",
+          "points": [
+            "Nine AI agents",
+            "Every store read",
+            "The shopper decides"
+          ],
+          "meta": "Shopping · a VibeApp, 9 AI agents",
+          "href": "/apps/shopping-lab/",
+          "image": "/media/home/cards/shopping-lab.webp"
         },
         {
           "name": "Contract Checker",
@@ -12369,30 +12369,30 @@
           "image": "/media/contract-checker-decision.webp"
         },
         {
-          "name": "Product Compare Team",
-          "gain": "A buying team of nine specialists.",
-          "body": "Two read the stores' own pages, four compare, read the reviews and score, one writes the report with every price and its source.",
+          "name": "Momentum",
+          "gain": "Five AI coaches. One plan that follows your week.",
+          "body": "Say what changed, and your training and meals adapt, with every exercise shown in 3D. A demo, not medical advice.",
           "points": [
-            "Nine specialists",
-            "Every price sourced",
-            "The shopper chooses"
-          ],
-          "meta": "Sales · a team of 9",
-          "href": "/solutions/product-compare-team",
-          "image": "/media/shopping-lab.jpg"
-        },
-        {
-          "name": "Training Coach",
-          "gain": "Five coaches behind one app.",
-          "body": "Exercises, dose and meals planned for the week, every change checked for safety and shown as a card to accept. A demo, not medical advice.",
-          "points": [
-            "Five coaches",
-            "Safety checked",
+            "Five AI coaches",
+            "Every exercise in 3D",
             "Nothing without a yes"
           ],
-          "meta": "Personal · a team of 5",
-          "href": "/solutions/training-coach",
-          "image": "/media/blog/momentum/loop.jpg"
+          "meta": "Fitness · a VibeApp, 5 AI coaches",
+          "href": "/apps/momentum/",
+          "image": "/media/home/cards/momentum.webp"
+        },
+        {
+          "name": "Market Copilot",
+          "gain": "Crypto technical analysis, by a team of 5 AI agents.",
+          "body": "The agents read the candles, set up a position on the chart and explain it in plain words. The numbers come from a fixed script. A concept, not financial advice.",
+          "points": [
+            "Five AI agents",
+            "Numbers from a script",
+            "Explained in plain words"
+          ],
+          "meta": "Finance · a VibeApp, 5 AI agents",
+          "href": "/apps/market-copilot/",
+          "image": "/media/home/cards/market-copilot.webp"
         }
       ],
       "all": {
@@ -12707,8 +12707,8 @@
       "title": "Everyone works with the same AI teams, on one Desk.",
       "body": "Today, each person uses their own AI assistant, and the same task is done in as many ways as there are people. On the Desk, everyone uses the same AI teams, set up once for your company's tasks. People ask in plain words or pick a ready request, with nothing to build.",
       "plan": "The Desk is included in Pro and Business, and in their 14-day trial.",
-      "shot_caption": "On the Desk, a colleague asks the Media Content Creator team for an image, and the result appears next to the conversation.",
-      "shot_alt": "The Desk: a conversation with the Media Content Creator team, the request for the image and the image it made, with the result shown again in the panel on the right",
+      "shot_caption": "One place for the whole company. Here, the Service Desk: its AI teams, ready requests and the queue as it stands.",
+      "shot_alt": "The Service Desk on the Desk: the AI teams that run it, a field to say what is happening, ready requests to start or work a ticket, the queue as it stands, and who to call.",
       "compare": {
         "title": "Why one Desk for everyone?",
         "columns": [

@@ -65,7 +65,7 @@ const videoObject = video?.url ? {
   '@type': 'VideoObject',
   name: video.name,
   description: post.data.description,
-  thumbnailUrl: new URL(post.data.image ?? post.data.thumb ?? '/og-default.png', 'https://www.agentivity.io').href,
+  thumbnailUrl: new URL(post.data.image ?? post.data.thumb ?? '/og/site-ai-teams-inside.png', 'https://www.agentivity.io').href,
   duration: video.duration,
   ...(video.uploadDate ? { uploadDate: video.uploadDate.toISOString() } : {}),
   contentUrl: video.url,
@@ -208,17 +208,17 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-prose :global(ul), .bp-prose :global(ol) { margin: 0 0 20px; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 .bp-prose :global(ul) { list-style: disc; }
 .bp-prose :global(ol) { list-style: decimal; }
-.bp-prose :global(code) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--ed-mist); border-radius: 6px; padding: 2px 6px; color: var(--ed-ink); }
-.bp-prose :global(pre) { margin: 24px 0; padding: 20px 24px; border-radius: 16px; background: var(--ed-navy); color: #fff; overflow-x: auto; font-size: 14.5px; line-height: 1.65; }
+.bp-prose :global(code) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--ed-mist); border-radius: 3px; padding: 2px 6px; color: var(--ed-ink); }
+.bp-prose :global(pre) { margin: 24px 0; padding: 20px 24px; border-radius: 4px; background: var(--ed-navy); color: #fff; overflow-x: auto; font-size: 14.5px; line-height: 1.65; }
 .bp-prose :global(pre code) { background: none; padding: 0; color: inherit; font-size: inherit; }
 .bp-prose :global(blockquote) { margin: 28px 0; padding-left: 20px; border-left: 3px solid var(--ed-yellow); font-family: var(--ed-serif); font-style: italic; font-size: 24px; line-height: 1.35; color: var(--ed-ink); }
 .bp-prose :global(hr) { margin: 48px 0; border: 0; border-top: 1px solid var(--ed-line-2); }
 .bp-prose :global(table) { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 16px; }
 .bp-prose :global(th) { text-align: left; padding: 10px 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); border-bottom: 2px solid var(--ed-ink); }
 .bp-prose :global(td) { padding: 12px 14px; border-bottom: 1px solid var(--ed-line-2); vertical-align: top; }
-.bp-prose :global(img) { max-width: 100%; height: auto; border-radius: 16px; }
+.bp-prose :global(img) { max-width: 100%; height: auto; border-radius: 4px; }
 .bp-prose :global(figure) { margin: 32px 0; }
-.bp-prose :global(video) { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
+.bp-prose :global(video) { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
 .bp-prose :global(figcaption) { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ed-ink-3); }
 
 /* A phone-format clip, in a phone frame: <figure class="bp-phone"> */
@@ -227,8 +227,8 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 
 /* Two images compared, the second one the hero: <figure class="bp-vs"> with two .bp-vs-side around a .bp-vs-mid */
 .bp-prose :global(.bp-vs-row) { display: grid; grid-template-columns: 1fr auto 1.12fr; align-items: center; gap: 14px; }
-.bp-prose :global(.bp-vs-side) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 18px; }
-.bp-prose :global(.bp-vs-side img) { display: block; width: 100%; border-radius: 10px; }
+.bp-prose :global(.bp-vs-side) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 4px; }
+.bp-prose :global(.bp-vs-side img) { display: block; width: 100%; border-radius: 4px; }
 .bp-prose :global(.bp-vs-side p) { margin: 0 2px; font-size: 15px; line-height: 1.35; font-weight: 600; }
 .bp-prose :global(.bp-vs-tag) { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .bp-prose :global(.bp-vs-classic) { background: var(--ed-mist); border: 1px solid var(--ed-line-2); }
@@ -245,7 +245,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 }
 
 /* A video on YouTube, shown as its cover (no embedded player): <figure class="bp-video"><a><img></a></figure> */
-.bp-prose :global(.bp-video a) { position: relative; display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px -22px rgba(16, 26, 46, .5); }
+.bp-prose :global(.bp-video a) { position: relative; display: block; border-radius: 4px; overflow: hidden; box-shadow: 0 16px 40px -22px rgba(16, 26, 46, .5); }
 /* The play button, drawn over the cover: a dark round button with a white triangle. */
 .bp-prose :global(.bp-video a::before) { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(16, 26, 46, .78); box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .55); transition: transform .2s ease, background .2s ease; }
 .bp-prose :global(.bp-video a::after) { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; margin: -15px 0 0 -9px; border-style: solid; border-width: 15px 0 15px 26px; border-color: transparent transparent transparent #fff; transition: transform .2s ease; }
@@ -257,7 +257,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 
 /* Problems sorted by who takes them, one card per department: <div class="bp-board"> with .bp-dept (style="--dept: <color>") */
 .bp-prose :global(.bp-board) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin: 28px 0; }
-.bp-prose :global(.bp-dept) { padding: 18px 18px 16px; border-radius: 18px; background: var(--ed-mist); border-top: 5px solid var(--dept); font-size: 15.5px; line-height: 1.45; }
+.bp-prose :global(.bp-dept) { padding: 18px 18px 16px; border-radius: 4px; background: var(--ed-mist); border-top: 5px solid var(--dept); font-size: 15.5px; line-height: 1.45; }
 .bp-prose :global(.bp-dept-name) { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
 .bp-prose :global(.bp-dept ul) { list-style: none; margin: 0; padding: 0; gap: 9px; }
 .bp-prose :global(.bp-dept li) { position: relative; padding-left: 20px; color: var(--ed-ink-2); }
@@ -266,7 +266,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-prose :global(.bp-day1::before) { content: "✓ "; }
 .bp-prose :global(.bp-dept-note) { margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ed-ink-3); }
 
-.bp-template { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 48px; padding: 24px; border-radius: 22px; background: var(--ed-mist); }
+.bp-template { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 48px; padding: 24px; border-radius: 4px; background: var(--ed-mist); }
 .bp-prose .bp-template h2 { margin: 0; font-size: clamp(26px, 2.6vw, 32px); }
 .bp-prose .bp-template p { margin: 0; }
 .bp-prose .bp-template a { margin-top: 6px; color: #fff; text-decoration: none; }
@@ -286,7 +286,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-toc ol { display: flex; flex-direction: column; gap: 8px; }
 .bp-toc a { font-size: 15px; line-height: 1.35; color: var(--ed-ink-2); }
 .bp-toc a:hover { color: var(--ed-ink); text-decoration: underline; text-underline-offset: 3px; }
-.bp-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border-radius: 22px; background: var(--ed-mist); font-size: 16.5px; color: var(--ed-ink-2); }
+.bp-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border-radius: 4px; background: var(--ed-mist); font-size: 16.5px; color: var(--ed-ink-2); }
 .bp-aside-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
 .bp-aside-github { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--ed-ink); border-bottom: 1.5px solid currentColor; }
 .bp-aside-github :global(svg) { width: 18px; height: 18px; }
@@ -295,7 +295,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-signup { padding-bottom: clamp(48px, 6vw, 80px); }
 .bp-related-title { margin-bottom: clamp(24px, 3vw, 36px); }
 .bp-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
-.bp-related a { display: flex; flex-direction: column; gap: 12px; height: 100%; background: #fff; border-radius: 22px; padding: 24px; color: var(--ed-ink-2); font-size: 15px; }
+.bp-related a { display: flex; flex-direction: column; gap: 12px; height: 100%; background: #fff; border-radius: 4px; padding: 24px; color: var(--ed-ink-2); font-size: 15px; }
 .bp-related time { font-size: 14px; font-weight: 600; color: var(--ed-ink-3); }
 .bp-related strong { flex: 1; font-family: var(--ed-serif); font-weight: 400; font-size: 26px; line-height: 1.12; color: var(--ed-ink); }
 .bp-related span { align-self: flex-start; font-weight: 700; color: var(--ed-ink); border-bottom: 1.5px solid currentColor; }

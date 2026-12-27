@@ -102,7 +102,7 @@ body.ed .cookie-btn--ghost { color: var(--ed-on-navy); }
 .ed-rows--num li > div { display: flex; flex-direction: column; gap: 4px; }
 .ed-rows-n { flex: none; width: 36px; font-family: var(--ed-serif); font-size: 34px; line-height: 1; color: var(--ed-ink); }
 .ed-shot { display: flex; flex-direction: column; gap: 12px; }
-.ed-shot-frame { background: #fff; border: 1px solid var(--ed-line-2); border-radius: 18px; overflow: hidden; }
+.ed-shot-frame { background: #fff; border: 1px solid var(--ed-line-2); border-radius: 4px; overflow: hidden; }
 .ed-shot-frame--lift { box-shadow: 0 30px 50px -30px rgba(16, 26, 46, .5); }
 .ed-shot figcaption { font-size: 14.5px; color: var(--ed-ink-3); }
 .ed-final { padding-block: clamp(72px, 8vw, 104px); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }

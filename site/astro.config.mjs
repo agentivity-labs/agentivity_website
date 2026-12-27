@@ -74,7 +74,7 @@ export default defineConfig({
       lastUpdated: false,
       sidebar: docsSidebar,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
-      customCss: ['./src/styles/docs.css'],
+      customCss: ['./src/styles/docs.css', './src/styles/brand.css'],
       // Long commands wrap instead of scrolling sideways.
       expressiveCode: { defaultProps: { wrap: true } },
       components: {

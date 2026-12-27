@@ -295,7 +295,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding-block: clamp(32px, 5vw, 64px) clamp(48px, 6vw, 80px); }
 .ca-crumbs { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ed-ink-3); }
 .ca-pair { display: flex; align-items: center; gap: 0; margin-top: 8px; }
-.ca-tile { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 24px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 10px 30px rgba(16, 32, 64, .08); color: var(--ed-ink); }
+.ca-tile { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 10px 30px rgba(16, 32, 64, .08); color: var(--ed-ink); }
 .ca-tile svg { width: 46px; height: 46px; }
 .ca-tile img { width: 48px; height: 48px; }
 .ca-tile b { font-size: 34px; color: var(--ed-ink-3); }
@@ -311,7 +311,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-act { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
 
 .ca-about { padding-bottom: clamp(32px, 4vw, 56px); }
-.ca-about figure { max-width: 760px; margin: 0 auto; padding: 28px 32px; border-radius: 20px; background: var(--ed-mist); text-align: center; }
+.ca-about figure { max-width: 760px; margin: 0 auto; padding: 28px 32px; border-radius: 4px; background: var(--ed-mist); text-align: center; }
 .ca-about figcaption { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
 .ca-about blockquote { margin: 12px 0 10px; font-family: var(--ed-serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; color: var(--ed-ink); }
 .ca-about blockquote::before { content: '“'; } .ca-about blockquote::after { content: '”'; }
@@ -322,14 +322,14 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-jobs-sec { padding-top: 0; }
 .ca-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .ca-jobs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ca-job { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 10px 30px rgba(16, 32, 64, .05); }
+.ca-job { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 10px 30px rgba(16, 32, 64, .05); }
 .ca-job h3 { margin: 0; font-family: var(--ed-serif); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--ed-ink); }
 .ca-job dl { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-job dt { margin-top: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
 .ca-job dt:first-child { margin-top: 0; }
 .ca-job dd { margin: 0; }
 .ca-job-ex { margin: 0; font-size: 15.5px; }
-.ca-cmp-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--ed-line); background: #fff; }
+.ca-cmp-wrap { overflow-x: auto; border-radius: 4px; border: 1px solid var(--ed-line); background: #fff; }
 .ca-cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-cmp th, .ca-cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--ed-line); }
 .ca-cmp thead th, .ca-cmp thead td { border-top: 0; font-size: 17px; color: var(--ed-ink); background: var(--ed-mist); }
@@ -345,13 +345,13 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-rel-mark svg, .ca-rel-mark img { width: 18px; height: 18px; }
 .ca-after { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; align-items: stretch; }
 .ca-result { margin: 0; padding: 16px 20px; border-left: 4px solid var(--ed-yellow); background: var(--ed-mist); font-size: 16.5px; line-height: 1.5; color: var(--ed-ink); }
-.ca-pub { margin: 0; padding: 16px 20px; border-radius: 14px; border: 1.5px dashed var(--ed-line); font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.ca-pub { margin: 0; padding: 16px 20px; border-radius: 4px; border: 1.5px dashed var(--ed-line); font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-after:not(:has(.ca-result)) { grid-template-columns: minmax(0, 1fr); }
 .ca-more { margin: 22px 0 0; }
 
 .ca-shot .ed-h2, .ca-shot .ed-sec-sub { color: #fff; }
 .ca-shot .ed-sec-sub { opacity: .75; }
-.ca-frame { overflow: hidden; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); background: #0B0F15; }
+.ca-frame { overflow: hidden; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); background: #0B0F15; }
 .ca-frame img, .ca-frame video { display: block; width: 100%; height: auto; }
 
 .ca-ops { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; }
@@ -360,17 +360,17 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .ca-group { display: flex; flex-direction: column; gap: 10px; }
 .ca-group-name { margin: 0; font-size: 15px; font-weight: 700; color: var(--ed-ink); }
-.ca-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.ca-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-card strong { font-size: 17px; color: var(--ed-ink); }
 .ca-card--trigger { border: 1.5px solid var(--ed-navy); }
-.ca-card-ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 12px; background: var(--ed-yellow); }
+.ca-card-ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 4px; background: var(--ed-yellow); }
 .ca-card-ic svg { width: 22px; height: 22px; fill: var(--ed-navy); }
 .ca-does { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .ca-does .ca-card strong { font-family: var(--ed-serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
 
 .ca-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .ca-two--one { grid-template-columns: minmax(0, 820px); }
-.ca-box { padding: 24px 26px; border-radius: 18px; border: 1px solid var(--ed-line); }
+.ca-box { padding: 24px 26px; border-radius: 4px; border: 1px solid var(--ed-line); }
 .ca-h3 { margin: 0; font-family: var(--ed-serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; color: var(--ed-ink); }
 .ca-steps { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-steps li { display: flex; gap: 12px; align-items: flex-start; }
@@ -379,13 +379,13 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-faq-sec { padding-top: 0; }
 .ca-tm { margin: 22px 0 0; font-size: 13px; line-height: 1.5; color: var(--ed-ink-2); }
 .ca-faq { display: flex; flex-direction: column; gap: 10px; max-width: 900px; margin-top: 18px; }
-.ca-faq details { padding: 16px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--ed-line); }
+.ca-faq details { padding: 16px 20px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); }
 .ca-faq summary { cursor: pointer; font-size: 16.5px; font-weight: 600; color: var(--ed-ink); }
 .ca-faq p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--ed-ink-2); }
 @media (max-width: 820px) {
   .ca-jobs, .ca-jobs--2 { grid-template-columns: minmax(0, 1fr); }
   .ca-two, .ca-ops, .ca-after { grid-template-columns: minmax(0, 1fr); }
-  .ca-tile { width: 72px; height: 72px; border-radius: 20px; }
+  .ca-tile { width: 72px; height: 72px; border-radius: 4px; }
   .ca-tile svg, .ca-tile img { width: 38px; height: 38px; }
 }
 </style>

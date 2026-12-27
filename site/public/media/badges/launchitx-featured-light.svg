@@ -1,0 +1,10 @@
+<svg width="200" height="54" viewBox="0 0 200 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Featured on LaunchitX">
+  <title>Featured on LaunchitX</title>
+  <rect x="0.5" y="0.5" width="199" height="53" rx="10" fill="#FFFFFF" stroke="#E5E7EB" />
+  <rect x="12" y="12" width="30" height="30" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+  <path d="M21 27.5l4 4 8-8.5" fill="none" stroke="#10B78D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="52" y="21" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#6B7280">FEATURED ON</text>
+  <text x="52" y="40" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="800" fill="#10B78D">Launchit<tspan fill="#EA7C15">X</tspan></text>
+  <rect x="12" y="49" width="144" height="2" rx="1" fill="#10B78D" opacity="0.9" />
+  <rect x="158" y="49" width="30" height="2" rx="1" fill="#EA7C15" />
+</svg>

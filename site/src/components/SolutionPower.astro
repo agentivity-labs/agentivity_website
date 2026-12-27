@@ -297,10 +297,10 @@ const hubLines = groups.map((_: any, gi: number) => {
 .pw-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; margin: clamp(20px, 3vw, 32px) 0 0; padding: 0; list-style: none; }
 .pw-levels--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pw-levels--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.pw-level { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.4vw, 30px); border-radius: 22px; background: #fff; color: var(--ed-ink-2); font-size: 15.5px; line-height: 1.5; }
+.pw-level { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.4vw, 30px); border-radius: 4px; background: #fff; color: var(--ed-ink-2); font-size: 15.5px; line-height: 1.5; }
 .pw-level.is-you { box-shadow: 0 0 0 3px var(--ed-yellow); }
 .pw-level-top { display: flex; align-items: center; gap: 12px; }
-.pw-tag { flex: none; display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 10px; border-radius: 16px; background: var(--ed-navy); color: var(--ed-yellow); font-family: var(--ed-serif); font-size: 24px; }
+.pw-tag { flex: none; display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 10px; border-radius: 4px; background: var(--ed-navy); color: var(--ed-yellow); font-family: var(--ed-serif); font-size: 24px; }
 .pw-level.is-you .pw-tag { background: var(--ed-yellow); color: var(--ed-navy); }
 .pw-who { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); line-height: 1.3; }
 .pw-level > strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(25px, 2.3vw, 31px); line-height: 1.05; color: var(--ed-ink); }
@@ -311,7 +311,7 @@ const hubLines = groups.map((_: any, gi: number) => {
 .pw-hand { position: relative; display: none; align-items: center; justify-content: center; padding: 0 10px; }
 .pw-hand::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 14px; border-left: 2px dashed var(--ed-yellow); }
 .pw-hand::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 6px; border: 6px solid transparent; border-top: 9px solid var(--ed-yellow); border-bottom: 0; }
-.pw-hand span { position: relative; padding: 8px 10px; border-radius: 12px; background: var(--ed-navy); font-size: 12.5px; line-height: 1.35; text-align: center; color: var(--ed-on-navy); }
+.pw-hand span { position: relative; padding: 8px 10px; border-radius: 4px; background: var(--ed-navy); font-size: 12.5px; line-height: 1.35; text-align: center; color: var(--ed-on-navy); }
 
 /* The loop: the cycle drawn, the steps beside it. */
 .pw-loop-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; margin-top: clamp(20px, 3vw, 32px); }
@@ -336,7 +336,7 @@ const hubLines = groups.map((_: any, gi: number) => {
 /* What it reads. */
 .pw-know { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .pw-body { margin-top: 14px; font-size: clamp(16.5px, 1.4vw, 18.5px); line-height: 1.55; color: var(--ed-ink-2); }
-.pw-know-side { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 30px); border-radius: 22px; background: #fff; border: 1px solid var(--ed-line); }
+.pw-know-side { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 30px); border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); }
 .pw-h3 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-2); }
 .pw-know-side .pw-h3:not(:first-child) { margin-top: 8px; }
 .pw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -345,7 +345,7 @@ const hubLines = groups.map((_: any, gi: number) => {
 .pw-apps li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; font-weight: 600; color: var(--ed-ink); }
 .pw-apps li > span:not(:global(.sx-mark)) { flex: 1; }
 /* The marks are written as HTML (set:html), so they take global rules. */
-.pw-apps :global(.sx-mark) { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 6px 14px -10px rgba(16, 27, 52, .35); }
+.pw-apps :global(.sx-mark) { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); box-shadow: 0 6px 14px -10px rgba(16, 27, 52, .35); }
 .pw-apps :global(.sx-mark svg) { width: 19px; height: 19px; }
 .pw-apps :global(.sx-mark img), .pw-hub :global(.sx-mark img) { width: 19px; height: 19px; object-fit: contain; }
 .pw-apps :global(.sx-mark--icon) { color: var(--ed-navy); background: var(--ed-mist); }
@@ -363,12 +363,12 @@ const hubLines = groups.map((_: any, gi: number) => {
 .pw-hub-core { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: clamp(140px, 14vw, 180px); aspect-ratio: 1; padding: 14px; border-radius: 999px; background: var(--ed-navy); box-shadow: 0 0 0 8px var(--ed-mist), 0 24px 50px -24px rgba(16,27,52,.6); text-align: center; }
 .pw-hub-core strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(20px, 2vw, 26px); line-height: 1.05; color: #fff; }
 .pw-hub-core span { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--ed-yellow); }
-.pw-group { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 26px); border-radius: 20px; background: #fff; border: 1px solid var(--ed-line); }
+.pw-group { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 26px); border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); }
 .pw-note { max-width: 62ch; margin-top: 18px; font-size: 15px; line-height: 1.55; color: var(--ed-ink-3); }
 
 /* What a company makes of it. */
 .pw-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
-.pw-cards li { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
+.pw-cards li { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.4vw, 28px); border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
 .pw-cards strong { font-size: 19px; color: var(--ed-ink); }
 .pw-how { max-width: 62ch; margin-top: 20px; font-size: 16.5px; line-height: 1.55; color: var(--ed-ink-2); }
 

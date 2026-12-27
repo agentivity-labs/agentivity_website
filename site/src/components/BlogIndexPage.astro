@@ -26,7 +26,7 @@ const posts = all
   .map((post) => (lang === 'en' ? post : translated(post) ?? post))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const href = (post: Post) => (isLang(post, 'fr') ? '/fr/blog/' : '/blog/') + blogSlug(post.id);
-const thumb = (post: Post) => post.data.thumb ?? post.data.image ?? '/og-default.png';
+const thumb = (post: Post) => post.data.thumb ?? post.data.image ?? '/og/site-ai-teams-inside.png';
 const startHere = START_HERE.map((slug) => posts.find((post) => blogSlug(post.id) === slug)).filter((post) => post !== undefined);
 const topics = BLOG_TAGS.filter((tag) => posts.some((post) => post.data.tags.includes(tag)));
 // "The articles are in English for now" only while some still are.
@@ -146,7 +146,7 @@ const schema = {
 .bl-start h2 { margin-bottom: 18px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
 .bl-start ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .bl-start a { display: flex; flex-direction: column; gap: 12px; height: 100%; color: var(--ed-ink); }
-.bl-start img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
+.bl-start img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
 .bl-start strong { font-family: var(--ed-serif); font-weight: 400; font-size: 23px; line-height: 1.12; text-wrap: balance; }
 .bl-start a:hover strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
@@ -165,7 +165,7 @@ const schema = {
 .bl-posts li[hidden] { display: none; }
 .bl-post { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 280px); gap: clamp(20px, 3vw, 40px); align-items: start; padding-block: clamp(26px, 3vw, 38px); color: var(--ed-ink-2); }
 .bl-post-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
-.bl-thumb { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
+.bl-thumb { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
 .bl-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; font-weight: 600; color: var(--ed-ink-3); }
 .bl-tag { padding: 3px 10px; border-radius: 999px; background: var(--ed-mist); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
 .bl-post h2 { font-family: var(--ed-serif); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; color: var(--ed-ink); text-wrap: balance; }
@@ -177,7 +177,7 @@ const schema = {
 @media (max-width: 720px) {
   .bl-start ul { grid-template-columns: minmax(0, 1fr); }
   .bl-start a { flex-direction: row; align-items: center; }
-  .bl-start img { flex: none; width: 112px; border-radius: 12px; }
+  .bl-start img { flex: none; width: 112px; border-radius: 4px; }
   .bl-start strong { font-size: 20px; }
   .bl-tools { flex-direction: column; }
   .bl-rss { margin-left: 0; padding-top: 0; }

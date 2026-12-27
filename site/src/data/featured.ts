@@ -194,4 +194,33 @@ export const featuredBadges: { name: string; html: string }[] = [
     name: 'LaunchBuck',
     html: `<a href="https://launchbuck.com/p/agentivity" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/card-light.png" alt="Agentivity — Featured on LaunchBuck" width="190" height="58" /></a>`,
   },
+  {
+    name: 'Product Launchify',
+    html: `<a 
+  href="https://www.productlaunchify.com/projects/agentivity"
+  target="_blank"
+  rel="noopener noreferrer"
+  title="Featured on Product Launchify"
+  aria-label="Featured on Product Launchify"
+>
+  <img
+    src="/media/badges/productlaunchify-powered-by-light.svg"
+    alt="Featured on Product Launchify"
+    width="231"
+    height="55"
+  />
+</a>`,
+  },
+  {
+    name: 'Kick Product',
+    html: `<a href="https://kickproduct.com/products/agentivity" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/kickproduct-listedbadge.png" alt="Listed on Kick Product" width="250" />
+</a>`,
+  },
+  {
+    name: 'LaunchitX',
+    html: `<a href="https://launchitx.com/projects/agentivity" target="_blank" rel="noopener">
+  <img src="/media/badges/launchitx-featured-light.svg" alt="Featured on LaunchitX" width="200" height="54" />
+</a>`,
+  },
 ];

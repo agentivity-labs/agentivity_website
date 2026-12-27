@@ -11558,20 +11558,20 @@
           ],
           "meta": "Support · deux équipes",
           "href": "/fr/solutions/service-desk",
-          "image": "/media/service-desk-cockpit-desk.webp"
+          "image": "/media/home/cards/service-desk.webp"
         },
         {
-          "name": "Invoice Clerk",
-          "gain": "Chaque facture lue, vérifiée et classée.",
-          "body": "Chaque facture fournisseur est lue, chaque ligne et chaque total recalculés, et une relance déjà classée est reconnue. Un écart est signalé, jamais corrigé.",
+          "name": "theCube",
+          "gain": "Une équipe d'agents construit l'analyse.",
+          "body": "Posez une question métier avec vos mots. Cinq agents IA planifient, interrogent, vérifient et dessinent l'analyse sur le moment. Aucun tableau de bord à construire à l'avance.",
           "points": [
-            "Totaux recalculés",
-            "Doublons repérés",
-            "Vous tranchez les écarts"
+            "Cinq agents IA",
+            "Chaque chiffre issu du SQL",
+            "Aucun tableau de bord à construire"
           ],
-          "meta": "Finance · un agent",
-          "href": "/fr/solutions/invoice-clerk",
-          "image": "/media/invoice-clerk.jpg"
+          "meta": "Données · une VibeApp, 5 agents IA",
+          "href": "/apps/the-cube/",
+          "image": "/media/home/cards/the-cube.webp"
         },
         {
           "name": "Image Creator",
@@ -11584,33 +11584,20 @@
           ],
           "meta": "Marketing · une automatisation",
           "href": "/fr/solutions/image-creator",
-          "image": "/media/image-creator-hero.webp"
+          "image": "/media/home/cards/image-creator.webp"
         },
         {
-          "name": "Trip Planner",
-          "gain": "Un voyage entier, préparé par une équipe.",
-          "body": "Une phrase suffit. Un Trip Manager fait appel aux spécialistes dont le voyage a besoin, et le voyageur choisit chaque partie. Une démonstration : rien n'est vraiment réservé ni payé.",
+          "name": "Trip Agency",
+          "gain": "Une agence de voyage, avec une équipe de 13 agents IA.",
+          "body": "Le conseiller tape le voyage comme le client l'a dit. Les agents demandent, cherchent, proposent et classent le voyage ; le conseiller n'a plus qu'à choisir.",
           "points": [
-            "Une équipe de 13",
-            "Dans votre propre app",
-            "Le voyageur choisit"
+            "13 agents IA",
+            "Dix voyages en même temps",
+            "Le conseiller décide"
           ],
-          "meta": "Particuliers · une équipe de 13",
-          "href": "/fr/solutions/trip-planner",
-          "image": "/media/trip-planner.jpg"
-        },
-        {
-          "name": "Quote Desk",
-          "gain": "Chaque commercial chiffre à votre façon.",
-          "body": "L'IA lit la demande du client. Votre grille tarifaire et vos règles de remise fixent chaque prix, et ce qui va au-delà attend votre responsable commercial.",
-          "points": [
-            "Votre grille tarifaire",
-            "Vos règles de remise",
-            "Validation au-delà"
-          ],
-          "meta": "Ventes · une automatisation",
-          "href": "/fr/solutions/quote-desk",
-          "image": "/media/quote-desk-hero.webp"
+          "meta": "Voyage · une VibeApp, 13 agents IA",
+          "href": "/apps/trip-agency/",
+          "image": "/media/home/cards/trip-agency.webp"
         },
         {
           "name": "CV Screener",
@@ -11623,7 +11610,20 @@
           ],
           "meta": "RH · un workflow",
           "href": "/fr/solutions/cv-screener",
-          "image": "/media/cv-screening.jpg"
+          "image": "/media/home/cards/cv-screener.webp"
+        },
+        {
+          "name": "Shopping Lab",
+          "gain": "Achetez le bon, avec une équipe de 9 agents IA.",
+          "body": "Dites ce que vous voulez acheter. Neuf agents IA lisent les magasins, retrouvent le même produit, lisent les avis et notent chacun.",
+          "points": [
+            "Neuf agents IA",
+            "Chaque magasin lu",
+            "L'acheteur décide"
+          ],
+          "meta": "Achats · une VibeApp, 9 agents IA",
+          "href": "/apps/shopping-lab/",
+          "image": "/media/home/cards/shopping-lab.webp"
         },
         {
           "name": "Contract Checker",
@@ -11639,30 +11639,30 @@
           "image": "/media/contract-checker-decision.webp"
         },
         {
-          "name": "Product Compare Team",
-          "gain": "Une équipe d'achat de neuf spécialistes.",
-          "body": "Deux lisent les pages des magasins eux-mêmes, quatre comparent, lisent les avis et notent, un rédige le rapport avec chaque prix et sa source.",
+          "name": "Momentum",
+          "gain": "Cinq coachs IA. Un plan qui suit votre semaine.",
+          "body": "Dites ce qui a changé, et vos entraînements et vos repas s'adaptent, avec chaque exercice montré en 3D. Une démonstration, pas un avis médical.",
           "points": [
-            "Neuf spécialistes",
-            "Chaque prix sourcé",
-            "L'acheteur choisit"
-          ],
-          "meta": "Ventes · une équipe de 9",
-          "href": "/fr/solutions/product-compare-team",
-          "image": "/media/shopping-lab.jpg"
-        },
-        {
-          "name": "Training Coach",
-          "gain": "Cinq coachs derrière une seule app.",
-          "body": "Exercices, volume et repas planifiés pour la semaine, chaque changement vérifié pour la sécurité et présenté comme une carte à accepter. Une démonstration, pas un avis médical.",
-          "points": [
-            "Cinq coachs",
-            "Sécurité vérifiée",
+            "Cinq coachs IA",
+            "Chaque exercice en 3D",
             "Rien sans votre accord"
           ],
-          "meta": "Particuliers · une équipe de 5",
-          "href": "/fr/solutions/training-coach",
-          "image": "/media/blog/momentum/loop.jpg"
+          "meta": "Sport · une VibeApp, 5 coachs IA",
+          "href": "/apps/momentum/",
+          "image": "/media/home/cards/momentum.webp"
+        },
+        {
+          "name": "Market Copilot",
+          "gain": "L'analyse technique crypto, par une équipe de 5 agents IA.",
+          "body": "Les agents lisent les bougies, placent une position sur le graphique et l'expliquent avec des mots simples. Les chiffres viennent d'un script fixe. Un concept, pas un conseil financier.",
+          "points": [
+            "Cinq agents IA",
+            "Des chiffres issus d'un script",
+            "Expliqué simplement"
+          ],
+          "meta": "Finance · une VibeApp, 5 agents IA",
+          "href": "/apps/market-copilot/",
+          "image": "/media/home/cards/market-copilot.webp"
         }
       ],
       "all": {
@@ -11977,8 +11977,8 @@
       "title": "Tout le monde travaille avec les mêmes équipes IA, sur un seul Desk.",
       "body": "Aujourd'hui, chacun utilise son propre assistant IA, et une même tâche se fait d'autant de façons qu'il y a de personnes. Sur le Desk, tout le monde utilise les mêmes équipes IA, configurées une fois pour les tâches de votre entreprise. On demande avec ses mots ou on choisit une demande toute prête, sans rien construire.",
       "plan": "Le Desk est compris dans Pro et Business, et dans leur essai de 14 jours.",
-      "shot_caption": "Sur le Desk, un collègue demande une image à l'équipe Media Content Creator, et le résultat apparaît à côté de la conversation.",
-      "shot_alt": "Le Desk : une conversation avec l'équipe Media Content Creator, la demande d'image et l'image produite, avec le résultat repris dans le volet de droite",
+      "shot_caption": "Un seul espace pour toute l'entreprise. Ici, le Service Desk : ses équipes IA, ses demandes toutes prêtes et la file telle qu'elle est.",
+      "shot_alt": "Le Service Desk sur le Desk : les équipes IA qui le font tourner, un champ pour dire ce qui se passe, des demandes toutes prêtes pour lancer ou traiter un ticket, la file telle qu'elle est, et qui appeler.",
       "compare": {
         "title": "Pourquoi un seul Desk pour tout le monde ?",
         "columns": [

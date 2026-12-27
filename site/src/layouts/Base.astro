@@ -2,6 +2,7 @@
 import '../styles/main.css';
 import '../styles/editorial.css';
 import '../styles/legacy-pages.css';
+import '../styles/brand.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import EndorselyHead from '../components/EndorselyHead.astro';
 
@@ -28,7 +29,7 @@ const {
   title,
   description,
   lang = 'en',
-  ogImage = '/og-default.png',
+  ogImage = '/og/site-ai-teams-inside.png',
   schema,
   noindex = false,
   look = 'classic',
@@ -39,7 +40,7 @@ const {
 } = Astro.props;
 
 const fontsHref = ownFonts ? ownFonts : look === 'editorial'
-  ? 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap'
+  ? 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@500;600&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap';
 
 // Every address of the site ends with a slash, like the built pages and the sitemap; Vercel redirects the others to it.

@@ -275,7 +275,7 @@ const schema = {
 
 /* ---------- three practices ---------- */
 .sv-practices { display: flex; flex-direction: column; gap: 20px; }
-.sv-practice { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.2fr) minmax(0, 1.1fr); gap: clamp(20px, 3.5vw, 56px); background: #fff; border-radius: 28px; padding: clamp(26px, 3.6vw, 48px); scroll-margin-top: 96px; }
+.sv-practice { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.2fr) minmax(0, 1.1fr); gap: clamp(20px, 3.5vw, 56px); background: #fff; border-radius: 4px; padding: clamp(26px, 3.6vw, 48px); scroll-margin-top: 96px; }
 .sv-practice-mark { display: flex; flex-direction: column; gap: 6px; }
 .sv-practice-numeral { font-family: var(--ed-serif); font-style: italic; font-size: clamp(64px, 7vw, 104px); line-height: .9; color: var(--ed-navy); }
 .sv-practice-name { font-size: 14.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-2); }
@@ -307,7 +307,7 @@ const schema = {
 
 /* ---------- formats ---------- */
 .sv-formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; align-items: stretch; }
-.sv-format { display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--ed-line-2); border-radius: 24px; padding: 30px 28px; color: var(--ed-ink-2); }
+.sv-format { display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--ed-line-2); border-radius: 4px; padding: 30px 28px; color: var(--ed-ink-2); }
 .sv-format-tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--ed-mist); color: var(--ed-ink); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sv-format h3 { font-family: var(--ed-serif); font-size: 40px; line-height: 1; color: var(--ed-ink); }
 .sv-format ul { margin-top: auto; padding-top: 6px; }
@@ -325,12 +325,12 @@ const schema = {
 .sv-reassure li { padding-block: 12px; border-top: 1px solid var(--ed-line-2); font-weight: 600; }
 .sv-reassure li:last-child { border-bottom: 1px solid var(--ed-line-2); }
 
-.sv-form { display: flex; flex-direction: column; gap: 18px; background: #fff; border-radius: 28px; padding: clamp(24px, 3.4vw, 44px); }
+.sv-form { display: flex; flex-direction: column; gap: 18px; background: #fff; border-radius: 4px; padding: clamp(24px, 3.4vw, 44px); }
 .sv-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }
 .sv-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sv-field label { font-size: 15px; font-weight: 600; }
 .sv-field input, .sv-field select, .sv-field textarea {
-  width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 12px;
+  width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 4px;
   border: 1.5px solid var(--ed-line-2); background: #fff; color: var(--ed-ink); font: inherit; font-size: 17px;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -340,7 +340,7 @@ const schema = {
 .sv-submit { align-self: flex-start; border: 0; }
 .sv-form-note { font-size: 14.5px; color: var(--ed-ink-3); }
 .sv-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.sv-form-failed { padding: 14px 16px; border-radius: 12px; background: var(--ed-mist); color: var(--ed-ink); font-weight: 600; }
+.sv-form-failed { padding: 14px 16px; border-radius: 4px; background: var(--ed-mist); color: var(--ed-ink); font-weight: 600; }
 .sv-form-failed a { border-bottom: 1.5px solid currentColor; }
 .sv-form-sent { font-family: var(--ed-serif); font-size: 30px; line-height: 1.15; color: var(--ed-ink); }
 .sv-form.is-sent > :not(.sv-form-sent) { display: none; }
