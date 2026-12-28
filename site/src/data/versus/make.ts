@@ -16,14 +16,14 @@ export const make: VersusPair = {
     slug: 'make',
     tool: 'Make',
     meta: {
-      title: 'Agentivity vs Make: Teams of AI Agents or Scenarios? | Agentivity',
-      description: 'Make connects your apps in visual scenarios. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, with sources.',
+      title: 'Agentivity vs Make AI Agents: Teams or Scenarios? | Agentivity',
+      description: 'Make AI agents or Agentivity? Make connects your apps in visual scenarios, Agentivity builds teams of AI agents used from one Desk. With sources.',
     },
     hero: {
       eyebrow: 'Compare',
       h1: 'Agentivity vs Make.',
       accent: 'Which one fits your work?',
-      sub: 'Both have visual automations and AI agents. The biggest difference is where they start from: a scenario that moves data between your apps, or a team of AI agents that your company uses every day.',
+      sub: 'Both have visual automations and AI agents. The biggest difference is where they start from: a scenario that moves data between your apps, or a team of AI agents that your company uses every day. If you are looking at Make AI agents, that is the choice to make first.',
       them: 'an automation tool. You connect apps in visual scenarios, and AI agents now sit on the same canvas. Its library of apps is very large.',
       us: 'built around teams of AI agents that work with your people and your systems, on several levels. Agents answer with real screens, your colleagues use them in the Desk, and a team can become your own application.',
       shot: en.company,

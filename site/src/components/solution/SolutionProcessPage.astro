@@ -15,6 +15,7 @@ import { useTranslations, getLocalePath, type Lang } from '../../i18n/utils';
 import { solutionStrings } from './strings';
 import { solutionArticles } from '../../data/solution-articles';
 import { appPagesById } from '../../lib/integrations';
+import { linkHtml, linkText } from '../../lib/links';
 
 interface CaseHero { eyebrow: string; h1: string; h1_accent: string; lead: string; facts: { label: string; value: string }[] }
 interface Props {
@@ -50,7 +51,7 @@ const firstSentences = (text: string, max: number) => {
   return (out || text.slice(0, max - 1) + '…').trim();
 };
 const title = Astro.props.title ?? pg.meta?.title ?? `${plain(pg.title)} | Agentivity`;
-const description = Astro.props.description ?? pg.meta?.description ?? firstSentences(pg.lead, 160);
+const description = Astro.props.description ?? pg.meta?.description ?? firstSentences(linkText(pg.lead), 160);
 
 const media = (path: string) => '/media/process/' + path;
 const people = pr.people.filter((p: any) => !p.outside);
@@ -87,7 +88,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
     {isCase && caseHero
       ? <h1>{caseHero.h1} <em class="ed-mark">{caseHero.h1_accent}</em></h1>
       : <h1 set:html={pg.title} />}
-    <p class="sp-lead">{isCase && caseHero ? caseHero.lead : pg.lead}</p>
+    <p class="sp-lead" set:html={linkHtml(isCase && caseHero ? caseHero.lead : pg.lead)} />
     <div class="sp-act">
       <a class="ed-btn ed-btn--navy" href="#study">{pg.cta.label}</a>
       <button class="ed-btn ed-btn--line" type="button" data-watch>▶ {pg.cta.second}</button>
@@ -101,7 +102,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
       <div><b>{agentSteps.length}</b>{s.agent_steps}</div>
     </div>
     <dl class="sp-facts">
-      {(isCase && caseHero ? caseHero.facts.map((f) => [f.label, f.value]) : pg.facts).map(([k, v]: string[]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {(isCase && caseHero ? caseHero.facts.map((f) => [f.label, f.value]) : pg.facts).map(([k, v]: string[]) => <div><dt>{k}</dt><dd set:html={linkHtml(v)} /></div>)}
     </dl>
   </section>
 
@@ -214,7 +215,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
               {teamArticle && <p class="ed-sec-sub">{teamArticle.before} <a class="ed-link" href={teamArticle.href}>{teamArticle.label}</a>.</p>}
             </header>
             <ul class="sp-team">
-              {pg.team.members.map(([name, what]: string[]) => <li><span class="sp-ag"><img src={media('logos/agentivity-white.svg')} alt="" width="19" height="19" /></span><div><b>{name}</b><p>{what}</p></div></li>)}
+              {pg.team.members.map(([name, what]: string[]) => <li><span class="sp-ag"><img src={media('logos/agentivity-white.svg')} alt="" width="19" height="19" /></span><div><b>{name}</b><p set:html={linkHtml(what)} /></div></li>)}
             </ul>
             <ul class="sp-rules">{pg.team.rules.map((rule: string) => <li>✓ {rule}</li>)}</ul>
           </div>
@@ -245,7 +246,7 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
       <p class="ed-sec-sub">{pg.delivery.lead}</p>
     </header>
     <ol class="sp-steps">
-      {pg.delivery.steps.map(([name, what]: string[], i: number) => <li><b><span>{i + 1}</span>{name}</b><p>{what}</p></li>)}
+      {pg.delivery.steps.map(([name, what]: string[], i: number) => <li><b><span>{i + 1}</span>{name}</b><p set:html={linkHtml(what)} /></li>)}
     </ol>
     {isCase
       ? <p class="sp-solution-link"><a class="ed-btn ed-btn--navy" href={local('/solutions/' + pg.slug)}>{s.case_link}</a></p>
@@ -450,5 +451,5 @@ const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/f
   .sp-facts > div:last-child { border-bottom: 0; }
 }
 /* Links written into a text (set:html): underlined like the links of the articles. */
-.sp-app-h h3 :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.sp-app-h h3 :global(a), .sp-lead :global(a:not([class])), .sp-facts dd :global(a:not([class])), .sp-team :global(p a:not([class])), .sp-steps :global(p a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

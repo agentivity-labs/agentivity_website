@@ -1,6 +1,6 @@
 app: Outlook
-title: 'Outlook AI Agents: Emails Sorted and Answered | Agentivity'
-description: An Outlook AI agent finds, reads and sorts your emails, drafts the replies a person sends, and sends emails with the files your automations make.
+title: 'Outlook Automation With AI Agents | Agentivity'
+description: 'Outlook automation with an AI agent: it finds, reads and sorts your emails, drafts the replies a person sends, and sends emails with files attached.'
 h1: Outlook
 h1_accent: AI agents
 promise: Every email read,
@@ -80,7 +80,7 @@ hub:
     note: Only when it is urgent.
 example:
   title: One example
-  body: A support mailbox where every email gets a reply ready.
+  body: A support mailbox where every email gets a reply ready. This Outlook automation starts with a new email and ends with a reply in Drafts that a person checks and sends.
   steps:
   - 'A customer writes to your support address: the new email starts the automation, with its sender, its subject and its body as text.'
   - An agent reads it, finds the answer in your knowledge base, and decides whether it is urgent.

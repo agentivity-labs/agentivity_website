@@ -9,6 +9,7 @@ import SiteFooter from './SiteFooter.astro';
 import GitHubIcon from './GitHubIcon.astro';
 import SolutionsSignup from './SolutionsSignup.astro';
 import LessonsCity from './LessonsCity.astro';
+import AgenticOsStack from './AgenticOsStack.astro';
 import type { Lang } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
 import { blogSlug, isLang } from '../lib/blog';
@@ -43,6 +44,8 @@ const CITY_NAMES = {
 const city = blogSlug(post.id) === 'what-2026-taught-us-about-ai-agents'
   ? toc.filter((heading) => /^\d+\.\s/.test(heading.text)).map((heading, i) => ({ name: CITY_NAMES[lang === 'fr' ? 'fr' : 'en'][i] ?? heading.text.replace(/^\d+\.\s*/, ''), href: '#' + heading.slug }))
   : [];
+// The agentic OS article opens on its five floors in 3D (Media's live figure, 2026-12-27), in English or in French.
+const stack = blogSlug(post.id) === 'what-is-an-agentic-operating-system';
 
 const posting = {
   '@context': 'https://schema.org',
@@ -114,6 +117,7 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 
   <div class="ed-wrap bp-layout">
     {city.length > 0 && <div class="bp-full"><LessonsCity lessons={city} lang={lang === 'fr' ? 'fr' : 'en'} label={lang === 'fr' ? "Une ville de huit quartiers, un par leçon de cet article." : "A city of eight districts, one per lesson of this article."} /></div>}
+    {stack && <div class="bp-full"><AgenticOsStack lang={lang === 'fr' ? 'fr' : 'en'} /></div>}
     <article class="bp-prose">
       <Content />
       <p class="bp-follow">{p.follow.before}<a href={t.site.linkedin_href} target="_blank" rel="noopener">{p.follow.link}</a>{p.follow.after}</p>
@@ -183,6 +187,30 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 <SiteFooter lang={lang} />
 
 </Base>
+
+<script>
+  // A heavy animated figure (data-anim on its img and sources) shows its still first; its animation is loaded when the
+  // reader comes near it, then put in place once loaded, at the same size: the page does not move. Never under reduced motion.
+  const anims = [...document.querySelectorAll<HTMLImageElement>('.bp-prose img[data-anim]')];
+  if (anims.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        const img = e.target as HTMLImageElement;
+        const sources = [...(img.parentElement?.querySelectorAll<HTMLSourceElement>('source[data-anim]') ?? [])];
+        const chosen = sources.find((s) => matchMedia(s.media).matches);
+        const pre = new Image();
+        pre.onload = () => {
+          sources.forEach((s) => { s.srcset = s.dataset.anim!; });
+          img.src = img.dataset.anim!;
+        };
+        pre.src = (chosen ?? img).dataset.anim!;
+      }
+    }, { rootMargin: '400px 0px' });
+    anims.forEach((img) => io.observe(img));
+  }
+</script>
 
 <style>
 /* The page clips what overflows like the others, without being a scroll box: the side column stays in view. */

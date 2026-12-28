@@ -1,7 +1,8 @@
 ---
 title: "How to organize a large AI agent team, so everyone can see who does what"
-seoTitle: "How to Organize a Large AI Agent Team With Groups"
+seoTitle: "Multi-Agent Architecture: Group a Large AI Team"
 description: "Past eight agents, an AI team gets hard to read. How to group agents like departments, name the groups well, and when a team inside a team is better."
+seoDescription: "Past eight agents, a multi-agent architecture gets hard to read. How to group agents like departments, name the groups, and when to nest a team."
 pubDate: 2026-10-31
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -26,7 +27,7 @@ faq:
 
 A large AI agent team is easy to build and hard to explain. You add one specialist, then another, and the work gets better. But one day a colleague asks who does what, and you need ten minutes to answer.
 
-To organize a large AI agent team, put the agents into groups by the job they share, like departments in a company. Name each group after what it delivers. Groups make the team easy to read, and they do not change how the agents work together.
+To organize a large AI agent team, put the agents into groups by the job they share, like departments in a company. Name each group after what it delivers. In a multi-agent architecture, groups make the team easy to read, and they do not change how the agents work together.
 
 That last point surprises people. If the agents work in the same way, why take the time? Because you are the one who has to find the problem when an answer is wrong.
 
@@ -111,7 +112,7 @@ At some point, a group is not enough. Imagine that Booking grows, and that its a
 <figcaption>A group helps you read the team. A team inside a team works in its own way.</figcaption>
 </figure>
 
-Then make it a team of its own, and [add that team to the larger one as a member](/docs/teams/put-a-team-in-a-team/). It works in its own way, and it gives one answer to the manager. You can also test it alone, and use it again in another team.
+Then change the multi-agent architecture itself: make it a team of its own, and [add that team to the larger one as a member](/docs/teams/put-a-team-in-a-team/). It works in its own way, and it gives one answer to the manager. You can also test it alone, and use it again in another team.
 
 But do not do it only to make the drawing smaller. Each team inside a team adds calls to the AI model for the same request. So start with a group, and change it only when the work asks for it.
 

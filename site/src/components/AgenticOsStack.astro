@@ -1,0 +1,502 @@
+---
+// The figure at the top of "What is an agentic operating system?" (2026-12-27, Media's spec SPEC-live-3d.md, figure approved
+// by the founder the same day): the system in five floors, 00 Kernel to 04 Custom agentic applications, drawn in perspective
+// on a canvas with no 3D library, and what connects to it (people, your software, other companies). Nothing moves by itself:
+// the tower turns only by hand, a floor opens on a click or a tap, and an open floor works while it stays open.
+// The five floors and their notes are real HTML (buttons, a region with the texts and lists), so the keyboard, screen readers
+// and search engines have them all; the page scrolls over the figure (no wheel handler, only a sideways drag turns it).
+// Reduced motion: floors open at once and stay still. Off screen or tab hidden: no frame runs. No script: Media's still.
+// Family: LessonsCity.astro (same colours, same font, same stage + canvas + overlays + noscript).
+
+interface Props { lang?: 'en' | 'fr'; }
+const { lang = 'en' } = Astro.props;
+// Every word of the figure, by language (French from Content & CRO, WORDS-FR.md section 4, 2026-12-28).
+const TEXTS = {
+  en: {
+    floors: [
+      { n: '00', name: 'Kernel', text: 'Everything relies on it. It starts the work, passes it from one to the next, checks the rights, connects the outside and keeps a record.' },
+      { n: '01', name: 'Building blocks', text: 'What people build with: agents, teams, automations, data and tools. The box is the same for every company. What each one builds with it is its own.' },
+      { n: '02', name: 'Workplace', text: 'Where people ask, build, follow and manage. Everyone finds the screen that fits their role.' },
+      { n: '03', name: 'Your organisation', text: 'The agents and automations that your company has built, and that really run. Each department has its own space.' },
+      { n: '04', name: 'Custom agentic applications', text: 'Apps made for one use, with your agents behind them: for your teams, for your customers, or as the product you sell.' },
+    ],
+    kernel: ['Orchestration', 'Scheduling and triggers', 'Identity and permissions', 'Guardrails and limits', 'Observability', 'LLM providers', 'MCP', 'A2A', 'Connectors', 'Storage and memory', 'AG-UI'],
+    blocks: ['Agents', 'Teams', 'Automations', 'Data', 'Tools', 'Prompts', 'Policies', 'Forms and approvals', 'Widgets', 'Templates'],
+    env: ['Portal', 'Studio', 'Monitoring', 'Administration'],
+    spaces: [
+      ['Finance', 'Accounts payable clerk, Reconciliation clerk, Close coordinator'],
+      ['Purchasing', 'Intake, Budget controller, Buyer’s assistant'],
+      ['Sales', 'Sales assistant, Contract writer, Order desk'],
+      ['Customer service', 'Intake, Investigator, Resolver'],
+      ['HR', 'Writer, Recruiting coordinator, Onboarding coordinator · closed space'],
+    ] as [string, string][],
+    org: [
+      { a: ['Accounts payable clerk', 'Reconciliation clerk', 'Close coordinator'], m: ['Invoice matching', 'Month-end start'], d: ['Budgets', 'Invoices'] },
+      { a: ['Intake', 'Budget controller', 'Buyer’s assistant'], m: ['Approval threshold', 'Supplier reminder'], d: ['Contracts', 'Purchasing policy'] },
+      { a: ['Sales assistant', 'Contract writer', 'Order desk'], m: ['Quote from the price list', 'Payment reminder'], d: ['Price list', 'Customers'] },
+      { a: ['Intake', 'Investigator', 'Resolver'], m: ['Acknowledgement', 'Monthly trend'], d: ['Cases', 'Warranty rules'] },
+      { a: ['Writer', 'Recruiting coordinator', 'Onboarding coordinator'], m: ['Interview booking', 'Trial period date'], d: ['HR rules', 'Templates'] },
+    ],
+    apps: ['Customer app', 'Internal app', 'Partner app', 'Your product'], // drawn as a phone, a dashboard, a tablet, a web page
+    around: [
+      ['People', 'They ask, decide and answer for the results. They use the system and are not a part of it.'],
+      ['Your software', 'The ERP, the CRM and the others stay, and keep the official records. The kernel connects to them.'],
+      ['Other companies', 'Their systems and their agents connect to yours, each with its own key and limited rights.'],
+    ] as [string, string][],
+    systems: ['ERP', 'CRM', 'HR', 'E-mail', 'Documents'],
+    companies: ['Customer', 'Supplier', 'Partner'],
+    label: 'The agentic operating system in five floors: 00 Kernel, 01 Building blocks, 02 Workplace, 03 Your organisation, 04 Custom agentic applications. Around it: employees and app users, your software linked to the connectors, and the agents of other companies linked by A2A.',
+    title: 'The agentic operating system',
+    legend: ['Agent', 'Automation', 'Data'],
+    hint: 'Click a floor to open it. Drag to turn.', hintTouch: 'Tap a floor to open it. Swipe sideways to turn.',
+    caption: 'An agentic operating system, floor by floor, and what connects to it.', how: 'Click a floor or a sphere to open it.', howTouch: 'Tap a floor or a sphere to open it.',
+    openFloor: 'Open a floor', openNote: 'The open floor', connects: 'What connects to it', hide: 'Hide connections', show: 'Show connections',
+    allFloors: 'All floors', close: 'Close', example: 'EXAMPLE', employees: 'Employees', appUsers: 'App users', yourSoftware: 'YOUR SOFTWARE', otherCompanies: 'OTHER COMPANIES',
+  },
+  fr: {
+    floors: [
+      { n: '00', name: 'Noyau', text: 'Tout repose sur lui. Il lance le travail, le passe de l’un à l’autre, vérifie les droits, relie l’extérieur et garde une trace.' },
+      { n: '01', name: 'Briques', text: 'Ce avec quoi on construit : agents, équipes, automatisations, données et outils. La boîte est la même pour tout le monde. Ce que chacun en fait lui appartient.' },
+      { n: '02', name: 'Lieu de travail', text: 'L’endroit où l’on demande, construit, suit et gère. Chacun y trouve l’écran qui correspond à son rôle.' },
+      { n: '03', name: 'Votre organisation', text: 'Les agents et les automatisations que votre entreprise a construits, et qui tournent vraiment. Chaque département a son propre espace.' },
+      { n: '04', name: 'Applications agentiques sur mesure', text: 'Des applications faites pour un usage, avec vos agents derrière : pour vos équipes, pour vos clients, ou comme produit que vous vendez.' },
+    ],
+    kernel: ['Orchestration', 'Planification et déclencheurs', 'Identités et droits', 'Garde-fous et limites', 'Observabilité', 'Fournisseurs de LLM', 'MCP', 'A2A', 'Connecteurs', 'Stockage et mémoire', 'AG-UI'],
+    blocks: ['Agents', 'Équipes', 'Automatisations', 'Données', 'Outils', 'Prompts', 'Règles', 'Formulaires et validations', 'Widgets', 'Templates'],
+    env: ['Portail', 'Studio', 'Monitoring', 'Administration'],
+    spaces: [
+      ['Finance', 'Comptable fournisseurs, Rapprochement bancaire, Coordination de la clôture'],
+      ['Achats', 'Accueil des demandes, Contrôle du budget, Assistant acheteur'],
+      ['Ventes', 'Assistant commercial, Rédaction des contrats, Gestion des commandes'],
+      ['Service client', 'Accueil des demandes, Enquête, Résolution'],
+      ['RH', 'Rédaction, Coordination du recrutement, Coordination de l’intégration · espace fermé'],
+    ] as [string, string][],
+    org: [
+      { a: ['Comptable fournisseurs', 'Rapprochement bancaire', 'Coordination de la clôture'], m: ['Contrôle des factures', 'Lancement du début de mois'], d: ['Budgets', 'Factures'] },
+      { a: ['Accueil des demandes', 'Contrôle du budget', 'Assistant acheteur'], m: ['Seuil de validation', 'Relance fournisseur'], d: ['Contrats', 'Politique d’achat'] },
+      { a: ['Assistant commercial', 'Rédaction des contrats', 'Gestion des commandes'], m: ['Devis selon la grille tarifaire', 'Relance de paiement'], d: ['Grille tarifaire', 'Clients'] },
+      { a: ['Accueil des demandes', 'Enquête', 'Résolution'], m: ['Accusé de réception', 'Tendance du mois'], d: ['Dossiers', 'Règles de garantie'] },
+      { a: ['Rédaction', 'Coordination du recrutement', 'Coordination de l’intégration'], m: ['Prise de rendez-vous', 'Date de fin d’essai'], d: ['Règles RH', 'Modèles'] },
+    ],
+    apps: ['Appli client', 'Appli interne', 'Appli partenaire', 'Votre produit'],
+    around: [
+      ['Les personnes', 'Elles demandent, décident et répondent des résultats. Elles utilisent le système et n’en font pas partie.'],
+      ['Vos logiciels', 'L’ERP, le CRM et les autres restent, et gardent les données officielles. Le noyau s’y connecte.'],
+      ['Les autres entreprises', 'Leurs systèmes et leurs agents se connectent aux vôtres, chacun avec sa propre clé et des droits limités.'],
+    ] as [string, string][],
+    systems: ['ERP', 'CRM', 'RH', 'E-mail', 'Documents'],
+    companies: ['Client', 'Fournisseur', 'Partenaire'],
+    label: 'Le système d’exploitation agentique en cinq étages : 00 Noyau, 01 Briques, 02 Lieu de travail, 03 Votre organisation, 04 Applications agentiques sur mesure. Autour : les collaborateurs et les utilisateurs des applications, vos logiciels reliés aux connecteurs, et les agents d’autres entreprises reliés par A2A.',
+    title: 'Le système d’exploitation agentique',
+    legend: ['Agent', 'Automatisation', 'Données'],
+    hint: 'Cliquez sur un étage. Glissez pour tourner.', hintTouch: 'Touchez un étage. Glissez pour tourner.',
+    caption: 'Un système d’exploitation agentique, étage par étage, et ce qui s’y connecte.', how: 'Cliquez sur un étage ou une sphère pour l’ouvrir.', howTouch: 'Touchez un étage ou une sphère pour l’ouvrir.',
+    openFloor: 'Ouvrir un étage', openNote: 'L’étage ouvert', connects: 'Ce qui s’y connecte', hide: 'Masquer les connexions', show: 'Afficher les connexions',
+    // The six words below confirmed by Content & CRO (WORDS-FR.md section 5, 2026-12-28).
+    allFloors: 'Tous les étages', close: 'Fermer', example: 'EXEMPLE', employees: 'Collaborateurs', appUsers: 'Utilisateurs', yourSoftware: 'VOS LOGICIELS', otherCompanies: 'AUTRES ENTREPRISES',
+  },
+};
+const T = TEXTS[lang];
+const FLOORS = T.floors;
+const SPACES = T.spaces;
+const AROUND = T.around;
+const LISTS = [T.kernel, T.blocks, T.env, null, T.apps];
+const label = T.label;
+const data = { floors: FLOORS, kernel: T.kernel, blocks: T.blocks, env: T.env, spaces: SPACES.map(([s]) => s), apps: T.apps, org: T.org, systems: T.systems, companies: T.companies,
+  ui: { hintTouch: T.hintTouch, howTouch: T.howTouch, hide: T.hide, show: T.show, example: T.example, employees: T.employees, appUsers: T.appUsers, yourSoftware: T.yourSoftware, otherCompanies: T.otherCompanies } };
+---
+<figure class="aos" data-aos={JSON.stringify(data)}>
+  <div class="aos-stage">
+    <canvas class="aos-canvas" role="img" aria-label={label}></canvas>
+    <noscript>
+      <img src={lang === 'fr' ? '/media/blog/agentic-os/fr-stack-blue-1600x720.webp' : '/media/blog/agentic-os/stack-blue-1600x720.webp'} alt={label} width="1600" height="720" />
+    </noscript>
+    <p class="aos-title">{T.title}</p>
+    <p class="aos-legend" aria-hidden="true"><svg width="18" height="18" viewBox="-12 -12 24 24"><path d="M0 -11L9.5 -5.5V5.5L0 11L-9.5 5.5V-5.5Z" fill="#9CC2FF"/></svg>{T.legend[0]} <svg width="18" height="18" viewBox="-12 -12 24 24"><rect x="-10" y="-10" width="20" height="20" rx="3.5" fill="#4D8DFF" stroke="#D3E3FF" stroke-width="1.4"/><g fill="#0C1A3C" stroke="#0C1A3C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M-3.6 0H-.8V-4.4H2.4M-.8 0V4.4H2.4"/><rect x="-9.8" y="-2.6" width="5.2" height="5.2" rx="1.1"/><rect x="2.6" y="-7" width="5.2" height="5.2" rx="1.1"/><rect x="2.6" y="1.8" width="5.2" height="5.2" rx="1.1"/></g></svg>{T.legend[1]} <i></i>{T.legend[2]}</p>
+    <p class="aos-hint" aria-hidden="true">{T.hint}</p>
+    <div class="aos-keys" role="group" aria-label={T.openFloor}>
+      {FLOORS.map((floor, i) => <button type="button" data-f={i} aria-expanded="false" aria-controls="aos-note">{floor.n} {floor.name}</button>)}
+      <button type="button" data-f="5" aria-expanded="false" aria-controls="aos-note">{T.connects}</button>
+    </div>
+    <button class="aos-conn" type="button" aria-pressed="true">{T.hide}</button>
+    <div class="aos-side" id="aos-note" role="region" aria-live="polite" aria-label={T.openNote}>
+      {FLOORS.map((floor, i) => (
+        <section class="aos-note" data-note={i} hidden>
+          <div class="aos-h"><span class="aos-num">{floor.n}</span>{floor.name}</div>
+          <p>{floor.text}</p>
+          {i === 3 ? (
+            <>
+              <p class="aos-ex">{T.example}</p>
+              <ul class="aos-one">{SPACES.map(([space, agents]) => <li>{space}<small>{agents}</small></li>)}</ul>
+            </>
+          ) : (
+            <ul class={i === 2 || i === 4 ? 'aos-one' : undefined}>{LISTS[i]!.map((item) => <li>{item}</li>)}</ul>
+          )}
+          <button class="aos-back" type="button">{T.allFloors}</button>
+        </section>
+      ))}
+      <section class="aos-note" data-note="5" hidden>
+        <div class="aos-h">{T.connects}</div>
+        <ul class="aos-one">{AROUND.map(([who, what]) => <li>{who}<small>{what}</small></li>)}</ul>
+        <button class="aos-back" type="button">{T.close}</button>
+      </section>
+    </div>
+  </div>
+  <figcaption>{T.caption} <span class="aos-how">{T.how}</span></figcaption>
+</figure>
+
+<script>
+// @ts-nocheck — a port of Media's approved draft (live-approved-2026-12-27.html); its drawing code is kept as it was.
+function init(fig) {
+  const D = JSON.parse(fig.dataset.aos || '{}');
+  const stage = fig.querySelector('.aos-stage');
+  const canvas = fig.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  fig.classList.add('is-live');
+  const touch = matchMedia('(hover: none)').matches;
+  if (touch) {
+    fig.querySelector('.aos-hint').textContent = D.ui.hintTouch;
+    fig.querySelector('.aos-how').textContent = D.ui.howTouch;
+  }
+
+const C={slabTop:'#23272D',slabRight:'#1D2026',slabLeft:'#15171C',unlit:['#3A3F47','#30343C','#262A30'],calm:['#4A4F58','#363B43','#2A2E35'],
+ lit:['#9CC2FF','#2F63E8','#2450C4'],mid:['#4D8DFF','#2A56CC','#1E3FA8'],teal:'#4D8DFF',ink:'#0F1114',txt:'#EEF3FC'};
+const GEO=[{S:720,z:0},{S:600,z:140},{S:490,z:270},{S:420,z:400},{S:280,z:610}];
+const FLOORS=D.floors.map((F,i)=>({...F,...GEO[i]}));
+const KPOS=[[0,0,1],[1,0,1],[2,0,1],[3,0,1],[0,1,1],[1,1,1],[2,1,1],[3,1,1],[0,2,1],[1,2,2],[3,2,1]];
+const KERNEL=D.kernel.map((l,i)=>[l,...KPOS[i]]);
+const BLOCKS=D.blocks,ENV=D.env,APPS=D.apps;
+const SPACES=D.spaces.map(s=>[s]);
+const ORG=D.org;
+const FF='"Hanken Grotesk","Segoe UI",Roboto,Helvetica,Arial,sans-serif';let RES=250;const NARROW=()=>W<700;
+const PITCH=30*Math.PI/180,SIN=Math.sin(PITCH),COS=Math.cos(PITCH),TH=14;
+function seeded(seed){return()=>((seed=(seed*1664525+1013904223)%4294967296)/4294967296);}
+const rand=seeded(7);
+const items=[],districts=[];
+(function(){
+ let S=FLOORS[0].S,m=30,g=14,c=(S-2*m-3*g)/4,c3=(S-2*m-2*g)/3;
+ KERNEL.forEach(([l,i,j,sp])=>items.push({f:0,x:-S/2+m+i*(c+g),y:-S/2+m+j*(c3+g),w:c*sp+g*(sp-1),d:c3,h:16,col:'calm',label:l}));
+ S=FLOORS[1].S;m=36;g=18;const cw=(S-2*m-4*g)/5,cd=(S-2*m-g)/2;
+ BLOCKS.forEach((l,i)=>{const col=i%5,row=Math.floor(i/5),d=cd*.62;items.push({f:1,x:-S/2+m+col*(cw+g),y:-S/2+m+row*(cd+g)+(cd-d)/2,w:cw,d,h:30,col:'calm',label:l});});
+ S=FLOORS[2].S;m=40;g=28;c=(S-2*m-g)/2;
+ ENV.forEach((l,i)=>items.push({f:2,x:-S/2+m+(i%2)*(c+g),y:-S/2+m+Math.floor(i/2)*(c+g),w:c,d:c,h:12,col:'calm',label:l,screen:true}));
+ S=FLOORS[3].S;m=18;g=16;const r0=(S-2*m-g)*.5,r1=S-2*m-g-r0,NS=34;
+ [[0,0,1/3],[1/3,0,1/3],[2/3,0,1/3],[0,1,1/2],[1/2,1,1/2]].forEach(([fx,row,fw],k)=>{const W_=S-2*m;const x0=-S/2+m+fx*W_+(fx>0?g/2:0),w=fw*W_-(fx>0&&fx+fw<1?g:g/2);
+  const y0=-S/2+m+(row?r0+g:0),d=row?r1:r0;districts.push({k,x:x0,y:y0,w,d,name:SPACES[k][0],closed:k===4,ns:NS});
+  const p=10,gg=8,nx=row?4:2,ny=row?2:4,tw=(w-2*p-(nx-1)*gg)/nx,td=(d-NS-p-(ny-1)*gg)/ny;
+  const slots=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)slots.push([i,j]);slots.sort(()=>rand()-.5);
+  const O=ORG[k],seq=[['agent',O.a[0]],['auto',O.m[0]],['agent',O.a[1]],['data',O.d[0]],['auto',O.m[1]],['agent',O.a[2]],['data',O.d[1]]];
+  seq.forEach(([kind,label],n)=>{const [i,j]=slots[n];const h=kind==='data'?10:0;
+   items.push({f:3,x:x0+p+i*(tw+gg),y:y0+p+j*(td+gg),w:tw,d:td,h,col:kind==='agent'?'lit':kind==='auto'?'mid':'unlit',district:k,kind,label});});});
+ S=FLOORS[4].S;APPS.forEach((l,i)=>{const w=116,[a,b]=[[0,1],[0,0],[1,0],[1,1]][i];items.push({f:4,x:-S/2+16+a*(w+16),y:-S/2+16+b*(w+16),w,d:w,h:0,label:l,app:true,k:i});});
+})();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let NOTXT=false,W=0,H=0,dpr=1,scale=1,cx=0,cy=0,A=Math.PI/4,open=-1,hover=-1,OFF=[0,0,0,0,0],DIM=[1,1,1,1,1];
+let con=true,CN=1,CF=1,CT0=-1e9,FIT0,FIT1,note=false,extHit=[];const ZSPH=476,ZFAR=548,RS=37;
+const SYSTEMS=D.systems,COMPANIES=D.companies;
+let ZM=1,FX=0,FY=0,DX=0,DY=0;
+const CAM=2100,KP=(yr,z)=>CAM/(CAM-(yr*COS+(z-300)*SIN));
+const P=(x,y,z,a=A)=>{const xr=x*Math.cos(a)-y*Math.sin(a),yr=x*Math.sin(a)+y*Math.cos(a),k=KP(yr,z);const bx=cx+xr*scale*k,by=cy+(yr*SIN-(z-300)*COS)*scale*k-300*COS*scale;return{x:FX+(bx-FX)*ZM+DX,y:FY+(by-FY)*ZM+DY,depth:yr};};
+function fit(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;RES=NARROW()?0:250;dpr=Math.min(2,devicePixelRatio||1);canvas.width=W*dpr;canvas.height=H*dpr;
+ const pts=[];FLOORS.forEach((F,f)=>{const h=F.S/2,zt=F.z+(f===4?90:f===3?118:34)+(f>0?130:0),zb=F.z-TH-8-(f<4?104:0);for(const [x,y] of [[-h,-h],[h,-h],[h,h],[-h,h]]){pts.push([x,y,zb]);pts.push([x,y,zt]);}});
+ const solve=pts=>{const sx=[],sy=[];for(let n=0;n<24;n++){const a=n/24*Math.PI*2;for(const [x,y,z] of pts){const xr=x*Math.cos(a)-y*Math.sin(a),yr=x*Math.sin(a)+y*Math.cos(a),k=KP(yr,z);sx.push(xr*k);sy.push((yr*SIN-(z-300)*COS)*k-300*COS);}}
+ const minX=Math.min(...sx),maxX=Math.max(...sx),minY=Math.min(...sy),maxY=Math.max(...sy);
+ const aw=Math.max(200,W-RES),sc=Math.min(aw*.99/(maxX-minX),H*.97/(maxY-minY));
+ return{s:sc,x:Math.max(aw/2,(W-RES)/2)-(minX+maxX)/2*sc+Math.min(60,W*.04),y:H/2-(minY+maxY)/2*sc};};
+ FIT0=solve(pts);FIT1=solve(pts.concat([[-300,ZFAR],[340,ZFAR],[ZFAR,-210],[ZFAR,210]].map(([x,y])=>[x,y,-TH])));frame();}
+function frame(){if(!FIT0)return;const m=(k)=>FIT0[k]+(FIT1[k]-FIT0[k])*CN;scale=m('s');cx=m('x');cy=m('y');}
+function poly(p,fill,stroke,lw){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}}
+function box(x,y,w,d,z0,z1,cols,edge){const c=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]],lo=c.map(([a,b])=>P(a,b,z0)),hi=c.map(([a,b])=>P(a,b,z1));
+ for(let i=0;i<4;i++){const j=(i+1)%4,ex=c[j][0]-c[i][0],ey=c[j][1]-c[i][1],nx=ey,ny=-ex;{const q=[lo[i],lo[j],hi[j]];if((q[1].x-q[0].x)*(q[2].y-q[0].y)-(q[1].y-q[0].y)*(q[2].x-q[0].x)<=0)continue;}
+  poly([lo[i],lo[j],hi[j],hi[i]],(nx*Math.cos(A)-ny*Math.sin(A))>0?cols[1]:cols[2]);}poly(hi,cols[0],edge,1);return hi;}
+const Z=f=>FLOORS[f].z+OFF[f];
+function text(s,x,y,sz,col,al='left',w=600){ctx.font=`${w} ${sz}px ${FF}`;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function pin(x,y,n,r,hot){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=hot?C.teal:C.ink;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=C.teal;ctx.stroke();
+ ctx.fillStyle=hot?C.ink:C.teal;ctx.font=`600 ${Math.round(r*.78)}px ui-monospace,Consolas,monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,x,y+.5);}
+function line(a,b,col,lw,dash){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();}
+function slabPoly(f){const h=FLOORS[f].S/2,z=Z(f);return[[-h,-h],[h,-h],[h,h],[-h,h]].map(([a,b])=>P(a,b,z));}
+// The direction of each name is chosen once, at the starting angle, and then stays fixed on its block: it turns with the tower.
+const FLATC=new Map(),A0=Math.PI/4;
+function flat(s,x,y,w,d,z,col,maxU=26,minPx=7.5,wt=700){if(NOTXT)return;
+ const vec=a=>{const o=P(x,y,z,a),px=P(x+1,y,z,a),py=P(x,y+1,z,a);return[{x:px.x-o.x,y:px.y-o.y,L:w},{x:py.x-o.x,y:py.y-o.y,L:d}];};
+ const key=s+'|'+x.toFixed(1)+'|'+y.toFixed(1);let ch=FLATC.get(key);
+ if(!ch){const E=vec(A0);let best=null;for(const ax of [0,1])for(const su of [1,-1])for(const sv of [1,-1]){const U=E[ax],V=E[1-ax],u={x:U.x*su,y:U.y*su},v={x:V.x*sv,y:V.y*sv};
+   if(u.x*v.y-u.y*v.x<=0||u.x<=0)continue;const sc=u.x/Math.hypot(u.x,u.y)+(U.L>=V.L?.25:0);if(!best||sc>best.sc)best={ax,su,sv,sc};}if(!best)return false;ch=best;FLATC.set(key,ch);}
+ const E=vec(A),U=E[ch.ax],V=E[1-ch.ax],u={x:U.x*ch.su,y:U.y*ch.su},v={x:V.x*ch.sv,y:V.y*ch.sv},Lu=U.L,Lv=V.L;ctx.font=`${wt} 10px ${FF}`;const words=s.split(' ');
+ // A name may take most of its block, on up to three lines; the split that gives the largest letters wins, fewer lines when close.
+ const wide=minPx===0,fw=wide?.92:.84,fd=wide?.75:.62;
+ const widest=ls=>Math.max(...ls.map(l=>ctx.measureText(l).width))/10;
+ const fitSize=(ls,kw=fw,kd=fd)=>Math.min(maxU,Lu*kw/widest(ls),Lv*kd/(ls.length*1.12));
+ const splits=[[s]];for(let i=1;i<words.length;i++){splits.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);if(wide)for(let j=i+1;j<words.length;j++)splits.push([words.slice(0,i).join(' '),words.slice(i,j).join(' '),words.slice(j).join(' ')]);}
+ let lines=[s],size=fitSize(lines);for(const ls of splits){const z2=fitSize(ls);if(z2>size*(1+.15*(ls.length-lines.length)))
+  {lines=ls;size=z2;}}
+ const vperp=Math.abs(u.x*v.y-u.y*v.x)/Math.hypot(u.x,u.y);
+ // The blocks of floors 00 to 02 always show their name (founder, 2026-12-27: "certains textes disparraissent, c est un bug"):
+ // never hidden while the tower turns, and grown to a readable height when it still fits on the block.
+ // On a phone they are too small to read in the overview: none there, never one by one; the note of an open floor lists them.
+ if(wide&&NARROW()&&open<0)return false;
+ if(wide){const MIN=NARROW()?6:8;if(size*vperp<MIN)size=Math.max(size,Math.min(MIN/vperp,fitSize(lines,1,.92)));}
+ else if(size*vperp<(open>=0?Math.min(minPx,5.2):minPx))return false;
+ const c=P(x+w/2,y+d/2,z);ctx.save();ctx.setTransform(dpr*u.x,dpr*u.y,dpr*v.x,dpr*v.y,dpr*c.x,dpr*c.y);ctx.font=`${wt} ${size}px ${FF}`;ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';
+ lines.forEach((l,i)=>ctx.fillText(l,0,(i-(lines.length-1)/2)*size*1.12));ctx.restore();return true;}
+// The workers of floor 03: an agent is a standing hexagon with a robot head, an automation a standing square with a flow.
+function bot(x,y,k,col){ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-13,-8,26,19,5);ctx.fill();ctx.fillRect(-1.5,-14,3,7);ctx.beginPath();ctx.arc(0,-15,3,0,7);ctx.fill();
+ ctx.fillStyle='#0C1A3C';ctx.beginPath();ctx.arc(-5.5,0,2.6,0,7);ctx.arc(5.5,0,2.6,0,7);ctx.fill();ctx.fillRect(-5,5,10,2.4);ctx.restore();}
+// A finer robot head, in line, for the agents of the other companies.
+function botLine(x,y,k){ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.strokeStyle=ctx.fillStyle='#EAF0FB';ctx.lineWidth=Math.max(1.5,1.15/k);ctx.lineCap='round';ctx.beginPath();ctx.roundRect(-9,-5.5,18,13,4);ctx.moveTo(0,-5.5);ctx.lineTo(0,-9);ctx.stroke();
+ for(const [a,b,r] of [[0,-10.4,1.5],[-3.6,1,1.5],[3.6,1,1.5]]){ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fill();}ctx.restore();}
+function flow(x,y,r,col){ctx.save();ctx.translate(x,y);ctx.scale(r/10,r/10);ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-4.5,0);ctx.lineTo(-1,0);ctx.lineTo(-1,-5.5);ctx.lineTo(3,-5.5);ctx.moveTo(-1,0);ctx.lineTo(-1,5.5);ctx.lineTo(3,5.5);ctx.stroke();
+ for(const [a,b] of [[-9,0],[6.5,-5.5],[6.5,5.5]]){ctx.beginPath();ctx.roundRect(a-3.2,b-3.2,6.4,6.4,1.4);ctx.fill();}ctx.restore();}
+function worker(it){const z=Z(3),cxw=it.x+it.w/2,cyw=it.y+it.d*.36,g=P(cxw,cyw,z),k=scale*ZM,r=(it.kind==='agent'?19:15)*k;const ph=(it.x*7+it.y*3)%6.28;
+ const lift=((it.kind==='agent'?46:34)+(open===3&&WORK()?Math.sin(WT*2.2+ph)*4:0))*k;
+ const t={x:g.x,y:g.y-lift};
+ ctx.save();ctx.globalAlpha*=.55;ctx.fillStyle='#070C15';ctx.beginPath();ctx.ellipse(g.x,g.y,r*.9,r*.9*SIN,0,0,7);ctx.fill();ctx.restore();
+ line(g,{x:t.x,y:t.y+r*.8},'rgba(156,194,255,.55)',1.2*Math.max(1,k*.8));
+ ctx.save();ctx.shadowColor=C.teal;ctx.shadowBlur=12*dpr*.5;
+ if(it.kind==='agent'){ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i;ctx.lineTo(t.x+r*Math.sin(a),t.y-r*Math.cos(a));}ctx.closePath();ctx.fillStyle='#9CC2FF';ctx.fill();ctx.restore();bot(t.x,t.y+1,r/24,'#0C1A3C');}
+ else{ctx.beginPath();ctx.roundRect(t.x-r,t.y-r,2*r,2*r,r*.32);ctx.fillStyle='#4D8DFF';ctx.fill();ctx.restore();ctx.lineWidth=1.4;ctx.strokeStyle='#D3E3FF';ctx.stroke();flow(t.x,t.y,r*.8,'#0C1A3C');}}
+function drawOrg(){const z=Z(3);
+ districts.forEach(d=>{const ws=items.filter(i=>i.district===d.k&&i.kind!=='data');const pts=ws.map(i=>P(i.x+i.w/2,i.y+i.d*.36,z+.4));
+  ctx.save();ctx.setLineDash([3,4]);ctx.strokeStyle='rgba(156,194,255,.45)';ctx.lineWidth=1.2;ctx.beginPath();pts.forEach((p,n)=>n?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.restore();
+  if(open===3&&WORK()&&pts.length>1)for(const off of [0,.5]){const q=(WT*.18+d.k*.13+off)%1;dot(along(pts,q<.5?q*2:2-q*2),2.6*scale);}});
+ const its=items.filter(i=>i.f===3).map(i=>({i,d:P(i.x+i.w/2,i.y+i.d/2,0).depth})).sort((a,b)=>a.d-b.d);
+ for(const {i} of its){if(i.kind==='data'){drawItem(i);continue;}
+  poly([[i.x,i.y],[i.x+i.w,i.y],[i.x+i.w,i.y+i.d],[i.x,i.y+i.d]].map(([a,b])=>P(a,b,z+.3)),i.kind==='agent'?'rgba(156,194,255,.13)':'rgba(30,70,143,.16)',i.kind==='agent'?'rgba(156,194,255,.55)':'rgba(63,113,205,.45)',1);
+  flat(i.label,i.x+2,i.y+i.d*.56,i.w-4,i.d*.42,z+.5,i.kind==='agent'?'#D6E4FF':'#B5CAF2',17,6,700);}
+ for(const {i} of its)if(i.kind!=='data')worker(i);}
+const INK={lit:'#12265A',mid:'#E9F1FF',unlit:'rgba(238,243,252,.85)',calm:'rgba(240,243,250,.92)'};
+// The apps: four real shapes, each with its own screen, standing on a pad and facing the reader like the agents do.
+const APPW=[36,84,54,84],APPH=[66,56,66,56];
+function drawApp(it){const z=Z(4),g=P(it.x+it.w/2,it.y+it.d/2,z),k=scale*1.12,w=APPW[it.k],h=APPH[it.k],on=open===4&&WORK(),t=on?WT:0,T='#6EA3FF',M='rgba(190,198,214,.42)',S_='rgba(190,198,214,.22)';
+ poly([[it.x,it.y],[it.x+it.w,it.y],[it.x+it.w,it.y+it.d],[it.x,it.y+it.d]].map(([a,b])=>P(a,b,z+.4)),'rgba(156,194,255,.07)','rgba(156,194,255,.32)',1);
+ ctx.save();ctx.save();ctx.globalAlpha*=.6;ctx.fillStyle='#040810';ctx.beginPath();ctx.ellipse(g.x,g.y,w*.5*k,w*.2*k,0,0,7);ctx.fill();ctx.restore();
+ ctx.translate(g.x,g.y-14*k);ctx.scale(k,k);ctx.translate(-w/2,-h);const r=it.k===0?6:it.k===2?5:4,rr=(x,y,a,b,q,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,a,b,q);ctx.fill();},disc=(x,y,q,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,q,0,7);ctx.fill();};
+ rr(2.2,1.6,w,h,r,'#1E3FA8');ctx.shadowColor='rgba(77,141,255,.45)';ctx.shadowBlur=9*dpr;const gl=ctx.createLinearGradient(0,0,w,h);gl.addColorStop(0,'#1C2536');gl.addColorStop(1,'#0D121A');rr(0,0,w,h,r,gl);ctx.shadowBlur=0;
+ ctx.strokeStyle='#9CC2FF';ctx.lineWidth=1.1;ctx.beginPath();ctx.roundRect(0,0,w,h,r);ctx.stroke();
+ if(it.k===0){ // a conversation on a phone
+  rr(w/2-5,3,10,1.8,.9,M);[[5,10,18,7,S_],[13,20,18,10,T],[5,33,21,7,S_],[17,43,14,7,T]].forEach(([x,y,a,b,c],i)=>{ctx.save();if(on)ctx.globalAlpha*=Math.min(1,Math.max(0,((t*1.1)%6)-i*.8)*3);rr(x,y,a,b,3,c);ctx.restore();});rr(5,56,w-10,5.5,2.7,S_);disc(w-8,58.7,1.7,T);}
+ else if(it.k===1||it.k===3){ // a window: figures, or a page with a picture and a button
+  for(let i=0;i<3;i++)disc(5+i*4,4.8,1.1,i?M:T);ctx.fillStyle='rgba(156,194,255,.3)';ctx.fillRect(0,9,w,.7);
+  if(it.k===1){rr(5,14,13,37,2,S_);for(let i=0;i<4;i++)rr(7.5,18+i*7,8,2,1,i===1?T:M);rr(23,14,16,9,2,S_);rr(42,14,16,9,2,S_);rr(61,14,18,9,2,S_);[25.5,44.5,63.5].forEach(x=>rr(x,17.6,8,2,1,M));
+   [9,14,11,18,15,22].forEach((v,i)=>{const b=on?v*(.78+.22*Math.sin(t*2+i*1.3)):v;rr(24+i*9.4,51-b,6,b,1.4,i===5?T:'rgba(110,163,255,.45)');});}
+  else{const p=ctx.createLinearGradient(5,14,5,51);p.addColorStop(0,'#2F63E8');p.addColorStop(1,'#17294A');rr(5,14,33,37,2.5,p);disc(29,22,3.4,'rgba(234,240,251,.85)');ctx.fillStyle='rgba(13,18,26,.55)';ctx.beginPath();ctx.moveTo(5,46);ctx.lineTo(16,31);ctx.lineTo(24,41);ctx.lineTo(29,35);ctx.lineTo(38,46);ctx.lineTo(38,49);ctx.lineTo(5,49);ctx.fill();
+   rr(44,16,32,3.6,1.8,'rgba(234,240,251,.8)');rr(44,24,34,2.2,1.1,M);rr(44,29,30,2.2,1.1,M);rr(44,34,33,2.2,1.1,M);rr(44,42,22,8,4,on&&Math.sin(t*3)>.3?'#D3E3FF':T);}}
+ else{ // a list to tick on a tablet
+  rr(6,6,24,3.4,1.7,'rgba(234,240,251,.75)');for(let i=0;i<4;i++){const y=16+i*11.5,ok=on?((t*.9)%5)>i+.6:i<2;rr(6,y,w-12,9,2.4,S_);ctx.strokeStyle=ok?T:M;ctx.lineWidth=1;if(ok){disc(12,y+4.5,2.7,T);ctx.strokeStyle='#0C1A3C';ctx.beginPath();ctx.moveTo(10.7,y+4.6);ctx.lineTo(11.7,y+5.6);ctx.lineTo(13.4,y+3.5);ctx.stroke();}else{ctx.beginPath();ctx.arc(12,y+4.5,2.5,0,7);ctx.stroke();}rr(18,y+3.4,[22,17,24,15][i],2.2,1.1,ok?'rgba(234,240,251,.6)':M);}}
+ ctx.restore();}
+function drawItem(it){if(it.app){drawApp(it);return;}const z=Z(it.f);ctx.save();if(it.col==='lit'){ctx.shadowColor=C.teal;ctx.shadowBlur=10*dpr*.5;}
+ box(it.x,it.y,it.w,it.d,z,z+it.h,C[it.col],it.f===0&&(it.label===D.kernel[7]||it.label===D.kernel[6]||it.label===D.kernel[10])?'rgba(156,194,255,.75)':it.col==='calm'?'rgba(255,255,255,.14)':null);ctx.restore();
+ if(it.screen){const k=.2;poly([[it.x+it.w*k,it.y+it.d*k],[it.x+it.w*(1-k),it.y+it.d*k],[it.x+it.w*(1-k),it.y+it.d*(1-k)],[it.x+it.w*k,it.y+it.d*(1-k)]].map(([a,b])=>P(a,b,z+it.h+.5)),'rgba(77,141,255,.10)','rgba(77,141,255,.45)',1);}
+ if(it.label){flat(it.label,it.x+3,it.y+3,it.w-6,it.d-6,z+it.h+.3,INK[it.col],it.f===3?15:34,it.f===3?7:0,it.f===3?700:600);}}
+function topQuad(i,z,m=0){return[[i.x+m,i.y+m],[i.x+i.w-m,i.y+m],[i.x+i.w-m,i.y+i.d-m],[i.x+m,i.y+i.d-m]].map(([a,b])=>P(a,b,z));}
+function activity(f,under){const z=Z(f),its=items.filter(i=>i.f===f),t=WT;
+ if(f===0&&under){ // the kernel as a circuit: traces run in the gaps between the parts, pulses travel on them
+  const S=FLOORS[0].S,m=30,g=14,c=(S-2*m-3*g)/4,c3=(S-2*m-2*g)/3,x0=-S/2+m,y0=-S/2+m,x1=S/2-m,y1=S/2-m,zt=z+.6;
+  const vx=i=>x0+(i+1)*(c+g)-g/2,hy=j=>y0+(j+1)*(c3+g)-g/2,e=m/2;
+  const traces=[[[vx(0),y0-e],[vx(0),y1+e]],[[vx(1),y0-e],[vx(1),hy(1)]],[[vx(2),y0-e],[vx(2),y1+e]],[[x0-e,hy(0)],[x1+e,hy(0)]],[[x0-e,hy(1)],[x1+e,hy(1)]],
+   [[x0-e,y0-e],[x1+e,y0-e],[x1+e,y1+e],[x0-e,y1+e],[x0-e,y0-e]]];
+  traces.forEach((tr,n)=>{const pts=tr.map(([a,b])=>P(a,b,zt));ctx.save();ctx.strokeStyle='rgba(77,141,255,.28)';ctx.lineWidth=1.2;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.restore();
+   const L=tr.length>2?4:1;for(let r=0;r<L;r++){const q=(t*(tr.length>2?.06:.22)+n*.31+r/L)%1,h=along(pts,q),tl=along(pts,Math.max(0,q-(tr.length>2?.03:.09)));
+    ctx.save();ctx.lineCap='round';for(const [w,al] of [[7,.12],[3.5,.35],[1.8,1]]){ctx.strokeStyle=al===1?'#D3E3FF':`rgba(77,141,255,${al})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(tl.x,tl.y);ctx.lineTo(h.x,h.y);ctx.stroke();}ctx.restore();}});
+  return;}
+ if(f===0){its.forEach((i,n)=>{const a=Math.pow(Math.max(0,Math.sin(t*.9-n*.57)),6);if(a>.02)poly(topQuad(i,z+i.h+.6,1),null,`rgba(156,194,255,${.85*a})`,1.6);});}
+ if(under)return;
+ if(f===1){ // the building blocks: taken one after the other
+  its.forEach((i,n)=>{const q=(t*.5-n*.1)%1,a=Math.max(0,Math.sin(Math.max(0,q)*Math.PI*1.0))*(q<.35?1:0)*.4;if(a>.01)poly(topQuad(i,z+i.h+.6,2),`rgba(77,141,255,${a})`);});}
+ if(f===2){ // the workplace: the screens are in use
+  its.forEach((i,n)=>{const k=.2,q=(t*.4+n*.27)%1,y0=i.y+i.d*k,y1=i.y+i.d*(1-k),yy=y0+(y1-y0)*q;
+   line(P(i.x+i.w*k,yy,z+i.h+.8),P(i.x+i.w*(1-k),yy,z+i.h+.8),'rgba(156,194,255,.85)',1.6);
+   poly([[i.x+i.w*k,y0],[i.x+i.w*(1-k),y0],[i.x+i.w*(1-k),yy],[i.x+i.w*k,yy]].map(([a,b])=>P(a,b,z+i.h+.7)),'rgba(77,141,255,.10)');});}}
+function along(pts,t){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);seg.push(l);L+=l;}let d=t*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const k=d/seg[i];return{x:pts[i].x+(pts[i+1].x-pts[i].x)*k,y:pts[i].y+(pts[i+1].y-pts[i].y)*k};}d-=seg[i];}return pts[pts.length-1];}
+function dot(p,r){const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'rgba(156,194,255,.9)');g.addColorStop(1,'rgba(77,141,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*3,0,Math.PI*2);ctx.fill();}
+let labelHit=[];
+// What is outside is not made of blocks: faceted spheres, in steel grey, on thin links. Your software goes to Connectors, other companies to A2A.
+const BALL=(()=>{const t=(1+Math.sqrt(5))/2,n=v=>{const l=Math.hypot(...v);return v.map(c=>c/l);};
+ const V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(n);
+ const F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+ const m=(p,q)=>n(p.map((c,i)=>c+q[i])),out=[];for(const f of F){const [p,q,r]=f.map(i=>V[i]),x=m(p,q),y=m(q,r),w=m(r,p);out.push([p,x,w],[x,q,y],[w,y,r],[x,y,w]);}return out;})();
+function ball(x,y,z,r,co){const ca=Math.cos(A),sa=Math.sin(A);const g=P(x,y,z-r-6);ctx.save();ctx.globalAlpha*=.5;ctx.fillStyle='#04060A';ctx.beginPath();ctx.ellipse(g.x,g.y,r*scale*.85,r*scale*.85*SIN,0,0,7);ctx.fill();ctx.restore();
+ if(NOTXT){const e=P(x,y,z);ctx.fillStyle='#8A909C';ctx.beginPath();ctx.arc(e.x,e.y,r*scale,0,7);ctx.fill();return e;}
+ for(const f of BALL){const q=f.map(v=>P(x+v[0]*r,y+v[1]*r,z+v[2]*r));if((q[1].x-q[0].x)*(q[2].y-q[0].y)-(q[1].y-q[0].y)*(q[2].x-q[0].x)<=0)continue;
+  const nx=(f[0][0]+f[1][0]+f[2][0])/3,ny=(f[0][1]+f[1][1]+f[2][1])/3,nz=(f[0][2]+f[1][2]+f[2][2])/3,vx=nx*ca-ny*sa,vy=nx*sa+ny*ca;
+  const l=Math.max(0,-.45*vx+.25*vy+.86*nz),k=.16+.84*l*l,c0=co?[22,33,58]:[28,33,40],c1=co?[92,122,178]:[118,127,142],col=`rgb(${c0.map((c,i)=>Math.round(c+(c1[i]-c)*k*.8)).join(',')})`;
+  poly(q,col,col,.6);}
+ return P(x,y,z);}
+function drawZone(k){const z=Z(0),soft=k===0,cn=items.find(i=>i.f===0&&i.label===D.kernel[8]),aa=items.find(i=>i.f===0&&i.label===D.kernel[7]),n=soft?5:3,st=soft?138:170;
+ const al=CN*(open<0||open===0?1:.18);if(al<.01)return;ctx.save();ctx.globalAlpha=al;NOTXT=al<.6*CN;
+ const at=(u,v)=>soft?[u,v]:[v,u],from=soft?cn.x+cn.w/2:aa.y+aa.d/2,edge=soft?cn.y+cn.d:aa.x+aa.w,cen=[...Array(n)].map((_,i)=>soft?from+st*i:from+st*(i-1));
+ const pp=(u,v,h=8)=>{const [a,b]=at(u,v);return P(a,b,z+h);};
+ const V=()=>ZSPH;
+ ctx.lineJoin='round';ctx.lineCap='round';const hot=open===0;
+ // the way of each link on the ground: one trunk, right angles, small soft corners
+ const BUS=408,R_=13,way=(u,v)=>{if(Math.abs(u-from)<2)return[[from,edge],[u,v]];const sg=Math.sign(u-from),o=[[from,edge]];
+  for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;o.push([from+sg*R_*(1-Math.cos(a)),BUS-R_+R_*Math.sin(a)]);}for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;o.push([u-sg*R_*(1-Math.sin(a)),BUS+R_*(1-Math.cos(a))]);}o.push([u,v]);return o;};
+ const links=cen.map((u,i)=>way(u,V(i)).map(([a,b])=>pp(a,b)));
+ // a track of light: a wide soft bed, a glass edge, a thin bright core that fades towards the spheres
+ const c0=pp(from,edge),far=Math.max(...links.map(p=>Math.hypot(p[p.length-1].x-c0.x,p[p.length-1].y-c0.y))),rg=(a,b)=>{const g=ctx.createRadialGradient(c0.x,c0.y,0,c0.x,c0.y,far);g.addColorStop(0,a);g.addColorStop(1,b);return g;};
+ for(const [w,m,c] of [[15,5,rg(hot?'rgba(77,141,255,.22)':'rgba(77,141,255,.13)','rgba(77,141,255,.05)')],[7.5,2.8,rg(hot?'#2F63E8':'#1E3FA8','#262D3B')],[2.2,1,rg(hot?'#EAF1FF':'#9CC2FF',hot?'#6EA3FF':'#6B788F')]]){
+  ctx.strokeStyle=c;ctx.lineWidth=Math.max(m,w*scale);ctx.beginPath();links.forEach(p=>p.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)));ctx.stroke();}
+ if(FLOW()&&open===0)links.forEach((p,i)=>{const q=(WT*.32+i*.37)%2;dot(along(p,q<1?q:2-q),3*Math.max(.7,scale));});
+ const sz=Math.max(NARROW()?9:11.5,Math.min(14,17*scale));
+ const names=[];
+ cen.map((u,i)=>({u,i,d:pp(u,V(i)).depth})).sort((a,b)=>a.d-b.d).forEach(({u,i})=>{const [x,y]=at(u,V(i)),e=ball(x,y,z+8,RS,!soft);
+  if(!soft)botLine(e.x,e.y+2.5*scale,RS*scale/25);
+  if(!NOTXT){const g=P(x,y,z-RS-2);names.push([(soft?SYSTEMS:COMPANIES)[i],g.x,g.y+sz*1.15+4*scale]);extHit.push({x:e.x-RS*scale-6,y:e.y-RS*scale-6,w:RS*scale*2+12,h:RS*scale*2+sz*2+12});}});
+ // the names after all the spheres, so that no sphere covers a name
+ names.forEach(([t,x,y])=>text(t,x,y,sz,'rgba(238,243,252,.66)','center',600));
+ if(!NOTXT){const T_=soft?D.ui.yourSoftware:D.ui.otherCompanies,[ex,ey]=at(0,ZFAR+14),q=P(ex,ey,z),s2=NARROW()?9:11;ctx.font=`700 ${s2}px ${FF}`;const w=ctx.measureText(T_).width,o=P(0,0,z);
+  const qx=Math.min(W-w/2-6,Math.max(w/2+6,q.x+Math.sign(q.x-o.x)*w*.5)),qy=q.y+(NARROW()?44:16);text(T_,qx,qy,s2,'rgba(127,153,200,.75)','center',700);}
+ NOTXT=false;ctx.restore();}
+// People: employees use the workplace, app users (inside or outside the company) use the applications.
+function drawPeople(){const nw=NARROW();[[2,[D.ui.employees]],[4,[D.ui.appUsers]]].forEach(([f,ls])=>{const al=CN*(open<0||f===open?1:.22);if(al<.01)return;
+ const h=FLOORS[f].S/2,c=[[-h,-h],[h,-h],[h,h],[-h,h]].map(([a,b])=>P(a,b,Z(f)-TH/2)).reduce((a,b)=>b.x<a.x?b:a),r=nw?10:14,gap=nw?28:Math.min(54,W*.05),x=Math.max(nw?30:110,c.x-gap-r),y=c.y;
+ ctx.save();ctx.globalAlpha=al;const e={x:c.x-3,y:c.y};line({x:x+r+3,y},e,'rgba(127,153,200,.5)',1.3);poly([e,{x:e.x-7,y:e.y-4},{x:e.x-7,y:e.y+4}],'rgba(127,153,200,.7)');
+ ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=C.ink;ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='rgba(238,243,252,.4)';ctx.stroke();
+ ctx.fillStyle='rgba(238,243,252,.7)';ctx.beginPath();ctx.arc(x,y-r*.26,r*.27,0,7);ctx.fill();ctx.beginPath();ctx.arc(x,y+r*.56,r*.48,Math.PI,0);ctx.closePath();ctx.fill();
+ const sz=nw?10:13.5;ls.forEach((l,i)=>nw?text(l,Math.max(4,x-r),y+r+9+i*12,sz,'rgba(238,243,252,.66)','left'):text(l,x-r-9,y+1+(i-(ls.length-1)/2)*17,sz,'rgba(238,243,252,.66)','right'));
+ if(FLOW()&&f===open&&al>.9){const q=(WT*.5+f*.2)%1;dot({x:x+r+3+(e.x-x-r-3)*q,y},2.4);}
+ ctx.restore();});}
+function draw(now){
+ if(!W||!H)return;
+ WT=now/1000;if(WORK())redraw();
+ // ease the floors apart / together
+ {const k=still?1:Math.min(1,(now-T0)/550),e=1-Math.pow(1-k,3);for(let f=0;f<5;f++){OFF[f]=OF0[f]+(tgtOff(f)-OF0[f])*e;DIM[f]=DI0[f]+((open<0?1:f===open?1:f>open?.07:.22)-DI0[f])*e;}if(k<1)redraw();}
+ {const k=still?1:Math.min(1,(now-CT0)/550),e=1-Math.pow(1-k,3);CN=CF+((con?1:0)-CF)*e;frame();if(k<1)redraw();}
+ ZM=1;DX=0;DY=0;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ extHit=[];const zd=[[0,ZSPH],[ZSPH,0]].map(([a,b],k)=>({k,d:P(a,b,0).depth}));zd.filter(q=>q.d<0).forEach(q=>drawZone(q.k));
+ for(let f=0;f<5;f++){const F=FLOORS[f],h=F.S/2,z=Z(f);NOTXT=DIM[f]<.6;ctx.globalAlpha=DIM[f]*(f===4?.62:1);
+  if(f>=3){ctx.save();ctx.filter='blur(14px)';ctx.globalAlpha=.3*DIM[f];poly(slabPoly(f),C.teal);ctx.restore();ctx.globalAlpha=DIM[f]*(f===4?.62:1);}
+  box(-h,-h,F.S,F.S,z-TH,z,[f>=3?'#262B34':C.slabTop,C.slabRight,C.slabLeft],(f===hover||f===open)?'rgba(77,141,255,.95)':f>=3?'rgba(77,141,255,.55)':'rgba(255,255,255,.12)');
+  ctx.globalAlpha=DIM[f];
+  if(f===3){ctx.save();ctx.filter='blur(7px)';districts.forEach(d=>{ctx.globalAlpha=.32*DIM[f];const m=6;poly([[d.x+m,d.y+m],[d.x+d.w-m,d.y+m],[d.x+d.w-m,d.y+d.d-m],[d.x+m,d.y+d.d-m]].map(([a,b])=>P(a,b,z)),C.teal);});ctx.restore();ctx.globalAlpha=DIM[f];
+   districts.forEach(d=>{flat(d.name.toUpperCase(),d.x+8,d.y+d.d-d.ns,d.w-16,d.ns-4,z+.5,'rgba(156,194,255,.95)',16,7,700);if(d.closed)poly([[d.x+3,d.y+3],[d.x+d.w-3,d.y+3],[d.x+d.w-3,d.y+d.d-3],[d.x+3,d.y+d.d-3]].map(([a,b])=>P(a,b,z+.5)),null,'rgba(238,243,252,.55)',1.2);});}
+  if(f===open&&WORK())activity(f,true);
+  if(f===3)drawOrg();else items.filter(i=>i.f===f).map(i=>({i,d:P(i.x+i.w/2,i.y+i.d/2,0).depth})).sort((a,b)=>a.d-b.d).forEach(({i})=>drawItem(i));
+  if(f===open&&WORK())activity(f);
+  ctx.globalAlpha=1;
+  if(f===0){NOTXT=false;zd.filter(q=>q.d>=0).sort((a,b)=>a.d-b.d).forEach(q=>drawZone(q.k));}}NOTXT=false;drawPeople();
+ // floor pins and names, beside each floor's rightmost corner; never under the note
+ labelHit=[];
+ for(let f=0;f<5;f++){const F=FLOORS[f],h=F.S/2;const cs=[[-h,-h],[h,-h],[h,h],[-h,h]].map(([a,b])=>P(a,b,Z(f)-TH/2));let c=cs.reduce((a,b)=>b.x>a.x?b:a);if(f===4&&NARROW())c={...c,y:Math.max(86,c.y-172*scale)};
+  const lx=Math.min(c.x+36,W-RES+40);ctx.globalAlpha=open<0||f===open?1:.5;if(!NARROW())line(c,{x:lx-18,y:c.y},'rgba(77,141,255,.55)',1.1,[2,4]);
+  const nz=NARROW()?13:(f===open?20:18),pr=NARROW()?10:15;let lxx=lx;if(NARROW()){ctx.font=`700 ${nz}px ${FF}`;const lw=ctx.measureText(F.name+(f===3?'  '+D.ui.example:'')).width+pr*2+22;lxx=Math.min(c.x+14,W-lw-6);ctx.fillStyle='rgba(15,17,20,.78)';ctx.beginPath();ctx.roundRect(lxx-pr-4,c.y-pr-3,lw,2*pr+6,pr+3);ctx.fill();}
+  const nx=(NARROW()?lxx:lx),under=(x0,x1)=>sideEl.offsetWidth&&x1>sideEl.offsetLeft-8&&x0<sideEl.offsetLeft+sideEl.offsetWidth&&c.y+16>sideEl.offsetTop&&c.y-16<sideEl.offsetTop+sideEl.offsetHeight;
+  ctx.font=`600 ${nz}px ${FF}`;const nw_=ctx.measureText(F.name).width;if(under(nx-pr,nx+pr+9+nw_)){ctx.globalAlpha=1;continue;}
+  if(CN>.3&&!NARROW()){ctx.fillStyle=`rgba(15,17,20,${.72*CN})`;ctx.beginPath();ctx.roundRect(lx-pr-4,c.y-pr-3,pr*2+nw_+(f===3?92:22),2*pr+6,pr+3);ctx.fill();}
+  pin(lxx,c.y,F.n,pr,f===open||f===hover);text(F.name,lxx+pr+9,c.y+1,nz,f>=3||f===hover?C.txt:'rgba(238,243,252,.82)','left',f===open?700:600);
+  if(f===3){if(NARROW()){ctx.font=`600 ${nz}px ${FF}`;text(D.ui.example,lxx+pr+9+ctx.measureText(F.name).width+8,c.y+1,9,C.teal,'left',700);}else if(!under(lx,lx+pr+9+nw_+70)){ctx.font=`600 ${nz}px ${FF}`;text(D.ui.example,lx+pr+9+ctx.measureText(F.name).width+10,c.y+1,11,C.teal,'left',700);}}
+  labelHit.push({f,x:(NARROW()?lxx:lx)-16,y:c.y-16,w:230,h:32});ctx.globalAlpha=1;}
+}
+// ------------------------------------------------------------------ the note, the buttons, the hand
+const sideEl=fig.querySelector('.aos-side'),notes=[...fig.querySelectorAll('.aos-note')],keys=[...fig.querySelectorAll('.aos-keys button')];
+// When a floor opens, the others move away from it (above: up, below: down), in 550 ms. The camera never moves.
+const GAP=130,tgtOff=f=>open<0?0:f>open?GAP:f<open?-GAP*.8:0;let T0=-1e9,OF0=[0,0,0,0,0],DI0=[1,1,1,1,1];
+function setOpen(f){OF0=OFF.slice();DI0=DIM.slice();T0=still?-1e9:performance.now();open=f;
+ const shown=f>=0?String(f):note?'5':null;
+ notes.forEach(n=>{n.hidden=n.dataset.note!==shown;});sideEl.classList.toggle('show',shown!==null);
+ keys.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.f===shown)));
+ if(shown===null&&sideEl.contains(document.activeElement)){if(document.activeElement.matches(':focus-visible'))keys[0].focus();else document.activeElement.blur();}
+ redraw();}
+function toggle(f){if(f===5){note=!(note&&open<0);setOpen(-1);return;}note=false;setOpen(f===open?-1:f);}
+keys.forEach(b=>b.addEventListener('click',()=>toggle(Number(b.dataset.f))));
+notes.forEach(n=>{const bk=n.querySelector('.aos-back');bk.addEventListener('click',()=>{const kb=bk.matches(':focus-visible'),was=n.dataset.note;note=false;setOpen(-1);if(kb)keys[Number(was)]?.focus();else bk.blur();});});
+fig.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&(open>=0||note)){note=false;setOpen(-1);e.preventDefault();}
+ else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.aos-keys, .aos-conn')){A+=(e.key==='ArrowLeft'?1:-1)*Math.PI/24;redraw();e.preventDefault();}});
+function floorAt(px,py){for(const l of labelHit)if(px>=l.x&&px<=l.x+l.w&&py>=l.y&&py<=l.y+l.h)return l.f;
+ for(const l of extHit)if(px>=l.x&&px<=l.x+l.w&&py>=l.y&&py<=l.y+l.h)return 5; // a sphere: opens the note about the outside
+ for(let f=4;f>=0;f--){if(DIM[f]<.5)continue;const q=slabPoly(f);let ins=false;for(let i=0,j=3;i<4;j=i++)if((q[i].y>py)!==(q[j].y>py)&&px<(q[j].x-q[i].x)*(py-q[i].y)/(q[j].y-q[i].y)+q[i].x)ins=!ins;if(ins)return f;}return -1;}
+// The page scrolls over the figure: the canvas lets the browser pan vertically (touch-action: pan-y) and there is no wheel
+// handler. A press decides after 8 px: mostly sideways, it turns the tower; otherwise it is left to the page. No move: a tap.
+let press=null;
+const pt=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;press={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,mode:'?'};});
+canvas.addEventListener('pointermove',e=>{
+ if(press&&press.id===e.pointerId){
+  if(press.mode==='?'){const dx=e.clientX-press.x0,dy=e.clientY-press.y0;if(Math.hypot(dx,dy)>8){press.mode=Math.abs(dx)>Math.abs(dy)?'turn':'page';if(press.mode==='turn'){try{canvas.setPointerCapture(e.pointerId);}catch{}canvas.style.cursor='grabbing';press.x=e.clientX-dx;}}}
+  if(press.mode==='turn'){A-=(e.clientX-press.x)*.005;press.x=e.clientX;redraw();return;}}
+ if(e.pointerType!=='mouse')return;
+ const p=pt(e);const h=floorAt(p.x,p.y);if(h!==hover){hover=h;redraw();}canvas.style.cursor=hover>=0?'pointer':'grab';});
+canvas.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;const mode=press.mode;press=null;canvas.style.cursor=hover>=0?'pointer':'grab';if(mode!=='?')return;
+ const p=pt(e);const f=floorAt(p.x,p.y);if(f===5){note=open>=0||!note;setOpen(-1);return;}if(f<0&&open<0&&!note)return;toggle(f<0?open:f);});
+canvas.addEventListener('pointercancel',()=>{press=null;});
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hover!==-1){hover=-1;redraw();}});
+// Nothing moves by itself: a frame is drawn after the hand, a click or a resize, and frames run in a loop only while an open
+// floor works, the figure is on the screen and the tab is visible.
+let WT=0;const WORK=()=>open>=0&&!still&&(performance.now()-T0)>550;
+const FLOW=()=>con&&!still&&CN>.98&&(open===0||open===2||open===4);
+const connEl=fig.querySelector('.aos-conn');function setConn(v){con=v;if(!v)note=false;CF=CN;CT0=still?-1e9:performance.now();connEl.setAttribute('aria-pressed',String(v));connEl.textContent=v?D.ui.hide:D.ui.show;setOpen(open);}
+connEl.addEventListener('click',()=>setConn(!con));
+let pending=0,visible=true;function redraw(){if(!pending&&visible&&!document.hidden)pending=requestAnimationFrame(()=>{pending=0;draw(performance.now());});}
+const refit=()=>{fit();draw(performance.now());};
+refit();
+// Draw again once the web fonts are in: the font stylesheet may arrive after this script, so wait for it as well.
+if(document.fonts){Promise.all(['500','600','700'].map(w=>document.fonts.load(w+' 16px "Hanken Grotesk"'))).catch(()=>{}).then(refit);document.fonts.ready.then(refit);document.fonts.addEventListener?.('loadingdone',refit);}
+new ResizeObserver(refit).observe(stage);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)redraw();},{threshold:0.02}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)redraw();});
+}
+
+document.querySelectorAll('.aos').forEach(init);
+</script>
+
+<style>
+.aos { margin: 0 0 clamp(32px, 4vw, 48px); padding: 0; container-type: inline-size; }
+/* The layouts follow the figure's own width, as its script does (a phone layout under 700 px). */
+.aos-stage { position: relative; height: 720px; border-radius: 4px; overflow: hidden; color: #EEF3FC; font-family: var(--ed-sans, 'Hanken Grotesk'), sans-serif;
+  background: radial-gradient(ellipse 45% 60% at 42% 52%, rgba(77, 141, 255, .13), rgba(77, 141, 255, 0) 70%), #0F1114; }
+.aos-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.aos noscript img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aos:not(.is-live) :is(.aos-canvas, .aos-title, .aos-legend, .aos-hint, .aos-keys, .aos-conn, .aos-side) { display: none; }
+.aos-title { position: absolute; left: 32px; top: 26px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(238, 243, 252, .6); pointer-events: none; }
+.aos-legend { position: absolute; left: 32px; bottom: 50px; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: rgba(238, 243, 252, .8); pointer-events: none; }
+.aos-legend svg { flex: none; }
+.aos-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-left: 10px; background: #3A3F47; }
+.aos-hint { position: absolute; left: 32px; bottom: 22px; margin: 0; font-size: 14px; font-weight: 500; color: rgba(238, 243, 252, .45); pointer-events: none; }
+
+/* The five floors and the outside, as real buttons: out of sight until the keyboard reaches them, then a row of pills. */
+.aos-keys { position: absolute; left: 32px; top: 56px; display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 400px);
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.aos-keys:has(:focus-visible) { clip-path: none; width: auto; height: auto; overflow: visible; }
+.aos-keys button, .aos-conn, .aos-back { font: 600 13px var(--ed-sans, 'Hanken Grotesk'), sans-serif; border-radius: 999px; cursor: pointer; }
+.aos-keys button { padding: 7px 13px; color: #EEF3FC; background: rgba(15, 17, 20, .9); border: 1px solid rgba(77, 141, 255, .5); }
+.aos-keys button[aria-expanded="true"] { background: #4D8DFF; color: #0F1114; }
+.aos-conn { position: absolute; right: 20px; bottom: 20px; padding: 10px 18px; font-size: 14px; color: rgba(238, 243, 252, .75); background: rgba(15, 17, 20, .84); border: 1px solid rgba(238, 243, 252, .28); }
+.aos-conn:hover { background: #4D8DFF; color: #0F1114; }
+.aos-keys button:focus-visible, .aos-conn:focus-visible, .aos-back:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* The note of the open floor, top right (at the bottom on a phone). */
+.aos-side { position: absolute; right: 20px; top: 20px; width: 300px; max-height: calc(100% - 40px); overflow: auto; padding: 16px 18px; border-radius: 4px;
+  background: rgba(15, 17, 20, .95); border: 1px solid rgba(77, 141, 255, .45); display: none; }
+.aos-side.show { display: block; }
+.aos-note .aos-h { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1.2; color: #EEF3FC; }
+.aos-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #4D8DFF; color: #0F1114; font: 600 12px ui-monospace, Consolas, monospace; }
+.aos-note p { margin: 0 0 10px; font-size: 14px; font-weight: 500; line-height: 1.45; color: rgba(238, 243, 252, .72); }
+.aos-note ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 18px; }
+.aos-note ul.aos-one { columns: 1; }
+.aos-note li { padding: 3px 0; break-inside: avoid; font-size: 13px; font-weight: 600; line-height: 1.3; color: #EEF3FC; }
+.aos-note li small { display: block; font-size: 12px; font-weight: 500; line-height: 1.3; color: rgba(238, 243, 252, .6); }
+.aos-note .aos-ex { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4D8DFF; }
+.aos-back { margin-top: 10px; padding: 7px 14px; color: #4D8DFF; background: none; border: 1px solid rgba(77, 141, 255, .5); }
+.aos figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ed-ink-3); }
+
+/* Between a phone and a wide screen the tower fills the height and its lowest sphere reaches the bottom left: the legend and
+   the hint go up under the title, where the figure leaves room. */
+@container (min-width: 700px) and (max-width: 1049px) {
+  .aos-legend { bottom: auto; top: 52px; }
+  .aos-hint { bottom: auto; top: 80px; }
+  .aos-keys { top: 108px; }
+}
+@container (max-width: 699px) {
+  .aos-stage { height: auto; aspect-ratio: 3 / 4; }
+  .aos-title { left: 16px; top: 14px; font-size: 11px; }
+  .aos-legend { left: 16px; bottom: 34px; font-size: 12px; }
+  .aos-hint { left: 16px; bottom: 12px; font-size: 12px; }
+  .aos-conn { right: auto; left: 16px; bottom: auto; top: 36px; padding: 7px 13px; font-size: 12px; }
+  .aos-keys { left: 16px; top: 76px; max-width: calc(100% - 32px); }
+  .aos-side { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 48%; }
+}
+</style>

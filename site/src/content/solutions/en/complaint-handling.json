@@ -1,15 +1,15 @@
 {
   "page": {
     "meta": {
-      "title": "Complaint handling, from first email to cause fixed | Agentivity",
-      "description": "Customer complaints handled with an AI team: case opened, lot blocked, part returned, cause found, remedy agreed, credit or replacement, defect fixed."
+      "title": "Complaint Management With AI: Answered and Fixed | Agentivity",
+      "description": "Complaint management with an AI team: case opened, lot blocked, part returned, cause found, remedy agreed, credit or replacement, defect fixed."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-06, wording to review with marketing-content",
     "slug": "complaint-handling",
     "eyebrow": "Solutions · Support",
     "title": "Every complaint answered, <em>and its cause removed.</em>",
-    "lead": "Agentivity runs the work between your people's decisions: it opens the case, finds the order and the lot, acknowledges within a day, gathers what quality needs, blocks the lot, creates the return, proposes the remedy, prepares the replacement or the credit note, answers the customer, and opens a corrective action when a defect comes back. Customer service, quality, sales, logistics and finance decide, each at their step.",
+    "lead": "Complaint management with an AI team, and a person at each decision. Agentivity runs the work between your people's decisions: it opens the case, finds the order and the lot, acknowledges within a day, gathers what quality needs, blocks the lot, creates the return, proposes the remedy, prepares the replacement or the credit note, answers the customer, and opens a corrective action when a defect comes back. Customer service, quality, sales, logistics and finance decide, each at their step.",
     "cta": {
       "label": "Ask for a study of your complaint handling",
       "href": "/contact/?topic=complaints",

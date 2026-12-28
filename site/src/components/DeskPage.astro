@@ -256,7 +256,7 @@ const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
   <section class="ed-band--navy">
     <div class="ed-wrap ed-final desk-final">
       <h2>{d.final.h2}</h2>
-      <p class="ed-final-sub">{d.final.sub}</p>
+      <p class="ed-final-sub" set:html={linkHtml(d.final.sub)} />
       <a class="ed-btn ed-btn--yellow" href={d.trial.href}>{d.trial.label}</a>
       <TrialNote lang={lang} class="desk-final-note" />
     </div>

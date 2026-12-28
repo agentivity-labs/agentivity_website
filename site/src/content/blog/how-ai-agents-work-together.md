@@ -1,7 +1,8 @@
 ---
 title: "5 ways AI agents work together, and how to choose yours"
-seoTitle: "5 AI Agent Orchestration Patterns, Explained"
+seoTitle: "Multi-Agent Orchestration: 5 Patterns Explained"
 description: "One after another, at the same time, with a handoff, in a discussion or under a manager: the 5 AI agent orchestration patterns, and how to choose yours."
+seoDescription: "Multi-agent orchestration in 5 patterns: one after another, at the same time, with a handoff, in a discussion or under a manager. How to choose yours."
 pubDate: 2026-10-10
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -90,7 +91,7 @@ If two of them seem right, take the one that is higher in the table. It will be 
 
 Let your agents work one after another when each step needs the result of the step before. This is the sequential way, and it is the best one for a first team.
 
-Imagine an offer for a client. The first agent collects facts about the client. The second one writes the offer with your price list. The third one compares every price with that list, and it can only read, so it cannot change anything.
+Imagine an offer for a client. The first agent collects facts about the client. The second one [writes the offer with your price list](/solutions/quote-desk/). The third one compares every price with that list, and it can only read, so it cannot change anything.
 
 <figure>
 <img src="/media/blog/five-ways/sequential.svg" alt="Sequential: three AI agents pass the work one after another." width="1200" height="675" loading="lazy" decoding="async" />

@@ -432,7 +432,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     glanceTitle: 'The 8 best n8n alternatives in 2026',
     ours: {
       bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
-      opening: "If you like n8n's canvas, you will feel at home: Agentivity has visual automations too. What it adds is everything around the AI: agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.",
+      opening: "If you like n8n's canvas, you will feel at home: Agentivity has visual automations too. What it adds is everything around the AI: [agents you brief like a colleague](/agents/), teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and [monitoring of every step and every token](/monitoring/).",
       watch: [
         "A smaller library of app connections than n8n's, Make's or Zapier's. If most of your work is moving data between many apps, n8n is the better choice today.",
         'No import from n8n: you rebuild your workflows, or describe them to the Assistant.',
@@ -508,7 +508,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     glanceTitle: 'The 8 best Make alternatives in 2026',
     ours: {
       bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
-      opening: 'Where Make puts AI as one step in a scenario, Agentivity is built around the agents, with visual automations around them. It adds agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      opening: 'Where Make puts AI as one step in a scenario, Agentivity is built around the agents, with visual automations around them. It adds [agents you brief like a colleague](/agents/), teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and [monitoring of every step and every token](/monitoring/).',
       watch: [
         "Make's library of apps is far larger than ours. If you want a cloud tool to connect many apps with a little AI, Make is the better choice.",
         'No import of Make scenarios: you rebuild them, or describe them to the Assistant.',
@@ -581,7 +581,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     glanceTitle: 'The 8 best Zapier alternatives in 2026',
     ours: {
       bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
-      opening: 'Where Zapier puts AI in a step of a Zap or in one agent, Agentivity is built around the agents, with visual automations around them. It adds teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      opening: 'Where Zapier puts AI in a step of a Zap or in one agent, Agentivity is built around the agents, with visual automations around them. It adds teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and [monitoring of every step and every token](/monitoring/).',
       watch: [
         "Zapier's library of apps is far larger than ours. If you want to connect many apps with a little AI and nothing to set up, Zapier is the better choice.",
         'No import of Zaps: you rebuild them, or describe them to the Assistant.',
@@ -657,7 +657,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     glanceTitle: 'The 8 best Activepieces alternatives in 2026',
     ours: {
       bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
-      opening: 'Like Activepieces, Agentivity has visual automations, agents and tables in one place. Where it goes further is the AI: teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      opening: 'Like Activepieces, Agentivity has visual automations, agents and tables in one place. Where it goes further is the AI: teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and [monitoring of every step and every token](/monitoring/).',
       watch: [
         'Agentivity is not open source. If an open-source licence matters to you, Activepieces is the better choice.',
         'A smaller library of app connections than Activepieces.',
@@ -797,7 +797,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     glanceTitle: 'The 8 best Node-RED alternatives in 2026',
     ours: {
       bestFor: 'AI work done by agents, teams of agents and a whole AI company, with automations around them and every token in view.',
-      opening: 'Node-RED wires devices and APIs together; Agentivity is built around AI agents, with visual automations around them. It adds agents you brief like a colleague, teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and monitoring of every step and every token.',
+      opening: 'Node-RED wires devices and APIs together; Agentivity is built around AI agents, with visual automations around them. It adds [agents you brief like a colleague](/agents/), teams of agents that share the work, a whole AI company you can watch at work, an Assistant that builds them for you, and [monitoring of every step and every token](/monitoring/).',
       watch: [
         'Agentivity is not made for devices, sensors or industrial protocols. For that work, Node-RED is the better choice.',
         'Agentivity is not open source and not free.',
@@ -918,7 +918,7 @@ export const alternatives: Record<string, AlternativesPage> = {
     cover: { big: 'Relevance AI', small: 'alternatives' },
     intro: [
       'Relevance AI builds teams of AI agents for go-to-market work. Its AI Factories bring specialist agents, tools and people together in one process, checked on every task and reported against pipeline.',
-      'People look for something else for three common reasons. They want agents for work beyond sales and marketing. They want a free plan, or the tool on their own server. Or they want automations, many apps and monitoring of every token around the agents.',
+      'People look for something else for three common reasons. They want agents for work beyond sales and marketing. They want a free plan, or the tool on their own server. Or they want automations, many apps and [monitoring of every token](/monitoring/) around the agents.',
       'Below, we explain what to look for, then compare eight alternatives to Relevance AI side by side and review each one: what sets it apart, its key features, where it shines and what to watch for. We make one of them, Agentivity, so read our own section with that in mind. Ours has its limits too, and we say them.',
     ],
     criteria: {

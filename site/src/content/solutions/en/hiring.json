@@ -1,16 +1,16 @@
 {
   "page": {
     "meta": {
-      "title": "Hiring With an AI Team, From the Request to Day One | Agentivity",
+      "title": "AI Hiring: From the Request to Day One | Agentivity",
       "card_title": "Hiring, from the request to day one",
-      "description": "Hiring with an AI team: your people decide in the Desk, and the AI team does the work between, in Workday, D365, LinkedIn and Microsoft 365."
+      "description": "AI hiring where your people decide: the AI team does the work between their decisions, in Workday, D365, LinkedIn and Microsoft 365."
     },
     "format": "solution-with-process",
     "version": "draft 2026-12-05, wording to review with marketing-content",
     "slug": "hiring",
     "eyebrow": "Solutions · People",
     "title": "Every hire, from the request <em>to day one.</em>",
-    "lead": "Hiring with an AI team, where your people make every decision: Agentivity runs the work between them. It reads the requests and the CVs, checks the budget, drafts, schedules and keeps Workday, Dynamics 365, LinkedIn and Microsoft 365 up to date.",
+    "lead": "AI hiring, where your people make every decision: Agentivity runs the work between them. It reads the requests and the CVs, checks the budget, drafts, schedules and keeps Workday, Dynamics 365, LinkedIn and Microsoft 365 up to date.",
     "cta": {
       "label": "Ask for a study of your hiring process",
       "href": "/contact/?topic=hiring",
@@ -118,7 +118,7 @@
         ],
         [
           "Grow",
-          "The same Desk, knowledge and connections serve the next process: onboarding, procurement requests, leave."
+          "The same Desk, knowledge and connections serve the next process: onboarding, procurement requests, leave. When someone leaves, see [employee offboarding](/solutions/employee-offboarding/)."
         ]
       ]
     },
@@ -158,7 +158,7 @@
     "facts": [
       [
         "What it is",
-        "Your hiring process, from the request to day one, run with an AI team in the Agentivity Desk"
+        "[Your hiring process, from the request to day one](/blog/how-to-automate-hr-pipeline-ai-agents/), run with an AI team in the Agentivity Desk"
       ],
       [
         "For whom",

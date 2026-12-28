@@ -103,7 +103,7 @@ There is also work that succeeds, and that you do again anyway. An agent does no
 
 Nobody can give you the exact energy of your own agents, and we cannot either. The model runs at the provider you chose, and it depends on their machines, on the model and on your texts. If someone gives you a precise number, ask how it was measured.
 
-But you can see if you are going in the right direction. In Agentivity, the monitoring pages show the calls and the tokens of each agent, day by day. A token is a small piece of a word, and it is how AI models count text. You can also see where the tokens of a team go, member by member. You will often find one agent that uses more than all the others. Begin with that one.
+But you can see if you are going in the right direction. In Agentivity, [the monitoring pages](/monitoring/) show the calls and the tokens of each agent, day by day. A token is a small piece of a word, and it is how AI models count text. You can also see where the tokens of a team go, member by member. You will often find one agent that uses more than all the others. Begin with that one.
 
 As for us, a hosted Agentivity workspace goes to sleep when nobody uses it. We also give 1% of our revenue to remove carbon from the air. It does not make Agentivity carbon neutral, and we say so on [our climate page](/climate/).
 

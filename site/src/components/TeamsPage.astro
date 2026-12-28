@@ -3,6 +3,7 @@
 // The page shows a team at work, how to build one, the five ways of working, what stays in the user's hands,
 // how teams and workflows fit together, ready-made teams, questions, then the free-trial call.
 import Base from '../layouts/Base.astro';
+import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import VideoAutoplay from './VideoAutoplay.astro';
@@ -97,7 +98,7 @@ const schema = {
     <header class="ed-sec-head">
       <p class="ed-eyebrow">{p.ways.eyebrow}</p>
       <h2 class="ed-h2">{p.ways.h2} <em>{p.ways.h2_accent}</em></h2>
-      <p class="ed-sec-sub">{p.ways.sub}</p>
+      <p class="ed-sec-sub tm-linked" set:html={linkHtml(p.ways.sub)} />
     </header>
     <ul class="tm-ways">
       {p.ways.items.map((way) => (
@@ -307,4 +308,6 @@ const schema = {
 @media (max-width: 560px) {
   .tm-faq summary { font-size: 19px; }
 }
+/* A link written into a text: underlined, in the colour of the text. */
+.tm-linked :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

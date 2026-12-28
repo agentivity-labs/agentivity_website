@@ -291,6 +291,8 @@ const integrations = defineCollection({
     }).optional(),
     // Pages of other apps named in words ("HubSpot AI agent"), beside the related connections.
     see_also: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
+    // One sentence under the related connections, toward a page of the site: its link written as [words](/path/).
+    see_more: z.string().optional(),
     does: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), body: z.string() })).min(2) }),
     // What the connector really does, from its definition in agentivity_service (FormServices.cs, FormTriggers.cs…): its
     // triggers and its steps, grouped as in the Studio. When set, the cards show these instead of does.items.

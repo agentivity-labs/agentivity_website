@@ -81,7 +81,7 @@ hub:
     note: Title, steps, expected result, priority.
 example:
   title: One example
-  body: A bug report that becomes a ready issue.
+  body: A bug report that becomes a ready issue. This Linear automation starts from your support form and ends with a clear issue in the right team.
   steps:
   - 'A customer reports a bug through your support form: this starts the automation.'
   - An agent reads the report, and writes a clear title, the steps to reproduce and the expected result.

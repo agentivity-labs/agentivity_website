@@ -1,7 +1,8 @@
 ---
 title: "How to build an AI agent without code, and when to make it a team"
-seoTitle: "How to Build an AI Agent Without Code, Then a Team"
+seoTitle: "No-Code AI Agents: How to Build One, Then a Team"
 description: "Build your first AI agent without code: choose one job, write its instructions, give it tools, test it on real cases. Then turn it into a small team."
+seoDescription: "No-code AI agents, step by step: choose one job, write the instructions, give it tools, test it on real cases. Then turn it into a small team."
 pubDate: 2026-10-10
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -23,7 +24,7 @@ faq:
     a: "The first version is quick, because you mostly write a short text. Testing takes longer, and it is the part that matters. Plan time to run real cases and to improve the instructions after each one."
 ---
 
-You can build an AI agent without code: you write what it must do, as you would explain it to a new colleague. The difficult part is to say it clearly. This article builds one with you, then turns it into a team.
+You can build an AI agent without code: you write what it must do, as you would explain it to a new colleague. The difficult part is to say it clearly. This article builds one of these no-code AI agents with you, then turns it into a team.
 
 Here is the whole method in short. To create an AI agent, you choose one job and write its instructions. You give it the tools it needs and an AI model, and you test it on real cases. When the job becomes too big for one agent, you add others and make them a team.
 

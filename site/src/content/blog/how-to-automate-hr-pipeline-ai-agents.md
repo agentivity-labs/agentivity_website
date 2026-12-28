@@ -1,8 +1,8 @@
 ---
 title: "How AI agents and people run a hiring process together, end to end"
-seoTitle: "AI Hiring Process: A Real Case, From Request to Day One"
+seoTitle: "HR Automation: A Real Case, From Request to Day One"
 description: "One hire can need eight people, and only two work in HR. See a complete hiring process where AI agents do the work between decisions, and people decide."
-seoDescription: "An AI hiring process from a real case: one hire can need eight people, only two in HR. AI agents do the work between decisions, and people decide."
+seoDescription: "HR automation from a real case: one hire can need eight people, only two in HR. AI agents do the work between decisions, and people decide."
 pubDate: 2026-06-06
 updated: 2026-12-25
 author: "Agentivity Team"
@@ -24,7 +24,7 @@ faq:
     a: "That is how it is delivered. We start with a study of your process, your apps and your needs, then adapt the process and the connections to them."
 ---
 
-Hiring is slow for a reason your HR team cannot fix alone: most of the answers it waits for come from other departments. This article shows a complete AI hiring process, from a real case, where AI agents prepare each of those answers, and people still make every decision.
+Hiring is slow for a reason your HR team cannot fix alone: most of the answers it waits for come from other departments. This article shows a complete AI hiring process, a real case of HR automation, where AI agents prepare each of those answers, and people still make every decision.
 
 We know this because we counted. We studied one company's hiring process, from the request to the first day. Up to eight people take part in one hire, and only two of them work in HR. But when the job stays open, everybody asks HR why.
 

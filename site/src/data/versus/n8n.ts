@@ -18,14 +18,14 @@ export const n8n: VersusPair = {
     slug: 'n8n',
     tool: 'n8n',
     meta: {
-      title: 'Agentivity vs n8n: Teams of AI Agents or Workflows? | Agentivity',
-      description: 'n8n builds workflows with AI agents as steps. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, with sources.',
+      title: 'Agentivity vs n8n AI Agents: Teams or Workflows? | Agentivity',
+      description: 'n8n AI agents are steps in a workflow. Agentivity builds teams of AI agents your colleagues use from one Desk. What each does best, with sources.',
     },
     hero: {
       eyebrow: 'Compare',
       h1: 'Agentivity vs n8n.',
       accent: 'Which one fits your work?',
-      sub: 'Both have workflows and AI agents. The biggest difference is where they start from: a workflow you wire step by step, or a team of AI agents that your company uses every day.',
+      sub: 'Both have workflows and AI agents. The biggest difference is where they start from: a workflow you wire step by step, or a team of AI agents that your company uses every day. If you are looking at n8n AI agents, that is the choice to make first.',
       them: 'a workflow tool. You connect steps between apps, and an AI agent is one of the steps. Its library of app nodes is very large.',
       us: 'built around teams of AI agents that work with your people and your systems, on several levels. Agents answer with real screens, your colleagues use them in the Desk, and a team can become your own application.',
       shot: en.company,

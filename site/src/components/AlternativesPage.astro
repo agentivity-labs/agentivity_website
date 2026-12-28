@@ -11,6 +11,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import VideoAutoplay from './VideoAutoplay.astro';
 import { tools, capabilities, matrix, updated, tableNote, agentivity, type AlternativesPage } from '../data/alternatives';
+import { linkHtml, linkText } from '../lib/links';
 
 const { page } = Astro.props as { page: AlternativesPage };
 
@@ -54,8 +55,8 @@ let row = 0;
 const groups = capabilities.map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, i: row++ })) }));
 
 const words = [
-  ...page.intro, page.criteria.intro, ...page.criteria.points.flatMap((p) => [p.q, p.a]),
-  ...reviews.flatMap((r) => [r.bestFor, r.apart, ...r.features.flatMap((f) => [f.title, f.body]), ...r.shines, ...r.watch]),
+  ...page.intro.map(linkText), page.criteria.intro, ...page.criteria.points.flatMap((p) => [p.q, p.a]),
+  ...reviews.flatMap((r) => [r.bestFor, linkText(r.apart), ...r.features.flatMap((f) => [f.title, f.body]), ...r.shines, ...r.watch]),
   ...page.questions.flatMap((q) => q.body), page.pick.stay, ...page.faq.flatMap((f) => [f.q, f.a]),
 ].join(' ').split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 230));
@@ -117,7 +118,7 @@ const schema = [
   <div class="ed-wrap">
   <article class="alt-body">
 
-    {page.intro.map((p, i) => <p class:list={['alt-p', { 'alt-lead': i === 0 }]}>{p}</p>)}
+    {page.intro.map((p, i) => <p class:list={['alt-p', 'alt-linked', { 'alt-lead': i === 0 }]} set:html={linkHtml(p)} />)}
 
     <nav class="alt-toc" aria-label="On this page">
       <p class="alt-label">On this page</p>
@@ -200,7 +201,7 @@ const schema = [
           </div>
         </header>
         <p class="alt-best"><strong>Best for:</strong> {r.bestFor}</p>
-        <p class="alt-p">{r.apart}</p>
+        <p class="alt-p alt-linked" set:html={linkHtml(r.apart)} />
         <div class:list={['alt-shots', 'alt-shots--' + r.shots.length]}>
           {r.shots.map((f) => (
             <a class="alt-shot" href={f.video ?? f.src} target="_blank" rel="noopener">
@@ -291,6 +292,8 @@ const schema = [
 .alt-body a { font-weight: 600; color: var(--ed-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .alt-body a:hover { opacity: .75; }
 .alt-p { margin-bottom: 18px; }
+/* A link written into a text: underlined, in the colour of the text. */
+.alt-linked :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .alt-lead { font-size: 21px; color: var(--ed-ink); }
 .alt-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink); }
 .alt-small { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ed-ink-3); }

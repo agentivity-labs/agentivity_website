@@ -1,6 +1,8 @@
 ---
 title: "Everyone at work has their own AI. Does your company?"
+seoTitle: "AI in the Workplace: One Shared Toolbox for All"
 description: "When everyone uses their own AI assistant, the company loses consistency, control and know-how. Here is what one shared toolbox of approved AI teams changes."
+seoDescription: "AI in the workplace: when everyone uses their own assistant, the company loses consistency, control and know-how. What a shared toolbox changes."
 pubDate: 2026-11-10
 updated: 2026-11-11
 author: "Agentivity Team"
@@ -29,7 +31,7 @@ faq:
 
 Your people already use AI at work. Some write their emails with it, some summarise documents, some prepare their replies to
 customers. Each of them has found their own way, with their own assistant, their own prompts and their own habits. Each of
-them gains time, and the company could have the same gain, done its own way.
+them gains time, and the company could have the same gain, done its own way. That is where AI in the workplace stands today.
 
 Instead, it ends up with as many ways of doing the same task as it has people, and it cannot see any of them. Paying for one
 assistant for everyone does not change that: each person still writes their own prompts, keeps their own habits and works
@@ -192,7 +194,7 @@ company can use it.
 ## Where to start
 
 You do not need a large project to begin. A good first step is one recurring task that several people do differently today:
-a type of customer request, a supplier invoice check, a job ad, a weekly report. Write down how it should be done, have it set
+a type of customer request, [a supplier invoice check](/solutions/invoice-clerk/), a job ad, a weekly report. Write down how it should be done, have it set
 up once as an AI team, by someone on your team or a partner you work with, and give it to everyone who does that task. Then
 watch what changes.
 

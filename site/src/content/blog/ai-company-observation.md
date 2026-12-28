@@ -1,8 +1,8 @@
 ---
 title: "Observation in the Studio: what your AI company really does, and where its tokens go"
 description: "The Observation tab shows a whole organisation on one screen. Go down department by department to the member that consumes the tokens. How it works, step by step."
-seoTitle: "See What Your AI Agents Do and Where Tokens Go"
-seoDescription: "The Observation tab shows a whole organisation on one screen. Go down, department by department, to the member that uses the tokens. Step by step."
+seoTitle: "AI Token Usage: See Where Your Agents' Tokens Go"
+seoDescription: "AI token usage for a whole organisation on one screen: go down, department by department, to the member that uses the tokens. Step by step."
 pubDate: 2026-10-31
 author: "Agentivity Team"
 tags: ["features", "teams"]
@@ -26,7 +26,7 @@ faq:
 
 An AI company is easy to draw and hard to follow. Once a team holds other teams, and those teams hold specialists and workflows, a simple question becomes difficult: who actually does the work, and where do the tokens go?
 
-The Observation tab of the Studio answers it on one screen. You start from the whole organisation, then go down department by department until you reach the member that consumes.
+The Observation tab of the Studio answers it on one screen, with the AI token usage of the whole organisation. You start from the whole organisation, then go down department by department until you reach the member that consumes.
 
 This article shows that path, then the gestures, step by step. Observation is available on the Pro, Business and Enterprise plans.
 
@@ -69,7 +69,7 @@ At the bottom of that path you are looking at one team, and each member carries 
 
 The figure sits under the name, and the colour follows it: the more a member consumes compared with the others, the stronger its blue. You find the member that stands out before you have read a single number.
 
-The Tokens reading counts tokens only. That is what you read here, on every level.
+The Tokens reading counts tokens only. That is your AI token usage, read here on every level.
 
 A figure that stands out is a question, not a verdict. Click the member and read what it is for. A member that reads long pages will consume more than one that writes a short plan. The reading shows you where to look, and you judge whether it is right for the job.
 
@@ -100,6 +100,8 @@ Observation is the third tab of the team and workflow editors, beside Editor and
 | What it shows | One execution in detail | A period as a whole |
 | The question | What happened this time? | What usually happens? |
 | When to use it | You follow a case | You want to understand the whole |
+
+For errors, traces and alerts, use [AI observability](/monitoring/) in Monitoring.
 
 ## How to use it, step by step
 

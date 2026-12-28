@@ -95,7 +95,7 @@ Here is a simple test. If the person would say yes almost every time without loo
 
 In a team of agents, each member has its own permissions. This is your first protection, before any approval. The agent that prepares a payment can be the only one that touches the payment tool. The agent that checks can only read. No member has more access than its job needs.
 
-The approval comes on top of this, and it is always a person's. An AI agent does not approve its own action, and another agent's "approval" is a review, not a decision.
+The approval comes on top of this, and it is always a person's. An AI agent does not approve its own action, and another agent's "approval" is a review, not a decision. A [purchase request](/solutions/purchase-request-desk/) is a good example: it is checked first, and beyond your rules a manager decides.
 
 Choose the person with the same care. A refund is approved by someone allowed to grant refunds, a payment by someone allowed to sign it off. The approval follows the roles you already have, not whoever is available. Name one person for each stop, and someone who takes over when they are away. A request sent to "the team" belongs to no one.
 

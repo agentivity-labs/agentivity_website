@@ -159,7 +159,7 @@ const furtherItems = (st.yours?.further?.items ?? []).map((it: any) => {
     <h2 class="ed-h2 ed-h2--md">{st.fits.h2}</h2>
     <ol class="sx-fits">
       {st.fits.steps.map((step: any, i: number) => (
-        <li><span class="sx-n">{i + 1}</span><strong>{step.title}</strong><span>{step.body}</span></li>
+        <li><span class="sx-n">{i + 1}</span><strong>{step.title}</strong><span set:html={linkHtml(step.body)} /></li>
       ))}
     </ol>
   </section>
@@ -425,5 +425,5 @@ const furtherItems = (st.yours?.further?.items ?? []).map((it: any) => {
   .sx-versus thead th { font-size: 12.5px; }
 }
 /* Links written into a text (set:html): underlined like the links of the articles. */
-.sx-up :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.sx-up :global(a), .sx-fits :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 </style>

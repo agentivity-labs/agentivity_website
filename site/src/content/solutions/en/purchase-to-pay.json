@@ -276,7 +276,7 @@
       "members": [
         [
           "Intake",
-          "Reads the purchase requests, completes them from the catalogue, and asks for what is missing."
+          "Reads the [purchase requests](/solutions/purchase-request-desk/), completes them from the catalogue, and asks for what is missing."
         ],
         [
           "Budget controller",

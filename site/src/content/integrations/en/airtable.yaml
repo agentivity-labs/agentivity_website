@@ -1,6 +1,6 @@
 app: Airtable
-title: 'Airtable AI Agents: Your Tables Kept Up to Date | Agentivity'
-description: An Airtable AI agent lists, reads, adds, updates and deletes your records, and starts work when a record is added or changes.
+title: 'Airtable Automation With AI Agents | Agentivity'
+description: 'Airtable automation with an AI agent: it lists, reads, adds, updates and deletes your records, and starts work when a record is added or changes.'
 h1: Airtable
 h1_accent: AI agents
 promise: Every new record in Airtable,
@@ -71,7 +71,7 @@ hub:
     note: Only when the priority is High.
 example:
   title: One example
-  body: Requests sorted as soon as they reach your table.
+  body: Requests sorted as soon as they reach your table. This Airtable automation starts when a request is added and ends with the record sorted, and the urgent ones sent to your team.
   steps:
   - 'A request is added to your Requests table, by your form or a colleague: this starts the automation, with its fields.'
   - An agent reads the request and decides its type, its priority and a one-line summary.

@@ -1,6 +1,6 @@
 app: Google Sheets
-title: 'Google Sheets AI Agents: Rows Read and Written | Agentivity'
-description: A Google Sheets AI agent reads your rows as records, adds rows under the right columns, and updates or clears cells in the sheets your team uses.
+title: 'Google Sheets Automation With AI Agents | Agentivity'
+description: 'Google Sheets automation with an AI agent: it reads your rows as records, adds rows under the right columns, and updates or clears cells.'
 h1: Google Sheets
 h1_accent: AI agents
 promise: Your Google Sheet,
@@ -60,7 +60,7 @@ hub:
     note: One row in the Weekly sheet.
 example:
   title: One example
-  body: A weekly summary written from the team's sheet.
+  body: A weekly summary written from the team's sheet. This Google Sheets automation runs every Monday, reads the Orders sheet and adds the summary of the week to the Weekly sheet.
   steps:
   - Each Monday morning, a schedule starts the automation.
   - An agent reads the rows of the Orders sheet as records, named by the first row.

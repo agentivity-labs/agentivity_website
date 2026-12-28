@@ -2,6 +2,7 @@
 // The "How it works" page, shared by /how-it-works and /fr/how-it-works. Texts come from the "how_page" block of the translation files.
 // The page follows the order in which someone builds: with the Assistant first, then by hand (an agent, a team, a workflow), then what the users get.
 import Base from '../layouts/Base.astro';
+import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import StartFree from './StartFree.astro';
@@ -109,7 +110,7 @@ const schema = {
           <span class="hw-step-n" aria-hidden="true">{i + 1}</span>
           <div class="hw-step-intro">
             <h2 class="ed-h2 ed-h2--md">{step.title}</h2>
-            <p class="ed-sec-sub">{step.lead}</p>
+            <p class="ed-sec-sub" set:html={linkHtml(step.lead)} />
           </div>
           {step.points && (
             <ul class="hw-points">
@@ -291,6 +292,8 @@ const schema = {
 .hw-hand-head { padding-block: clamp(56px, 7vw, 96px) clamp(16px, 2vw, 24px); }
 
 /* ---------- the building steps ---------- */
+/* A link written into a step's text: underlined, in the colour of the text. */
+.hw-step-intro :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .hw-step { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
 .hw-step-head { display: grid; grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px clamp(20px, 3vw, 40px); align-items: start; }
 .hw-step-head--result { grid-template-columns: minmax(0, 1fr); }

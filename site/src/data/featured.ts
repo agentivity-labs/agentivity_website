@@ -526,4 +526,133 @@ export const featuredBadges: { name: string; html: string }[] = [
   <img src="https://www.direct2app.com/featured-dark.svg" alt="Featured On Direct2App" style="height: 54px; width: auto;" />
 </a>`,
   },
+  // Batch 3 (2026-12-28, from Listings): each verbatim with its own image address. Held: Traffiklist (its page answers
+  // only from 15 March) and JunkStartups (its badge shows a live vote count, 0 today).
+  {
+    name: 'findalternative.to',
+    html: `<a href="https://findalternative.to/agentivity/about?utm_source=badge" title="Agentivity is listed on findalternative.to"><img src="https://findalternative.to/api/badge/01MAY3P6R05S9QHXJ806ZM0JZY.svg?theme=light&amp;variant=hero" alt="Agentivity is listed on findalternative.to" width="250" height="54" style="border:0" loading="lazy" /></a>`,
+  },
+  {
+    name: 'AI for Developers',
+    html: `<a href="https://aifordevelopers.org" target="_blank"><img src="https://aifordevelopers.org/assets/badge.svg" alt="Featured on AI for Developers" width="220" height="48"></a>`,
+  },
+  {
+    name: 'ToolDirs',
+    html: `<a href="https://tooldirs.com" target="_blank"><img src="https://tooldirs.com/badge/badge_dark.svg" alt="Featured on ToolDirs" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'AgentWork.Tools',
+    html: `<a href="https://agentwork.tools" target="_blank"><img src="https://agentwork.tools/badge/badge_dark.svg" alt="Featured on AgentWork.Tools" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'Gets.Tools',
+    html: `<a href="https://gets.tools" target="_blank"><img src="https://gets.tools/badge/badge_dark.svg" alt="Featured on Gets.Tools" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'AI Tool Trove',
+    html: `<a href="https://www.aitooltrove.com" target="_blank"><img src="https://www.aitooltrove.com/badge/badge_dark.svg" alt="Featured on AI Tool Trove" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'Smol Rank',
+    html: `<a href="https://smolrank.com/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://smolrank.com/smolrank/images/badges/featured-on-light.svg" alt="Featured on Smol Rank" style="height:44px;width:auto"/></a>`,
+  },
+  {
+    name: 'Seailife',
+    html: `<a href="https://seailife.com" target="_blank" rel="noopener" title="Featured on Seailife"><img src="https://seailife.com/images/badges/featured-light.svg" alt="Featured on Seailife" width="218" height="44" /></a>`,
+  },
+  {
+    name: 'Share Fast',
+    html: `<a href="https://sharefast.co/?ref=nnhzbvoeqdzk8m4h" target="_blank" rel="noopener noreferrer"><img src="https://sharefast.co/sharefast-featured-badge.svg" alt="Featured on Share Fast" width="220" height="68" /></a>`,
+  },
+  {
+    name: 'IdeaProof',
+    html: `<a href="https://ideaproof.io/score/agentivity-fc9103" rel="nofollow noopener" target="_blank"><img src="https://ideaproof.io/badge/agentivity-fc9103.svg" alt="Validated with IdeaProof" width="260" height="60"></a>`,
+  },
+  {
+    name: 'AIGCLIST',
+    html: `<a href="https://aigclist.com" target="_blank" rel="noopener"> <img src="https://aigclist.com/imgs/badge.svg" alt="Featured on AIGCLIST" width="240" height="56"></a>`,
+  },
+  {
+    name: 'LaunchDodo',
+    html: `<a href="https://launchdodo.com/p/agentivity?ref=badge" target="_blank" rel="noopener noreferrer"><img src="https://launchdodo.com/badge.php?slug=agentivity&theme=light" alt="Featured on LaunchDodo" width="250" height="54"></a>`,
+  },
+  {
+    name: 'Makerlist',
+    html: `<a href="https://makerlist.io/">Featured on Makerlist</a>`,
+  },
+  {
+    name: 'AI Tool Center',
+    html: `<a href="https://aitoolcenter.com/" title="AI Tool Center">AI Tool Center</a>`,
+  },
+  {
+    name: 'Pikkai',
+    html: `<a href="https://pikkai.com/">Pikkai</a>`,
+  },
+  {
+    name: 'SiftFox',
+    html: `<a href="https://siftfox.com/tool/agentivity" target="_blank"><img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" /></a>`,
+  },
+  // Batch 4 (2026-12-28, from Listings): each verbatim with its own image address.
+  {
+    name: 'SaaSuji',
+    html: `<a href="https://www.saasuji.com/product/agentivity?utm_source=badge&utm_medium=embed&utm_campaign=launch_badge&ref=badge" target="_blank" rel="noopener"><img src="https://www.saasuji.com/api/badge/agentivity?variant=launched&theme=light" alt="Agentivity: launched on saasuji" width="202" height="42" /></a>`,
+  },
+  {
+    name: 'KittyLaunch',
+    html: `<a href="https://kittylaunch.com/p/agentivity?utm_source=badge" target="_blank" rel="noopener">
+  <img src="https://kittylaunch.com/api/public/badges/launch_badge.svg?style=pill&theme=light" width="296" alt="Agentivity, Verified by KittyLaunch" data-kittylaunch-badge="1" />
+</a>`,
+  },
+  {
+    name: 'Launchit',
+    html: `<a href="https://www.launchit.site/launches/agentivity" target="_blank" rel="noopener">
+  <img src="https://www.launchit.site/badges/launchit-light.svg" alt="Agentivity - Featured on Launchit" width="200" height="54" />
+</a>`,
+  },
+  {
+    name: 'AI Directory',
+    html: `<a href="https://aidirectory.website/" title="Featured on AI Directory"><img src="https://aidirectory.website/assets/badge/featured-on-ai-directory.png" alt="Featured on AI Directory" width="200" height="67"></a>`,
+  },
+  {
+    name: 'DeepLaunch',
+    html: `<a href="https://deeplaunch.io" target="_blank"><img src="https://deeplaunch.io/badge/badge_light.svg" alt="Featured on DeepLaunch.io" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'FreeAI.run',
+    html: `<a href="https://www.freeai.run" target="_blank" rel="noopener noreferrer"><img src="https://www.freeai.run/badge/badge_light.svg" alt="Featured on FreeAI" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'AIBestTop',
+    html: `<a href="https://aibesttop.com" target="_blank"><img src="https://aibesttop.com/badge/badge_light.svg" alt="Featured on AIBestTop" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'AI Toolz Dir',
+    html: `<a href="https://www.aitoolzdir.com" target="_blank"><img src="https://www.aitoolzdir.com/badges/listed-light.svg" alt="Listed on AI Toolz Dir" width="173" height="56" /></a>`,
+  },
+  {
+    name: 'AITrustList',
+    html: `<a href="https://aitrustlist.com" target="_blank" rel="noopener noreferrer">
+  <img src="https://aitrustlist.com/badge-light.svg" alt="Featured on AITrustList" style="height: 54px; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'AI Agents List',
+    html: `<a href="https://www.aiagentslist.io/" target="_blank" rel="noopener">
+  <img src="https://www.aiagentslist.io/badges/submitted.svg" alt="Submitted to AI Agents List" width="190" height="40" />
+</a>`,
+  },
+  {
+    name: 'minylist',
+    html: `<a href="https://minylist.com" target="_blank" title="Featured on minylist"><img src="https://minylist.com/badge/featured.svg" alt="Featured on minylist" width="176" height="60" /></a>`,
+  },
+  {
+    name: 'TopAITools4U',
+    html: `<a data-topaitools4u-badge="verified-listing" href="https://www.topaitools4u.site" target="_blank" rel="noopener" aria-label="Listed on TopAITools4U" style="display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #d9d9d9;border-radius:12px;background:#ffffff;color:#111111;font-family:Inter,Arial,sans-serif;text-decoration:none;">
+  <img src="https://www.topaitools4u.site/logo.svg" alt="TopAITools4U" width="32" height="32" style="display:block;width:32px;height:32px;border-radius:9px;" />
+  <span style="display:flex;flex-direction:column;line-height:1.15;">
+    <span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;">Listed on</span>
+    <span style="font-size:15px;font-weight:700;">TopAITools4U</span>
+  </span>
+</a>`,
+  },
 ];

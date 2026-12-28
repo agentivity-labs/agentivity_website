@@ -158,6 +158,7 @@ limits:
   - 'Each action needs its scope on the key: without it, HubSpot refuses.'
   - Deal and ticket stages, and custom properties, are given by their internal name or ID in HubSpot.
   - A search gives at most 10,000 results.
+see_more: 'To prepare the offers too, see [AI quoting with Quote Desk](/solutions/quote-desk/).'
 faq:
   title: Questions
   items:

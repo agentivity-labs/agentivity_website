@@ -4,6 +4,7 @@
 // the live home's, unchanged. Message first: the layout uses the editorial components, the design comes later. The product
 // images stay large enough to read as product.
 import Base from '../layouts/Base.astro';
+import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import TrialNote from './TrialNote.astro';
@@ -121,7 +122,7 @@ const schema = [
   <!-- 1. Hero: the promise, then the product film, full width -->
   <section class="ed-wrap h3-hero" id="top">
     <h1>{h.hero.h1} <em>{h.hero.h1_accent}</em></h1>
-    <p class="h3-lead">{h.hero.sub}</p>
+    <p class="h3-lead" set:html={linkHtml(h.hero.sub)} />
     <div class="h3-act h3-act--center">
       <a class="ed-btn ed-btn--navy" href={h.trial.href}>{h.trial.label}</a>
       <p class="trial-note">{h.hero.trial_note.replace('{trial_days}', String(plans.trial.days))}</p>
@@ -557,6 +558,8 @@ const schema = [
 .h3-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 6.6vw, 100px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
 .h3-hero h1 em { display: block; }
 .h3-lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
+/* A link written into the text: underlined, in the colour of the text. */
+.h3-lead :global(a:not([class])) { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .h3-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .h3-act--center { align-items: center; }
 .h3-hero .trial-note { font-size: 15px; font-weight: 600; color: var(--ed-ink-2); }

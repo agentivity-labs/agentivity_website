@@ -74,7 +74,7 @@ It is also the reason Agentivity exists. Agents, systems and people work in one 
 
 Most business cases for AI count the hours saved. It is an easy number, and it leads to a poor question: how many people can we do without?
 
-Think about the work that your company knows it should do, and does not. Supplier contracts are renewed without anyone reading them again. Complaints are answered one by one, and nobody looks for the common cause. The customer who stopped ordering in March never got a call.
+Think about the work that your company knows it should do, and does not. [Supplier contracts are renewed without anyone reading them again](/solutions/contract-checker/). [Complaints are answered one by one](/solutions/complaint-handling/), and nobody looks for the common cause. The customer who stopped ordering in March never got a call.
 
 We call this operational debt. The urgent work is the part that everyone sees. The debt is much larger, and it grows quietly below: checks never made, causes never analysed, follow-ups forgotten, risks not reviewed. Agents can finally work on it: read every contract before its renewal, compare all the complaints of the month, prepare each call to a customer who has gone silent.
 

@@ -1,6 +1,6 @@
 app: Trello
-title: 'Trello AI Agents: Cards From Every Request | Agentivity'
-description: A Trello AI agent adds cards to your boards, moves them between lists, sets due dates, comments, and reads what a list holds.
+title: 'Trello Automation With AI Agents | Agentivity'
+description: 'Trello automation with an AI agent: it adds cards to your boards, moves them between lists, sets due dates, comments, and reads what a list holds.'
 h1: Trello
 h1_accent: AI agents
 promise: Meeting notes become
@@ -57,7 +57,7 @@ hub:
     note: One per action, its owner named, with its due date.
 example:
   title: One example
-  body: Meeting notes that become cards.
+  body: Meeting notes that become cards. This Trello automation starts from notes pasted on the Desk and ends with one card per action on the team's board.
   steps:
   - After a meeting, your colleague pastes the notes on the Desk.
   - An agent picks out each action, who owns it and when it is due.

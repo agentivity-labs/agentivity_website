@@ -71,7 +71,7 @@ A message arrives from a customer. It could be about an invoice, a delivery or a
 
 Each request is handled by the member that has the right knowledge and the right access, and the customer's invoices are not open to the whole team.
 
-### A contract review
+### A [contract review](/solutions/contract-checker/)
 
 <figure>
 <img src="/media/blog/five-ways/concurrent.svg" alt="A contract review as a multi-agent system: three agents read the same contract for the legal side, the costs and the risks, and one report comes out." width="1200" height="675" loading="lazy" decoding="async" />
@@ -91,6 +91,8 @@ This one is a real application. In [Trip Agency](/apps/trip-agency/), a travel a
 </figure>
 
 The team never books on its own. It proposes, and the adviser chooses with the client.
+
+With many agents, the [multi-agent architecture](/blog/ai-agent-team-groups/) matters: put them in groups.
 
 ## How the agents work together
 

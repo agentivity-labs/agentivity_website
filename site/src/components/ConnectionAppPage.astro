@@ -20,6 +20,7 @@ import { useTranslations, type Lang } from '../i18n/utils';
 import { connections } from '../data/connections';
 import { brandLogos, brandFiles } from '../data/brand-logos';
 import { integrationPages, type IntegrationPage } from '../lib/integrations';
+import { linkHtml } from '../lib/links';
 
 const { page, lang = 'en' } = Astro.props as { page: IntegrationPage; lang?: Lang };
 const t = useTranslations(lang);
@@ -259,11 +260,12 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
     </div>
   </section>
 
-  {(related.length > 0 || d.see_also) && (
+  {(related.length > 0 || d.see_also || d.see_more) && (
     <section class="ed-wrap ca-rel">
       <h2 class="ca-h3">{a.related}</h2>
       {related.length > 0 && <ul>{related.map((r) => <li><a href={r.href}><span class="ca-rel-mark">{r.mark ? <svg viewBox="0 0 24 24"><path d={r.mark.d} fill={r.mark.c} /></svg> : r.file ? <img src={r.file} alt="" width="22" height="22" /> : <b>{r.name.charAt(0)}</b>}</span>{r.name}</a></li>)}</ul>}
       {d.see_also && <p class="ca-see">{a.see_also}: {d.see_also.map((x, i) => <>{i > 0 && ', '}<a class="ed-link" href={x.href}>{x.label}</a></>)}</p>}
+      {d.see_more && <p class="ca-see ca-see-more" set:html={linkHtml(d.see_more)} />}
     </section>
   )}
 
@@ -339,6 +341,7 @@ const bolt = 'M7 2v11h3v9l7-12h-4l4-8z';
 .ca-cmp-sum { margin-top: 20px; }
 .ca-cmp-src { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ed-ink-3); }
 .ca-see { margin: 16px 0 0; font-size: 15.5px; color: var(--ed-ink-2); }
+.ca-see-more :global(a) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .ca-rel { padding-block: 0 clamp(32px, 4vw, 56px); }
 .ca-rel ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
 .ca-rel a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--ed-line); background: #fff; font-size: 15px; font-weight: 600; color: var(--ed-ink); text-decoration: none; }

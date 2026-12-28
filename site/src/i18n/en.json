@@ -770,7 +770,7 @@
       "eyebrow": "How it works",
       "h1": "You don't write code.",
       "h1_accent": "You describe what you need.",
-      "sub": "Tell the Assistant, in your own words. It shows a plan, builds a draft, and you check, change and save it. Or build by hand in the Studio, when you want full control. Everything happens in your browser.",
+      "sub": "Here is how to build AI agents with Agentivity, without code. Tell the Assistant, in your own words. It shows a plan, builds a draft, and you check, change and save it. Or build by hand in the Studio, when you want full control. Everything happens in your browser.",
       "alt": "The Assistant in the Agentivity Studio: a conversation in the middle, and on the right the team it has just built, a researcher, a writer, a reviewer and a translator",
       "caption": "The Assistant, in the Studio: a team built from one sentence."
     },
@@ -778,7 +778,7 @@
     "steps": [
       {
         "title": "Create an agent",
-        "lead": "An agent is one AI specialist. Give it a name, then describe its role in plain words, as you would for a new colleague.",
+        "lead": "An agent is one AI specialist. Give it a name, then describe its role in plain words, as you would for a new colleague. See the [AI agent builder](/agents/).",
         "points": [
           "A name and a role",
           "The tools it may use",
@@ -1292,14 +1292,14 @@
   },
   "pricing_page": {
     "meta": {
-      "title": "Agentivity Pricing: Plans for AI Agents, Teams and Workflows",
-      "description": "Hosted plans from {from} a month, with a {trial_days}-day trial and no card. Studio seats to build AI teams, Desk seats to use them. Or free on your own server."
+      "title": "AI Agent Pricing: Plans for Agents and Teams | Agentivity",
+      "description": "AI agent pricing in plain figures: hosted plans from {from} a month, with a {trial_days}-day trial and no card. Studio seats to build, Desk seats to use."
     },
     "hero": {
       "eyebrow": "Pricing",
       "price": "{from}",
       "rest": "a month to start.",
-      "sub": "Every hosted plan starts with a {trial_days}-day trial and no card. Your workspace runs in the browser: nothing to install.",
+      "sub": "Simple AI agent pricing: one plan for your workspace, and seats for your people. Every hosted plan starts with a {trial_days}-day trial and no card. Your workspace runs in the browser: nothing to install.",
       "primary": "Build your first team",
       "primary_href": "/start/",
       "secondary": "See the plans",
@@ -1631,8 +1631,8 @@
   },
   "use_cases_page": {
     "meta": {
-      "title": "Ready-Made AI Solutions by Department | Agentivity",
-      "description": "Ready-made AI agents, teams and automations for sales, support, finance, HR and marketing. Open one in a 14-day trial, no card."
+      "title": "AI Agent Use Cases, Ready to Run by Department | Agentivity",
+      "description": "AI agent use cases for sales, support, finance, HR and marketing, ready to open and change. Try one in a 14-day trial, no card."
     },
     "labels": {
       "for": "For",
@@ -1659,7 +1659,7 @@
       "eyebrow": "Solutions",
       "h1": "Ready-made solutions,",
       "h1_accent": "for each part of your work.",
-      "sub": "Each solution does one real job, like answering customers or checking invoices. Open it in your trial and see it do the job. Then ask the Assistant to change it for you.",
+      "sub": "These are AI agent use cases you can open and run. Each solution does one real job, like answering customers or checking invoices. Open it in your trial and see it do the job. Then ask the Assistant to change it for you.",
       "cta": "Start your trial",
       "cta_href": "/start/?plan=pro"
     },
@@ -3842,7 +3842,7 @@
         "alt": "A recording of the Studio showing the CV Screening workflow: boxes for reading the file, reading the page, assessing the fit and asking a person, linked from left to right",
         "h1": "Every CV read the same way.",
         "h1_accent": "AI judges, fixed rules route, a person decides.",
-        "lead": "AI CV screening you can explain: not a keyword filter that hides candidates. AI reads each CV against the job and scores six points, each with its evidence. A program turns them into one score, weighted by what the job asks. Fixed thresholds choose the route, and every doubtful case waits for a recruiter. Nothing goes to a candidate, every step stays on record, and it plugs into the forms and sheets your hiring team already uses.",
+        "lead": "AI resume screening you can explain: not a keyword filter that hides candidates. AI reads each CV against the job and scores six points, each with its evidence. A program turns them into one score, weighted by what the job asks. Fixed thresholds choose the route, and every doubtful case waits for a recruiter. Nothing goes to a candidate, every step stays on record, and it plugs into the forms and sheets your hiring team already uses.",
         "facts": {
           "for": "A recruiter or an HR team",
           "use": "A form to drop the CV, and the result on screen",
@@ -3934,7 +3934,8 @@
             }
           ]
         },
-        "meta_title": "CV Screener: Score Every CV Against the Job | Agentivity"
+        "meta_title": "AI Resume Screening: Score Every CV Against the Job | Agentivity",
+        "meta_description": "AI resume screening: a CV and a job description in; a score, the reasons and a route out: shortlist, rejection, or review by a recruiter."
       },
       {
         "slug": "invoice-clerk",
@@ -4530,7 +4531,7 @@
         "alt": "A recording of Invoice Clerk in the portal: supplier invoices uploaded one by one, each filed with its total and category, a warning when a total does not add up, a reminder recognised as a duplicate, and a chart of the spending by category",
         "h1": "Every invoice read, checked and filed.",
         "h1_accent": "A gap is flagged, never fixed.",
-        "lead": "AI invoice processing that does more than data entry: a clerk that checks. One agent reads each supplier invoice, adds up every line and every total with a calculator, recognises a reminder already filed, and keeps the printed total next to its own sum. When the figures do not add up, it tells you and leaves the decision to you. Then plug it into the tools finance already uses, or add an approval step before payment.",
+        "lead": "Invoice automation that does more than data entry: a clerk that checks. One agent reads each supplier invoice, adds up every line and every total with a calculator, recognises a reminder already filed, and keeps the printed total next to its own sum. When the figures do not add up, it tells you and leaves the decision to you. Then plug it into the tools finance already uses, or add an approval step before payment.",
         "facts": {
           "for": "An accounting team, an office manager, a small business",
           "use": "The ready-made portal, with no app to build",
@@ -4623,7 +4624,8 @@
             }
           ]
         },
-        "meta_title": "Invoice Clerk AI: Check Supplier Invoices and Duplicates"
+        "meta_title": "AI Invoice Automation: Read, Check, File | Agentivity",
+        "meta_description": "Invoice automation that checks: one AI agent reads and files each supplier invoice, checks every total with a calculator and spots duplicates."
       },
       {
         "slug": "service-desk",
@@ -6111,7 +6113,7 @@
               },
               {
                 "title": "The total lands for payroll.",
-                "body": "The result lists the lines to reimburse, the lines refused and why, and the total for payroll. Every report is kept in your Expense Reports table."
+                "body": "The result lists the lines to reimburse, the lines refused and why, and the total for payroll. Every report is kept in your Expense Reports table. To approve a purchase before the money is spent, see the [Purchase Request Desk](/solutions/purchase-request-desk/)."
               }
             ]
           },
@@ -7346,7 +7348,7 @@
       },
       {
         "slug": "quote-desk",
-        "meta_title": "AI Quote Agent: Quotes Priced and Approved | Agentivity",
+        "meta_title": "AI Quoting: Quotes Priced and Approved | Agentivity",
         "story": {
           "cta": {
             "label": "Try it in your trial",
@@ -7436,7 +7438,7 @@
               },
               {
                 "title": "Quotes land in one view.",
-                "body": "The Quotes view on the Desk shows the quotes of the month, what is waiting for the sales manager, and every quote, latest first."
+                "body": "The Quotes view on the Desk shows the quotes of the month, what is waiting for the sales manager, and every quote, latest first. For the steps after the quote, see [quote to cash](/solutions/quote-to-cash/)."
               }
             ]
           },
@@ -7992,13 +7994,13 @@
         "title": "Quote Desk",
         "for": "a sales team that quotes every week",
         "summary": "Paste a client's request on the Desk. It picks the lines from your price list, asks when something is missing, prices in code and applies your discount rules. Beyond them, your sales manager decides; nothing is sent to the client.",
-        "meta_description": "An AI quote agent: paste a client's request, it picks the lines from your price list, prices them and applies your discount rules. Beyond, your manager decides.",
+        "meta_description": "AI quoting from your own price list: it reads a client's request, picks and prices the lines, applies your discount rules. Beyond, your manager decides.",
         "alt": "Quote Desk on the Desk: the quote for a client, with the goods from the price list, the discount the rules allow, services at full price and the totals.",
         "h1": "Every rep quotes your way.",
         "h1_accent": "The AI reads the request. Your list and your rules set every price.",
         "hero_image": "/media/quote-desk-hero.webp",
         "hero_image_alt": "Agentivity Quote Desk: the quote card for Halvorsen Logistics, with goods €5,300, a 16 % discount, services not discounted and the status Approved within the rules.",
-        "lead": "Not an AI that guesses prices: an AI quote agent set up like your sales process. An AI reads the client's request, picks the lines from your price list, and asks the rep when a size or a model is missing. Code prices every line and applies your discount rules, the same way for every rep. What goes beyond them waits for your sales manager, with the reason. Every quote is saved with who decided, and the whole team sees them in one view on the Desk.",
+        "lead": "AI quoting that never guesses a price: an AI quote agent set up like your sales process. An AI reads the client's request, picks the lines from your price list, and asks the rep when a size or a model is missing. Code prices every line and applies your discount rules, the same way for every rep. What goes beyond them waits for your sales manager, with the reason. Every quote is saved with who decided, and the whole team sees them in one view on the Desk.",
         "notice": "It quotes; your people send. Every price comes from your list, and nothing reaches the client without a person.",
         "facts": {
           "for": "The sales reps and the sales manager of a business that quotes every week",
@@ -9640,14 +9642,14 @@
   },
   "assistant_page": {
     "meta": {
-      "title": "AI Agent Builder: Describe a Team, the Assistant Builds It",
-      "description": "Tell the Assistant what you need. It asks, shows a plan, then builds a draft you can change and save. Included in every plan."
+      "title": "AI Agent Creator: Describe It, Get a Draft | Agentivity",
+      "description": "An AI agent creator you talk to: say what you need, it asks, shows a plan, then builds a draft you can change and save. Included in every plan."
     },
     "hero": {
       "eyebrow": "The Assistant",
       "h1": "Describe it.",
       "h1_accent": "The Assistant builds it.",
-      "sub": "You say what you need, in your own words. The Assistant asks what it needs to know, shows a plan, then builds a draft you can look at, change and save. No technical knowledge needed.",
+      "sub": "The Assistant is an AI agent creator you talk to. You say what you need, in your own words. The Assistant asks what it needs to know, shows a plan, then builds a draft you can look at, change and save. No technical knowledge needed.",
       "cta_secondary": "See how it works",
       "note": "Included in every plan.",
       "alt": "The Assistant in the Agentivity Studio: a conversation in the middle, and on the right the team it has just built, a researcher, a writer, a reviewer and a translator",
@@ -9801,15 +9803,15 @@
   },
   "teams_page": {
     "meta": {
-      "title": "Build a Team of AI Agents That Work Together | Agentivity",
-      "description": "Build a team of AI agents without code: AI specialists that work together in five ways, from sequential to manager-led. You keep every decision."
+      "title": "AI Agent Team: Specialists That Work Together | Agentivity",
+      "description": "Build an AI agent team without code: AI specialists that work together in five ways, from sequential to manager-led. You keep every decision."
     },
     "hero": {
       "crumb": "Product",
       "name": "Teams",
       "h1": "An AI assistant helps you.",
       "h1_accent": "An AI team works for everyone.",
-      "sub": "Build a team of AI agents: each one is a specialist, and you choose how they work together. Hand them the job in plain words: they share the work, and come back to you for every decision that is yours.",
+      "sub": "Build an AI agent team: each agent is a specialist, and you choose how they work together. Hand them the job in plain words: they share the work, and come back to you for every decision that is yours.",
       "cta": "Build your first team",
       "cta_secondary": "See ready-made teams",
       "caption": "The Trip Manager Team at work in the Studio. Recorded from the product, played faster.",
@@ -9833,7 +9835,7 @@
       "eyebrow": "Ways of working",
       "h2": "Five ways",
       "h2_accent": "to work together.",
-      "sub": "Organise your AI specialists the way you would organise people. Pick the way that fits the job.",
+      "sub": "Organise your AI specialists the way you would organise people. Pick the way that fits the job. For a large team, see how to choose a [multi-agent architecture](/blog/ai-agent-team-groups/).",
       "good_for": "Good for:",
       "items": [
         {
@@ -11381,8 +11383,8 @@
 "desk_page": {
     "_comment": "Desk by Agentivity (/desk), English only (KB-0147). Text v6, 2026-11-18: the raison d'etre and the six gains of the strategy (KB-0250, KB-0252, _strategy/04-pitchs.md), images of the cockpits of agl. No price, seat number or tier on this page: the detail stays on /pricing. No gain figure: the pilots will measure them.",
     "meta": {
-      "title": "AI at Work: One Desk for Your Best AI Teams | Agentivity",
-      "description": "AI at work, the same way for everyone: your company's proven AI teams in one place, set to your rules, used in plain words. In Pro and Business, 14-day trial."
+      "title": "AI Workspace: One Desk for Your Best AI Teams | Agentivity",
+      "description": "One AI workspace for the whole company: your proven AI teams in one place, set to your rules, used in plain words. In Pro and Business, 14-day trial."
     },
     "trial": {
       "label": "Start your trial",
@@ -11391,7 +11393,7 @@
     "hero": {
       "eyebrow": "Desk by Agentivity",
       "h1": "Your best way of doing the work, used by everyone.",
-      "sub": "AI at work, the same way for everyone: the Desk gives your people your company's AI teams in one place, built once, tested on real cases and set to your rules. They ask in plain words and get the work back, done the company's way, instead of each of them building their own AI.",
+      "sub": "The Desk is your company's AI workspace: your AI teams in one place, built once, tested on real cases and set to your rules. Your people ask in plain words and get the work back, done the company's way, instead of each of them building their own AI.",
       "kicker": "From AI you put up with to AI you steer.",
       "article": "Why one Desk for everyone? Read the article",
       "article_href": "/blog/shared-ai-toolbox-for-the-company/",
@@ -11667,7 +11669,7 @@
     },
     "final": {
       "h2": "Give your company one Desk.",
-      "sub": "Start with one task that several people do differently today: a customer request, a supplier invoice, a job ad, a weekly report. Set it up once, give it to everyone who does it, and see what changes."
+      "sub": "Start with one task that several people do differently today: a customer request, [a supplier invoice](/solutions/invoice-clerk/), a job ad, a weekly report. Set it up once, give it to everyone who does it, and see what changes."
     },
     "overview": {
       "eyebrow": "Why a Desk",
@@ -12243,7 +12245,7 @@
     "hero": {
       "h1": "Start with one automation.",
       "h1_accent": "Grow to a whole AI company.",
-      "sub": "AI agents that do the real work, from one task to a whole company. Agentivity is an AI agent platform: build AI agents, teams of AI agents and automations, without code.",
+      "sub": "AI agents that do the real work, from one task to a whole company. Agentivity is an AI agent platform: [build AI agents](/agents/), teams of AI agents and automations, without code.",
       "trial_note": "{trial_days}-day trial · no card",
       "video_alt": "The Agentivity film: what if you could build your AI company just by describing it? Agents and teams, the Desk where every employee works with your agents, and VibeApps your customers use.",
       "play_label": "Play the film, 1 min 26 s, with sound",
