@@ -11370,7 +11370,9 @@
     "hero": {
       "h1": "Featured on",
       "sub": "Directories and lists where you can find Agentivity."
-    }
+    },
+    "see_all": "See all",
+    "close": "Close"
   },
   "start_cta": {
     "label": "Build your first team",

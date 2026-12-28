@@ -3,6 +3,13 @@
 // directories check the page we give them, so it shows our real site; the home comes from HomeV3Page, never copied, and
 // stays in step with it. Texts of the badges block come from "featured_page" in the translation files; the badges come from
 // src/data/featured.ts and are rendered as given.
+//
+// The badges as a small box (2026-12-28, the founder's idea): in the bottom right corner, four badges in view, picked at
+// random at each visit, and "See all" opens the box on every badge. Every badge stays in the HTML, once, exactly as the
+// directory gave it, and stays laid out: the box only scrolls its list (overflow), it never hides a badge (no display:none,
+// visibility, hidden, opacity 0 or aria-hidden), because the directories check that their link is visible and followed.
+// The script only adds the class of the box and shuffles the order of the badges already there; it never writes a link.
+// Without JavaScript the block stays the grid of before, every badge in view. To go back to the grid: remove the script.
 import HomeV3Page from './HomeV3Page.astro';
 import { featuredBadges } from '../data/featured';
 import type { Lang } from '../i18n/utils';
@@ -16,11 +23,14 @@ const p = t.featured_page;
 <!-- Not for search (the home is), but the links stay followed: the directories check their link. -->
 <HomeV3Page lang={lang} noindex="follow">
 
-  <section class="ed-wrap fe-sec" id="featured">
+  <section class="ed-wrap fe-sec" id="featured" aria-label={p.hero.h1}>
     <!-- The whole width of the page: the list keeps growing (2026-12-26). -->
-    <h2>{p.hero.h1}</h2>
+    <div class="fe-head">
+      <h2>{p.hero.h1}</h2>
+      <button class="fe-toggle" type="button" aria-expanded="false" aria-controls="fe-list" data-open={p.see_all} data-close={p.close}>{p.see_all}</button>
+    </div>
     <p class="fe-sub">{p.hero.sub}</p>
-    <ul class="fe-grid">
+    <ul class="fe-grid" id="fe-list">
       {featuredBadges.map((badge) => (
         <li aria-label={badge.name} set:html={badge.html} />
       ))}
@@ -29,11 +39,68 @@ const p = t.featured_page;
 
 </HomeV3Page>
 
+<script>
+  const sec = document.getElementById('featured');
+  const list = sec?.querySelector<HTMLUListElement>('.fe-grid');
+  const toggle = sec?.querySelector<HTMLButtonElement>('.fe-toggle');
+  if (sec && list && toggle) {
+    // A new order at each visit: the four first are the ones in view. The badges are moved, never written.
+    const items = [...list.children];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item) => list.appendChild(item));
+    sec.classList.add('fe--box');
+    list.scrollTop = 0;
+    const setOpen = (open: boolean) => {
+      sec.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = (open ? toggle.dataset.close : toggle.dataset.open) ?? '';
+      if (!open) list.scrollTop = 0;
+    };
+    toggle.addEventListener('click', () => setOpen(!sec.classList.contains('is-open')));
+    sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sec.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+    // A badge reached with the keyboard comes into view inside the box.
+    list.addEventListener('focusin', (e) => (e.target as HTMLElement).closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+  }
+</script>
+
 <style>
+/* Without JavaScript: the grid, every badge in view. */
 .fe-sec { max-width: none; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-block: clamp(64px, 8vw, 112px); }
 .fe-sec h2 { font-family: var(--ed-serif); font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.02em; }
+.fe-head { display: flex; align-items: baseline; justify-content: center; gap: 16px; }
+.fe-toggle { display: none; }
 .fe-sub { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--ed-ink-2); max-width: 34em; margin-bottom: 16px; }
 .fe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; width: 100%; }
 .fe-grid li { display: flex; align-items: center; justify-content: center; min-height: 100px; padding: 20px; border: 1px solid var(--ed-line-2); border-radius: 4px; background: #fff; }
 .fe-grid li :global(img) { display: block; max-width: 100%; height: auto; }
+
+/* The box: bottom right, four badges in view (two by two), the others below them in the same list, reached by scrolling. */
+.fe-sec.fe--box { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 296px; padding: 12px; gap: 8px; align-items: stretch; text-align: left;
+  background: #fff; border: 1px solid var(--ed-line-2); border-radius: 4px; box-shadow: 0 12px 40px rgba(11, 12, 15, .18); }
+.fe--box .fe-head { justify-content: space-between; align-items: center; }
+.fe--box h2 { font-family: var(--ed-mono); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; color: var(--ed-ink-3); }
+.fe--box .fe-toggle { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--sig-ink, #1F5FD6); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fe--box .fe-sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fe--box .fe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 64px; gap: 8px; height: calc(2 * 64px + 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.fe--box .fe-grid li { min-height: 0; padding: 8px; }
+/* The width of the card, the height its own, both capped, and the image fitted inside without being stretched: an image
+   that has no size of its own (an SVG of their servers) keeps the width of the card instead of falling to nothing. */
+.fe--box .fe-grid li :global(img) { width: 100% !important; height: auto !important; max-width: 100% !important; max-height: 48px; object-fit: contain; }
+
+/* "See all": the same box, larger, every badge in view (scrolls if the screen is short). It stays below the menu of the
+   site (about 80px high), so that its Close is always in view. */
+.fe-sec.fe--box.is-open { width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 112px); }
+.fe--box.is-open .fe-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 80px; height: auto; max-height: calc(100vh - 176px); }
+.fe--box.is-open .fe-grid li :global(img) { max-height: 60px; }
+
+@media (max-width: 560px) {
+  .fe-sec.fe--box { right: 8px; bottom: 8px; width: 232px; padding: 10px; }
+  .fe--box .fe-grid { grid-auto-rows: 52px; height: calc(2 * 52px + 8px); }
+  .fe--box .fe-grid li :global(img) { max-height: 38px; }
+  .fe-sec.fe--box.is-open { width: calc(100vw - 16px); max-height: calc(100vh - 96px); }
+  .fe--box.is-open .fe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 64px; max-height: calc(100vh - 152px); }
+}
 </style>

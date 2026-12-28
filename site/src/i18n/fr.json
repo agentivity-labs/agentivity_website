@@ -11492,7 +11492,9 @@
     "hero": {
       "h1": "Référencé sur",
       "sub": "Les annuaires et les listes où vous trouverez Agentivity."
-    }
+    },
+    "see_all": "Tout voir",
+    "close": "Fermer"
   },
   "start_cta": {
     "label": "Créer votre première équipe",

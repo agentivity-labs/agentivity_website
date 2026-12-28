@@ -212,6 +212,8 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-prose :global(strong) { font-weight: 700; color: var(--ed-ink); }
 .bp-prose :global(a) { font-weight: 600; color: var(--ed-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .bp-prose :global(a:hover) { opacity: .7; }
+/* A figure that opens larger keeps its colours on hover: only the pointer says it can be clicked. */
+.bp-prose :global(figure a:hover) { opacity: 1; }
 .bp-prose :global(ul), .bp-prose :global(ol) { margin: 0 0 20px; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 .bp-prose :global(ul) { list-style: disc; }
 .bp-prose :global(ol) { list-style: decimal; }
