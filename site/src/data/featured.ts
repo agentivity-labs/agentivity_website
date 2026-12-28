@@ -223,4 +223,83 @@ export const featuredBadges: { name: string; html: string }[] = [
   <img src="/media/badges/launchitx-featured-light.svg" alt="Featured on LaunchitX" width="200" height="54" />
 </a>`,
   },
+  {
+    name: 'TheSaaSDir',
+    html: `<a href="https://thesaasdir.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/thesaasdir.svg" alt="Featured on TheSaaSDir" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'TheAIToolsDir',
+    html: `<a href="https://theaitoolsdir.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/theaitoolsdir.svg" alt="Featured on TheAIToolsDir" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'SaaSLineup',
+    html: `<a href="https://saaslineup.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/saaslineup.svg" alt="Featured on SaaSLineup" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'IndieLineup',
+    html: `<a href="https://indielineup.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/indielineup.svg" alt="Featured on IndieLineup" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'TheDevToolsDir',
+    html: `<a href="https://thedevtoolsdir.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/thedevtoolsdir.svg" alt="Featured on TheDevToolsDir" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'TheMicroSaaSDir',
+    html: `<a href="https://themicrosaasdir.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/themicrosaasdir.svg" alt="Featured on TheMicroSaaSDir" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'TheDevToolsIndex',
+    html: `<a href="https://thedevtoolsindex.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/thedevtoolsindex.svg" alt="Featured on TheDevToolsIndex" width="182" height="46">
+</a>`,
+  },
+  {
+    name: 'TheDevToolsList',
+    html: `<a href="https://thedevtoolslist.com/product/agentivity?ref=badge" rel="dofollow">
+  <img src="/media/badges/thedevtoolslist.svg" alt="Featured on TheDevToolsList" width="182" height="46">
+</a>`,
+  },
+  {
+    // Their snippet is nofollow and stays so, as they give it (KB-0969).
+    name: 'Tool Index',
+    html: `<a href="https://toolindex.net/?ref=badge" target="_blank" rel="nofollow noopener"><img src="/media/badges/tool-index.svg" alt="Listed on Tool Index" width="200" height="54"></a>`,
+  },
+  {
+    name: 'MossAI',
+    html: `<a href="https://mossai.org" title="Featured on MossAI">
+  <img src="/media/badges/mossai.svg" alt="Featured on MossAI" width="140" height="54" loading="lazy" />
+</a>`,
+  },
+  {
+    // Our copy of their badge has its 20 px icon at 80 px instead of 552 px (294 KB down to 5 KB), the same to the eye.
+    name: 'JustSimple.tools',
+    html: `<a href="https://www.justsimple.tools" target="_blank" rel="noopener noreferrer"><img src="/media/badges/justsimple-tools.svg" width="150" alt="Listed on JustSimple Tools" /></a>`,
+  },
+  {
+    name: 'MicroSaaS Directory',
+    html: `<a href="https://microsaasdirectory.com" target="_blank" rel="noopener">
+  <img src="/media/badges/microsaas-directory.svg" alt="Featured on MicroSaaS Directory" height="44">
+</a>`,
+  },
+  {
+    name: 'MakeItLast',
+    html: `<a href="https://www.makeitla.st/" title="Featured on MakeItLast">   <img src="/media/badges/makeitlast.svg" alt="Featured on MakeItLast" width="252" height="76"/></a>`,
+  },
+  {
+    // Their snippet is nofollow and stays so, as they give it (KB-1081).
+    name: 'AI Tools for Marketers',
+    html: `<a href="https://aitoolsmarketer.com/" rel="nofollow"><img src="/media/badges/ai-tools-for-marketers.svg" alt="Featured on AI Tools for Marketers" width="150" height="50" /></a>`,
+  },
 ];
