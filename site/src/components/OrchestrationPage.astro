@@ -8,6 +8,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import TrialNote from './TrialNote.astro';
 import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
+import { linkHtml } from '../lib/links';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -34,7 +35,7 @@ const schema = [
   <section class="ed-wrap orc-hero">
     <p class="ed-eyebrow">{o.hero.eyebrow}</p>
     <h1>{o.hero.h1} <em>{o.hero.h1_accent}</em></h1>
-    <p class="orc-hero-sub">{o.hero.sub}</p>
+    <p class="orc-hero-sub" set:html={linkHtml(o.hero.sub)} />
     <div class="orc-act">
       <a class="ed-btn ed-btn--navy" href={o.trial.href}>{o.trial.label}</a>
       <TrialNote lang={lang} />
@@ -145,6 +146,7 @@ const schema = [
 .orc-hero h1 { max-width: 15em; font-size: clamp(44px, 5.6vw, 84px); line-height: .98; text-wrap: balance; }
 .orc-hero h1 em { display: block; }
 .orc-hero-sub { max-width: 40em; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--ed-ink-2); }
+.orc-hero-sub :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .orc-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 6px; }
 
 /* An animated diagram, drawn on graphite. */

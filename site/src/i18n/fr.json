@@ -1108,7 +1108,7 @@
         {
           "title": "Lancez Agentivity",
           "body": "Une seule commande. Vos données sont gardées dans un volume Docker : elles survivent à un redémarrage ou à une mise à jour.",
-          "command": "docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity"
+          "command": "docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity"
         },
         {
           "title": "Ouvrez le Studio",
@@ -9929,77 +9929,110 @@
     "hero": {
       "crumb": "Produit",
       "name": "Équipes",
-      "h1": "Un assistant d'IA vous aide.",
-      "h1_accent": "Une équipe d'IA travaille pour tout le monde.",
-      "sub": "Créez une équipe d'agents IA : chacun est un spécialiste, et vous choisissez comment ils travaillent ensemble. Confiez-leur le travail avec vos mots : ils se le répartissent et reviennent vers vous pour chaque décision qui vous revient.",
+      "h1": "Une équipe peut en diriger d'autres.",
+      "h1_accent": "Jusqu'à toute une entreprise IA.",
+      "sub": "Créez une équipe d'agents IA, chacun spécialiste de son domaine. Un membre peut être une autre équipe, avec ses propres agents et sa propre façon de travailler. Confiez le travail avec vos mots : il est réparti de niveau en niveau, les résultats remontent, et vous décidez de ce qui vous revient.",
       "cta": "Créer votre première équipe",
       "cta_secondary": "Voir des équipes prêtes à l'emploi",
-      "caption": "L'équipe Trip Manager au travail dans le Studio. Enregistré depuis le produit, accéléré.",
-      "alt": "L'équipe Trip Manager au travail dans le Studio : le manager confie le voyage à chaque spécialiste tour à tour, et le voyageur répond dans la conversation à côté, à chaque étape"
+      "diagram": {
+        "alt": "Une équipe d'agents IA autour de son manager, déjà au travail. De nouvelles équipes la rejoignent l'une après l'autre, et la vue s'élargit lentement jusqu'à montrer toute une entreprise d'équipes. Une lumière passe d'agent en agent et d'équipe en équipe quand ils se transmettent le travail.",
+        "caption": "Une équipe, puis des équipes d'équipes, jusqu'à toute une entreprise au travail : chacune passe le travail à la suivante."
+      }
     },
-    "build": {
-      "eyebrow": "Comment vous la construisez",
-      "h2": "Sans code.",
-      "h2_accent": "Briefez-la comme un collègue.",
-      "lead": "Ou décrivez simplement l'équipe à l'Assistant : il construit un brouillon que vous vérifiez.",
-      "link": "La construire avec l'Assistant",
-      "steps": [
-        "Décrivez le rôle de chaque spécialiste",
-        "Glissez-les sur le canevas et choisissez qui dirige",
-        "Demandez avec vos mots, et décidez quand ils vous le demandent"
+    "action": {
+      "eyebrow": "Une équipe au travail",
+      "h2": "Vous demandez une fois.",
+      "h2_accent": "Chaque spécialiste fait sa part.",
+      "lead": "Un manager confie chaque partie du travail au bon spécialiste, et vous demande à chaque décision.",
+      "caption": "Une équipe menée par un manager, au travail dans le Studio. Enregistré depuis le produit, accéléré.",
+      "alt": "Une équipe menée par un manager, au travail dans le Studio : le manager confie le travail à chaque spécialiste tour à tour, et la personne répond dans la conversation à côté, à chaque étape."
+    },
+    "levels": {
+      "eyebrow": "Des équipes d'équipes",
+      "h2": "D'une équipe",
+      "h2_accent": "à toute une entreprise.",
+      "sub": "Un membre d'équipe peut être un agent, une autre équipe ou un workflow. Chaque équipe travaille à sa façon et rend son résultat à celle qui l'a appelée.",
+      "items": [
+        {
+          "level": "Le sommet",
+          "title": "Un agent de tête",
+          "body": "Reçoit l'objectif et confie chaque partie à l'équipe qui convient."
+        },
+        {
+          "level": "Les équipes",
+          "title": "Chacune avec son responsable",
+          "body": "Chaque équipe a son responsable, ses membres et sa façon de travailler."
+        },
+        {
+          "level": "Des équipes dans les équipes",
+          "title": "Aussi loin que le travail le demande",
+          "body": "Une équipe peut contenir d'autres équipes, chacune avec ses agents."
+        },
+        {
+          "level": "Agents et workflows",
+          "title": "Les spécialistes",
+          "body": "Ils font le travail. Les étapes qui doivent être identiques à chaque fois tournent en workflows."
+        }
       ],
-      "caption": "Enregistré dans le Studio, accéléré.",
-      "alt": "Un enregistrement du Studio : une équipe reçoit un nom, le mode dirigé par un manager est choisi parmi cinq, puis un manager et quatre spécialistes sont glissés sur le canevas"
+      "screen": {
+        "src": "/media/teams/teams-of-teams-3d.webp",
+        "width": 2000,
+        "height": 1326,
+        "alt": "Des équipes d'équipes dans le Studio, l'écran soulevé en couches : l'agent de tête au centre, les équipes autour, et les agents de chacune.",
+        "caption": "Des équipes d'équipes dans le Studio : tous les niveaux sur un seul canevas."
+      },
+      "links": [
+        {
+          "label": "Lire une entreprise IA",
+          "href": "/fr/docs/teams/read-an-ai-company/"
+        },
+        {
+          "label": "Mettre une équipe dans une équipe",
+          "href": "/fr/docs/teams/put-a-team-in-a-team/"
+        }
+      ]
     },
     "ways": {
       "eyebrow": "Modes de travail",
       "h2": "Cinq façons",
       "h2_accent": "de travailler ensemble.",
-      "sub": "Organisez vos spécialistes IA comme vous organiseriez des personnes. Choisissez le mode qui convient au travail.",
+      "sub": "À chaque niveau, une équipe choisit le mode qui convient à son travail.",
       "good_for": "Idéal pour :",
       "items": [
         {
           "id": "sequential",
           "name": "Sequential",
           "body": "L'un après l'autre. Chaque spécialiste termine une étape et passe le relais.",
-          "example": "rédiger, vérifier, puis traduire."
+          "example": "rédiger, vérifier, puis traduire.",
+          "clip_alt": "Une équipe séquentielle en cours d'exécution dans le Studio : chaque agent s'allume quand le précédent a terminé, du planificateur au publicateur, avec la demande et la réponse dans la conversation à côté."
         },
         {
           "id": "concurrent",
           "name": "Concurrent",
           "body": "Tous en même temps, sur la même demande. Vous recevez toutes les réponses.",
-          "example": "trois avis sur le même document."
+          "example": "trois avis sur le même document.",
+          "clip_alt": "Une équipe en parallèle en cours d'exécution dans le Studio : le brief part vers tous les membres à la fois, ils travaillent en même temps, puis leurs réponses sont rassemblées."
         },
         {
           "id": "handoff",
           "name": "Handoff",
           "body": "Chacun passe le cas au bon collègue, jusqu'à ce qu'il soit réglé.",
-          "example": "le support client."
+          "example": "le support client.",
+          "clip_alt": "Une équipe en relais en cours d'exécution dans le Studio : le dossier passe du tri au collègue qui peut le régler, puis plus loin, un arc montrant chaque passage ; un membre n'est jamais sollicité."
         },
         {
           "id": "groupchat",
           "name": "Group chat",
           "body": "Ils échangent à tour de rôle et s'appuient sur les réponses des autres.",
-          "example": "peser une décision."
+          "example": "peser une décision.",
+          "clip_alt": "Une équipe en discussion en cours d'exécution dans le Studio : les membres parlent à tour de rôle dans une même conversation, et certains reprennent la parole pour compléter les autres."
         },
         {
           "id": "manager",
           "name": "Manager-led",
           "body": "Un manager planifie et répartit le travail, puis rassemble le tout.",
-          "example": "un voyage, un projet, tout ce qui a beaucoup de parties."
-        }
-      ],
-      "capture": "Dessiné par le produit",
-      "loops": [
-        {
-          "title": "Dirigée par un manager",
-          "body": "Un manager confie chaque partie du travail au bon spécialiste. Ici, une agence de voyage : un manager, douze spécialistes.",
-          "alt": "Un graphe d'équipe tiré du produit : un manager de voyage au centre et ses spécialistes qui s'allument l'un après l'autre en se mettant au travail"
-        },
-        {
-          "title": "L'un après l'autre",
-          "body": "Chaque spécialiste termine une étape et passe le relais. Ici, ils sont neuf à comparer des produits et à rédiger le rapport.",
-          "alt": "Un graphe d'équipe tiré du produit : neuf spécialistes à la chaîne, chacun s'allume quand le précédent a terminé"
+          "example": "un voyage, un projet, tout ce qui a beaucoup de parties.",
+          "clip_alt": "Une équipe menée par un manager en cours d'exécution dans le Studio : l'orchestrateur confie une partie à un membre, la récupère, puis confie la suivante à un autre."
         }
       ]
     },
@@ -10017,8 +10050,8 @@
           "body": "Sur le canevas de l'équipe, chaque spécialiste s'allume pendant qu'il travaille. Chaque étape est gardée, avec ce qu'il a lu et ce qu'il a écrit."
         },
         {
-          "title": "Votre modèle, votre clé",
-          "body": "Vos agents tournent sur le modèle d'IA que vous connectez, avec votre propre clé. Chaque agent peut en utiliser un différent."
+          "title": "Chaque niveau rend compte",
+          "body": "Chaque équipe rend son résultat à celle qui l'a appelée, jusqu'en haut. Une équipe qui vous attend ne perd rien, même après un redémarrage."
         }
       ]
     },
@@ -10029,10 +10062,10 @@
       "sub": "Une équipe décide comment faire le travail. Quand certaines étapes doivent être les mêmes à chaque fois, dessinez-les dans un workflow.",
       "items": [
         {
-          "title": "Une équipe peut avoir une équipe comme membre",
-          "body": "Ou un workflow. Construisez une grande solution à partir de petites parties déjà testées.",
-          "link": "Mettre une équipe dans une équipe",
-          "href": "/fr/docs/teams/put-a-team-in-a-team/"
+          "title": "Un workflow comme membre",
+          "body": "Quand certaines étapes doivent être les mêmes à chaque fois, l'équipe les confie à un workflow que vous avez testé à part.",
+          "link": "Configurer un membre",
+          "href": "/fr/docs/teams/set-up-a-member/"
         },
         {
           "title": "Un workflow peut appeler une équipe",
@@ -10056,10 +10089,10 @@
       "href": "https://synergi.agentivity.io",
       "cards": [
         {
-          "tag": "Un agent",
-          "title": "Invoice Clerk",
-          "body": "Un agent équipé de trois outils lit les factures fournisseurs que vous déposez, classe chacune, vérifie ses chiffres et trace les totaux.",
-          "href": "/fr/docs/showcases/invoice-clerk/"
+          "tag": "Manager-led",
+          "title": "Trip Manager",
+          "body": "Un manager et douze spécialistes planifient, réservent et paient un voyage, et demandent au voyageur à chaque décision.",
+          "href": "/fr/docs/showcases/trip-manager-team/"
         },
         {
           "tag": "Sequential",
@@ -10068,16 +10101,16 @@
           "href": "/fr/docs/showcases/shopping-lab/"
         },
         {
-          "tag": "Manager-led",
-          "title": "Trip Manager",
-          "body": "Un manager et douze spécialistes planifient, réservent et paient un voyage, et demandent au voyageur à chaque décision.",
-          "href": "/fr/docs/showcases/trip-manager-team/"
+          "tag": "Équipe IA et personnes",
+          "title": "Social Media Studio",
+          "body": "Votre équipe marketing et une équipe IA : une idée commune, puis pour chaque canal sa chaîne, son responsable et son calendrier.",
+          "href": "/fr/solutions/social-media-studio/"
         },
         {
-          "tag": "Workflow",
-          "title": "CV Screening",
-          "body": "Des étapes fixes, des étapes d'IA et une validation comparent un CV à une offre d'emploi et proposent la suite à donner.",
-          "href": "/fr/solutions/cv-screener/"
+          "tag": "Équipe IA et personnes",
+          "title": "Complaint Handling",
+          "body": "Une équipe IA suit chaque réclamation : dossier ouvert, pièce retournée, cause trouvée, solution convenue, défaut corrigé.",
+          "href": "/fr/solutions/complaint-handling/"
         }
       ]
     },
@@ -10087,20 +10120,20 @@
       "h2_accent": "l'on nous demande.",
       "items": [
         {
-          "q": "Faut-il savoir coder ?",
-          "a": "Non. Vous décrivez chaque spécialiste avec vos mots, vous les glissez sur le canevas et vous choisissez comment ils travaillent ensemble. Ou vous décrivez toute l'équipe à l'Assistant."
+          "q": "Une équipe peut-elle diriger d'autres équipes ?",
+          "a": "Oui. Un membre d'équipe peut être une autre équipe, avec ses propres membres et sa propre façon de travailler. C'est ainsi qu'on construit toute une entreprise IA : une équipe de tête, des équipes en dessous, et des équipes à l'intérieur."
+        },
+        {
+          "q": "Comment le travail remonte-t-il ?",
+          "a": "Chaque équipe rend sa réponse à celle qui l'a appelée. L'équipe du haut rassemble les parties et vous répond."
         },
         {
           "q": "Quand choisir une équipe plutôt qu'un seul agent ?",
           "a": "Quand le travail a plusieurs parties qui demandent des compétences différentes, ou une vérification par quelqu'un d'autre. Un seul agent suffit pour une tâche claire."
         },
         {
-          "q": "Quels modèles d'IA les agents peuvent-ils utiliser ?",
-          "a": "Celui que vous connectez, avec votre propre clé : Anthropic, OpenAI, Google Gemini, xAI, DeepSeek ou AWS Bedrock."
-        },
-        {
-          "q": "Est-ce gratuit ?",
-          "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
+          "q": "Faut-il savoir coder ?",
+          "a": "Non. Vous décrivez chaque spécialiste avec vos mots et vous choisissez comment ils travaillent ensemble, ou vous décrivez toute l'équipe à l'Assistant. Un [tutoriel](/fr/academy/first-ai-team-with-winston/) le montre pas à pas."
         }
       ]
     },
@@ -13024,7 +13057,7 @@
       "eyebrow": "Orchestration",
       "h1": "Chaque étape va au bon agent",
       "h1_accent": "ou à la bonne personne.",
-      "sub": "L'orchestration IA, c'est la façon dont Agentivity fait avancer le travail : entre les agents d'une équipe, entre collègues de services différents, et entre vos apps. Personne ne le transmet à la main, et rien n'attend sans qu'on le voie.",
+      "sub": "L'orchestration IA, c'est la façon dont Agentivity fait avancer le travail : entre les agents d'une équipe, entre collègues de services différents, et entre vos apps. Personne ne le transmet à la main, et rien n'attend sans qu'on le voie. L'orchestration est une partie d'un [OS agentique](/fr/blog/what-is-an-agentic-operating-system/).",
       "diagram": {
         "src": "/media/orchestration/path-fr.svg",
         "still": "/media/orchestration/path-fr.webp",

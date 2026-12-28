@@ -24,7 +24,7 @@ faq:
     a: "The Pro, Business and Enterprise plans. It is not in the Personal plan."
 ---
 
-An AI company is easy to draw and hard to follow. Once a team holds other teams, and those teams hold specialists and workflows, a simple question becomes difficult: who actually does the work, and where do the tokens go?
+An AI company is easy to draw and hard to follow. Once a team holds other teams, and those teams hold specialists and workflows, a simple question becomes difficult: who actually does the work, and where do the tokens go? Recording each step is one of the jobs of an [agentic operating system](/blog/what-is-an-agentic-operating-system/).
 
 The Observation tab of the Studio answers it on one screen, with the AI token usage of the whole organisation. You start from the whole organisation, then go down department by department until you reach the member that consumes.
 

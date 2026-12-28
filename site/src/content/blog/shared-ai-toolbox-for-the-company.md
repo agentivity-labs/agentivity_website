@@ -74,7 +74,7 @@ the people: it sits in the way the AI work is organised, or rather, the fact tha
 
 ### Consistency
 
-When each person has their own prompts, the company's process is whatever each person remembers of it. A rule changes, a new
+When each person has their own prompts, the company's process is whatever each person remembers of it. A rule changes, a new An [agentic operating system](/blog/what-is-an-agentic-operating-system/) gives each job one official version.
 offer starts, a legal sentence must be added: it reaches some assistants and not others. Customers, candidates, suppliers and
 colleagues get different answers to the same question, depending on who handled it.
 

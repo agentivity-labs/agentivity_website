@@ -25,7 +25,7 @@ faq:
 
 You have probably worked with an AI agent already. You gave it a role and some tools, and it did a task for you. Now you read "multi-agent system" on every product page, and you wonder if it is a new thing or only a new word.
 
-It is a simple idea. A **multi-agent system** is a group of AI agents that share one job. Each agent has a single role, its own tools and only the access it needs, and an orchestration pattern decides how they work together. In plain words: it is a team, organised like the people of a company.
+It is a simple idea. A **multi-agent system** is a group of AI agents that share one job. Each agent has a single role, its own tools and only the access it needs, and an orchestration pattern decides how they work together. In plain words: it is a team, organised like the people of a company. When you have several teams, an [agentic operating system](/blog/what-is-an-agentic-operating-system/) connects them.
 
 This guide shows what the members of such a team are, gives three real examples, and helps you see when you need a team and when one agent is enough.
 

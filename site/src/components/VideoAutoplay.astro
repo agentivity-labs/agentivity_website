@@ -13,8 +13,15 @@
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const video = entry.target;
-      if (entry.isIntersecting) video.play().catch(() => { video.controls = true; });
-      else video.pause();
+      // Controls appear only when the browser refuses to play on its own (NotAllowedError), and go away once it plays.
+      // A play() cut short by a pause (a scroll player moving to the next clip) also fails: that one is ignored.
+      if (entry.isIntersecting) {
+        video.play().then(() => {
+          if (video.dataset.autoControls) { video.controls = false; delete video.dataset.autoControls; }
+        }).catch((err) => {
+          if (err && err.name === 'NotAllowedError' && !video.controls) { video.controls = true; video.dataset.autoControls = '1'; }
+        });
+      } else video.pause();
     });
   }, { threshold: 0.35 });
   videos.forEach((video) => observer.observe(video));

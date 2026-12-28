@@ -985,7 +985,7 @@
         {
           "title": "Start Agentivity",
           "body": "One command. Your data is kept in a Docker volume, so it survives a restart or an update.",
-          "command": "docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity"
+          "command": "docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity"
         },
         {
           "title": "Open the Studio",
@@ -9809,77 +9809,110 @@
     "hero": {
       "crumb": "Product",
       "name": "Teams",
-      "h1": "An AI assistant helps you.",
-      "h1_accent": "An AI team works for everyone.",
-      "sub": "Build an AI agent team: each agent is a specialist, and you choose how they work together. Hand them the job in plain words: they share the work, and come back to you for every decision that is yours.",
+      "h1": "One team can lead others.",
+      "h1_accent": "Up to a whole AI company.",
+      "sub": "Build a team of AI agents, each one a specialist. A member can be another team, with its own agents and its own way of working. Hand over the job in plain words: it is shared out level by level, the results come back up, and you decide what is yours.",
       "cta": "Build your first team",
       "cta_secondary": "See ready-made teams",
-      "caption": "The Trip Manager Team at work in the Studio. Recorded from the product, played faster.",
-      "alt": "The Trip Manager Team at work in the Studio: the manager hands the trip to each specialist in turn, and the traveller answers in the chat beside it at each step"
+      "diagram": {
+        "alt": "One team of AI agents around its manager, already at work. New teams join it one after the other, and the view slowly widens until a whole company of teams is visible. Light passes from agent to agent and from team to team as they hand each other the work.",
+        "caption": "One team, then teams of teams, up to a whole company at work: each hands the work to the next."
+      }
     },
-    "build": {
-      "eyebrow": "How you build one",
-      "h2": "No code.",
-      "h2_accent": "Brief it like a colleague.",
-      "lead": "Or simply describe the team to the Assistant, and it builds a draft for you to check.",
-      "link": "Build it with the Assistant",
-      "steps": [
-        "Describe the role of each specialist",
-        "Drag them onto the canvas and choose who leads",
-        "Ask in plain words, and decide when they ask you"
+    "action": {
+      "eyebrow": "A team at work",
+      "h2": "You ask once.",
+      "h2_accent": "Each specialist does its part.",
+      "lead": "A manager hands each part of the job to the right specialist, and asks you at each decision.",
+      "caption": "A manager-led team at work in the Studio. Recorded from the product, played faster.",
+      "alt": "A manager-led team at work in the Studio: the manager hands the job to each specialist in turn, and the person answers in the chat beside it at each step."
+    },
+    "levels": {
+      "eyebrow": "Teams of teams",
+      "h2": "From one team",
+      "h2_accent": "to a whole company.",
+      "sub": "A member of a team can be an agent, another team or a workflow. Each team works in its own way and gives its result back to the one that called it.",
+      "items": [
+        {
+          "level": "The top",
+          "title": "A lead agent",
+          "body": "Takes the goal and hands each part to the team that fits it."
+        },
+        {
+          "level": "Teams",
+          "title": "Each with its head",
+          "body": "Each team has its head, its members and its own way of working."
+        },
+        {
+          "level": "Teams within teams",
+          "title": "As deep as the job needs",
+          "body": "A team can hold other teams, each with its own agents."
+        },
+        {
+          "level": "Agents and workflows",
+          "title": "The specialists",
+          "body": "They do the work. Steps that must be the same every time run as workflows."
+        }
       ],
-      "caption": "Recorded in the Studio, played faster.",
-      "alt": "A recording of the Studio: a team is named, the manager-led way of working is chosen among five, then a manager and four specialists are dragged onto the canvas"
+      "screen": {
+        "src": "/media/teams/teams-of-teams-3d.webp",
+        "width": 2000,
+        "height": 1326,
+        "alt": "Teams of teams in the Studio, the screen lifted in layers: the lead agent in the centre, the teams around it, and the agents of each.",
+        "caption": "Teams of teams in the Studio: every level on one canvas."
+      },
+      "links": [
+        {
+          "label": "Read an AI company",
+          "href": "/docs/teams/read-an-ai-company/"
+        },
+        {
+          "label": "Put a team in a team",
+          "href": "/docs/teams/put-a-team-in-a-team/"
+        }
+      ]
     },
     "ways": {
       "eyebrow": "Ways of working",
       "h2": "Five ways",
       "h2_accent": "to work together.",
-      "sub": "Organise your AI specialists the way you would organise people. Pick the way that fits the job. For a large team, see how to choose a [multi-agent architecture](/blog/ai-agent-team-groups/).",
+      "sub": "At each level, a team picks the way that fits its job. For a large team, see how to choose a [multi-agent architecture](/blog/ai-agent-team-groups/).",
       "good_for": "Good for:",
       "items": [
         {
           "id": "sequential",
           "name": "Sequential",
           "body": "One after another. Each specialist finishes a step and passes it on.",
-          "example": "write, check, then translate."
+          "example": "write, check, then translate.",
+          "clip_alt": "A sequential team running in the Studio: each agent lights up when the one before it has finished, from the planner to the publisher, with the request and the answer in the chat beside it."
         },
         {
           "id": "concurrent",
           "name": "Concurrent",
           "body": "All at the same time, on the same request. You get every answer.",
-          "example": "three opinions on the same file."
+          "example": "three opinions on the same file.",
+          "clip_alt": "A concurrent team running in the Studio: the brief goes to every member at once, they work at the same time, then their answers are merged."
         },
         {
           "id": "handoff",
           "name": "Handoff",
           "body": "Each passes the case to the right colleague, until it is solved.",
-          "example": "customer support."
+          "example": "customer support.",
+          "clip_alt": "A handoff team running in the Studio: the case passes from triage to the colleague who can solve it, then on, an arc showing each hand-over; one member is never needed."
         },
         {
           "id": "groupchat",
           "name": "Group chat",
           "body": "They discuss in turns and build on each other's answers.",
-          "example": "weighing a decision."
+          "example": "weighing a decision.",
+          "clip_alt": "A group chat team running in the Studio: the members take turns under one shared conversation, and some speak again to build on the others."
         },
         {
           "id": "manager",
           "name": "Manager-led",
           "body": "A manager plans and hands out the work, then puts it together.",
-          "example": "a trip, a project, anything with many parts."
-        }
-      ],
-      "capture": "Drawn by the product",
-      "loops": [
-        {
-          "title": "Led by a manager",
-          "body": "A manager hands each part of the job to the right specialist. Here, a travel agency: one manager, twelve specialists.",
-          "alt": "A team graph from the product: a trip manager in the centre and its specialists lighting up one after another as they start working"
-        },
-        {
-          "title": "One after another",
-          "body": "Each specialist finishes a step and passes it on. Here, nine of them compare products and write the report.",
-          "alt": "A team graph from the product: nine specialists in a chain, each one lighting up as the previous one finishes"
+          "example": "a trip, a project, anything with many parts.",
+          "clip_alt": "A manager-led team running in the Studio: the orchestrator gives one part to one member, gets it back, then gives the next part to another."
         }
       ]
     },
@@ -9897,8 +9930,8 @@
           "body": "On the team canvas, each specialist lights up while it works. Every step is kept, with what it read and what it wrote."
         },
         {
-          "title": "Your model, your key",
-          "body": "Your agents run on the AI model you connect, with your own key. Each agent can use a different one."
+          "title": "Each level reports back",
+          "body": "Each team gives its result to the one that called it, up to the top. A team that waits for you loses nothing, even after a restart."
         }
       ]
     },
@@ -9909,10 +9942,10 @@
       "sub": "A team decides how to do the job. When some steps must be the same every time, draw them in a workflow.",
       "items": [
         {
-          "title": "A team can have a team as a member",
-          "body": "Or a workflow. Build a large solution from small parts you have already tested.",
-          "link": "Put a team in a team",
-          "href": "/docs/teams/put-a-team-in-a-team/"
+          "title": "A workflow as a member",
+          "body": "When some steps must be the same every time, the team hands them to a workflow you have tested on its own.",
+          "link": "Set up a member",
+          "href": "/docs/teams/set-up-a-member/"
         },
         {
           "title": "A workflow can call a team",
@@ -9936,10 +9969,10 @@
       "href": "https://synergi.agentivity.io",
       "cards": [
         {
-          "tag": "One agent",
-          "title": "Invoice Clerk",
-          "body": "One agent with three tools reads the supplier invoices you upload, files each one, checks its figures and charts the totals.",
-          "href": "/docs/showcases/invoice-clerk/"
+          "tag": "Manager-led",
+          "title": "Trip Manager",
+          "body": "A manager and twelve specialists plan, book and pay for a trip, and ask the traveller at each decision.",
+          "href": "/solutions/trip-planner/"
         },
         {
           "tag": "Sequential",
@@ -9948,16 +9981,16 @@
           "href": "/solutions/product-compare-team/"
         },
         {
-          "tag": "Manager-led",
-          "title": "Trip Manager",
-          "body": "A manager and twelve specialists plan, book and pay for a trip, and ask the traveller at each decision.",
-          "href": "/solutions/trip-planner/"
+          "tag": "AI team and people",
+          "title": "Social Media Studio",
+          "body": "Your marketing team and an AI team: one shared idea, then each channel with its own pipeline, owner and schedule.",
+          "href": "/solutions/social-media-studio/"
         },
         {
-          "tag": "Workflow",
-          "title": "CV Screening",
-          "body": "Fixed steps, AI steps and an approval compare a CV with a job description and propose what to do with it.",
-          "href": "/solutions/cv-screener/"
+          "tag": "AI team and people",
+          "title": "Complaint Handling",
+          "body": "An AI team follows each complaint: case opened, part returned, cause found, remedy agreed, defect fixed.",
+          "href": "/solutions/complaint-handling/"
         }
       ]
     },
@@ -9967,20 +10000,20 @@
       "h2_accent": "ask us.",
       "items": [
         {
-          "q": "Do I need to code?",
-          "a": "No. You describe each specialist in plain words, drag them onto the canvas and choose how they work together. Or you describe the whole team to the Assistant."
+          "q": "Can a team lead other teams?",
+          "a": "Yes. A member of a team can be another team, with its own members and its own way of working. That is how a whole AI company is built: a lead team, teams under it, and teams inside them."
+        },
+        {
+          "q": "How does the work come back up?",
+          "a": "Each team gives its answer to the one that called it. The team at the top puts the parts together and answers you."
         },
         {
           "q": "When should I use a team rather than one agent?",
           "a": "When the job has several parts that need different skills, or a check by someone else. One agent is enough for one clear task."
         },
         {
-          "q": "Which AI models can the agents use?",
-          "a": "The one you connect, with your own key: Anthropic, OpenAI, Google Gemini, xAI, DeepSeek or AWS Bedrock."
-        },
-        {
-          "q": "Is it free?",
-          "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
+          "q": "Do I need to code?",
+          "a": "No. You describe each specialist in plain words and choose how they work together, or you describe the whole team to the Assistant. A [tutorial](/academy/first-ai-team-with-winston/) shows it step by step."
         }
       ]
     },
@@ -12904,7 +12937,7 @@
       "eyebrow": "Orchestration",
       "h1": "Every step goes to the right agent",
       "h1_accent": "or the right person.",
-      "sub": "AI orchestration is how Agentivity moves the work: between the agents of a team, between colleagues of different departments, and between your apps. Nobody passes it on by hand, and nothing waits unseen.",
+      "sub": "AI orchestration is how Agentivity moves the work: between the agents of a team, between colleagues of different departments, and between your apps. Nobody passes it on by hand, and nothing waits unseen. Orchestration is one part of an [agentic OS](/blog/what-is-an-agentic-operating-system/).",
       "diagram": {
         "src": "/media/orchestration/path-en.svg",
         "still": "/media/orchestration/path-en.webp",

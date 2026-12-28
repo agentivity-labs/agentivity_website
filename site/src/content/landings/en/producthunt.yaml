@@ -94,7 +94,7 @@ sections:
         body: Docker Desktop on Windows or macOS, Docker Engine on Linux.
       - title: Start Agentivity
         body: One command. Your data is kept in a Docker volume, so it survives a restart or an update.
-        command: docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
+        command: docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
       - title: Open the Studio
         body: "In your browser, on the machine where it runs: http://localhost:5005"
       - title: Connect an AI model

@@ -68,7 +68,7 @@ Il faut que quelque chose porte le dossier lui-même : où il en est, qui l'a en
 <a href="/media/blog/lessons-2026/fr-orchestration-v5.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en grand"><picture><source media="(max-width: 700px)" srcset="/media/blog/lessons-2026/fr-orchestration-v5-mobile.svg" width="600" height="690" /><img src="/media/blog/lessons-2026/fr-orchestration-v5.svg" alt="Un dossier passe entre un agent, un humain, un système et un partenaire, avec des jours d'attente. L'orchestration sait où il en est, qui l'a en main, ce que l'on sait et ce qui vient ensuite." width="1200" height="560" loading="lazy" decoding="async" /></picture></a>
 </figure>
 
-C'est aussi la raison d'être d'Agentivity. Les agents, les systèmes et les personnes travaillent dans un même processus, et la plateforme le suit de la première demande jusqu'au résultat. Elle garde chaque dossier pendant qu'il attend, le relance quand la réponse arrive, et montre quelle partie de l'équipe est lente ou échoue. Vous pouvez le voir sur un processus complet dans [notre solution pour les achats](/fr/solutions/purchase-to-pay/).
+C'est aussi la raison d'être d'Agentivity. Les agents, les systèmes et les personnes travaillent dans un même processus, et la plateforme le suit de la première demande jusqu'au résultat. Elle garde chaque dossier pendant qu'il attend, le relance quand la réponse arrive, et montre quelle partie de l'équipe est lente ou échoue. On appelle ce type de plateforme un [système d'exploitation agentique](/fr/blog/what-is-an-agentic-operating-system/). Vous pouvez le voir sur un processus complet dans [notre solution pour les achats](/fr/solutions/purchase-to-pay/).
 
 ## 4. Confier aux agents le travail que personne n'a le temps de faire
 

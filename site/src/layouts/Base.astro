@@ -139,6 +139,8 @@ window.dataLayer = window.dataLayer || [];
 window.__gtmId = '${GTM_ID}';
 </script>`} />
   )}
+  {/* FindL AI checks that the site is ours on the home page, until they approve the listing. */}
+  {pagePath === '/' && <meta name="findlai-verification" content="zkrLZFFwi2HHygNKFVItGr-53KdV2uVd" />}
 </head>
 <body class={bodyClass ?? (look === 'editorial' ? 'ed' : undefined)}>
 

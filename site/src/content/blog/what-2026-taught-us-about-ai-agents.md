@@ -68,7 +68,7 @@ Something has to hold the case itself: where it is, who has it now, what is alre
 <a href="/media/blog/lessons-2026/orchestration-v5.svg" target="_blank" rel="noopener" title="Open the diagram larger"><picture><source media="(max-width: 700px)" srcset="/media/blog/lessons-2026/orchestration-v5-mobile.svg" width="600" height="690" /><img src="/media/blog/lessons-2026/orchestration-v5.svg" alt="One case passes between an agent, a person, a system and a partner, with days of waiting. The orchestration knows where it is, who has it, what is known and what is next." width="1200" height="560" loading="lazy" decoding="async" /></picture></a>
 </figure>
 
-It is also the reason Agentivity exists. Agents, systems and people work in one process, and the platform follows it from the first request to the result. It keeps each case while it waits, starts it again when the answer arrives, and shows which part of the team is slow or fails. You can see this on a complete process in [our purchasing solution](/solutions/purchase-to-pay/).
+It is also the reason Agentivity exists. Agents, systems and people work in one process, and the platform follows it from the first request to the result. It keeps each case while it waits, starts it again when the answer arrives, and shows which part of the team is slow or fails. This kind of platform is called an [agentic operating system](/blog/what-is-an-agentic-operating-system/). You can see this on a complete process in [our purchasing solution](/solutions/purchase-to-pay/).
 
 ## 4. Use agents for the work nobody has time to do
 

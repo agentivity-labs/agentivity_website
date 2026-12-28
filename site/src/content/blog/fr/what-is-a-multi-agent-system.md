@@ -25,7 +25,7 @@ faq:
 
 Vous avez sans doute déjà travaillé avec un agent IA. Vous lui avez donné un rôle et quelques outils, et il a fait une tâche pour vous. Maintenant, vous lisez « système multi-agents » sur toutes les pages produit, et vous vous demandez si c'est une chose nouvelle ou seulement un mot nouveau.
 
-L'idée est simple. Un **système multi-agents** est un groupe d'agents IA qui se partagent un même travail. Chaque agent a un seul rôle, ses propres outils et seulement les accès dont il a besoin, et une façon de travailler décide comment ils collaborent. Dit simplement : c'est une équipe, organisée comme les personnes d'une entreprise.
+L'idée est simple. Un **système multi-agents** est un groupe d'agents IA qui se partagent un même travail. Chaque agent a un seul rôle, ses propres outils et seulement les accès dont il a besoin, et une façon de travailler décide comment ils collaborent. Dit simplement : c'est une équipe, organisée comme les personnes d'une entreprise. Quand vous avez plusieurs équipes, un [système d'exploitation agentique](/fr/blog/what-is-an-agentic-operating-system/) les relie.
 
 Ce guide montre de quoi sont faits les membres d'une telle équipe, donne trois exemples réels, et vous aide à voir quand il vous faut une équipe et quand un seul agent suffit.
 

@@ -24,7 +24,7 @@ faq:
     a: "Les offres Pro, Business et Enterprise. Elle n'est pas dans l'offre Personal."
 ---
 
-Une entreprise agentique se dessine facilement et se suit difficilement. Dès qu'une équipe contient d'autres équipes, qui contiennent elles-mêmes des spécialistes et des workflows, une question simple devient compliquée : qui fait vraiment le travail, et où vont les tokens ?
+Une entreprise agentique se dessine facilement et se suit difficilement. Dès qu'une équipe contient d'autres équipes, qui contiennent elles-mêmes des spécialistes et des workflows, une question simple devient compliquée : qui fait vraiment le travail, et où vont les tokens ? Enregistrer chaque étape est l'un des rôles d'un [système d'exploitation agentique](/fr/blog/what-is-an-agentic-operating-system/).
 
 L'onglet Observation du Studio y répond sur un seul écran. Vous partez de toute l'organisation, puis vous descendez département par département jusqu'au membre qui consomme.
 

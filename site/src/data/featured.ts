@@ -655,4 +655,138 @@ export const featuredBadges: { name: string; html: string }[] = [
   </span>
 </a>`,
   },
+  {
+    name: 'Bro Find AI',
+    html: `<a href="https://brofindai.com/ai-agents/agentivity-de1b6d" target="_blank" rel="noopener"> <img src="https://brofindai.com/api/badge/agentivity-de1b6d.svg" alt="Agentivity on Bro Find AI" width="250" height="54" /> </a>`,
+  },
+  {
+    name: 'AI Dreamhub',
+    html: `<a href="https://aidreamhub.com" target="_blank" rel="noopener">
+  <img src="https://aidreamhub.com/api/badge" alt="Featured on AI Dreamhub" width="200" height="54" />
+</a>`,
+  },
+  {
+    name: 'aifly.tools',
+    html: `<a href="https://www.aifly.tools/">aifly.tools</a>`,
+  },
+  {
+    name: 'AITroveX',
+    html: `<a href="https://aitrovex.com/" target="_blank">
+  <img src="https://aitrovex.com/badge-listed-light.svg" alt="Listed on AITroveX" style="height: 54px; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'LaunchUpvote',
+    html: `<a href="https://launchupvote.com" target="_blank"><img src="https://launchupvote.com/badge/agentivity" alt="Agentivity is featured on LaunchUpvote" width="220" height="54"></a>`,
+  },
+  // Batch of 2026-12-28 (6): each snippet exactly as the directory gives it, its image from their server. AgentWise is an
+  // inline drawing, AI Agent Hub a text link.
+  {
+    name: 'IndieTools',
+    html: `<a href="https://www.indietools.app/products/agentivity" target="_blank" rel="noopener">
+  <img src="https://www.indietools.app/badges/listed-on-indietools-light.png" alt="Listed on IndieTools" width="176" height="56" />
+</a>`,
+  },
+  {
+    name: 'AgentWise',
+    html: `<a href="https://agentwise.org/agent/agentivity" target="_blank" rel="noopener">
+  <svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="48" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <circle cx="28" cy="24" r="14" fill="#2563eb"/>
+    <text x="28" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">A</text>
+    <text x="54" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="#6B7280">Featured on</text>
+    <text x="54" y="37" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2563eb">AgentWise</text>
+  </svg>
+</a>`,
+  },
+  {
+    name: 'PopWebTools',
+    html: `<a href="https://www.popwebtools.com" target="_blank" rel="noopener noreferrer">
+  <img src="https://www.popwebtools.com/images/featured-badge-light.png" alt="Featured on PopWebTools" width="240" height="86" style="display:block;border:0;" />
+</a>`,
+  },
+  {
+    name: 'AgentsSpot',
+    html: `<a href="https://www.agentsspot.com" target="_blank" rel="noopener noreferrer">
+  <img src="https://www.agentsspot.com/badges/featured-on-agentsspot.svg" alt="Featured on AgentsSpot" width="188" height="54" />
+</a>`,
+  },
+  {
+    name: 'AIBoom',
+    html: `<a href="https://aiboom.tools" target="_blank"><img src="https://aiboom.tools/badge/badge_light.svg" alt="Featured on AIBoom.Tools" width="140" height="36" /></a>`,
+  },
+  {
+    name: 'DanielLaunches',
+    html: `<a href="https://daniellaunches.com" target="_blank">
+  <img src="https://daniellaunches.com/badge-light.svg" alt="Featured on DanielLaunches" width="220" height="48" />
+</a>`,
+  },
+  {
+    name: 'TopFreeAITools',
+    html: `<a href="https://topfreeaitools.com/ai/agentivity" target="_blank"><img src="https://ff65dcf08ebd5eb1c022b44dd88016ac.cdn.bubble.io/f1724746111294x515859147102912600/badge%20black.png?_gl=1*1w65k5q*_gcl_au*MTg3MzI0ODMyLjE3MjE2MjAzNjA.*_ga*NTIyODE4MzEyLjE3MDU5OTg0MTc.*_ga_BFPVR2DEE2*MTcyNDc0NTM2OS4yMjkuMS4xNzI0NzQ2ODQ2LjYuMC4w" style="width: 230px; height: 54px;" width="230" height="54" /></a>`,
+  },
+  {
+    name: 'AI Agent Hub',
+    html: `<a href="https://www.aiagentehub.com" title="AI Agent Hub - AI tools directory">AI Agent Hub</a>`,
+  },
+  {
+    name: 'Tsukutta',
+    html: `<a href="https://tsukutta.app/apps/0051291c-c3fc-484d-9492-dc7d0f4f1bbd"><img src="https://tsukutta.app/api/badge/0051291c-c3fc-484d-9492-dc7d0f4f1bbd?lang=en" alt="Featured on Tsukutta" width="210" height="40"></a>`,
+  },
+  // Batch of 2026-12-28 (7): each snippet exactly as the directory gives it, its image from their server. ToolSift and
+  // FounderKit are text links; ToolAtrium gives its link as nofollow sponsored and keeps it.
+  {
+    name: 'DirArc',
+    html: `<a href="https://www.dirarc.com/product/agentivity" target="_blank" rel="noopener noreferrer"> <img src="https://www.dirarc.com/badge/dirarc-recommend-light.svg" width="180" height="48" alt="Featured on DirArc" /> </a>`,
+  },
+  {
+    name: 'ListMySaaS',
+    html: `<div class="listmysaas-badge-embed" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;max-width:100%;">
+  <a href="https://listmysaas.xyz" target="_blank" rel="noopener">
+    <img src="https://listmysaas.xyz/listmysaasbadgenormal.svg" alt="Featured on ListMySaaS" width="125" height="44" loading="lazy" decoding="async" />
+  </a>
+</div>`,
+  },
+  {
+    name: 'TechLogHub',
+    html: `<a href="https://techloghub.com/products/agentivity?utm_source=techloghub_badge&utm_medium=referral&utm_campaign=badge" target="_blank" rel="noopener"><img src="https://techloghub.com/badge-dark.svg" alt="Featured on TechLogHub" width="250" height="54" /></a>`,
+  },
+  {
+    name: 'ToolAtrium',
+    html: `<a href="https://toolatrium.com/" rel="nofollow sponsored noopener noreferrer" target="_blank">
+  <img src="https://toolatrium.com/badges/listed-on-toolatrium-light.svg" alt="Listed on ToolAtrium" width="250" height="54" />
+</a>`,
+  },
+  {
+    name: 'ToolSift',
+    html: `<a href="https://toolsift.net" target="_blank">aitoolhunt</a>`,
+  },
+  {
+    name: 'AiHunt',
+    html: `<a href="https://aihunt.app/products/agentivity?utm_source=Agentivity&utm_medium=embed" target="_blank" rel="noopener">
+  <img src="https://aihunt.app/products/agentivity/embed-feature-image.svg"
+       alt="Agentivity, The AI factory: build, run and govern your AI workforce. | AiHunt"
+       width="250" height="54" style="width:250px;height:54px;" />
+</a>`,
+  },
+  {
+    name: 'Nukkadly',
+    html: `<a href="https://nukkadly.com"><img src="https://nukkadly.com/live_on_nukkadly_white.png" alt="Live on Nukkadly" height="48" /></a>`,
+  },
+  {
+    name: 'IndieShip',
+    html: `<a href="https://indieship.app/products/agentivity" target="_blank"><img src="https://indieship.app/badges/agentivity.svg?theme=light" alt="Featured on IndieShip" width="260" height="54" /></a>`,
+  },
+  {
+    name: 'FounderKit',
+    html: `<a href="https://founderkit.com">Founderkit</a>`,
+  },
+  {
+    name: 'Wayfindio',
+    html: `<a href="https://wayfindio.com" target="_blank"><img src="https://wayfindio.com/badge/badge_dark.svg" alt="Featured on Wayfindio" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'HiProducty',
+    html: `<a href="https://www.hiproducty.com?ref=badge" target="_blank" rel="noopener"> <img src="https://www.hiproducty.com/badge/hiproducty-recommend.svg" width="180" height="48" alt="Featured on Hiproducty" /> </a>`,
+  },
 ];
