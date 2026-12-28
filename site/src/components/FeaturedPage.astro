@@ -56,9 +56,12 @@ const p = t.featured_page;
     const setOpen = (open: boolean) => {
       sec.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = (open ? toggle.dataset.close : toggle.dataset.open) ?? '';
+      // Closed: the number of badges out of view (+95), "See all" kept as its name for screen readers.
+      toggle.textContent = open ? (toggle.dataset.close ?? '') : `+${Math.max(items.length - 2, 0)}`;
+      if (open) toggle.removeAttribute('aria-label'); else toggle.setAttribute('aria-label', toggle.dataset.open ?? '');
       list.scrollTop = 0;
     };
+    setOpen(false);
     toggle.addEventListener('click', () => setOpen(!sec.classList.contains('is-open')));
     sec.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sec.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
     // A badge reached with the keyboard comes into view inside the box.
@@ -83,11 +86,19 @@ const p = t.featured_page;
 .fe--box .fe-head, .fe--box .fe-grid { width: 280px; max-width: 100%; }
 /* The line of the footer is the one above the box: the box is the top of the footer. */
 :global(.ed-page:has(.fe--box) + .sf) { border-top: 0; padding-top: clamp(32px, 4vw, 56px); }
-.fe--box .fe-head { justify-content: space-between; align-items: center; }
-.fe--box h2 { font-family: var(--ed-mono); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; color: var(--ed-ink-3); }
-.fe--box .fe-toggle { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--sig-ink, #1F5FD6); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.fe--box .fe-sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.fe--box .fe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 56px; gap: 8px; height: 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.fe--box .fe-head { justify-content: flex-end; align-items: center; }
+/* No title in view (2026-12-28, the founder): the badges say it themselves; it stays for screen readers. */
+.fe--box h2, .fe--box .fe-sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fe--box .fe-toggle { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; font-family: var(--ed-mono); font-size: 12px; font-weight: 600; color: var(--ed-ink-3); cursor: pointer; }
+.fe--box .fe-toggle:hover, .fe--box .fe-toggle:focus-visible { color: var(--sig-ink, #1F5FD6); }
+.fe--box.is-open .fe-toggle { font-family: inherit; font-size: 13px; color: var(--sig-ink, #1F5FD6); text-decoration: underline; text-underline-offset: 3px; }
+/* Closed: one line, the two badges then "+95" after them. */
+.fe--box:not(.is-open) { flex-direction: row; justify-content: flex-end; align-items: center; gap: 10px; }
+.fe--box:not(.is-open) .fe-head { order: 2; width: auto; }
+.fe--box:not(.is-open) .fe-grid { width: min(280px, calc(100% - 48px)); }
+/* The list still scrolls (wheel, finger, keyboard), without a bar drawn. */
+.fe--box .fe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 56px; gap: 8px; height: 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.fe--box .fe-grid::-webkit-scrollbar { display: none; }
 .fe--box .fe-grid li { min-height: 0; padding: 4px; border: 0; }
 /* The width of the card, the height its own, both capped, and the image fitted inside without being stretched: an image
    that has no size of its own (an SVG of their servers) keeps the width of the card instead of falling to nothing. */
