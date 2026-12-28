@@ -525,7 +525,8 @@ const schema = [
       if ((el.tagName === 'UL' || el.tagName === 'OL') && el.children.length <= 12 && !el.classList.contains('is-player')) pieces.push(...(Array.from(el.children) as HTMLElement[]));
       else pieces.push(el as HTMLElement);
     };
-    document.querySelectorAll('.h3 > section:not(.h3-hero)').forEach((section) => {
+    // Not the badges of /featured (#featured): the directories check that their badge is visible, never at opacity 0.
+    document.querySelectorAll('.h3 > section:not(.h3-hero):not(#featured)').forEach((section) => {
       const inner = section.classList.contains('ed-wrap') ? section : section.querySelector('.ed-wrap') ?? section;
       Array.from(inner.children).forEach((child) => {
         if (!child.matches(groups)) return add(child);
