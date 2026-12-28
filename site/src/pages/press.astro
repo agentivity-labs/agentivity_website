@@ -65,8 +65,10 @@ const shots = [
 ];
 
 const logos = [
-  ['Wordmark, graphite', 'SVG, for light backgrounds', '/agentivity-wordmark-graphite.svg', false],
-  ['Wordmark, white', 'SVG, for dark backgrounds', '/agentivity-wordmark-white.svg', true],
+  ['Wordmark, graphite', 'SVG, for light backgrounds', '/agentivity-wordmark-graphite.svg', 'light'],
+  ['Wordmark, white', 'SVG, for dark backgrounds', '/agentivity-wordmark-white.svg', 'dark'],
+  ['Wordmark, blue', 'SVG, for light backgrounds', '/agentivity-wordmark-blue.svg', 'light'],
+  ['Wordmark on blue', 'SVG, white on the brand blue, ready to place', '/agentivity-wordmark-on-blue.svg', 'light'],
 ] as const;
 
 const films = [
@@ -166,9 +168,9 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
 
       <h3 class="pr-h3">Logos</h3>
       <ul class="pr-logos">
-        {logos.map(([t, n, f, dark]) => (
+        {logos.map(([t, n, f, back]) => (
           <li>
-            <div class:list={['pr-logo', { 'pr-logo--dark': dark }]}><img src={f} alt={`Agentivity ${t.toLowerCase()}`} width="220" height="48" /></div>
+            <div class:list={['pr-logo', { 'pr-logo--dark': back === 'dark' }]}><img src={f} alt={`Agentivity ${t.toLowerCase()}`} width="220" height="48" /></div>
             <div class="pr-dl"><strong>{t}</strong><span>{n}</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={f} download>Download</a></div>
           </li>
         ))}
@@ -250,7 +252,7 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
 .pr-logos, .pr-shots, .pr-films { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .pr-logos li, .pr-shots li, .pr-films li, .pr-clip { background: #fff; border-radius: 4px; padding: 16px; border: 1px solid rgba(16, 26, 46, .08); display: flex; flex-direction: column; gap: 14px; }
 .pr-logo { height: 120px; display: grid; place-items: center; border-radius: 4px; background: #fff; border: 1px solid rgba(16, 26, 46, .08); }
-.pr-logo--dark { background: #152844; }
+.pr-logo--dark { background: var(--ed-navy); }
 .pr-logo img { width: 200px; height: auto; }
 .pr-shots img, .pr-films img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .pr-clip { max-width: 760px; }

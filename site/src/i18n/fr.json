@@ -9935,8 +9935,7 @@
       "cta": "Créer votre première équipe",
       "cta_secondary": "Voir des équipes prêtes à l'emploi",
       "diagram": {
-        "alt": "Une équipe d'agents IA autour de son manager, déjà au travail. De nouvelles équipes la rejoignent l'une après l'autre, et la vue s'élargit lentement jusqu'à montrer toute une entreprise d'équipes. Une lumière passe d'agent en agent et d'équipe en équipe quand ils se transmettent le travail.",
-        "caption": "Une équipe, puis des équipes d'équipes, jusqu'à toute une entreprise au travail : chacune passe le travail à la suivante."
+        "alt": "Une équipe d'agents IA autour de son manager, déjà au travail. De nouvelles équipes la rejoignent l'une après l'autre, et la vue s'élargit lentement jusqu'à montrer toute une entreprise d'équipes. Une lumière passe d'agent en agent et d'équipe en équipe quand ils se transmettent le travail."
       }
     },
     "action": {
@@ -9944,7 +9943,6 @@
       "h2": "Vous demandez une fois.",
       "h2_accent": "Chaque spécialiste fait sa part.",
       "lead": "Un manager confie chaque partie du travail au bon spécialiste, et vous demande à chaque décision.",
-      "caption": "Une équipe menée par un manager, au travail dans le Studio. Enregistré depuis le produit, accéléré.",
       "alt": "Une équipe menée par un manager, au travail dans le Studio : le manager confie le travail à chaque spécialiste tour à tour, et la personne répond dans la conversation à côté, à chaque étape."
     },
     "levels": {
@@ -11536,7 +11534,7 @@
   "home_v3": {
     "meta": {
       "title": "Plateforme d'agents IA : créez et pilotez votre équipe | Agentivity",
-      "description": "Une plateforme d'agents IA pour du vrai travail : commencez par une tâche, puis une équipe, puis toute une entreprise IA. Essai de 14 jours, sans carte.",
+      "description": "Agentivity est l'usine à IA : un seul endroit pour créer, faire tourner et gouverner vos agents IA. Commencez par un agent, passez aux équipes IA, puis pilotez toute une entreprise IA.",
       "og_title": "Commencez par une automatisation. Allez jusqu'à toute une entreprise IA."
     },
     "trial": {
@@ -11546,7 +11544,7 @@
     "hero": {
       "h1": "Commencez par une automatisation.",
       "h1_accent": "Allez jusqu'à toute une entreprise IA.",
-      "sub": "Des agents IA qui font le vrai travail, d'une seule tâche à toute une entreprise. Agentivity est une plateforme d'agents IA : créez des agents IA, des équipes d'agents IA et des automatisations, sans code.",
+      "sub": "D'une seule tâche à toute une entreprise IA. Agentivity est une plateforme d'agents IA : créez des agents IA, des équipes d'agents IA et des automatisations, sans code.",
       "trial_note": "Essai de {trial_days} jours · sans carte",
       "video_alt": "Le film d'Agentivity : et si vous pouviez construire votre entreprise IA rien qu'en la décrivant ? Des agents et des équipes, le Desk où chaque employé travaille avec vos agents, et les VibeApps qu'utilisent vos clients.",
       "play_label": "Lancer le film, 1 min 26 s, avec le son",
@@ -11556,7 +11554,7 @@
       "eyebrow": "Pour un boulanger seul, ou pour une entreprise de 500 personnes.",
       "title": "Commencez par un assistant.",
       "title_accent": "Allez jusqu'à une entreprise IA.",
-      "sub": "Agentivity vous donne des agents IA qui font du vrai travail. Commencez petit, et grandissez quand vous le voulez.",
+      "sub": "Commencez par un agent IA, et grandissez quand vous le voulez.",
       "steps": [
         {
           "tag": "Indépendant",
@@ -11598,7 +11596,7 @@
     },
     "solutions": {
       "eyebrow": "Des solutions prêtes à l'emploi",
-      "title": "Confiez du vrai travail à l'IA.",
+      "title": "Confiez tout un processus à l'IA.",
       "sub": "Pas des chatbots : des solutions qui travaillent, chacune avec ses connaissances, ses règles, ses connexions et une personne à chaque décision qui compte. Ouvrez-en une dans votre essai avec ses données d'exemple, puis demandez à l'Assistant de la faire vôtre.",
       "more": "La voir au travail",
       "cards": [
@@ -12160,7 +12158,7 @@
       "items": [
         {
           "q": "Que fait Agentivity ?",
-          "a": "Agentivity vous donne des agents IA qui font du vrai travail. Commencez par une automatisation, puis construisez des équipes d'experts, et voyez toute votre entreprise IA sur un seul écran."
+          "a": "Agentivity crée et fait tourner des agents IA pour votre entreprise. Commencez par une automatisation, puis construisez des équipes d'experts, et voyez toute votre entreprise IA sur un seul écran."
         },
         {
           "q": "Faut-il savoir coder ?",

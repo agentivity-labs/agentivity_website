@@ -20,8 +20,8 @@ const copy = {
     logo: {
       h2: 'Logo',
       sub: 'Use the wordmark on its own. Never distort, recolour, or add effects. Maintain clear space equal to the height of the "A" on all sides.',
-      swatches: ['Dark — on light backgrounds', 'White — on graphite', 'White — on electric blue'],
-      alts: ['Agentivity wordmark, dark', 'Agentivity wordmark, white on graphite', 'Agentivity wordmark, white on electric blue'],
+      swatches: ['Dark — on light backgrounds', 'White — on graphite', 'White — on electric blue', 'Blue — on light backgrounds'],
+      alts: ['Agentivity wordmark, dark', 'Agentivity wordmark, white on graphite', 'Agentivity wordmark, white on electric blue', 'Agentivity wordmark, blue'],
       do_title: 'Do',
       do: ['Use the official SVG files', 'Maintain proportions — never stretch', 'Use on solid, contrasting backgrounds', 'Allow generous clear space'],
       dont_title: "Don't",
@@ -64,6 +64,8 @@ const copy = {
       items: [
         { title: 'Wordmark — Dark', note: 'SVG · For light backgrounds', file: '/agentivity-wordmark-graphite.svg', dark: false },
         { title: 'Wordmark — White', note: 'SVG · For dark backgrounds', file: '/agentivity-wordmark-white.svg', dark: true },
+        { title: 'Wordmark — Blue', note: 'SVG · For light backgrounds', file: '/agentivity-wordmark-blue.svg', dark: false },
+        { title: 'Wordmark — On blue', note: 'SVG · White on electric blue, ready to place', file: '/agentivity-wordmark-on-blue.svg', dark: false },
       ],
       button: 'Download SVG',
       contact: 'For press enquiries or partnership assets,',
@@ -80,8 +82,8 @@ const copy = {
     logo: {
       h2: 'Logo',
       sub: "Utilisez uniquement le wordmark officiel. Ne le déformez pas, ne le recolorisez pas, n'y ajoutez pas d'effets. Conservez un espace libre égal à la hauteur du « A » sur tous les côtés.",
-      swatches: ['Foncé — sur fonds clairs', 'Blanc — sur graphite', 'Blanc — sur bleu électrique'],
-      alts: ['Wordmark Agentivity foncé', 'Wordmark Agentivity blanc sur graphite', 'Wordmark Agentivity blanc sur bleu électrique'],
+      swatches: ['Foncé — sur fonds clairs', 'Blanc — sur graphite', 'Blanc — sur bleu électrique', 'Bleu — sur fonds clairs'],
+      alts: ['Wordmark Agentivity foncé', 'Wordmark Agentivity blanc sur graphite', 'Wordmark Agentivity blanc sur bleu électrique', 'Wordmark Agentivity bleu'],
       do_title: 'À faire',
       do: ['Utiliser les fichiers SVG officiels', 'Respecter les proportions — ne jamais étirer', 'Utiliser sur des fonds solides et contrastés', 'Conserver un espace libre généreux'],
       dont_title: 'À ne pas faire',
@@ -124,6 +126,8 @@ const copy = {
       items: [
         { title: 'Wordmark — Foncé', note: 'SVG · Pour fonds clairs', file: '/agentivity-wordmark-graphite.svg', dark: false },
         { title: 'Wordmark — Blanc', note: 'SVG · Pour fonds sombres', file: '/agentivity-wordmark-white.svg', dark: true },
+        { title: 'Wordmark — Bleu', note: 'SVG · Pour fonds clairs', file: '/agentivity-wordmark-blue.svg', dark: false },
+        { title: 'Wordmark — Sur bleu', note: 'SVG · Blanc sur bleu électrique, prêt à placer', file: '/agentivity-wordmark-on-blue.svg', dark: false },
       ],
       button: 'Télécharger SVG',
       contact: 'Pour les demandes presse ou assets partenariats,',
@@ -132,8 +136,8 @@ const copy = {
   },
 };
 const p = copy[lang];
-const logos = ['/agentivity-wordmark-graphite.svg', '/agentivity-wordmark-white.svg', '/agentivity-wordmark-white.svg'];
-const logoBacks = ['light', 'navy', 'blue'];
+const logos = ['/agentivity-wordmark-graphite.svg', '/agentivity-wordmark-white.svg', '/agentivity-wordmark-white.svg', '/agentivity-wordmark-blue.svg'];
+const logoBacks = ['light', 'navy', 'blue', 'light'];
 ---
 <Base title={p.title} description={p.description} lang={lang} look="editorial" noindex="follow">
 
@@ -271,7 +275,7 @@ const logoBacks = ['light', 'navy', 'blue'];
 .bk-hero-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 34em; }
 
 /* ---------- logo ---------- */
-.bk-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bk-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .bk-logos li { display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 600; color: var(--ed-ink-2); }
 .bk-logo { display: grid; place-items: center; min-height: 180px; padding: 32px; border-radius: 4px; }
 .bk-logo img { width: min(220px, 100%); height: auto; }

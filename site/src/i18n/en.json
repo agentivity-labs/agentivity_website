@@ -9815,8 +9815,7 @@
       "cta": "Build your first team",
       "cta_secondary": "See ready-made teams",
       "diagram": {
-        "alt": "One team of AI agents around its manager, already at work. New teams join it one after the other, and the view slowly widens until a whole company of teams is visible. Light passes from agent to agent and from team to team as they hand each other the work.",
-        "caption": "One team, then teams of teams, up to a whole company at work: each hands the work to the next."
+        "alt": "One team of AI agents around its manager, already at work. New teams join it one after the other, and the view slowly widens until a whole company of teams is visible. Light passes from agent to agent and from team to team as they hand each other the work."
       }
     },
     "action": {
@@ -9824,7 +9823,6 @@
       "h2": "You ask once.",
       "h2_accent": "Each specialist does its part.",
       "lead": "A manager hands each part of the job to the right specialist, and asks you at each decision.",
-      "caption": "A manager-led team at work in the Studio. Recorded from the product, played faster.",
       "alt": "A manager-led team at work in the Studio: the manager hands the job to each specialist in turn, and the person answers in the chat beside it at each step."
     },
     "levels": {
@@ -12268,7 +12266,7 @@
   "home_v3": {
     "meta": {
       "title": "AI Agent Platform: Build and Run a Team of AI Agents | Agentivity",
-      "description": "An AI agent platform for real work: start with one task, then a team, then a whole AI company you can see at work. 14-day trial, no card.",
+      "description": "Agentivity is the AI factory: one place to build, run and govern your AI workforce. Start with one agent, grow to AI teams, then run an AI company.",
       "og_title": "Start with one automation. Grow to a whole AI company."
     },
     "trial": {
@@ -12278,7 +12276,7 @@
     "hero": {
       "h1": "Start with one automation.",
       "h1_accent": "Grow to a whole AI company.",
-      "sub": "AI agents that do the real work, from one task to a whole company. Agentivity is an AI agent platform: [build AI agents](/agents/), teams of AI agents and automations, without code.",
+      "sub": "From one task to a whole AI company. Agentivity is an AI agent platform: [build AI agents](/agents/), teams of AI agents and automations, without code.",
       "trial_note": "{trial_days}-day trial · no card",
       "video_alt": "The Agentivity film: what if you could build your AI company just by describing it? Agents and teams, the Desk where every employee works with your agents, and VibeApps your customers use.",
       "play_label": "Play the film, 1 min 26 s, with sound",
@@ -12288,7 +12286,7 @@
       "eyebrow": "For a one-person bakery, or a company of 500 people.",
       "title": "Start with one helper.",
       "title_accent": "Grow to an AI company.",
-      "sub": "Agentivity gives you AI agents that do real work. Start small, and grow when you are ready.",
+      "sub": "Start with one AI agent, and grow when you are ready.",
       "steps": [
         {
           "tag": "On your own",
@@ -12330,7 +12328,7 @@
     },
     "solutions": {
       "eyebrow": "Ready-made solutions",
-      "title": "Hand real work to AI.",
+      "title": "Hand a whole process to AI.",
       "sub": "Not chatbots: working solutions, each with its knowledge, its rules, its connections and a person at every decision that matters. Open one in your trial with its sample data, then ask the Assistant to make it yours.",
       "more": "See it at work",
       "cards": [
@@ -12892,7 +12890,7 @@
       "items": [
         {
           "q": "What does Agentivity do?",
-          "a": "It gives you AI agents that do real work. Start with one automation, then build teams of experts, and see your whole AI company on one screen."
+          "a": "It builds and runs AI agents for your company. Start with one automation, then build teams of experts, and see your whole AI company on one screen."
         },
         {
           "q": "Do I need to code?",
