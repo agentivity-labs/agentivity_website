@@ -587,7 +587,7 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   },
   {
     name: 'Pikkai',
-    html: `<a href="https://pikkai.com/">Pikkai</a>`,
+    html: `<a href="https://pikkai.com/" rel="nofollow">Pikkai</a>`,
   },
   {
     name: 'SiftFox',
@@ -844,5 +844,67 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   {
     name: 'AI Tool Finder',
     html: `<a href="https://aitoolfinder.org/" target="_blank" rel="noopener"><img src="https://aitoolfinder.org/assets/brand/featured-on-aitoolfinder-light.svg" alt="Featured on AI Tool Finder" width="210" height="54" /></a>`,
+  },
+  {
+    name: 'PoweredbyAI',
+    html: `<a href="https://poweredbyai.app?ref=embed&utm_source=badge&utm_medium=embed&utm_campaign=agentivity" target="_blank"><img style="width: 250px;" width="250" src="/media/badges/poweredbyai.gif" alt="Featured on Poweredbyai.app"/></a>`,
+  },
+  {
+    name: 'Nav4AI',
+    html: `<a href="https://nav4ai.com/" target="_blank">
+	<img src="/media/badges/nav4ai.svg" alt="Featured on nav4ai" style="width: 160px; height: 40px; object-fit: contain;" />
+</a>`,
+  },
+  {
+    name: 'Indish Marketer',
+    html: `<a href="https://www.indishmarketer.com/tools/ai-agents/agentivity" target="_blank" rel="noopener"><img src="/media/badges/indish-marketer.svg" alt="Agentivity is listed on Indish Marketer" width="212" height="56" /></a>`,
+  },
+  {
+    name: 'ZoraHunt',
+    html: `<a href="https://www.zorahunt.com/products/agentivity/?utm_source=badge&utm_medium=embed&utm_campaign=agentivity" target="_blank" rel="noopener"><img src="/media/badges/zorahunt.svg" alt="Agentivity on ZoraHunt" width="220" height="54" /></a>`,
+  },
+  {
+    name: 'ToolsClaw',
+    html: `<a href="https://toolsclaw.com" target="_blank" rel="noopener noreferrer"><img src="/media/badges/toolsclaw.svg" alt="Featured on ToolsClaw" width="200" height="60" /></a>`,
+  },
+  {
+    name: 'AI Explorer',
+    html: `<a href="https://ai-explorer.io/en" target="_blank" rel="nofollow noopener"><img src="/media/badges/ai-explorer.svg" alt="AI Explorer" width="200" height="54"></a>`,
+  },
+  {
+    name: 'Xinquji',
+    html: `<a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="/media/badges/xinquji.svg" alt="Featured on Xinquji.com" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'Zeniteq',
+    html: `<a href="https://www.zeniteq.com/tools" target="_blank" rel="noopener"><img src="/media/badges/zeniteq.svg" alt="Featured on Zeniteq" width="200" height="50" /></a>`,
+  },
+  {
+    name: 'Outvote',
+    html: `<a href="https://outvote.lol/p/agentivity-io?ref=badge"><img src="/media/badges/outvote.svg" alt="Discover us on Outvote" width="190" height="48" /></a>`,
+  },
+  {
+    name: 'MiFar',
+    html: `<a href="https://mifar.net/?utm_source=badge" target="_blank" rel="noopener"><img src="/media/badges/mifar.svg" alt="Featured on MiFar" width="172" height="40" /></a>`,
+  },
+  {
+    name: 'ScrollLaunch',
+    html: `<a href="https://www.scrolllaunch.com/products/agentivity?ref=badge" target="_blank" rel="noopener">
+  <img src="/media/badges/scrolllaunch.svg" alt="Featured on ScrollLaunch" width="188" height="48" loading="lazy" />
+</a>`,
+  },
+  {
+    name: 'CodeHype',
+    html: `<a href="https://www.codehype.ai/product/agentivity?utm_source=codehype_badge" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/codehype.svg" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
+</a>`,
+  },
+  {
+    name: 'MegaLaunch',
+    html: `<a href="https://megalaun.ch/" target="_blank" rel="noopener"><img src="/media/badges/megalaunch.svg" alt="Featured on MegaLaunch" width="220" height="64" /></a>`,
+  },
+  {
+    name: 'JustHunt',
+    html: `<a href="https://justhunt.co/startups/agentivity" target="_blank" rel="noopener">Featured on JustHunt</a>`,
   },
 ];

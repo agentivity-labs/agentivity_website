@@ -456,7 +456,7 @@
           },
           {
             "label": "Licence",
-            "href": "https://github.com/agentivity-labs/agentivity/blob/main/LICENCE.md",
+            "href": "https://github.com/agentivity-labs/agentivity/blob/main/LICENSE",
             "external": true
           },
           {
@@ -10448,6 +10448,267 @@
       ]
     }
   },
+  "workflows_page": {
+    "meta": {
+      "title": "Automatisation des workflows sans code : reliez vos apps | Agentivity",
+      "description": "Automatisez les tâches que vous refaites chaque jour. Connectez vos apps, ajoutez des règles, de l'IA ou une décision humaine, et suivez chaque étape."
+    },
+    "hero": {
+      "name": "Automatisations",
+      "h1": "Automatisez les tâches",
+      "h1_accent": "que vous refaites chaque jour.",
+      "sub": "Connectez vos apps, choisissez ce qui déclenche votre automatisation et ajoutez les étapes. Elle fait ensuite le travail, même quand vous n'êtes pas là.",
+      "cta": "Créer votre première automatisation",
+      "cta_secondary": "La décrire à l'Assistant",
+      "diagram_alt": "Une automatisation au travail : une réponse de formulaire arrive, une condition choisit le chemin, puis chaque app fait son étape : HubSpot, Slack, Google Sheets, e-mail."
+    },
+    "value": {
+      "eyebrow": "Ce que l'automatisation vous apporte",
+      "h2": "Le travail se fait sans vous.",
+      "h2_accent": "Mais jamais sans vos règles.",
+      "sub": "Vous fixez les étapes une fois. Ensuite, vous savez toujours ce qui sera fait.",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "Du temps gagné chaque semaine",
+          "body": "Des heures pour le travail que vous choisissez."
+        },
+        {
+          "icon": "target",
+          "title": "Vos règles, à la lettre",
+          "body": "Chaque cas est traité de la même façon."
+        },
+        {
+          "icon": "layers",
+          "title": "Des données fiables",
+          "body": "Copiées d'une app à l'autre, jamais retapées."
+        },
+        {
+          "icon": "bolt",
+          "title": "Au travail jour et nuit",
+          "body": "Vos demandes avancent pendant que vous dormez."
+        }
+      ],
+      "cta": "Créer votre première automatisation"
+    },
+    "triggers": {
+      "eyebrow": "Les déclencheurs",
+      "h2": "Votre automatisation se lance toute seule.",
+      "h2_accent": "Vous choisissez quand.",
+      "sub": "Une date, un paiement, un message, un formulaire : choisissez ce qui déclenche votre automatisation, et elle suit les étapes que vous avez fixées.",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "À l'heure que vous fixez",
+          "body": "Chaque matin, chaque lundi, le premier du mois : le travail se fait sans rappel."
+        },
+        {
+          "icon": "app",
+          "title": "Quand il se passe quelque chose dans une app",
+          "body": "Un nouveau contact, un paiement ou une réservation arrive, et la suite s'enchaîne."
+        },
+        {
+          "icon": "api",
+          "title": "Quand un autre système l'appelle",
+          "body": "Vos autres logiciels peuvent aussi la lancer, et lui envoyer leurs données par un webhook."
+        },
+        {
+          "icon": "form",
+          "title": "Quand quelqu'un remplit un formulaire",
+          "body": "Mettez un formulaire en ligne. Chaque réponse entre directement dans votre processus."
+        },
+        {
+          "icon": "chat",
+          "title": "Quand quelqu'un vous écrit",
+          "body": "Proposez un chat sur le web ou sur votre site. Chaque message lance votre automatisation."
+        },
+        {
+          "icon": "agent",
+          "title": "Quand l'agent d'un partenaire le demande",
+          "body": "L'agent IA d'un partenaire peut aussi lancer votre automatisation, et lui confier une tâche (protocole A2A)."
+        },
+        {
+          "icon": "hand",
+          "title": "Quand vous ou votre équipe le décidez",
+          "body": "Lancez-la depuis votre app, depuis le Desk ou à la main, dès que vous en avez besoin."
+        }
+      ],
+      "alt": "Sept façons de lancer la même automatisation : une planification, un événement d'une app, un webhook, un formulaire, un chat, l'agent d'un partenaire, ou vous."
+    },
+    "steps": {
+      "eyebrow": "Vos apps et vos étapes",
+      "h2": "Votre travail passe d'une app à l'autre.",
+      "h2_accent": "Vous n'avez rien à recopier.",
+      "sub": "Une demande arrive dans une app. Votre règle choisit la suite, l'IA écrit la réponse, et une autre app l'envoie. Si vous le voulez, une personne l'approuve avant. S'il manque une app, connectez-la par son API ou un serveur MCP.",
+      "more": {
+        "label": "Voir toutes les connexions",
+        "href": "/fr/connections/"
+      },
+      "alt": "De vraies apps et des étapes attendent côte à côte, puis s'assemblent en automatisations qui tournent : HubSpot, l'IA, une condition, Slack et Notion ; puis Stripe, un document, une personne, Google Sheets et Telegram ; puis Jira, une boucle, du code, un e-mail et Airtable."
+    },
+    "build": {
+      "eyebrow": "La construire",
+      "h2": "Si vous savez l'expliquer,",
+      "h2_accent": "vous pouvez l'automatiser.",
+      "sub": "Pas besoin de savoir coder. Choisissez la façon qui vous convient, et changez chaque étape quand vous voulez.",
+      "screen_alt": "Une automatisation ouverte dans l'éditeur du Studio, présentée en 3D : un déclencheur, une condition, puis des étapes dans HubSpot, Slack, Google Sheets et par e-mail.",
+      "items": [
+        {
+          "title": "Dessinez-la",
+          "body": "Glissez les blocs, reliez-les et remplissez leurs champs. Vous voyez tout votre processus sur un seul écran."
+        },
+        {
+          "title": "Décrivez-la",
+          "body": "Dites à l'Assistant ce qui doit se passer. Il construit une première version, et vous l'ajustez.",
+          "link": {
+            "label": "L'Assistant",
+            "href": "/fr/assistant/"
+          }
+        },
+        {
+          "title": "Partez d'un modèle",
+          "body": "Ouvrez une automatisation déjà construite, connectez vos apps et adaptez-la à votre travail."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "Pour toute votre équipe",
+      "h2": "Votre équipe comprend ce qui tourne.",
+      "h2_accent": "Et peut créer la suite.",
+      "sub": "Une automatisation se lit comme un dessin : ce qui la lance, chaque étape, chaque choix. Pas besoin d'être technique pour la suivre.",
+      "items": [
+        {
+          "title": "Avec les mots de votre métier",
+          "body": "Donnez à chaque étape un nom que vos collègues connaissent. Ils suivent le processus sans vous demander de l'expliquer."
+        },
+        {
+          "title": "Améliorée par ceux qui font le travail",
+          "body": "Ils voient l'étape qui manque, et ils peuvent vous dire où l'ajouter."
+        },
+        {
+          "title": "Ouverte à ceux qui ne codent pas",
+          "body": "Ils expliquent leur travail à l'Assistant. Il montre un plan, puis prépare une première version qu'ils peuvent ajuster."
+        }
+      ]
+    },
+    "run": {
+      "eyebrow": "La voir tourner",
+      "h2": "Testez chaque étape",
+      "h2_accent": "avant de vous y fier.",
+      "sub": "Regardez votre automatisation tourner, et corrigez ce qui ne va pas avant que d'autres s'en servent.",
+      "items": [
+        {
+          "title": "Regardez-la travailler",
+          "body": "Chaque étape s'allume quand elle s'exécute, et montre ce qui est entré et ce qui est sorti."
+        },
+        {
+          "title": "Sachez ce qui se passe si une étape échoue",
+          "body": "Vous pouvez prévoir un autre chemin en cas d'erreur. Sinon, l'exécution s'arrête, et vous voyez quelle étape a échoué et pourquoi.",
+          "link": {
+            "label": "Monitoring",
+            "href": "/fr/monitoring/"
+          }
+        }
+      ],
+      "alt_live": "Une exécution terminée dans le Studio : les étapes faites sont en vert, et le panneau du bas montre ce qui est sorti d'une étape.",
+      "alt_runs": "La liste des exécutions dans le Studio, avec leur statut et leur durée."
+    },
+    "change": {
+      "eyebrow": "Quand les choses changent",
+      "h2": "Votre travail change ?",
+      "h2_accent": "Changez une étape, pas tout le processus.",
+      "sub": "Un nouveau tarif, une nouvelle app, un accord de plus à demander : modifiez l'étape, testez-la et publiez. La nouvelle version est prête à servir.",
+      "items": [
+        {
+          "title": "Le travail continue",
+          "body": "Pendant que vous modifiez et testez votre version, les autres utilisent celle qui est publiée."
+        },
+        {
+          "title": "Vous voyez ce qu'il faut corriger",
+          "body": "Le Studio vérifie votre automatisation pendant que vous travaillez, et vous montre les étapes à revoir."
+        },
+        {
+          "title": "Vous pouvez aussi le demander",
+          "body": "Dites à l'Assistant ce qui doit changer. Il prépare la nouvelle version, et rien n'est enregistré avant que vous l'enregistriez."
+        }
+      ]
+    },
+    "reuse": {
+      "eyebrow": "Construite une fois",
+      "h2": "Créez-la une fois.",
+      "h2_accent": "Utilisez-la partout.",
+      "sub": "Vous la modifiez à un seul endroit, et tout le monde a la nouvelle version.",
+      "items": [
+        {
+          "title": "Pour vos agents",
+          "body": "Un agent l'appelle quand une tâche doit être faite exactement comme vous l'avez décidé.",
+          "link": {
+            "label": "Agents",
+            "href": "/fr/agents/"
+          }
+        },
+        {
+          "title": "Dans une équipe d'agents",
+          "body": "Elle prend la partie qui doit suivre des étapes fixes, et laisse le reste aux agents.",
+          "link": {
+            "label": "Équipes",
+            "href": "/fr/teams/"
+          }
+        },
+        {
+          "title": "Depuis votre assistant IA",
+          "body": "L'assistant que vous utilisez déjà peut la lancer par MCP et vous rapporter le résultat.",
+          "link": {
+            "label": "Le MCP expliqué",
+            "href": "/fr/academy/mcp-explained/"
+          }
+        },
+        {
+          "title": "Derrière vos propres logiciels",
+          "body": "Vos apps et vos sites la lancent par une API, et lisent le résultat."
+        },
+        {
+          "title": "Entre les mains de vos collègues",
+          "body": "Un bouton dans une app, ou une demande sur le Desk. Ils n'ont pas besoin d'ouvrir le Studio.",
+          "link": {
+            "label": "VibeApps",
+            "href": "/fr/vibeapps/"
+          }
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Faut-il savoir coder ?",
+          "a": "Non. Vous glissez des blocs, vous les reliez et vous remplissez leurs champs, ou vous décrivez ce que vous voulez à l'Assistant. Si vous écrivez du code, un bloc exécute votre propre JavaScript."
+        },
+        {
+          "q": "Qu'est-ce qui peut lancer une automatisation ?",
+          "a": "Une date ou une heure, un événement dans une app, un webhook, un formulaire ou un chat sur le web, l'agent d'un partenaire, une app, le Desk, ou vous."
+        },
+        {
+          "q": "Fonctionne-t-elle avec mes apps ?",
+          "a": "La liste complète est sur la page [connexions](/fr/connections/). Si une app n'y est pas, un bloc peut appeler son API ou son serveur MCP."
+        },
+        {
+          "q": "Me faut-il une automatisation ou un agent ?",
+          "a": "Choisissez une automatisation quand vous connaissez les étapes et que vous voulez qu'elles soient suivies. Choisissez un [agent](/fr/agents/) quand chaque cas est différent et demande du jugement. Vous pouvez aussi mettre un agent dans une automatisation."
+        },
+        {
+          "q": "Que se passe-t-il quand une étape échoue ?",
+          "a": "Si vous avez prévu un chemin pour cette erreur, l'automatisation le suit. Sinon, elle s'arrête, et vous voyez quelle étape a échoué et pourquoi. Vous pouvez rouvrir les exécutions passées pendant le nombre de jours prévu par votre offre. Avec les offres Business et Enterprise, une alerte peut aussi vous prévenir en cas d'échecs."
+        }
+      ]
+    },
+    "cta": {
+      "h2": "Choisissez une tâche que vous refaites.",
+      "h2_accent": "Automatisez-la aujourd'hui.",
+      "sub": "Dessinez les étapes, décrivez-les à l'Assistant, ou partez d'un modèle.",
+      "label": "Créer votre première automatisation",
+      "note": false
+    }
+  },
   "teams_page": {
     "meta": {
       "title": "Équipe d'agents IA : des spécialistes qui travaillent ensemble",
@@ -10678,192 +10939,6 @@
       "h2": "Votre prochaine recrue,",
       "h2_accent": "c'est une équipe IA.",
       "sub": "Essayez dans le cloud : rien à installer."
-    },
-    "workflows": {
-      "meta": {
-        "title": "Automatisation IA avec validation humaine, sans code | Agentivity",
-        "description": "L'automatisation IA des étapes que vous répétez : dessinez-les une fois (formulaire, règle, étape IA, validation), et une personne décide là où ça compte."
-      },
-      "hero": {
-        "name": "Workflows",
-        "h1": "Les mêmes étapes,",
-        "h1_accent": "à chaque fois.",
-        "sub": "L'automatisation IA des étapes que vous répétez : l'IA seulement là où il faut du jugement, et votre validation là où ça compte. Dessinez-les à l'avance (un formulaire, une règle, une validation, une étape IA), et l'automatisation les suit dans cet ordre.",
-        "secondary": {
-          "label": "Voir l'exemple CV Screening",
-          "href": "/fr/solutions/cv-screener/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/studio-workflow.mp4",
-          "poster": "/media/studio-workflow.jpg",
-          "width": 1418,
-          "height": 770,
-          "alt": "Un enregistrement du Studio : un workflow reçoit un nom, trois étapes sont glissées sur le canevas et reliées (un formulaire, un agent IA, une personne qui valide), puis un vrai workflow de CV screening est montré, d'abord de près puis en entier",
-          "caption": "Trois étapes pour commencer : un formulaire, un agent IA, une personne qui valide. Puis un vrai : le CV screening."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "why",
-          "tone": "mist",
-          "eyebrow": "Pourquoi un workflow",
-          "h2": "Quand le chemin est connu,",
-          "h2_accent": "il doit être suivi.",
-          "lead": "Un agent ou une équipe décide seul comment traiter une demande. Un workflow répond au besoin inverse.",
-          "steps": [
-            "Les mêmes étapes, à chaque fois",
-            "Des règles qui donnent toujours le même résultat",
-            "[Une personne qui valide](/fr/blog/human-in-the-loop-ai/) avant que le travail continue",
-            "L'IA seulement là où vous la voulez"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/studio-workflow-approval.webp",
-            "width": 1640,
-            "height": 549,
-            "alt": "Un court workflow Agentivity : une facture arrive et l'IA la lit ; au-delà de 1 000 €, la Finance la valide avant que le demandeur soit prévenu",
-            "caption": "Une facture arrive et l'IA la lit. Au-delà de 1 000 €, la Finance la valide d'abord."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "steps",
-          "eyebrow": "Les étapes que vous glissez",
-          "h2": "Demander, décider, répéter,",
-          "h2_accent": "et laisser l'IA travailler où vous voulez.",
-          "items": [
-            {
-              "title": "Demander à une personne",
-              "body": "De valider, ou de répondre à une question, avant que le travail continue."
-            },
-            {
-              "title": "Un formulaire",
-              "body": "Demander à une personne de remplir plusieurs champs à la fois."
-            },
-            {
-              "title": "Une condition",
-              "body": "Prendre un chemin ou un autre. La même entrée prend toujours le même chemin."
-            },
-            {
-              "title": "Répéter",
-              "body": "Faire les mêmes étapes pour chaque élément d'une liste."
-            },
-            {
-              "title": "Une étape IA",
-              "body": "Laisser un agent, ou toute une équipe, faire la partie ouverte du travail.",
-              "link": {
-                "label": "Équipes",
-                "href": "/fr/teams/"
-              }
-            },
-            {
-              "title": "Une table",
-              "body": "Lire, ajouter, modifier ou supprimer des lignes d'une Data Table.",
-              "link": {
-                "label": "Connaissances et données",
-                "href": "/fr/knowledge-and-data/"
-              }
-            }
-          ]
-        },
-        {
-          "type": "shots",
-          "id": "studio",
-          "tone": "mist",
-          "eyebrow": "Dans le Studio",
-          "h2": "Dessinez-le,",
-          "h2_accent": "puis suivez-le étape par étape.",
-          "items": [
-            {
-              "media": {
-                "kind": "video",
-                "src": "/media/cv-screening.mp4",
-                "poster": "/media/cv-screening.jpg",
-                "width": 1418,
-                "height": 770,
-                "alt": "Le workflow CV Screening dans le Studio, d'abord de près, puis en entier"
-              },
-              "title": "Un vrai : CV Screening",
-              "body": "Certaines étapes utilisent l'IA, comme lire un CV. D'autres sont de la simple logique : une condition, un calcul, une pause pour demander à une personne."
-            },
-            {
-              "media": {
-                "kind": "image",
-                "src": "/media/product/workflow-run.jpg",
-                "width": 1600,
-                "height": 904,
-                "alt": "Un workflow pendant son exécution : les étapes déjà faites sont en vert, l'étape où la Finance approuve la facture attend sa réponse, avec son formulaire à droite et ce que l'IA a lu en bas"
-              },
-              "title": "Suivez chaque étape",
-              "body": "Pendant l'exécution, l'étape active s'allume, et chaque étape est gardée avec ses journaux."
-            },
-            {
-              "wide": true,
-              "media": {
-                "kind": "video",
-                "src": "/media/partners/clips/c5-automations.mp4",
-                "poster": "/media/partners/clips/c5-automations.jpg",
-                "width": 1600,
-                "height": 672,
-                "alt": "Un workflow dans l’éditeur du Studio : un agent IA note un nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite ; ensuite le catalogue des applications ouvert à côté"
-              },
-              "title": "Relié à vos applications",
-              "body": "Un vrai workflow construit dans le Studio : un agent IA note chaque nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite."
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "together",
-          "eyebrow": "Avec vos équipes et vos applications",
-          "h2": "Libre là où ça aide,",
-          "h2_accent": "fixe là où il le faut.",
-          "items": [
-            {
-              "title": "Un workflow peut appeler une équipe",
-              "body": "Une étape de votre processus confie la partie ouverte du travail à toute une équipe.",
-              "link": {
-                "label": "Équipes",
-                "href": "/fr/teams/"
-              }
-            },
-            {
-              "title": "Une équipe peut utiliser un workflow",
-              "body": "Un workflow peut être membre d'une équipe, pour la partie qui doit suivre des étapes fixes."
-            },
-            {
-              "title": "Une application peut le lancer",
-              "body": "Une personne le lance dans le Studio, ou une application le demande.",
-              "link": {
-                "label": "VibeApps",
-                "href": "/fr/vibeapps/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Faut-il savoir coder ?",
-            "a": "Non. Vous glissez les étapes d'un catalogue sur le canevas, vous les reliez et vous remplissez leurs champs."
-          },
-          {
-            "q": "Un workflow ou une équipe ?",
-            "a": "Un workflow quand le chemin est connu et doit être suivi. Une équipe quand les cas sont nombreux et différents, et que les spécialistes doivent décider comment traiter chacun. Vous pouvez les combiner."
-          },
-          {
-            "q": "Un workflow peut-il démarrer à heure fixe ?",
-            "a": "Oui : choisissez ses heures dans une planification, et il démarre tout seul."
-          },
-          {
-            "q": "Est-ce gratuit ?",
-            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
-          }
-        ]
-      }
     },
     "prompt_studio": {
       "meta": {

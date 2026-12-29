@@ -375,7 +375,7 @@
         "links": [
           { "label": "About us",       "href": "/about/" },
           { "label": "GitHub",         "href": "https://github.com/agentivity-labs/agentivity", "external": true },
-          { "label": "Licence",        "href": "https://github.com/agentivity-labs/agentivity/blob/main/LICENCE.md", "external": true },
+          { "label": "Licence",        "href": "https://github.com/agentivity-labs/agentivity/blob/main/LICENSE", "external": true },
           { "label": "Blog",           "href": "/blog/" },
           { "label": "Services",       "href": "/services/" },
           { "label": "Climate", "href": "/climate/" },
@@ -10328,6 +10328,267 @@
       ]
     }
   },
+  "workflows_page": {
+    "meta": {
+      "title": "Workflow Automation Without Code: Connect Your Apps | Agentivity",
+      "description": "Automate the work you repeat every day. Choose what starts it, connect your apps, add rules, AI or a person's decision, and follow every run step by step."
+    },
+    "hero": {
+      "name": "Automations",
+      "h1": "Automate the work",
+      "h1_accent": "you repeat every day.",
+      "sub": "Connect your apps, choose what starts the work and add the steps. Your automation then takes care of it, even when you're not there.",
+      "cta": "Build your first automation",
+      "cta_secondary": "Describe it to the Assistant",
+      "diagram_alt": "An automation at work: a form answer arrives, a condition picks a path, then each app does its step: HubSpot, Slack, Google Sheets, email."
+    },
+    "value": {
+      "eyebrow": "What automation brings you",
+      "h2": "The work runs without you.",
+      "h2_accent": "Never without your rules.",
+      "sub": "You set the steps once. After that, you always know what will be done.",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "Time back, every week",
+          "body": "Hours for the work you choose."
+        },
+        {
+          "icon": "target",
+          "title": "Your rules, followed exactly",
+          "body": "The same case, always handled the same way."
+        },
+        {
+          "icon": "layers",
+          "title": "Data you can trust",
+          "body": "Copied from app to app, never typed again."
+        },
+        {
+          "icon": "bolt",
+          "title": "Work day and night",
+          "body": "Requests move forward while you sleep."
+        }
+      ],
+      "cta": "Build your first automation"
+    },
+    "triggers": {
+      "eyebrow": "Triggers",
+      "h2": "Your automation starts by itself.",
+      "h2_accent": "You choose when.",
+      "sub": "A date, a payment, a message, a form: choose what starts your automation, and it follows the steps you set.",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "At the time you set",
+          "body": "Every morning, every Monday, on the first of the month: the work is done without a reminder."
+        },
+        {
+          "icon": "app",
+          "title": "When something happens in an app",
+          "body": "A new contact, a payment or a booking arrives, and the next steps begin."
+        },
+        {
+          "icon": "api",
+          "title": "When another system calls",
+          "body": "Your other software can start it too, and send its data with a webhook."
+        },
+        {
+          "icon": "form",
+          "title": "When someone fills in a form",
+          "body": "Put a form on the web. Each answer goes straight into your process."
+        },
+        {
+          "icon": "chat",
+          "title": "When someone writes to you",
+          "body": "Open a chat on the web or on your site. Each message starts the work."
+        },
+        {
+          "icon": "agent",
+          "title": "When a partner's agent asks",
+          "body": "A partner's AI agent can start your automation too, and give it a task (A2A protocol)."
+        },
+        {
+          "icon": "hand",
+          "title": "When you or your team decide",
+          "body": "Start it from your app, from the Desk or by hand, whenever you need it."
+        }
+      ],
+      "alt": "Seven ways to start the same automation: a schedule, an app event, a webhook, a form, a chat, a partner's agent, or you."
+    },
+    "steps": {
+      "eyebrow": "Your apps and your steps",
+      "h2": "Your work moves from app to app.",
+      "h2_accent": "You copy nothing by hand.",
+      "sub": "A request arrives in one app. Your rule decides what comes next, AI writes the answer, and another app sends it. If you want, a person approves it first. If an app is missing, connect it through its API or an MCP server.",
+      "more": {
+        "label": "See all the connections",
+        "href": "/connections/"
+      },
+      "alt": "Real apps and steps wait side by side, then link up into automations that run: HubSpot, AI, a condition, Slack and Notion; then Stripe, a document, a person, Google Sheets and Telegram; then Jira, a loop, code, an email and Airtable."
+    },
+    "build": {
+      "eyebrow": "Build it",
+      "h2": "If you can explain it,",
+      "h2_accent": "you can automate it.",
+      "sub": "You don't need to code. Choose the way that suits you, and change every step whenever you want.",
+      "screen_alt": "An automation open in the Studio editor, taken apart in 3D: a trigger, a condition, then steps in HubSpot, Slack, Google Sheets and email.",
+      "items": [
+        {
+          "title": "Draw it",
+          "body": "Drag the blocks, link them and fill in their fields. You see your whole process on one screen."
+        },
+        {
+          "title": "Describe it",
+          "body": "Tell the Assistant what should happen. It builds a first version, and you adjust it.",
+          "link": {
+            "label": "The Assistant",
+            "href": "/assistant/"
+          }
+        },
+        {
+          "title": "Start from a template",
+          "body": "Open an automation that's already built, connect your apps and make it yours."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "For your whole team",
+      "h2": "Your team understands what runs.",
+      "h2_accent": "And can build the next one.",
+      "sub": "An automation reads like a drawing: what starts it, each step, each choice. You don't need to be technical to follow it.",
+      "items": [
+        {
+          "title": "In the words of your work",
+          "body": "Give each step a name your colleagues know. They follow the process without asking you to explain it."
+        },
+        {
+          "title": "Better, thanks to those who do the work",
+          "body": "They see the step that is missing, and they can tell you where to add it."
+        },
+        {
+          "title": "Open to people who don't code",
+          "body": "They tell the Assistant what they do. It shows a plan, then prepares a first version they can adjust."
+        }
+      ]
+    },
+    "run": {
+      "eyebrow": "See it work",
+      "h2": "Test every step",
+      "h2_accent": "before you rely on it.",
+      "sub": "Watch your automation run, and correct what's wrong before anyone else uses it.",
+      "items": [
+        {
+          "title": "Watch it work",
+          "body": "Each step lights up as it runs, and shows what came in and what went out."
+        },
+        {
+          "title": "Know what happens if a step fails",
+          "body": "You can plan another path for an error. If you haven't, the run stops, and you see which step failed and why.",
+          "link": {
+            "label": "Monitoring",
+            "href": "/monitoring/"
+          }
+        }
+      ],
+      "alt_live": "A finished run in the Studio: the completed steps are green, and the panel below shows what came out of one step.",
+      "alt_runs": "The list of runs in the Studio, with their status and duration."
+    },
+    "change": {
+      "eyebrow": "When things change",
+      "h2": "Your work changes?",
+      "h2_accent": "Change one step, not the whole process.",
+      "sub": "A new price, a new app, one more approval: change the step, test it and publish. The new version is ready to use.",
+      "items": [
+        {
+          "title": "The work goes on",
+          "body": "While you change and test your version, everyone else keeps using the published one."
+        },
+        {
+          "title": "You see what to correct",
+          "body": "The Studio checks your automation while you work, and shows you which steps need attention."
+        },
+        {
+          "title": "You can also just ask",
+          "body": "Tell the Assistant what should change. It prepares the new version, and nothing is saved until you save it."
+        }
+      ]
+    },
+    "reuse": {
+      "eyebrow": "Built once",
+      "h2": "Build it once.",
+      "h2_accent": "Use it everywhere.",
+      "sub": "You change it in one place, and everyone gets the new version.",
+      "items": [
+        {
+          "title": "For your agents",
+          "body": "An agent calls it when a task must be done exactly as you decided.",
+          "link": {
+            "label": "Agents",
+            "href": "/agents/"
+          }
+        },
+        {
+          "title": "In a team of agents",
+          "body": "It takes the part that must follow fixed steps, and leaves the rest to the agents.",
+          "link": {
+            "label": "Teams",
+            "href": "/teams/"
+          }
+        },
+        {
+          "title": "From your AI assistant",
+          "body": "The assistant you already use can start it over MCP, and bring back the result.",
+          "link": {
+            "label": "MCP, explained",
+            "href": "/academy/mcp-explained/"
+          }
+        },
+        {
+          "title": "Behind your own software",
+          "body": "Your apps and your sites start it through an API, and read the result."
+        },
+        {
+          "title": "In the hands of your colleagues",
+          "body": "One button in an app, or one request on the Desk. They don't need to open the Studio.",
+          "link": {
+            "label": "VibeApps",
+            "href": "/vibeapps/"
+          }
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Do I need to know how to code?",
+          "a": "No. You drag blocks, link them and fill in their fields, or you describe what you want to the Assistant. If you do write code, a block runs your own JavaScript."
+        },
+        {
+          "q": "What can start an automation?",
+          "a": "A date or a time, an event in an app, a webhook, a form or a chat on the web, a partner's agent, an app, the Desk, or you."
+        },
+        {
+          "q": "Does it work with the apps I use?",
+          "a": "See the [connections](/connections/) page for the full list. If an app isn't there, a block can call its API or its MCP server."
+        },
+        {
+          "q": "Do I need an automation or an agent?",
+          "a": "Choose an automation when you know the steps and want them followed. Choose an [agent](/agents/) when each case is different and needs judgement. You can also put an agent inside an automation."
+        },
+        {
+          "q": "What happens when a step fails?",
+          "a": "If you've planned a path for that error, the automation follows it. If not, it stops, and you can see which step failed and why. You can open past runs for the number of days in your plan. On the Business and Enterprise plans, an alert can also tell you when runs fail."
+        }
+      ]
+    },
+    "cta": {
+      "h2": "Pick one task you repeat.",
+      "h2_accent": "Automate it today.",
+      "sub": "Draw the steps, describe them to the Assistant, or start from a template.",
+      "label": "Build your first automation",
+      "note": false
+    }
+  },
   "teams_page": {
     "meta": {
       "title": "AI Agent Team: Specialists That Work Together | Agentivity",
@@ -10558,192 +10819,6 @@
       "h2": "Your next hire",
       "h2_accent": "is an AI team.",
       "sub": "Try it in the cloud: nothing to install."
-    },
-    "workflows": {
-      "meta": {
-        "title": "AI Automation With Human Approval, No Code | Agentivity",
-        "description": "AI automation for the steps you repeat: draw them once (a form, a rule, an AI step, an approval), and a person decides where it matters. No code."
-      },
-      "hero": {
-        "name": "Workflows",
-        "h1": "The same steps,",
-        "h1_accent": "every time.",
-        "sub": "AI automation for the steps you repeat: AI only where judgment is needed, and your approval where it counts. Draw them in advance (a form, a rule, an approval, an AI step), and the automation follows them in that order.",
-        "secondary": {
-          "label": "See the CV Screening example",
-          "href": "/solutions/cv-screener/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/studio-workflow.mp4",
-          "poster": "/media/studio-workflow.jpg",
-          "width": 1418,
-          "height": 770,
-          "alt": "A recording of the Studio: a workflow is named, three steps are dragged onto the canvas and linked (a form, an AI agent, a person who approves), then a real CV screening workflow is shown, first up close and then as a whole",
-          "caption": "Three steps to start: a form, an AI agent, a person who approves. Then a real one: CV screening."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "why",
-          "tone": "mist",
-          "eyebrow": "Why a workflow",
-          "h2": "When the path is known,",
-          "h2_accent": "it must be followed.",
-          "lead": "An agent or a team decides by itself how to handle a request. A workflow is for the opposite need.",
-          "steps": [
-            "The same steps, every time",
-            "Rules that always give the same result",
-            "[A person who approves](/blog/human-in-the-loop-ai/) before the work continues",
-            "AI only where you want it"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/studio-workflow-approval.webp",
-            "width": 1640,
-            "height": 549,
-            "alt": "A short Agentivity workflow: an invoice comes in and the AI reads it; over 1,000 €, Finance approves it before the requester is told",
-            "caption": "An invoice comes in and the AI reads it. Over 1,000 €, Finance approves it first."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "steps",
-          "eyebrow": "The steps you drag in",
-          "h2": "Ask, decide, repeat,",
-          "h2_accent": "and let AI work where you want.",
-          "items": [
-            {
-              "title": "Ask a person",
-              "body": "To approve, or to answer a question, before the work goes on."
-            },
-            {
-              "title": "A form",
-              "body": "Ask a person to fill in several fields at once."
-            },
-            {
-              "title": "A condition",
-              "body": "Take one path or another. The same input always takes the same path."
-            },
-            {
-              "title": "Repeat",
-              "body": "Do the same steps for each item of a list."
-            },
-            {
-              "title": "An AI step",
-              "body": "Let an agent, or a whole team, do the open part of the job.",
-              "link": {
-                "label": "Teams",
-                "href": "/teams/"
-              }
-            },
-            {
-              "title": "A table",
-              "body": "Read, add, change or delete rows of a Data Table.",
-              "link": {
-                "label": "Knowledge & Data",
-                "href": "/knowledge-and-data/"
-              }
-            }
-          ]
-        },
-        {
-          "type": "shots",
-          "id": "studio",
-          "tone": "mist",
-          "eyebrow": "In the Studio",
-          "h2": "Draw it,",
-          "h2_accent": "then follow it step by step.",
-          "items": [
-            {
-              "media": {
-                "kind": "video",
-                "src": "/media/cv-screening.mp4",
-                "poster": "/media/cv-screening.jpg",
-                "width": 1418,
-                "height": 770,
-                "alt": "The CV Screening workflow in the Studio, first up close, then in full"
-              },
-              "title": "A real one: CV Screening",
-              "body": "Some steps use AI, such as reading a CV. Others are plain logic: a condition, a calculation, a pause to ask a person."
-            },
-            {
-              "media": {
-                "kind": "image",
-                "src": "/media/product/workflow-run.jpg",
-                "width": 1600,
-                "height": 904,
-                "alt": "A workflow while it runs: the steps already done are green, the step where Finance approves the invoice waits for its answer, with its form on the right and what the AI read at the bottom"
-              },
-              "title": "Follow each step",
-              "body": "While it runs, the active step lights up, and every step is kept with its logs."
-            },
-            {
-              "wide": true,
-              "media": {
-                "kind": "video",
-                "src": "/media/partners/clips/c5-automations.mp4",
-                "poster": "/media/partners/clips/c5-automations.jpg",
-                "width": 1600,
-                "height": 672,
-                "alt": "A workflow in the Studio editor: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there; then the catalog of applications open beside it"
-              },
-              "title": "Connected to your apps",
-              "body": "A real workflow built in the Studio: an AI agent scores each new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there."
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "together",
-          "eyebrow": "With your teams and your apps",
-          "h2": "Free where it helps,",
-          "h2_accent": "fixed where it must be.",
-          "items": [
-            {
-              "title": "A workflow can call a team",
-              "body": "One step of your process hands the open part of the job to a whole team.",
-              "link": {
-                "label": "Teams",
-                "href": "/teams/"
-              }
-            },
-            {
-              "title": "A team can use a workflow",
-              "body": "A workflow can be a member of a team, for the part that must follow fixed steps."
-            },
-            {
-              "title": "An app can start it",
-              "body": "A person starts it in the Studio, or an application asks for it.",
-              "link": {
-                "label": "VibeApps",
-                "href": "/vibeapps/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Do I need to code?",
-            "a": "No. You drag the steps from a catalogue onto the canvas, link them, and fill in their fields."
-          },
-          {
-            "q": "A workflow or a team?",
-            "a": "A workflow when the path is known and must be followed. A team when the cases are many and different, and the specialists must decide how to handle each one. You can combine them."
-          },
-          {
-            "q": "Can a workflow start on a schedule?",
-            "a": "Yes: choose its times in a schedule, and it starts on its own."
-          },
-          {
-            "q": "Is it free?",
-            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
-          }
-        ]
-      }
     },
     "prompt_studio": {
       "meta": {

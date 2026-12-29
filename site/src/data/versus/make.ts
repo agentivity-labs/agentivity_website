@@ -2,7 +2,7 @@ import { shots, others, type VersusPair } from './shared';
 
 const sources = [
   { label: 'Make AI Agents', href: 'https://www.make.com/en/blog/announcing-next-generation-make-ai-agents' },
-  { label: 'Knowledge files for AI agents', href: 'https://help.make.com/knowledge-files-for-ai-agents' },
+  { label: 'Input files and knowledge files for AI agents', href: 'https://help.make.com/input-files-and-knowledge-files-for-ai-agents' },
   { label: 'Maia by Make', href: 'https://help.make.com/maia-by-make-system-card' },
   { label: 'Make AI agents page', href: 'https://www.make.com/en/ai-agents' },
 ];
