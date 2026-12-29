@@ -2,7 +2,7 @@
 // The Agents page, shared by /agents and /fr/agents. Texts come from the "agents_page" block of the translation files.
 // The page follows the questions of the reader: what do I get (the hero and its animated drawing), what is an AI agent
 // (built piece by piece around its AI model, in a scroll player), is it hard to make (built without code, the Studio),
-// how it works a task, where it goes next, questions, then the trial call. Screens of the Studio come after the hero, never in it.
+// every kind of agent (how long, how it starts, who with), questions, then the trial call. Screens of the Studio come after the hero, never in it.
 // A drawing or a clip not made yet is simply left out.
 import Base from '../layouts/Base.astro';
 import { linkHtml } from '../lib/links';
@@ -45,12 +45,15 @@ const std = (id: string, width = 1400, height = 900, mWidth = 800, mHeight = 100
   still: `/media/agents/agent-${id}-${lang}.webp`, mobileStill: `/media/agents/agent-${id}-${lang}-mobile.webp`, width, height, mWidth, mHeight,
 });
 const stdMedia: Record<'mcp' | 'a2a' | 'agui', Drawing | null> = { mcp: std('mcp', 1400, 520, 800, 740), a2a: std('a2a'), agui: std('agui') };
+// The drawings of the three ranges of an agent (16:9, one size), animated, with a still for reduced motion; null until made.
+const ways = (id: string) => ({ src: `/media/agents/agent-ways-${id}-${lang}.svg`, still: `/media/agents/agent-ways-${id}-${lang}.webp` });
+const waysDrawing: Record<string, { src: string; still: string } | null> = { time: ways('time'), start: ways('start'), with: ways('with') };
 // Clips of the Studio (whole screen, 16:9).
 const media: Record<string, { video: string; poster: string } | null> = {
   build: null,
-  conversational: null,
-  tools: null,
-  react: null,
+  time: null,
+  start: null,
+  with: null,
 };
 
 // The signs of the superpowers that have no logo, drawn with lines on a 24px grid.
@@ -84,17 +87,13 @@ const valueIcons: Record<string, string> = {
   book: '<path d="M8 11c5-1.6 10.5-1.2 16 2v25c-5.5-3.2-11-3.6-16-2zM40 11c-5-1.6-10.5-1.2-16 2v25c5.5-3.2 11-3.6 16-2z"/>',
 };
 
-// A small diagram for each way of working and each place: graphite lines, white parts, the blue one is at work.
+// A small diagram for each range of an agent (how long, how it starts, who with): graphite lines, white parts, the blue one is at work.
 const ink = '#0F1114';
 const sig = '#4D8DFF';
 const diagrams: Record<string, string> = {
-  tools: `<path d="M56 43 136 15M56 43h80M56 43l80 28" stroke="#D5DAE5" stroke-width="2" fill="none"/><path d="M56 43h80" stroke="${sig}" stroke-width="2.5"/><circle cx="40" cy="43" r="16" fill="${ink}"/><g fill="#fff" stroke="${ink}" stroke-width="2"><rect x="138" y="5" width="20" height="20" rx="3"/><rect x="138" y="33" width="20" height="20" rx="3" fill="${sig}" stroke="${sig}"/><rect x="138" y="61" width="20" height="20" rx="3"/></g>`,
-  conversational: `<path d="M58 36h84" stroke="${ink}" stroke-width="2"/><path d="m136 31 7 5-7 5" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M142 52H58" stroke="${sig}" stroke-width="2.5"/><path d="m64 47-7 5 7 5" fill="none" stroke="${sig}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="43" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="160" cy="43" r="16" fill="${ink}"/>`,
-  react: `<path d="M66 32C88 8 116 8 136 30" fill="none" stroke="${sig}" stroke-width="2.5"/><path d="m130 24 7 7-9 3" fill="none" stroke="${sig}" stroke-width="2.5" stroke-linejoin="round"/><path d="M136 56C114 80 86 80 66 56" fill="none" stroke="${ink}" stroke-width="2"/><path d="m72 62-7-7 9-2" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="43" r="16" fill="${ink}"/><rect x="140" y="33" width="20" height="20" rx="3" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
-  alone: `<path d="M60 43h64" stroke="${ink}" stroke-width="2"/><circle cx="44" cy="43" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="142" cy="43" r="16" fill="${sig}"/>`,
-  team: `<path d="M100 28 50 62M100 28v34M100 28l50 34" stroke="${ink}" stroke-width="2" fill="none"/><circle cx="100" cy="20" r="12" fill="${ink}"/><g fill="#fff" stroke="${ink}" stroke-width="2"><circle cx="50" cy="66" r="11"/><circle cx="150" cy="66" r="11"/></g><circle cx="100" cy="66" r="12" fill="${sig}"/>`,
-  desk: `<path d="M58 43h84" stroke="${ink}" stroke-width="2"/><path d="m136 38 7 5-7 5M64 38l-7 5 7 5" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="36" r="9" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M24 62c2-10 8-14 16-14s14 4 16 14" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="160" cy="43" r="16" fill="${sig}"/>`,
-  workflow: `<path d="M44 43h36M120 43h36" stroke="${ink}" stroke-width="2"/><g fill="#fff" stroke="${ink}" stroke-width="2"><rect x="16" y="31" width="28" height="24" rx="3"/><rect x="156" y="31" width="28" height="24" rx="3"/></g><circle cx="100" cy="43" r="18" fill="${sig}"/>`,
+  time: `<path d="M66 32C88 8 116 8 136 30" fill="none" stroke="${sig}" stroke-width="2.5"/><path d="m130 24 7 7-9 3" fill="none" stroke="${sig}" stroke-width="2.5" stroke-linejoin="round"/><path d="M136 56C114 80 86 80 66 56" fill="none" stroke="${ink}" stroke-width="2"/><path d="m72 62-7-7 9-2" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="43" r="16" fill="${ink}"/><rect x="140" y="33" width="20" height="20" rx="3" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+  start: `<rect x="16" y="27" width="32" height="32" rx="7" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M34 33 26 45h7l-2 9 8-12h-7z" fill="${ink}"/><path d="M50 43h76" stroke="${sig}" stroke-width="2.5"/><path d="m120 37 8 6-8 6" fill="none" stroke="${sig}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="150" cy="43" r="16" fill="${sig}"/>`,
+  with: `<path d="M100 28 50 62M100 28v34M100 28l50 34" stroke="${ink}" stroke-width="2" fill="none"/><circle cx="100" cy="20" r="12" fill="${ink}"/><g fill="#fff" stroke="${ink}" stroke-width="2"><circle cx="50" cy="66" r="11"/><circle cx="150" cy="66" r="11"/></g><circle cx="100" cy="66" r="12" fill="${sig}"/>`,
 };
 
 const schema = {
@@ -313,7 +312,7 @@ const schema = {
     </div>
   </section>
 
-  <!-- How far it goes before it answers -->
+  <!-- Every kind of agent: how long, how it starts, who it works with -->
   <section class="ed-band--mist" id="ways">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
@@ -322,13 +321,19 @@ const schema = {
         <p class="ed-sec-sub">{p.ways.sub}</p>
       </header>
       <ul class="ag-modes sp-list">
-        {p.ways.items.map((way: { id: string; name: string; body: string; example: string; clip_alt: string }) => (
+        {p.ways.items.map((way: { id: string; name: string; body: string; points: { text: string; link?: { label: string; href: string } }[]; tags: string[]; clip_alt: string }) => (
           <li>
             <h3>{way.name}</h3>
             <p>
               <span>{way.body}</span>
-              <span class="ag-good"><b>{p.ways.good_for}</b> {way.example}</span>
-              <svg class="ag-diagram" viewBox="0 0 200 86" aria-hidden="true" set:html={diagrams[way.id]} />
+              {way.points.length > 0 && (
+                <span class="ag-points">
+                  {way.points.map((pt) => (
+                    <span>{pt.text}{pt.link && <Fragment> · <a href={pt.link.href}>{pt.link.label}</a></Fragment>}</span>
+                  ))}
+                </span>
+              )}
+              <span class="ag-tags">{way.tags.map((tag) => <span>{tag}</span>)}</span>
             </p>
             <figure class="ed-shot ag-clip">
               <div class="ed-shot-frame ed-shot-frame--lift">
@@ -336,32 +341,18 @@ const schema = {
                   ? <video muted loop playsinline preload="none" poster={media[way.id]!.poster} width="1920" height="1080" aria-label={way.clip_alt} data-autoplay>
                       <source src={media[way.id]!.video} type="video/mp4" />
                     </video>
-                  : <div class="ag-mode-still"><svg viewBox="0 0 200 86" aria-hidden="true" set:html={diagrams[way.id]} /></div>}
+                  : waysDrawing[way.id]
+                    ? <picture>
+                        <source media="(prefers-reduced-motion: reduce)" srcset={waysDrawing[way.id]!.still} />
+                        <img class="ag-ways-drawing" src={waysDrawing[way.id]!.src} width="1600" height="900" alt={way.clip_alt} loading="lazy" />
+                      </picture>
+                    : <div class="ag-mode-still"><svg viewBox="0 0 200 86" aria-hidden="true" set:html={diagrams[way.id]} /></div>}
               </div>
             </figure>
           </li>
         ))}
       </ul>
     </div>
-  </section>
-
-  <!-- Where it goes next -->
-  <section class="ed-wrap ed-sec" id="where">
-    <header class="ed-sec-head">
-      <p class="ed-eyebrow">{p.where.eyebrow}</p>
-      <h2 class="ed-h2">{p.where.h2} <em>{p.where.h2_accent}</em></h2>
-      <p class="ed-sec-sub">{p.where.sub}</p>
-    </header>
-    <ul class="ag-where">
-      {p.where.items.map((item: { id: string; title: string; body: string; link?: { label: string; href: string } }) => (
-        <li>
-          <svg class="ag-diagram" viewBox="0 0 200 86" aria-hidden="true" set:html={diagrams[item.id]} />
-          <strong>{item.title}</strong>
-          <span>{item.body}</span>
-          {item.link && <a href={item.link.href}>{item.link.label}</a>}
-        </li>
-      ))}
-    </ul>
   </section>
 
   <!-- Questions -->
@@ -383,8 +374,8 @@ const schema = {
   <!-- Final call -->
   <section class="ed-band--yellow" id="cta">
     <div class="ed-wrap ed-final">
-      <h2>{all.cta.h2} <em>{all.cta.h2_accent}</em></h2>
-      <p class="ed-final-sub">{all.cta.sub}</p>
+      <h2>{p.cta.h2} <em>{p.cta.h2_accent}</em></h2>
+      <p class="ed-final-sub">{p.cta.sub}</p>
       <StartFree lang={lang} />
     </div>
   </section>
@@ -399,7 +390,15 @@ const schema = {
   // The pieces of an agent and how far it goes: held still while the page scrolls through them (scripts/scroll-player.ts).
   import { scrollPlayer } from '../scripts/scroll-player';
   const modes = document.querySelector('.ag-modes') as HTMLElement | null;
-  if (modes) scrollPlayer(modes);
+  // Each drawing tells a story from its beginning: it starts again when its step becomes active.
+  const waysImages = modes ? [...modes.querySelectorAll<HTMLImageElement>(':scope > li .ag-ways-drawing')] : [];
+  let restarts = 0;
+  const restart = (index: number) => {
+    const img = waysImages[index];
+    if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    img.src = img.src.split('#')[0] + '#r' + ++restarts;
+  };
+  if (modes) scrollPlayer(modes, { onShow: restart });
   // The pieces of an agent: one scene, told which step is active. Held on the right on a wide screen; elsewhere it stays
   // at the top of the screen while the steps scroll under it, the one in the middle of the screen sets the step.
   const parts = document.querySelector('.ag-parts') as HTMLElement | null;
@@ -539,16 +538,18 @@ ul.ag-parts.sp-list.is-player > li.is-active > p { max-height: 22em; }
 /* A way of working with no clip yet: its diagram, large. */
 .ag-mode-still { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 10%; background: #fff; }
 .ag-mode-still svg { width: min(420px, 70%); height: auto; }
+.ag-ways-drawing { display: block; width: 100%; height: auto; }
 
 /* ---------- three ways ---------- */
 .ag-modes { display: flex; flex-direction: column; gap: clamp(36px, 5vw, 56px); margin: 0; padding: 0; list-style: none; }
 .ag-modes > li { display: flex; flex-direction: column; gap: 8px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
 .ag-modes h3 { font-size: 20px; font-weight: 700; color: var(--ed-ink); }
 .ag-modes > li > p { display: flex; flex-direction: column; gap: 10px; }
-ul.ag-modes.sp-list.is-player > li.is-active > p { max-height: 22em; }
-.ag-good { font-size: 14.5px; color: var(--ed-ink-3); }
-.ag-good b { font-weight: 600; color: var(--ed-ink); }
-.ag-diagram { width: 180px; height: 78px; }
+ul.ag-modes.sp-list.is-player > li.is-active > p { max-height: 34em; }
+.ag-points { display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 2px solid var(--sig); }
+.ag-points span a { display: inline; margin: 0; padding: 0; }
+.ag-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ag-tags span { padding: 4px 10px; border: 1px solid #A9C4F6; border-radius: 999px; background: #fff; font-family: var(--ed-mono); font-size: 12px; letter-spacing: .02em; color: var(--sig-ink); }
 .ag-modes .ag-clip { margin-top: 10px; }
 
 /* ---------- test, then every run ---------- */
@@ -557,15 +558,8 @@ ul.ag-modes.sp-list.is-player > li.is-active > p { max-height: 22em; }
 .ag-run strong { font-size: 19px; line-height: 1.25; color: var(--ed-ink); }
 .ag-run span { color: var(--ed-ink-2); }
 
-.ag-run a, .ag-where a { align-self: flex-start; margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--ed-ink); border-bottom: 1.5px solid currentColor; }
-.ag-run a:hover, .ag-where a:hover { opacity: .7; }
-
-/* ---------- where an agent works ---------- */
-.ag-where { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.ag-where li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--ed-line); border-radius: 4px; background: #fff; }
-.ag-where strong { font-size: 19px; line-height: 1.25; color: var(--ed-ink); }
-.ag-where span { color: var(--ed-ink-2); }
-.ag-where .ag-diagram { margin-bottom: 6px; }
+.ag-run a, .ag-points a { align-self: flex-start; margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--ed-ink); border-bottom: 1.5px solid currentColor; }
+.ag-run a:hover, .ag-points a:hover { opacity: .7; }
 
 /* ---------- questions ---------- */
 .ag-faq { max-width: 900px; border-top: 2px solid var(--ed-ink); }
@@ -576,7 +570,7 @@ ul.ag-modes.sp-list.is-player > li.is-active > p { max-height: 22em; }
 .ag-faq details[open] summary::after { content: "–"; }
 .ag-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
 
-#value, #parts, #build, #mcp, #a2a, #agui, #ways, #where, #faq, #cta { scroll-margin-top: 78px; }
+#value, #parts, #build, #mcp, #a2a, #agui, #ways, #faq, #cta { scroll-margin-top: 78px; }
 
 @media (max-width: 1000px) { .ag-value { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); } }
 @media (max-width: 560px) {

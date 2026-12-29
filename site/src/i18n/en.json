@@ -10214,74 +10214,90 @@
       "alt": "Widgets of very different apps stream past and settle one by one into a conversation: a trading terminal, a trip map, a sales globe, a villa tour, a workout, a product in 3D, a mixing desk, a muscle map, concert seats, a network, a workshop."
     },
     "ways": {
-      "eyebrow": "How it works a task",
-      "h2": "A quick answer,",
-      "h2_accent": "or a careful search.",
-      "sub": "You choose how far the agent goes before it answers.",
+      "eyebrow": "Every kind of agent",
+      "h2": "Seconds or hours. On demand or on its own.",
+      "h2_accent": "Alone or in a team.",
+      "sub": "One builder for every kind of agent. You choose how far it goes, how it starts and who it works with.",
       "items": [
         {
-          "id": "conversational",
-          "name": "It answers",
-          "body": "It replies from what it knows and what you told it, with no tool.",
-          "example": "writing, rewording, a first draft.",
-          "clip_alt": "A conversational agent in the Studio: it answers the request directly in the chat, without calling a tool."
+          "id": "time",
+          "name": "Seconds or hours",
+          "body": "From an answer on the spot to a job of several hours. It thinks, uses a tool, looks at the result and goes again, until the work is done. When it needs a person, it asks, waits, then picks up where it left off.",
+          "points": [],
+          "tags": [
+            "Conversational",
+            "Tool-using",
+            "ReAct",
+            "Long-running",
+            "Deep research"
+          ],
+          "clip_alt": "An agent at work in the Studio: it thinks, calls a tool, reads the result and goes again until the job is done."
         },
         {
-          "id": "tools",
-          "name": "It uses its tools",
-          "body": "It calls the tool or the app the task needs, then answers with what it found.",
-          "example": "looking something up, working out a figure, filling a table.",
-          "clip_alt": "An agent that works with tools, in the Studio: a request comes in, the agent calls one tool, then another, and answers."
+          "id": "start",
+          "name": "On demand or on its own",
+          "body": "Someone asks it in a conversation, or it starts by itself: at a set time, when a form is sent, when a message comes in or another system calls it. Then it works with no one in front of it.",
+          "points": [],
+          "tags": [
+            "Chat",
+            "Schedule",
+            "Form",
+            "Webhook",
+            "Background agent"
+          ],
+          "clip_alt": "An agent started by a trigger in the Studio: the trigger fires and the agent works on its own."
         },
         {
-          "id": "react",
-          "name": "It works it out",
-          "body": "It searches, reads what it found, and searches again until it has the answer.",
-          "example": "a question that needs several searches.",
-          "clip_alt": "A ReAct agent in the Studio: it thinks, calls a tool, reads the result, and goes round again until it can answer."
-        }
-      ],
-      "good_for": "Good for:"
-    },
-    "where": {
-      "eyebrow": "Where it goes next",
-      "h2": "One agent today.",
-      "h2_accent": "A whole AI company later.",
-      "sub": "The agent you build now keeps its place as you grow.",
-      "items": [
-        {
-          "id": "alone",
-          "title": "On its own",
-          "body": "It does one job for you or for your team."
-        },
-        {
-          "id": "team",
-          "title": "In a team",
-          "body": "It works next to other agents, each with its own job, and a manager shares out the work.",
-          "link": {
-            "label": "Teams",
-            "href": "/teams/"
-          }
-        },
-        {
-          "id": "workflow",
-          "title": "In an automation",
-          "body": "It becomes one step of a process you have fixed. The AI works only where you put it.",
-          "link": {
-            "label": "Workflows",
-            "href": "/workflows/"
-          }
-        },
-        {
-          "id": "desk",
-          "title": "Next to people",
-          "body": "On the Desk, your colleagues hand it work and get it back, in the same place as their own work.",
-          "link": {
-            "label": "The Desk",
-            "href": "/desk/"
-          }
+          "id": "with",
+          "name": "Alone or in a team",
+          "body": "It works alone, or with others:",
+          "points": [
+            {
+              "text": "with a person who approves before it acts"
+            },
+            {
+              "text": "in a team of agents, with a manager",
+              "link": {
+                "label": "Teams",
+                "href": "/teams/"
+              }
+            },
+            {
+              "text": "as a step of an automation you set",
+              "link": {
+                "label": "Workflows",
+                "href": "/workflows/"
+              }
+            },
+            {
+              "text": "on the Desk, next to your colleagues",
+              "link": {
+                "label": "The Desk",
+                "href": "/desk/"
+              }
+            },
+            {
+              "text": "with the agents of other companies",
+              "link": {
+                "label": "A2A",
+                "href": "#a2a"
+              }
+            }
+          ],
+          "tags": [
+            "Human-in-the-loop",
+            "Multi-agent",
+            "Agentic workflow",
+            "A2A"
+          ],
+          "clip_alt": "An agent in a team in the Studio: a manager hands it a task and it works next to other agents."
         }
       ]
+    },
+    "cta": {
+      "h2": "One agent today.",
+      "h2_accent": "A whole AI company tomorrow.",
+      "sub": "The agent you build now keeps its place as you grow. Try it in the cloud: nothing to install."
     },
     "faq": {
       "items": [

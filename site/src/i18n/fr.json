@@ -10334,74 +10334,90 @@
       "alt": "Des widgets d'applications très différentes défilent et se posent un par un dans une conversation : un terminal de trading, une carte de voyage, un globe des ventes, la visite d'une villa, une séance de sport, un produit en 3D, une table de mixage, une carte des muscles, des places de concert, un réseau, un atelier."
     },
     "ways": {
-      "eyebrow": "Comment il mène une tâche",
-      "h2": "Une réponse rapide,",
-      "h2_accent": "ou une recherche soignée.",
-      "sub": "Vous choisissez jusqu'où l'agent va avant de répondre.",
+      "eyebrow": "Tous les agents",
+      "h2": "Quelques secondes ou des heures. À la demande ou tout seul.",
+      "h2_accent": "Seul ou en équipe.",
+      "sub": "Un seul outil pour toutes les sortes d'agents. Vous choisissez jusqu'où il va, comment il démarre et avec qui il travaille.",
       "items": [
         {
-          "id": "conversational",
-          "name": "Il répond",
-          "body": "Il répond avec ce qu'il sait et ce que vous lui avez dit, sans outil.",
-          "example": "écrire, reformuler, un premier jet.",
-          "clip_alt": "Un agent conversationnel dans le Studio : il répond directement à la demande dans la conversation, sans appeler d'outil."
+          "id": "time",
+          "name": "Quelques secondes ou des heures",
+          "body": "D'une réponse immédiate à un travail de plusieurs heures. Il réfléchit, se sert d'un outil, regarde le résultat et recommence, jusqu'à ce que le travail soit fait. Quand il a besoin d'une personne, il demande, attend, puis reprend là où il en était.",
+          "points": [],
+          "tags": [
+            "Conversationnel",
+            "Avec outils",
+            "ReAct",
+            "Longue durée",
+            "Recherche approfondie"
+          ],
+          "clip_alt": "Un agent au travail dans le Studio : il réfléchit, appelle un outil, lit le résultat et recommence jusqu'à ce que le travail soit fait."
         },
         {
-          "id": "tools",
-          "name": "Il se sert de ses outils",
-          "body": "Il appelle l'outil ou l'app dont la tâche a besoin, puis répond avec ce qu'il a trouvé.",
-          "example": "chercher une information, calculer un montant, remplir une table.",
-          "clip_alt": "Un agent qui travaille avec des outils, dans le Studio : une demande arrive, l'agent appelle un outil, puis un autre, et répond."
+          "id": "start",
+          "name": "À la demande ou tout seul",
+          "body": "On lui demande dans une conversation, ou il démarre tout seul : à une heure fixée, quand un formulaire est envoyé, quand un message arrive ou qu'un autre système l'appelle. Il travaille alors sans personne devant.",
+          "points": [],
+          "tags": [
+            "Chat",
+            "Planification",
+            "Formulaire",
+            "Webhook",
+            "Agent en arrière-plan"
+          ],
+          "clip_alt": "Un agent lancé par un déclencheur dans le Studio : le déclencheur part et l'agent travaille seul."
         },
         {
-          "id": "react",
-          "name": "Il cherche jusqu'à trouver",
-          "body": "Il cherche, lit ce qu'il a trouvé, et cherche encore jusqu'à avoir la réponse.",
-          "example": "une question qui demande plusieurs recherches.",
-          "clip_alt": "Un agent ReAct dans le Studio : il réfléchit, appelle un outil, lit le résultat, et refait un tour jusqu'à pouvoir répondre."
-        }
-      ],
-      "good_for": "Idéal pour :"
-    },
-    "where": {
-      "eyebrow": "Et ensuite",
-      "h2": "Un agent aujourd'hui.",
-      "h2_accent": "Toute une entreprise IA demain.",
-      "sub": "L'agent que vous construisez maintenant garde sa place quand vous grandissez.",
-      "items": [
-        {
-          "id": "alone",
-          "title": "Seul",
-          "body": "Il fait un travail pour vous ou pour votre équipe."
-        },
-        {
-          "id": "team",
-          "title": "Dans une équipe",
-          "body": "Il travaille à côté d'autres agents, chacun avec son travail, et un manager répartit les tâches.",
-          "link": {
-            "label": "Équipes",
-            "href": "/fr/teams/"
-          }
-        },
-        {
-          "id": "workflow",
-          "title": "Dans une automatisation",
-          "body": "Il devient une étape d'un processus que vous avez fixé. L'IA travaille seulement là où vous la placez.",
-          "link": {
-            "label": "Workflows",
-            "href": "/fr/workflows/"
-          }
-        },
-        {
-          "id": "desk",
-          "title": "À côté des personnes",
-          "body": "Sur le Desk, vos collègues lui confient du travail et le récupèrent, au même endroit que leur propre travail.",
-          "link": {
-            "label": "Le Desk",
-            "href": "/fr/desk/"
-          }
+          "id": "with",
+          "name": "Seul ou en équipe",
+          "body": "Il travaille seul, ou avec d'autres :",
+          "points": [
+            {
+              "text": "avec une personne qui valide avant qu'il agisse"
+            },
+            {
+              "text": "dans une équipe d'agents, avec un manager",
+              "link": {
+                "label": "Équipes",
+                "href": "/fr/teams/"
+              }
+            },
+            {
+              "text": "comme étape d'une automatisation que vous avez fixée",
+              "link": {
+                "label": "Workflows",
+                "href": "/fr/workflows/"
+              }
+            },
+            {
+              "text": "sur le Desk, à côté de vos collègues",
+              "link": {
+                "label": "Le Desk",
+                "href": "/fr/desk/"
+              }
+            },
+            {
+              "text": "avec les agents d'autres entreprises",
+              "link": {
+                "label": "A2A",
+                "href": "#a2a"
+              }
+            }
+          ],
+          "tags": [
+            "Personne dans la boucle",
+            "Multi-agents",
+            "Workflow agentique",
+            "A2A"
+          ],
+          "clip_alt": "Un agent dans une équipe, dans le Studio : un manager lui confie une tâche et il travaille à côté d'autres agents."
         }
       ]
+    },
+    "cta": {
+      "h2": "Un agent aujourd'hui.",
+      "h2_accent": "Toute une entreprise IA demain.",
+      "sub": "L'agent que vous construisez maintenant garde sa place quand vous grandissez. Essayez dans le cloud : rien à installer."
     },
     "faq": {
       "items": [
