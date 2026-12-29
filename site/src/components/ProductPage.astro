@@ -20,7 +20,7 @@ type Block =
   | { type: 'shots'; id: string; tone?: string; eyebrow?: string; h2?: string; h2_accent?: string; items: { media: Media; title: string; body: string; wide?: boolean }[] }
   | { type: 'band'; id: string; tone?: string; eyebrow: string; h2: string; h2_accent: string; points: { title: string; body: string }[] };
 
-interface Props { lang: Lang; page: 'agents' | 'workflows' | 'prompt_studio' | 'knowledge' | 'vibeapps'; }
+interface Props { lang: Lang; page: 'workflows' | 'prompt_studio' | 'knowledge' | 'vibeapps'; }
 const { lang, page } = Astro.props;
 const t = useTranslations(lang);
 const all = t.product_pages;

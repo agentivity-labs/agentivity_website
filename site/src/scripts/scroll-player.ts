@@ -5,10 +5,13 @@
 // one like a card laid on a pile, while the one below steps back and fades (the other way when scrolling up). A clip
 // starts from its first frame and plays for as long as it shows. A click on a title scrolls to it. After the last view,
 // the page scrolls on. Elsewhere (a phone, less motion) the list stays stacked as written. Styles: styles/scroll-player.css.
-export function scrollPlayer(list: HTMLElement) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(min-width: 901px)').matches) return;
+// With a shared figure, the items have no figure of their own: that one figure stays on the right for every view, and
+// onShow is told which view is active (a drawing that changes with the view). The function says whether it took the list.
+export function scrollPlayer(list: HTMLElement, options: { shared?: HTMLElement; onShow?: (index: number) => void } = {}): boolean {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(min-width: 901px)').matches) return false;
   const items = Array.from(list.children) as HTMLElement[];
-  if (items.length < 2) return;
+  if (items.length < 2) return false;
+  const { shared, onShow } = options;
   const head = list.closest('section')?.querySelector('.ed-sec-head') as HTMLElement | null;
   const track = document.createElement('div');
   const pin = document.createElement('div');
@@ -23,7 +26,8 @@ export function scrollPlayer(list: HTMLElement) {
   if (head) pin.append(head);
   pin.append(player);
   player.append(list, stage);
-  const figures = items.map((li) => { const figure = li.querySelector('figure') as HTMLElement; stage.append(figure); return figure; });
+  if (shared) { stage.append(shared); shared.classList.add('is-active'); }
+  const figures = shared ? [] : items.map((li) => { const figure = li.querySelector('figure') as HTMLElement; stage.append(figure); return figure; });
   const videos = figures.map((figure) => figure.querySelector('video'));
   list.classList.add('is-player');
   list.setAttribute('role', 'tablist');
@@ -46,6 +50,8 @@ export function scrollPlayer(list: HTMLElement) {
       li.classList.toggle('is-active', on);
       li.querySelector('h3')?.setAttribute('aria-selected', String(on));
     });
+    onShow?.(index);
+    if (shared) return;
     const card = figures[index];
     if (previous >= 0) {
       // The new card starts below (above when scrolling back up), without a transition, then moves into place.
@@ -116,4 +122,5 @@ export function scrollPlayer(list: HTMLElement) {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { measure(); update(); });
   addEventListener('load', () => { measure(); update(); });
+  return true;
 }

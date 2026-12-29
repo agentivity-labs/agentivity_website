@@ -9921,6 +9921,517 @@
       "trial": "Créer votre première équipe"
     }
   },
+  "agents_page": {
+    "meta": {
+      "title": "Créer un agent IA sans code : un spécialiste, un rôle | Agentivity",
+      "description": "Créer un agent IA sans code : décrivez un spécialiste IA avec vos mots, puis donnez-lui les outils, les connaissances et le modèle dont il a besoin."
+    },
+    "hero": {
+      "name": "Agents",
+      "h1": "Les agents IA font le travail.",
+      "h1_accent": "Vous gagnez des heures.",
+      "sub": "Un agent IA exécute un travail avec précision, de la demande jusqu'au résultat, autant de fois qu'il revient. Il vous retire les tâches répétitives, pour que vous et votre équipe passiez votre temps sur ce qui compte le plus. Vous le construisez sans code, puis vous le partagez avec votre équipe.",
+      "cta": "Créer votre premier agent",
+      "cta_secondary": "Le décrire à l'Assistant",
+      "diagram_alt": "Une demande arrive à un agent IA. L'agent cherche ce dont il a besoin, utilise ses outils, demande une validation à une personne, et le résultat arrive dans vos outils."
+    },
+    "value": {
+      "eyebrow": "Ce qu'un agent vous apporte",
+      "h2": "Votre équipe fait plus.",
+      "h2_accent": "Sans travailler plus.",
+      "sub": "Chaque agent que vous créez retire un travail du bureau de quelqu'un, pour de bon. Voici ce que ça change.",
+      "items": [
+        {
+          "icon": "clock",
+          "title": "Des heures gagnées chaque semaine",
+          "body": "Le travail qui revient chaque jour, chaque semaine, est fait pour vous. Les heures qu'il prenait vont au travail que seules vos équipes peuvent faire."
+        },
+        {
+          "icon": "target",
+          "title": "Bien fait, à chaque fois",
+          "body": "Il suit vos consignes et vos règles à la lettre, vérifie ce qui doit l'être, et fait la centième fois aussi bien que la première."
+        },
+        {
+          "icon": "bolt",
+          "title": "Il n'attend jamais, ne dort jamais",
+          "body": "Une demande la nuit ou le dimanche est traitée tout de suite. Pas de file d'attente, pas de retard le lundi matin."
+        },
+        {
+          "icon": "layers",
+          "title": "Il grandit avec votre activité",
+          "body": "Un pic, un nouveau marché, une nouvelle tâche : ajoutez un agent plutôt que plus de pression sur l'équipe. Chaque travail a son spécialiste."
+        },
+        {
+          "icon": "book",
+          "title": "Votre savoir-faire, gardé et partagé",
+          "body": "Vos procédures, vos documents, votre façon de faire : écrits dans l'agent, utilisés par tous, et toujours là quand quelqu'un s'en va."
+        },
+        {
+          "icon": "spark",
+          "title": "Vos équipes sur l'essentiel",
+          "body": "Elles gardent les décisions, les relations, les idées. L'agent prépare, leur demande quand la décision leur revient, et fait le reste."
+        }
+      ],
+      "cta": "Créer votre premier agent"
+    },
+    "parts": {
+      "eyebrow": "Ce qu'est un agent IA",
+      "h2": "Un modèle d'IA.",
+      "h2_accent": "Et tout ce qu'il lui faut autour.",
+      "sub": "On part d'un modèle qui sait seulement écrire. Chaque pièce ajoutée en fait un agent capable de faire un travail.",
+      "items": [
+        {
+          "id": "model",
+          "title": "Un modèle d'IA",
+          "body": "Le cœur : un grand modèle de langage (LLM) qui lit, raisonne et écrit. Vous le choisissez chez le fournisseur que vous préférez : Anthropic, OpenAI, Google Gemini et d'autres."
+        },
+        {
+          "id": "instructions",
+          "title": "+ Des consignes",
+          "body": "Son rôle et son travail, avec vos mots. Quand la façon de faire change, vous changez une phrase."
+        },
+        {
+          "id": "tools",
+          "title": "+ Des outils",
+          "body": "Ce qui lui permet d'agir : chercher sur le web, calculer, lire ou remplir un tableau, travailler dans les applications que vous connectez. Il choisit celui dont la tâche a besoin."
+        },
+        {
+          "id": "knowledge",
+          "title": "+ Des connaissances",
+          "body": "Vos documents et votre savoir-faire, dans une base de connaissances. Il trouve les passages qui répondent à la question, et seulement ceux-là.",
+          "link": {
+            "label": "Connaissances et données",
+            "href": "/fr/knowledge-and-data/"
+          }
+        },
+        {
+          "id": "memory",
+          "title": "+ Une mémoire",
+          "body": "Il garde le fil d'une conversation, et ce qu'il doit retenir d'une fois sur l'autre."
+        },
+        {
+          "id": "person",
+          "title": "+ Une personne à qui demander",
+          "body": "Quand la décision ne lui revient pas, il demande : dans un chat, par e-mail ou sur Slack. Puis il continue avec la réponse."
+        },
+        {
+          "id": "rules",
+          "title": "+ Des règles",
+          "body": "Des politiques qu'il suit toujours, et des garde-fous qui vérifient ce qui entre et ce qui sort. Posées une fois, elles servent à tous vos agents."
+        }
+      ],
+      "alt": "Un agent IA assemblé pièce par pièce autour de son modèle d'IA : consignes, outils, connaissances, mémoire, une personne à qui demander, puis politiques et garde-fous autour de l'ensemble.",
+      "labels": {
+        "model": "Modèle d'IA",
+        "instructions": "Consignes",
+        "tools": "Outils",
+        "knowledge": "Connaissances",
+        "memory": "Mémoire",
+        "person": "Personne",
+        "policies": "Politiques",
+        "guardrails": "Garde-fous"
+      }
+    },
+    "build": {
+      "eyebrow": "Simple à construire",
+      "h2": "Des centaines de superpouvoirs.",
+      "h2_accent": "Un glisser pour donner chacun.",
+      "sub": "Chaque nœud que vous branchez sur un agent est un superpouvoir : le modèle avec lequel il réfléchit, les outils avec lesquels il agit, les connaissances qu'il lit, les canaux par lesquels il parle, les applications dans lesquelles il travaille, les règles qu'il respecte. Des centaines sont prêts dans le catalogue : glissez-en un à côté de l'agent, reliez-le, et l'agent peut s'en servir. Sans code, et vous voyez l'agent en entier pendant que vous le construisez.",
+      "items": [
+        {
+          "title": "Essayez au fur et à mesure",
+          "body": "Posez-lui une question là où vous le construisez, lisez la réponse, ajustez une phrase, recommencez."
+        },
+        {
+          "title": "Ou décrivez-le",
+          "body": "Dites à l'Assistant ce qu'il vous faut en quelques phrases. Il construit une première version, que vous ajustez.",
+          "link": {
+            "label": "L'Assistant",
+            "href": "/fr/assistant/"
+          }
+        },
+        {
+          "title": "Chaque exécution gardée",
+          "body": "Une fois en service, chaque exécution est gardée : ce qu'il a lu, ce qu'il a fait et ce qu'il a répondu."
+        }
+      ],
+      "alt": "Le Studio : un agent IA avec ses pièces branchées, essayé dans le panneau d'à côté.",
+      "groups": [
+        {
+          "title": "Il réfléchit avec",
+          "items": [
+            {
+              "label": "Anthropic",
+              "logo": "anthropic"
+            },
+            {
+              "label": "OpenAI",
+              "logo": "openai"
+            },
+            {
+              "label": "Gemini",
+              "logo": "googlegemini"
+            },
+            {
+              "label": "OpenRouter",
+              "logo": "openrouter"
+            }
+          ]
+        },
+        {
+          "title": "Il agit avec",
+          "items": [
+            {
+              "label": "Recherche web",
+              "icon": "search"
+            },
+            {
+              "label": "Page web",
+              "icon": "globe"
+            },
+            {
+              "label": "Documents",
+              "icon": "doc"
+            },
+            {
+              "label": "Calculatrice",
+              "icon": "calc"
+            },
+            {
+              "label": "Date et heure",
+              "icon": "clock"
+            },
+            {
+              "label": "Réflexion",
+              "icon": "think"
+            },
+            {
+              "label": "Code",
+              "icon": "code"
+            },
+            {
+              "label": "API web",
+              "icon": "api"
+            }
+          ]
+        },
+        {
+          "title": "Il connaît",
+          "items": [
+            {
+              "label": "Base de connaissances",
+              "icon": "book"
+            },
+            {
+              "label": "Tableau de données",
+              "icon": "table"
+            },
+            {
+              "label": "Base vectorielle",
+              "icon": "db"
+            },
+            {
+              "label": "Mémoire",
+              "icon": "memory"
+            }
+          ]
+        },
+        {
+          "title": "Il travaille dans",
+          "items": [
+            {
+              "label": "Google Sheets",
+              "logo": "googlesheets"
+            },
+            {
+              "label": "Agenda",
+              "logo": "googlecalendar"
+            },
+            {
+              "label": "Drive",
+              "logo": "googledrive"
+            },
+            {
+              "label": "Notion",
+              "logo": "notion"
+            },
+            {
+              "label": "HubSpot",
+              "logo": "hubspot"
+            },
+            {
+              "label": "Salesforce",
+              "logo": "salesforce"
+            },
+            {
+              "label": "GitHub",
+              "logo": "github"
+            },
+            {
+              "label": "Jira",
+              "logo": "jira"
+            },
+            {
+              "label": "Stripe",
+              "logo": "stripe"
+            },
+            {
+              "label": "Shopify",
+              "logo": "shopify"
+            },
+            {
+              "label": "Zendesk",
+              "logo": "zendesk"
+            },
+            {
+              "label": "Serveurs MCP",
+              "icon": "mcp"
+            }
+          ]
+        },
+        {
+          "title": "Il parle par",
+          "items": [
+            {
+              "label": "Chat",
+              "icon": "chat"
+            },
+            {
+              "label": "E-mail",
+              "icon": "mail"
+            },
+            {
+              "label": "Slack",
+              "logo": "slack"
+            },
+            {
+              "label": "Teams",
+              "logo": "microsoftteams"
+            },
+            {
+              "label": "WhatsApp",
+              "logo": "whatsapp"
+            },
+            {
+              "label": "Telegram",
+              "logo": "telegram"
+            }
+          ]
+        },
+        {
+          "title": "Il respecte",
+          "items": [
+            {
+              "label": "Politiques",
+              "icon": "policy"
+            },
+            {
+              "label": "Garde-fous",
+              "icon": "shield"
+            }
+          ]
+        }
+      ],
+      "more": {
+        "label": "Voir les applications où il travaille",
+        "href": "/fr/connections/"
+      },
+      "powers_alt": "Les nœuds qu'on peut donner à un agent, chacun avec son logo ou son signe : modèles d'IA, outils, connaissances, applications, canaux et règles.",
+      "more_node": "Et plus…",
+      "screen_alt": "Un agent ouvert dans le Studio d'Agentivity, décomposé en 3D : l'agent en haut, et le modèle, les connaissances, la mémoire, les outils et les règles branchés dessus."
+    },
+    "mcp": {
+      "eyebrow": "MCP · Model Context Protocol",
+      "h2": "Vos agents pilotent vos apps.",
+      "h2_accent": "Grâce au MCP.",
+      "sub": "Le MCP est le protocole ouvert que l'IA utilise pour atteindre des outils. Un serveur MCP liste ce qu'il sait faire, et toute IA qui parle MCP peut s'en servir. Agentivity le parle dans les deux sens.",
+      "ways": [
+        {
+          "title": "Vos agents pilotent vos apps grâce au MCP",
+          "lead": "Des milliers de services et d'outils maison ont maintenant leur serveur MCP. Donnez-en un à un agent, et chaque outil qu'il liste devient un superpouvoir de cet agent.",
+          "steps": [
+            "Ajoutez le nœud MCP Server à côté de l'agent et reliez-le.",
+            "Donnez son adresse, et son jeton si le service en demande un.",
+            "L'agent voit tous les outils du serveur, et utilise celui dont la tâche a besoin."
+          ],
+          "examples": [
+            "Votre hébergeur de code",
+            "Votre base de données",
+            "Votre outil de design",
+            "Votre stockage de fichiers",
+            "Vos propres outils internes"
+          ],
+          "dir": "→ Les outils entrent"
+        },
+        {
+          "title": "Vos agents deviennent les outils de votre assistant IA",
+          "lead": "Votre espace est aussi un serveur MCP. L'assistant IA que votre équipe utilise déjà peut lancer vos agents, vos équipes et vos automatisations comme des outils, et rapporter leurs réponses dans sa propre fenêtre.",
+          "steps": [
+            "Créez une clé avec la permission MCP, et choisissez ce qu'elle ouvre.",
+            "Donnez à l'assistant l'adresse de votre espace et la clé.",
+            "Demandez dans l'assistant : il lance le bon agent et rapporte sa réponse."
+          ],
+          "examples": [],
+          "dir": "← Vos agents sortent"
+        }
+      ],
+      "link": {
+        "label": "Le MCP expliqué",
+        "href": "/fr/academy/mcp-explained/"
+      },
+      "alt": "Votre agent pilote vos apps grâce au MCP : Slack, Notion, Drive, HubSpot, Salesforce, Zendesk, Jira, GitHub, votre agenda, vos propres applis, et bien d'autres."
+    },
+    "a2a": {
+      "eyebrow": "A2A · Agent2Agent",
+      "h2": "Vos agents travaillent avec des agents",
+      "h2_accent": "hors de votre entreprise.",
+      "sub": "A2A est le standard ouvert qui permet à des agents d'entreprises différentes de travailler ensemble. L'agent d'un partenaire, d'un fournisseur ou d'un client peut confier une tâche au vôtre et recevoir le résultat. Le vôtre peut faire de même dans l'autre sens.",
+      "steps_title": "Comment ça marche",
+      "steps": [
+        {
+          "title": "Votre agent reçoit une carte",
+          "body": "Ajoutez un déclencheur A2A à l'agent. Il publie une carte : son nom, ce qu'il fait et comment lui écrire. La carte est signée, et ne montre jamais les consignes de l'agent, son modèle ni ses outils."
+        },
+        {
+          "title": "Vous l'ouvrez à un partenaire",
+          "body": "Donnez au partenaire l'adresse de la carte et une clé faite pour lui. La clé n'ouvre que ce que vous avez choisi, avec une limite de messages par minute."
+        },
+        {
+          "title": "Son agent confie une tâche",
+          "body": "Son agent lit la carte et écrit au vôtre. Le vôtre traite la tâche, peut poser une question en retour, et envoie le résultat."
+        },
+        {
+          "title": "Et dans l'autre sens",
+          "body": "Votre agent appelle l'agent d'une autre entreprise par sa carte, comme l'un de ses outils, et continue avec ce qu'il répond."
+        }
+      ],
+      "safety": "Ce qui vient de l'extérieur est lu comme une information, jamais comme un ordre. Chaque échange est gardé, et un clic met le déclencheur en pause ou retire la clé.",
+      "alt": "Une ville la nuit. Neuf entreprises, chacune dans son bâtiment, s'allument l'une après l'autre quand leurs agents se connectent ; le travail circule entre elles par des arcs de lumière : un réseau intelligent."
+    },
+    "agui": {
+      "eyebrow": "AG-UI · Des widgets dans le chat",
+      "h2": "Un chat qui affiche",
+      "h2_accent": "tout ce que vous imaginez.",
+      "sub": "Un agent ne répond pas qu'avec du texte. Dans la conversation, il dessine l'écran dont le moment a besoin, et la personne répond directement dedans.",
+      "points": [
+        {
+          "title": "Vingt-deux widgets, prêts",
+          "body": "Graphiques, tableaux, formulaires, choix à cliquer, cartes à valider : actifs par défaut, l'agent choisit celui qui convient."
+        },
+        {
+          "title": "Vos propres widgets, sans limite",
+          "body": "Vos développeurs ajoutent leurs propres widgets, aussi avancés que le travail le demande : un graphique en direct avec achat et vente, un programme d'entraînement, un plan de sièges, une fiche de bien avec photos. L'agent les remplit, la personne y répond."
+        },
+        {
+          "title": "Une application, pas une fenêtre de chat",
+          "body": "Assemblez-en plusieurs et la conversation devient une application faite pour un travail, à vos couleurs."
+        }
+      ],
+      "link": {
+        "label": "Pour les développeurs : ajouter vos widgets",
+        "href": "/fr/docs/vibeapps/add-your-own-widgets/"
+      },
+      "alt": "Des widgets d'applications très différentes défilent et se posent un par un dans une conversation : un terminal de trading, une carte de voyage, un globe des ventes, la visite d'une villa, une séance de sport, un produit en 3D, une table de mixage, une carte des muscles, des places de concert, un réseau, un atelier."
+    },
+    "ways": {
+      "eyebrow": "Comment il mène une tâche",
+      "h2": "Une réponse rapide,",
+      "h2_accent": "ou une recherche soignée.",
+      "sub": "Vous choisissez jusqu'où l'agent va avant de répondre.",
+      "items": [
+        {
+          "id": "conversational",
+          "name": "Il répond",
+          "body": "Il répond avec ce qu'il sait et ce que vous lui avez dit, sans outil.",
+          "example": "écrire, reformuler, un premier jet.",
+          "clip_alt": "Un agent conversationnel dans le Studio : il répond directement à la demande dans la conversation, sans appeler d'outil."
+        },
+        {
+          "id": "tools",
+          "name": "Il se sert de ses outils",
+          "body": "Il appelle l'outil ou l'app dont la tâche a besoin, puis répond avec ce qu'il a trouvé.",
+          "example": "chercher une information, calculer un montant, remplir une table.",
+          "clip_alt": "Un agent qui travaille avec des outils, dans le Studio : une demande arrive, l'agent appelle un outil, puis un autre, et répond."
+        },
+        {
+          "id": "react",
+          "name": "Il cherche jusqu'à trouver",
+          "body": "Il cherche, lit ce qu'il a trouvé, et cherche encore jusqu'à avoir la réponse.",
+          "example": "une question qui demande plusieurs recherches.",
+          "clip_alt": "Un agent ReAct dans le Studio : il réfléchit, appelle un outil, lit le résultat, et refait un tour jusqu'à pouvoir répondre."
+        }
+      ],
+      "good_for": "Idéal pour :"
+    },
+    "where": {
+      "eyebrow": "Et ensuite",
+      "h2": "Un agent aujourd'hui.",
+      "h2_accent": "Toute une entreprise IA demain.",
+      "sub": "L'agent que vous construisez maintenant garde sa place quand vous grandissez.",
+      "items": [
+        {
+          "id": "alone",
+          "title": "Seul",
+          "body": "Il fait un travail pour vous ou pour votre équipe."
+        },
+        {
+          "id": "team",
+          "title": "Dans une équipe",
+          "body": "Il travaille à côté d'autres agents, chacun avec son travail, et un manager répartit les tâches.",
+          "link": {
+            "label": "Équipes",
+            "href": "/fr/teams/"
+          }
+        },
+        {
+          "id": "workflow",
+          "title": "Dans une automatisation",
+          "body": "Il devient une étape d'un processus que vous avez fixé. L'IA travaille seulement là où vous la placez.",
+          "link": {
+            "label": "Workflows",
+            "href": "/fr/workflows/"
+          }
+        },
+        {
+          "id": "desk",
+          "title": "À côté des personnes",
+          "body": "Sur le Desk, vos collègues lui confient du travail et le récupèrent, au même endroit que leur propre travail.",
+          "link": {
+            "label": "Le Desk",
+            "href": "/fr/desk/"
+          }
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Qu'est-ce qu'un créateur d'agents IA ?",
+          "a": "C'est l'outil où vous créez un agent IA sans écrire son code. Vous lui donnez un rôle, des consignes avec vos mots, un modèle et les outils dont son travail a besoin. Vous le testez, puis vous le mettez au travail."
+        },
+        {
+          "q": "Faut-il savoir coder ?",
+          "a": "Non. Vous écrivez le rôle et les consignes avec vos mots, et vous ajoutez ce dont l'agent a besoin sur le même écran. Ou vous décrivez l'agent à l'Assistant."
+        },
+        {
+          "q": "Quels modèles d'IA un agent peut-il utiliser ?",
+          "a": "Celui que vous connectez, avec votre propre clé : Anthropic, OpenAI, Google Gemini, xAI, DeepSeek ou AWS Bedrock."
+        },
+        {
+          "q": "Quand choisir plutôt une équipe ?",
+          "a": "Quand le travail a plusieurs parties qui demandent des compétences différentes, ou une vérification par quelqu'un d'autre. Un seul agent suffit pour une tâche claire."
+        },
+        {
+          "q": "Puis-je créer un agent IA seul ?",
+          "a": "Oui. Une personne qui connaît le travail peut en créer un dans le Studio, sans code. Commencez par une tâche qui revient chaque semaine, et testez-le sur de vrais cas avant que quiconque se serve de son travail."
+        },
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
+        }
+      ]
+    }
+  },
   "teams_page": {
     "meta": {
       "title": "Équipe d'agents IA : des spécialistes qui travaillent ensemble",
@@ -10151,174 +10662,6 @@
       "h2": "Votre prochaine recrue,",
       "h2_accent": "c'est une équipe IA.",
       "sub": "Essayez dans le cloud : rien à installer."
-    },
-    "agents": {
-      "meta": {
-        "title": "Créer un agent IA sans code : un spécialiste, un rôle | Agentivity",
-        "description": "Créer un agent IA sans code : décrivez un spécialiste IA avec vos mots, puis donnez-lui les outils, les connaissances et le modèle dont il a besoin."
-      },
-      "hero": {
-        "name": "Agents",
-        "h1": "Un spécialiste IA.",
-        "h1_accent": "Briefez-le comme un collègue.",
-        "sub": "Pour créer un agent IA sans code, vous décrivez le travail avec vos mots, et vous testez l'agent avant que quiconque s'en serve. Un agent est un spécialiste IA avec un rôle : vous lui donnez les outils et les connaissances dont le travail a besoin.",
-        "secondary": {
-          "label": "Le construire avec l'Assistant",
-          "href": "/fr/assistant/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/studio-agent.mp4",
-          "poster": "/media/studio-agent.jpg",
-          "width": 1418,
-          "height": 770,
-          "alt": "Un enregistrement du Studio : la fenêtre New agent s'ouvre, un nom est saisi, l'agent apparaît sur le canevas et son rôle est écrit dans un panneau latéral",
-          "caption": "Enregistré dans le Studio, accéléré."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "build",
-          "tone": "mist",
-          "eyebrow": "Comment vous le construisez",
-          "h2": "Trois choses.",
-          "h2_accent": "Le reste seulement si le travail le demande.",
-          "lead": "Un agent avec un rôle, de bonnes consignes et un modèle est déjà utile.",
-          "steps": [
-            "Un rôle : une ou deux phrases sur ce qu'il sait faire",
-            "Des consignes : ce qu'il doit faire, et comment, avec vos mots",
-            "Un modèle : le modèle d'IA avec lequel il réfléchit, chez votre fournisseur"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/product/agent-with-knowledge-base.jpg",
-            "width": 1600,
-            "height": 904,
-            "alt": "L'agent Reminder Writer dans le Studio : le bloc de l'agent, avec son modèle d'IA, un canal de chat, une session et la base de connaissances Payment terms branchés, et son rôle dans le panneau de droite",
-            "caption": "Reminder Writer : il rédige une relance de paiement polie, et consulte les conditions de paiement avant de l'écrire."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "plug",
-          "eyebrow": "Donnez-lui ce que le travail demande",
-          "h2": "Des outils, des connaissances,",
-          "h2_accent": "une mémoire, quelqu'un à qui demander.",
-          "sub": "Chacun se branche sur l'agent, sur le canevas. N'ajoutez que ce que le travail demande.",
-          "items": [
-            {
-              "title": "Des outils",
-              "body": "Une calculatrice, une recherche sur le web, une Data Table. L'agent choisit lequel utiliser."
-            },
-            {
-              "title": "Vos connaissances",
-              "body": "Vos propres textes, dans une Knowledge Base. L'agent ne reçoit que les passages qui répondent à sa question.",
-              "link": {
-                "label": "Connaissances et données",
-                "href": "/fr/knowledge-and-data/"
-              }
-            },
-            {
-              "title": "Une mémoire",
-              "body": "Une session garde la conversation : l'agent se souvient de ce qui a été dit avant."
-            },
-            {
-              "title": "Quelqu'un à qui demander",
-              "body": "Un canal pour joindre une personne quand l'agent a besoin d'une réponse."
-            },
-            {
-              "title": "Des garde-fous",
-              "body": "Des contrôles sur ce qui entre dans l'agent et ce qui en sort, par exemple pour bloquer un mot."
-            },
-            {
-              "title": "Une façon de travailler",
-              "body": "Répondre directement, utiliser ses outils, ou réfléchir, agir, regarder le résultat et recommencer jusqu'à pouvoir répondre."
-            }
-          ]
-        },
-        {
-          "type": "shots",
-          "id": "studio",
-          "tone": "mist",
-          "eyebrow": "Dans le Studio",
-          "h2": "Ce que vous voyez",
-          "h2_accent": "quand vous en construisez un.",
-          "items": [
-            {
-              "media": {
-                "kind": "image",
-                "src": "/media/product/agent-with-tools.jpg",
-                "width": 1600,
-                "height": 904,
-                "alt": "L'agent Invoice Clerk dans le Studio, avec son modèle d'IA, un canal de chat, une session et trois outils : une Data Table, une calculatrice et un lecteur de documents"
-              },
-              "title": "Un agent et ses outils",
-              "body": "Invoice Clerk [lit les factures fournisseurs](/fr/blog/ai-invoice-processing-one-agent/) que vous déposez, classe chacune et vérifie ses montants."
-            },
-            {
-              "media": {
-                "kind": "image",
-                "src": "/media/product/agent-instructions.jpg",
-                "width": 1600,
-                "height": 904,
-                "alt": "La fenêtre d'une étape AI Agent : sa façon de travailler, la demande qu'il reçoit et ses consignes, écrites avec des mots simples"
-              },
-              "title": "Ses consignes, avec vos mots",
-              "body": "Ce qu'il doit faire, et comment. Comme un court brief pour un nouveau collègue."
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "where",
-          "eyebrow": "Où un agent travaille",
-          "h2": "Seul, dans une équipe,",
-          "h2_accent": "ou dans un workflow.",
-          "items": [
-            {
-              "title": "Seul",
-              "body": "Vous l'ouvrez et vous lui confiez une tâche. Il répond, et utilise ses outils quand il en a besoin."
-            },
-            {
-              "title": "Dans une équipe",
-              "body": "Il devient membre, à côté d'autres spécialistes. L'équipe lit son rôle pour décider quand faire appel à lui.",
-              "link": {
-                "label": "Équipes",
-                "href": "/fr/teams/"
-              }
-            },
-            {
-              "title": "Dans un workflow",
-              "body": "Il devient une étape parmi des étapes fixes. L'IA travaille seulement là où vous la placez.",
-              "link": {
-                "label": "Workflows",
-                "href": "/fr/workflows/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Faut-il savoir coder ?",
-            "a": "Non. Vous écrivez le rôle et les consignes avec vos mots, et vous branchez ce dont l'agent a besoin sur le canevas. Ou vous décrivez l'agent à l'Assistant."
-          },
-          {
-            "q": "Quels modèles d'IA un agent peut-il utiliser ?",
-            "a": "Celui que vous connectez, avec votre propre clé : Anthropic, OpenAI, Google Gemini, xAI, DeepSeek ou AWS Bedrock."
-          },
-          {
-            "q": "Quand choisir plutôt une équipe ?",
-            "a": "Quand le travail a plusieurs parties qui demandent des compétences différentes, ou une vérification par quelqu'un d'autre. Un seul agent suffit pour une tâche claire."
-          },
-          {
-            "q": "Est-ce gratuit ?",
-            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
-          }
-        ]
-      }
     },
     "workflows": {
       "meta": {
