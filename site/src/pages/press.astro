@@ -3,7 +3,7 @@
 // 2026-12-09: "demandes a web site de faire la page press"). EN only. Published on 2026-12-09 on the founder's yes (indexed, in the sitemap,
 // "Press" in the footer); the founder block names Krys (founder's decision of 2026-12-09, KB-0378: no real name, no photo).
 // Positioning: the AI factory in the cloud, message order of KB-0360 (one automation first, up to a whole AI company;
-// automations, agents and teams; the Desk; the control center; Winston last). Facts from the site only: plans.json, the
+// automations, agents and teams; the Desk; the control center; Winston last). Facts from the site only (no prices: founder, 2026-12-29, "ce n'est pas le bon endroit"): plans.json for the trial, the
 // legal pages, the published articles and films. Screenshots captured in agl on 2026-12-09, shown whole since 2026-12-10 (founder: "on doit tout voir"): the menu, the bar and the panels of the app, not only the canvas.
 // The contact is the form of /services, as everywhere on the site: no address written on the page.
 import Base from '../layouts/Base.astro';
@@ -14,20 +14,17 @@ import plansData from '../data/plans.json';
 import { partnerClips, clipSrc } from '../data/partner-clips';
 
 const contact = '/services/#contact';
-const eur = (n: number) => `€${n}`;
-const plans = plansData.plans.map((p) => `${p.name} ${eur(p.monthly)}`).join(', ');
 const trial = plansData.trial;
 
 const oneLine = 'Agentivity is the AI factory in the cloud: describe what you need, and it builds the automations, the AI agents and the teams that do the work, up to a whole AI company.';
 
 const facts: [string, string][] = [
   ['Company', 'SMART PIXEL BV, Wasseiges, Belgium. Company number BE 0731.739.690.'],
-  ['Product', 'Agentivity, an AI factory in the cloud. Live at agentivity.io, used in the browser: nothing to install.'],
+  ['Product', 'Agentivity, the AI factory in the cloud. Live at agentivity.io, used in the browser: nothing to install.'],
   ['What you build', 'Automations, AI agents and teams of agents, up to a whole AI company with departments, managers and specialists.'],
   ['Where', 'The Studio, where you build. The Desk, where your people use the company\'s AI teams. Monitoring, the control center: every agent, every token, every error. Winston, the assistant that builds from plain words.'],
   ['Connections', 'Google Workspace, Slack, HubSpot, Notion, Stripe, Airtable and more, inside automations and as tools for agents.'],
   ['AI models', 'The customer connects the AI model of their choice with their own account. AI usage is billed by the provider.'],
-  ['Plans', `${plans} a month, excluding VAT.`],
   ['Trial', `${trial.days} days, no card, ${trial.executions} executions.`],
   ['Films', 'YouTube channel @agentivity.'],
 ];
@@ -39,18 +36,18 @@ const angles = [
     link: ['/blog/ai-company-observation/', 'Read: Observation in the Studio'],
   },
   {
-    h: 'A bakery\'s worst day, handled by six AI agents',
-    p: 'A sick night baker, a short flour delivery, a butter price increase and a last-minute order. A team of six AI agents prepares every answer from the bakery\'s own records, and nothing goes out without the owner\'s yes.',
-    link: ['/blog/ai-agent-orchestration-in-practice/', 'Read: AI agent orchestration in practice'],
+    h: 'A whole business process, run by an AI team',
+    p: 'From a quote request to the payment, from a signed contract to a new employee\'s first day, from a complaint to the defect fixed: an AI team does the work between the steps, and people price, approve and decide in the Desk.',
+    link: ['/solutions/', 'See the Solutions'],
   },
   {
     h: 'Start with one automation, grow to an AI company',
-    p: 'A business does not need an AI company on day one. It starts with one task, such as supplier invoices read and checked, then adds agents and teams in the same workspace as the work grows.',
-    link: ['/blog/ai-invoice-processing-one-agent/', 'Read: invoice processing with one agent'],
+    p: 'A business does not need an AI company on day one. It starts with one task, such as IT requests answered from its own help articles, then adds agents and teams in the same workspace as the work grows.',
+    link: ['/solutions/service-desk/', 'See: the AI Service Desk'],
   },
   {
     h: 'The AI that builds the AI',
-    p: 'Winston, the assistant built into Agentivity, turns a description in plain words into a draft agent, team or workflow. A person checks it, changes it and saves it. The bakery\'s team was built this way, from a one-page brief.',
+    p: 'Winston, the assistant built into Agentivity, turns a description in plain words into a draft agent, team or workflow. A person checks it, changes it and saves it. A first team can be built this way from a one-page brief.',
     link: ['/assistant/', 'See the Assistant'],
   },
 ];
@@ -73,7 +70,6 @@ const logos = [
 
 const films = [
   ['https://youtu.be/VCm9BvroE5M', 'When One AI Agent Isn\'t Enough: How AI Agent Teams Work', '8 min', '/media/blog/ai-agent-team/cover.jpg'],
-  ['https://youtu.be/AXhi4Km_CDs', 'A bakery with no paperwork?', '4 min', '/media/blog/bakery/video-cover.jpg'],
 ];
 
 // Quotes in the press: empty until the first one; the section shows only when there is an item.
@@ -104,7 +100,8 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
       </div>
       <div class="pr-about">
         <p><strong>In one sentence.</strong> {oneLine}</p>
-        <p><strong>In one paragraph.</strong> Most businesses start with one automation: supplier invoices read and checked, a weekly report, customer requests sorted. Agentivity grows from there in the same workspace, to AI agents with their own knowledge and tools, to teams of agents led by a manager, and up to a whole AI company with departments, managers and specialists. It connects to the tools a business already uses, such as Google Workspace, Slack, HubSpot and Notion. In the Desk, everyone in the company uses the same AI teams, set to its processes and rules. The control center shows every agent, every token and every error. Winston, the assistant built into Agentivity, builds the first draft from a description in plain words.</p>
+        <p><strong>In one paragraph.</strong> Most businesses start with one automation: IT requests answered, a weekly report, customer complaints sorted. Agentivity grows from there in the same workspace, to AI agents with their own knowledge and tools, to teams of agents led by a manager, and up to a whole AI company with departments, managers and specialists. It connects to the tools a business already uses, such as Google Workspace, Slack, HubSpot and Notion. In the Desk, everyone in the company uses the same AI teams, set to its processes and rules. The control center shows every agent, every token and every error. Winston, the assistant built into Agentivity, builds the first draft from a description in plain words.</p>
+        <p><strong>Solutions.</strong> Ready-made <a class="ed-link" href="/solutions/">Solutions</a> run whole business processes with an AI team and people at every decision: <a class="ed-link" href="/solutions/quote-to-cash/">quote to cash</a>, <a class="ed-link" href="/solutions/employee-onboarding/">employee onboarding</a>, <a class="ed-link" href="/solutions/complaint-handling/">complaint handling</a> and an <a class="ed-link" href="/solutions/service-desk/">IT service desk</a>.</p>
       </div>
     </div>
   </section>

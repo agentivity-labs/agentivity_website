@@ -32,7 +32,7 @@ const p = t.featured_page;
     <p class="fe-sub">{p.hero.sub}</p>
     <ul class="fe-grid" id="fe-list">
       {featuredBadges.map((badge) => (
-        <li aria-label={badge.name} set:html={badge.html} />
+        <li aria-label={badge.name} hidden={badge.hidden} set:html={badge.html} />
       ))}
     </ul>
   </section>
@@ -79,6 +79,7 @@ const p = t.featured_page;
 .fe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; width: 100%; }
 .fe-grid li { display: flex; align-items: center; justify-content: center; min-height: 100px; padding: 20px; border: 1px solid var(--ed-line-2); border-radius: 4px; background: #fff; }
 .fe-grid li :global(img) { display: block; max-width: 100%; height: auto; }
+.fe-grid li[hidden] { display: none; }
 
 /* The box (2026-12-28, the founder): not floating, at the right, set on the top edge of the footer, which follows it;
    no border, one row of two badges in view, the others after them in the same list, reached by scrolling. */

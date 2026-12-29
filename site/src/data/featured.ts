@@ -3,7 +3,8 @@
 // and its target before they list us. Since 2026-12-19 only the img src changes: it points to a copy in
 // public/media/badges (Listings downloads each image and sends it), so the page does not depend on their servers.
 // Except where an entry says why it keeps their image.
-export const featuredBadges: { name: string; html: string }[] = [
+// hidden: the snippet stays in the page but is not shown, while the directory's image does not answer yet.
+export const featuredBadges: { name: string; html: string; hidden?: boolean }[] = [
   {
     name: 'AI Agents Directory',
     html: `<a href="https://aiagentsdirectory.com/agent/agentivity" target="_blank" rel="noopener" title="Discover Agentivity on AI Agents Directory">
@@ -788,5 +789,60 @@ export const featuredBadges: { name: string; html: string }[] = [
   {
     name: 'HiProducty',
     html: `<a href="https://www.hiproducty.com?ref=badge" target="_blank" rel="noopener"> <img src="https://www.hiproducty.com/badge/hiproducty-recommend.svg" width="180" height="48" alt="Featured on Hiproducty" /> </a>`,
+  },
+  // Batch of 2026-12-29 (8): each snippet exactly as the directory gives it, its image from their server.
+  {
+    name: 'DirVibe',
+    html: `<a href="https://www.dirvibe.com/product/agentivity" target="_blank" rel="noopener noreferrer"> <img src="https://www.dirvibe.com/badge/dirvibe-recommend-light.svg" width="180" height="48" alt="Featured on DirVibe" /> </a>`,
+  },
+  {
+    name: 'Top AI Tools',
+    html: `<a href="https://topaitools.net" target="_blank"><img src="https://topaitools.net/badge/badge_light.svg" alt="Featured on Top AI Tools" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'ShowMeBest',
+    html: `<a href="https://showmebest.ai" target="_blank"><img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="220" height="60"></a>`,
+  },
+  {
+    name: 'FindYourAgent',
+    html: `<a href="https://findyouragent.ai" target="_blank" style="text-decoration: none;">
+  <img src="https://findyouragent.ai/embed-badge-gradient.svg" alt="FindYourAgent Logo" style="height: 10%; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'AI Directory Live',
+    html: `<a href="https://aidirectory.live" target="_blank" rel="noopener">Featured on AI Directory Live</a>`,
+  },
+  {
+    name: 'Shipfound',
+    html: `<a href="https://www.shipfound.co/startups/agentivity-io" target="_blank" rel="noopener"><img src="https://www.shipfound.co/badge/featured-light.svg" alt="Featured on Shipfound" width="190" height="45" /></a>`,
+  },
+  {
+    // Their image answers 404 until they see the badge here: hidden until Listings says it answers.
+    name: 'ToolTrove',
+    hidden: true,
+    html: `<a href="https://tooltrove.net/agentivity?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener">
+  <img src="https://tooltrove.net/badge/agentivity.svg?t=2911d13f4fc9d7ff3a83f7dce5004d44db21cce8&amp;style=pill&amp;theme=light" alt="Agentivity is verified on ToolTrove" width="184" height="34" loading="lazy">
+</a>`,
+  },
+  {
+    name: 'Founder.best',
+    html: `<a href="https://www.founder.best/products/agentivity?ref=founderbest&utm_source=founder.best&utm_medium=referral" target="_blank" rel="noopener noreferrer"><img src="https://www.founder.best/api/badge/agentivity/light" alt="Agentivity - Featured on Founder.best" width="250" height="54" loading="lazy" decoding="async" /></a>`,
+  },
+  {
+    name: 'Solo Launches',
+    html: `<a href="https://sololaunches.com" target="_blank"><img src="https://sololaunches.com/api/badges/support?theme=light&v=2" alt="Featured on Solo Launches" width="250" height="54" /></a>`,
+  },
+  {
+    name: 'AIDirs',
+    html: `<a href="https://aidirs.org/item/agentivity" target="_blank" rel="noopener noreferrer"><img src="https://aidirs.org/badges/badge-listed-dark.svg" alt="Listed on AIDirs" /></a>`,
+  },
+  {
+    name: 'ToolsAIApp',
+    html: `<a href="https://toolsaiapp.com/" title="Featured on ToolsAIApp — AI tools directory"><img src="https://toolsaiapp.com/wp-content/themes/toolsaiapp/assets/images/badge-featured-on.svg" alt="Featured on ToolsAIApp" width="200" height="52" loading="lazy" /></a>`,
+  },
+  {
+    name: 'AI Tool Finder',
+    html: `<a href="https://aitoolfinder.org/" target="_blank" rel="noopener"><img src="https://aitoolfinder.org/assets/brand/featured-on-aitoolfinder-light.svg" alt="Featured on AI Tool Finder" width="210" height="54" /></a>`,
   },
 ];
