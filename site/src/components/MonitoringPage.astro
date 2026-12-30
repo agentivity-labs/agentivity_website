@@ -24,7 +24,6 @@ const t = useTranslations(lang);
 const all = t.product_pages;
 const p = all.monitoring;
 const prefix = lang === 'fr' ? '/fr' : '';
-const ogImage = `/og/monitoring-${lang}.png`;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -36,7 +35,7 @@ const schema = {
   })),
 };
 ---
-<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} ogImage={ogImage} look="editorial">
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} look="editorial">
 
 <SiteHeader lang={lang} />
 
