@@ -235,6 +235,8 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-full :global(.lc) { width: 100%; margin: 0; }
 .bp-prose { max-width: 44em; padding-top: clamp(28px, 3vw, 40px); border-top: 2px solid var(--ed-ink); font-size: 19px; line-height: 1.7; color: var(--ed-ink-2); }
 .bp-prose :global(h2) { scroll-margin-top: 104px; margin: 56px 0 16px; font-family: var(--ed-serif); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; color: var(--ed-ink); }
+/* An anchor placed before a title (<a id="…"></a>) stops under the fixed header too. */
+.bp-prose :global(a[id]:empty) { display: block; scroll-margin-top: 104px; }
 .bp-prose :global(h3) { margin: 36px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--ed-ink); }
 .bp-prose :global(p) { margin-bottom: 20px; }
 .bp-prose :global(strong) { font-weight: 700; color: var(--ed-ink); }

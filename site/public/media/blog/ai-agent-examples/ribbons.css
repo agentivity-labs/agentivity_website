@@ -1,0 +1,22 @@
+#agent-index{--T:#1F5FD6;--M:#0A7A66;--E:#6B3FE0;--D:#0B72A3;--C:#C4286D;--in:#0F1114;--mu:#5A6374;box-sizing:border-box;margin:32px 0;padding:28px 0 24px;border-top:1px solid #DCE3F0;border-bottom:1px solid #DCE3F0;color:var(--in);font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;line-height:1.2}
+#agent-index *{box-sizing:border-box}#agent-index ul{list-style:none;margin:0;padding:0}#agent-index li{margin:0;padding:0}#agent-index li::before,#agent-index li::marker{content:none}
+#agent-index .top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+#agent-index .tt{margin:0;font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.15;text-wrap:balance;color:var(--in)}
+#agent-index .say{margin:4px 0 22px;font-size:17px;line-height:1.35;color:var(--mu)}
+#agent-index button{margin:0;border:0;background:none;color:inherit;font:600 17px/1.15 "Hanken Grotesk",Helvetica,Arial,sans-serif;cursor:pointer}
+#agent-index .all{flex:none;height:44px;padding:0 16px;border:1px solid #B9C6DE;border-radius:6px;font-size:16px;white-space:nowrap}
+#agent-index .all:hover{border-color:var(--T);color:var(--T)}#agent-index .all[aria-pressed=true]{border-color:var(--in);background:var(--in);color:#fff}
+#agent-index .map{--l:172px;--r:196px;position:relative}
+#agent-index svg{position:absolute;top:0;left:var(--l);display:block;width:calc(100% - var(--l) - var(--r));max-width:none;height:100%;overflow:visible;pointer-events:none}
+#agent-index .rib{fill:none;stroke-width:9;vector-effect:non-scaling-stroke;opacity:.11;transition:opacity .25s}
+#agent-index .gn,#agent-index .an{position:absolute;top:0;height:100%}#agent-index .gn{left:0;width:var(--l)}#agent-index .an{right:0;width:var(--r)}#agent-index .gn li,#agent-index .an li{position:absolute;left:0;right:0}
+#agent-index .gn button{display:flex;align-items:center;justify-content:flex-end;width:100%;height:100%;padding:4px 14px 4px 6px;border-radius:6px 0 0 6px;color:var(--c);text-align:right;transition:background .2s,color .2s}
+#agent-index .gn button:not(.on):hover{background:#EAF0FB}#agent-index .gn button.on{background:var(--c);color:#fff}
+#agent-index .an a{display:flex;align-items:center;height:100%;padding-left:12px;border-radius:0 6px 6px 0;color:var(--mu);font-size:17px;font-weight:500;text-decoration:none;white-space:nowrap;transition:color .2s}
+#agent-index .an a:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#agent-index .an a.on{color:var(--in);font-weight:700}
+#agent-index .rib.on{opacity:1}#agent-index.many .rib.on:not(.cap){opacity:.34;mix-blend-mode:multiply}
+#agent-index a:focus-visible,#agent-index button:focus-visible{outline:3px solid #1F5FD6;outline-offset:2px;position:relative;z-index:2}
+@media(max-width:600px){#agent-index{padding:22px 0 18px}#agent-index .top{gap:10px}#agent-index .tt{font-size:22px}#agent-index .all{padding:0 12px;font-size:15px}#agent-index .say{min-height:2.7em;font-size:16px;margin-bottom:12px}#agent-index .map{--l:84px;--r:176px}#agent-index .gn button{padding:4px 8px 4px 4px;font-size:15px}#agent-index .an a{padding-left:8px;font-size:15px}}
+@media(max-width:370px){#agent-index:lang(fr) .say{min-height:4.05em}}
+@media(prefers-reduced-motion:reduce){#agent-index *{transition:none!important}}
