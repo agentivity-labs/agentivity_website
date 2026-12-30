@@ -26,7 +26,7 @@ if (route.isFallback) {
 }
 
 // Every documentation page shares the image of the site when it is shared on a network (Starlight gives none).
-const shareImage = new URL('/og/site-ai-teams-inside.png', Astro.site).href;
+const shareImage = new URL(`/og/cover-default-${Astro.url.pathname.startsWith('/fr/') ? 'fr' : 'en'}.jpg`, Astro.site).href;
 if (!route.head.some((entry) => entry.tag === 'meta' && entry.attrs?.property === 'og:image')) {
   route.head.push({ tag: 'meta', attrs: { property: 'og:image', content: shareImage } });
   route.head.push({ tag: 'meta', attrs: { name: 'twitter:image', content: shareImage } });

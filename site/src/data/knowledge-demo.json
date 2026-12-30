@@ -1,0 +1,464 @@
+{
+  "en": {
+    "documents": [
+      {
+        "title": "Parcels damaged during transport",
+        "text": "The customer tells us within 7 days of delivery and sends a photo of the parcel and the item. We replace the item or refund it, delivery included, as the customer prefers. All costs are ours. The item does not have to be returned unless we ask for it."
+      },
+      {
+        "title": "Returns and exchanges",
+        "text": "A customer can return an item within 30 days of delivery, if it has not been used. We send the return label and pay for it. The refund is made within 5 working days after the item is back with us. An exchange for another size or colour is free, once."
+      },
+      {
+        "title": "Late deliveries",
+        "text": "An order is delivered within 3 working days. When it is more than 5 working days late, we refund the delivery cost. When it is more than 10 working days late, the customer can choose to cancel and receive a full refund."
+      },
+      {
+        "title": "Two-year warranty",
+        "text": "Every item is under warranty for two years from the day of delivery. We repair it first. If the repair takes more than 15 days, we replace the item. The warranty does not cover normal wear, or an item damaged by a fall or by water."
+      },
+      {
+        "title": "Invoices and payment terms",
+        "text": "Invoices are due 30 days after the invoice date. For an amount above 500 euros, the customer may pay in three instalments, at no extra cost. We send a first reminder 7 days after the due date."
+      }
+    ],
+    "questions": [
+      {
+        "q": "It arrived broken. Do I have to pay?",
+        "answer": "No, you don't pay anything. If the parcel was damaged in transport, tell us within 7 days of delivery and send a photo of the parcel and of the item.",
+        "document": 0,
+        "found": [
+          "7 days",
+          "a photo",
+          "All costs are ours"
+        ],
+        "used": [
+          "7 days",
+          "a photo",
+          "you don't pay anything"
+        ]
+      },
+      {
+        "q": "I changed my mind. Can I send it back?",
+        "answer": "Yes. You can return an item within 30 days of delivery if you haven't used it. We send you the return label and pay for it.",
+        "document": 1,
+        "found": [
+          "30 days",
+          "has not been used",
+          "pay for it"
+        ],
+        "used": [
+          "30 days",
+          "haven't used it",
+          "pay for it"
+        ]
+      },
+      {
+        "q": "I'm still waiting for my order. What can I get?",
+        "answer": "If yours is more than 5 working days late, we refund the delivery cost. If it is more than 10 working days late, you can cancel and get a full refund.",
+        "document": 2,
+        "found": [
+          "5 working days",
+          "10 working days",
+          "full refund"
+        ],
+        "used": [
+          "5 working days",
+          "10 working days",
+          "full refund"
+        ]
+      },
+      {
+        "q": "It stopped working after a year.",
+        "answer": "Your item is still under warranty, because the warranty lasts two years from the day of delivery. We repair it first. If the repair takes more than 15 days, we replace it.",
+        "document": 3,
+        "found": [
+          "two years",
+          "We repair it first",
+          "we replace the item"
+        ],
+        "used": [
+          "two years",
+          "We repair it first",
+          "we replace it"
+        ]
+      }
+    ],
+    "columns": [
+      "Received",
+      "Customer",
+      "Request",
+      "Topic",
+      "Rule used",
+      "Amount (€)",
+      "Decision",
+      "Status"
+    ],
+    "rows": [
+      {
+        "date": "2027-01-04",
+        "customer": "C-1015",
+        "request": "Can I pay this order in three parts?",
+        "topic": "Payment",
+        "rule": "Invoices and payment terms",
+        "amount": 640,
+        "decision": "Accept",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-04",
+        "customer": "C-1042",
+        "request": "The box was crushed and the lamp is broken.",
+        "topic": "Damage",
+        "rule": "Parcels damaged during transport",
+        "amount": 89,
+        "decision": "Refund",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-04",
+        "customer": "C-1187",
+        "request": "I would like to return the chair. I have not used it.",
+        "topic": "Return",
+        "rule": "Returns and exchanges",
+        "amount": 149,
+        "decision": "Refund",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1098",
+        "request": "The desk arrived with a broken leg. I want my money back.",
+        "topic": "Damage",
+        "rule": "Parcels damaged during transport",
+        "amount": 320,
+        "decision": "Refund",
+        "status": "Waiting for a person",
+        "after": "Waiting for a person"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1154",
+        "request": "The speaker stopped working after a year.",
+        "topic": "Warranty",
+        "rule": "Two-year warranty",
+        "amount": 65,
+        "decision": "Repair",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1230",
+        "request": "My order is six working days late.",
+        "topic": "Delay",
+        "rule": "Late deliveries",
+        "amount": 12,
+        "decision": "Refund",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-06",
+        "customer": "C-1066",
+        "request": "It is eleven working days late. I want to cancel.",
+        "topic": "Delay",
+        "rule": "Late deliveries",
+        "amount": 210,
+        "decision": "Refund",
+        "status": "Waiting for a person",
+        "after": "Waiting for a person"
+      },
+      {
+        "date": "2027-01-06",
+        "customer": "C-1271",
+        "request": "The jacket is too small. Can I have the next size?",
+        "topic": "Return",
+        "rule": "Returns and exchanges",
+        "amount": 75,
+        "decision": "Exchange",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-07",
+        "customer": "C-1119",
+        "request": "I dropped the screen and it cracked.",
+        "topic": "Warranty",
+        "rule": "Two-year warranty",
+        "amount": 190,
+        "decision": "Refuse",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-07",
+        "customer": "C-1203",
+        "request": "Could I pay this invoice in three parts?",
+        "topic": "Payment",
+        "rule": "Invoices and payment terms",
+        "amount": 380,
+        "decision": "Refuse",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-08",
+        "customer": "C-1142",
+        "request": "I ordered one lamp too many. The box is still closed.",
+        "topic": "Return",
+        "rule": "Returns and exchanges",
+        "amount": 89,
+        "decision": "Refund",
+        "status": "To do",
+        "after": "Done"
+      },
+      {
+        "date": "2027-01-08",
+        "customer": "C-1288",
+        "request": "Please cancel my order. It has not left yet.",
+        "topic": "Cancellation",
+        "rule": "Changing or cancelling an order",
+        "amount": 58,
+        "decision": "Refund",
+        "status": "To do",
+        "after": "Done"
+      }
+    ],
+    "reply": "Under our invoices and payment terms, we accept your request to pay the 640 order in three parts."
+  },
+  "fr": {
+    "documents": [
+      {
+        "title": "Colis endommagés pendant le transport",
+        "text": "Le client nous prévient dans les 7 jours après la livraison et envoie une photo du colis et de l'article. Nous remplaçons l'article ou nous le remboursons, livraison comprise, au choix du client. Tous les frais sont pour nous. L'article n'est à renvoyer que si nous le demandons."
+      },
+      {
+        "title": "Retours et échanges",
+        "text": "Un client peut retourner un article dans les 30 jours après la livraison, s'il n'a pas été utilisé. Nous envoyons l'étiquette de retour et nous la payons. Le remboursement est fait dans les 5 jours ouvrés après la réception de l'article. Un échange contre une autre taille ou une autre couleur est gratuit, une fois."
+      },
+      {
+        "title": "Retards de livraison",
+        "text": "Une commande est livrée sous 3 jours ouvrés. Au-delà de 5 jours ouvrés de retard, nous remboursons les frais de livraison. Au-delà de 10 jours ouvrés de retard, le client peut choisir d'annuler et d'être remboursé en totalité."
+      },
+      {
+        "title": "Garantie de deux ans",
+        "text": "Chaque article est garanti deux ans à partir du jour de la livraison. Nous le réparons d'abord. Si la réparation prend plus de 15 jours, nous remplaçons l'article. La garantie ne couvre pas l'usure normale, ni un article abîmé par une chute ou par l'eau."
+      },
+      {
+        "title": "Factures et conditions de paiement",
+        "text": "Les factures sont à payer 30 jours après la date de facture. Au-dessus de 500 euros, le client peut régler en trois échéances, sans frais. Nous envoyons un premier rappel 7 jours après l'échéance."
+      }
+    ],
+    "questions": [
+      {
+        "q": "C'est arrivé cassé. Est-ce que je dois payer ?",
+        "answer": "Non, vous n'avez rien à payer. Prévenez-nous dans les 7 jours après la livraison et envoyez une photo du colis et de l'article.",
+        "document": 0,
+        "found": [
+          "7 jours",
+          "une photo",
+          "Tous les frais sont pour nous"
+        ],
+        "used": [
+          "7 jours",
+          "une photo",
+          "vous n'avez rien à payer"
+        ]
+      },
+      {
+        "q": "J'ai changé d'avis. Je peux le renvoyer ?",
+        "answer": "Oui. Vous pouvez retourner l'article dans les 30 jours après la livraison, s'il n'a pas été utilisé. Nous envoyons l'étiquette de retour et nous la payons.",
+        "document": 1,
+        "found": [
+          "30 jours",
+          "n'a pas été utilisé",
+          "nous la payons"
+        ],
+        "used": [
+          "30 jours",
+          "n'a pas été utilisé",
+          "nous la payons"
+        ]
+      },
+      {
+        "q": "J'attends toujours ma commande. À quoi ai-je droit ?",
+        "answer": "Si le retard dépasse 5 jours ouvrés, nous vous remboursons les frais de livraison. S'il dépasse 10 jours ouvrés, vous pouvez choisir d'annuler la commande et d'être remboursé en totalité.",
+        "document": 2,
+        "found": [
+          "5 jours ouvrés",
+          "10 jours ouvrés",
+          "remboursé en totalité"
+        ],
+        "used": [
+          "5 jours ouvrés",
+          "10 jours ouvrés",
+          "remboursé en totalité"
+        ]
+      },
+      {
+        "q": "Il ne marche plus au bout d'un an.",
+        "answer": "Votre article est encore sous garantie : chaque article est garanti deux ans à partir de la livraison. Nous le réparons d'abord, et si la réparation dépasse 15 jours, nous le remplaçons.",
+        "document": 3,
+        "found": [
+          "garanti deux ans",
+          "Nous le réparons",
+          "nous remplaçons l'article"
+        ],
+        "used": [
+          "garanti deux ans",
+          "Nous le réparons",
+          "nous le remplaçons"
+        ]
+      }
+    ],
+    "columns": [
+      "Reçue le",
+      "Client",
+      "Demande",
+      "Sujet",
+      "Règle suivie",
+      "Montant (€)",
+      "Décision",
+      "Statut"
+    ],
+    "rows": [
+      {
+        "date": "2027-01-04",
+        "customer": "C-1015",
+        "request": "Puis-je payer cette commande en trois fois ?",
+        "topic": "Paiement",
+        "rule": "Factures et conditions de paiement",
+        "amount": 640,
+        "decision": "Accepter",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-04",
+        "customer": "C-1042",
+        "request": "Le carton était écrasé et la lampe est cassée.",
+        "topic": "Dommage",
+        "rule": "Colis endommagés pendant le transport",
+        "amount": 89,
+        "decision": "Rembourser",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-04",
+        "customer": "C-1187",
+        "request": "Je voudrais rendre la chaise. Je ne m'en suis pas servi.",
+        "topic": "Retour",
+        "rule": "Retours et échanges",
+        "amount": 149,
+        "decision": "Accepter",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1098",
+        "request": "Le bureau est arrivé avec un pied cassé. Je veux être remboursé.",
+        "topic": "Dommage",
+        "rule": "Colis endommagés pendant le transport",
+        "amount": 320,
+        "decision": "Rembourser",
+        "status": "Attend une personne",
+        "after": "Attend une personne"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1154",
+        "request": "L'enceinte ne marche plus au bout d'un an.",
+        "topic": "Garantie",
+        "rule": "Garantie de deux ans",
+        "amount": 65,
+        "decision": "Réparer",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-05",
+        "customer": "C-1230",
+        "request": "Ma commande a six jours ouvrés de retard.",
+        "topic": "Retard",
+        "rule": "Retards de livraison",
+        "amount": 12,
+        "decision": "Rembourser",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-06",
+        "customer": "C-1066",
+        "request": "Elle a onze jours ouvrés de retard. Je veux annuler.",
+        "topic": "Retard",
+        "rule": "Retards de livraison",
+        "amount": 210,
+        "decision": "Rembourser",
+        "status": "Attend une personne",
+        "after": "Attend une personne"
+      },
+      {
+        "date": "2027-01-06",
+        "customer": "C-1271",
+        "request": "La veste est trop petite. Puis-je avoir la taille au-dessus ?",
+        "topic": "Retour",
+        "rule": "Retours et échanges",
+        "amount": 75,
+        "decision": "Échanger",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-07",
+        "customer": "C-1119",
+        "request": "J'ai fait tomber l'écran et il est fendu.",
+        "topic": "Dommage",
+        "rule": "Garantie de deux ans",
+        "amount": 190,
+        "decision": "Refuser",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-07",
+        "customer": "C-1203",
+        "request": "Pourrais-je payer cette facture en trois fois ?",
+        "topic": "Paiement",
+        "rule": "Factures et conditions de paiement",
+        "amount": 380,
+        "decision": "Refuser",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-08",
+        "customer": "C-1142",
+        "request": "J'ai commandé une lampe de trop. La boîte est encore fermée.",
+        "topic": "Retour",
+        "rule": "Retours et échanges",
+        "amount": 89,
+        "decision": "Rembourser",
+        "status": "À faire",
+        "after": "Terminé"
+      },
+      {
+        "date": "2027-01-08",
+        "customer": "C-1288",
+        "request": "Merci d'annuler ma commande. Elle n'est pas encore partie.",
+        "topic": "Annulation",
+        "rule": "Modifier ou annuler une commande",
+        "amount": 58,
+        "decision": "Rembourser",
+        "status": "À faire",
+        "after": "Terminé"
+      }
+    ],
+    "reply": "Bonne nouvelle : vous pouvez payer votre commande de 640 € en trois fois, selon nos conditions de paiement."
+  }
+}

@@ -35,7 +35,7 @@ const doors = (t as any).home_v3.built_for.cards;
 // The same label as in the Solutions menu: "Turnkey" for a solution drawn with its process, "Template" for the others.
 const turnkey = new Set((await getCollection('solutions')).map((entry) => entry.data.page.slug));
 ---
-<Base title={p.meta.title} description={p.meta.description} lang={lang} look="editorial">
+<Base title={p.meta.title} description={p.meta.description} lang={lang} cover="solutions" look="editorial">
 
 <SiteHeader lang={lang} ctaHref={p.hero.cta_href} />
 

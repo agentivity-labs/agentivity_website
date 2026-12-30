@@ -26,7 +26,7 @@ const posts = all
   .map((post) => (lang === 'en' ? post : translated(post) ?? post))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const href = (post: Post) => (isLang(post, 'fr') ? '/fr/blog/' : '/blog/') + blogSlug(post.id) + '/';
-const thumb = (post: Post) => post.data.thumb ?? post.data.image ?? '/og/site-ai-teams-inside.png';
+const thumb = (post: Post) => post.data.thumb ?? post.data.image ?? '/og/cover-default-en.jpg';
 const startHere = START_HERE.map((slug) => posts.find((post) => blogSlug(post.id) === slug)).filter((post) => post !== undefined);
 const topics = BLOG_TAGS.filter((tag) => posts.some((post) => post.data.tags.includes(tag)));
 // "The articles are in English for now" only while some still are.

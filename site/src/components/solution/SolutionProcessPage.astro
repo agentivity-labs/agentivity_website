@@ -76,7 +76,7 @@ const isCase = frame === 'case';
 // A case of /services/work exists in English only: no hreflang to a French page that does not exist.
 const studyPage = isCase ? `/services/work/${pg.slug}/` : `${lang === 'fr' ? '/fr' : ''}/solutions/${pg.slug}/`;
 ---
-<Base title={title} description={description} lang={lang} look="editorial" alternates={!isCase}>
+<Base title={title} description={description} lang={lang} cover={isCase ? 'services' : 'solutions'} look="editorial" alternates={!isCase}>
 
 <SiteHeader lang={lang} ctaHref="#study" ctaLabel={s.form.submit} />
 

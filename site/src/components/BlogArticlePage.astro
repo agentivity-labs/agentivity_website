@@ -56,7 +56,7 @@ const posting = {
   ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
   inLanguage: lang,
   author: { '@type': 'Organization', name: post.data.author },
-  image: new URL(post.data.image ?? post.data.thumb ?? '/og/site-ai-teams-inside.png', 'https://www.agentivity.io').href,
+  image: new URL(post.data.image ?? post.data.thumb ?? '/og/cover-default-en.jpg', 'https://www.agentivity.io').href,
   publisher: {
     '@type': 'Organization',
     '@id': 'https://www.agentivity.io/#organization',
@@ -75,7 +75,7 @@ const videoObject = video?.url ? {
   '@type': 'VideoObject',
   name: video.name,
   description: post.data.description,
-  thumbnailUrl: new URL(post.data.image ?? post.data.thumb ?? '/og/site-ai-teams-inside.png', 'https://www.agentivity.io').href,
+  thumbnailUrl: new URL(post.data.image ?? post.data.thumb ?? '/og/cover-default-en.jpg', 'https://www.agentivity.io').href,
   duration: video.duration,
   ...(video.uploadDate ? { uploadDate: video.uploadDate.toISOString() } : {}),
   contentUrl: video.url,

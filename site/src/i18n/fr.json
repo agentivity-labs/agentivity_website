@@ -10950,172 +10950,6 @@
       "h2_accent": "c'est une équipe IA.",
       "sub": "Essayez dans le cloud : rien à installer."
     },
-    "knowledge": {
-      "meta": {
-        "title": "Base de connaissances IA et Data Tables pour vos agents | Agentivity",
-        "description": "Une base de connaissances IA pour vos agents : texte, fichiers Markdown, HTML ou JSON, pages web, sitemaps, flux RSS, API et lignes SQL. Data Tables en plus."
-      },
-      "hero": {
-        "name": "Connaissances et données",
-        "h1": "Vos documents, vos données.",
-        "h1_accent": "Prêts pour vos agents.",
-        "sub": "Faites de vos documents une base de connaissances IA : vos agents répondent à partir de vos propres textes. Un modèle d'IA ne connaît pas votre entreprise ; donnez aussi à vos agents des tableaux à lire et à remplir.",
-        "secondary": {
-          "label": "Lire le guide",
-          "href": "/fr/docs/knowledge-bases/what-a-knowledge-base-is/"
-        },
-        "media": {
-          "kind": "image",
-          "src": "/media/product/kb-search-dialog.jpg",
-          "width": 926,
-          "height": 708,
-          "alt": "Une Knowledge Base nommée Payment terms dans le Studio : une question saisie dans Try a search, et les passages les plus proches par le sens, chacun avec sa note",
-          "caption": "Une Knowledge Base dans le Studio : une question, et les passages les plus proches par le sens. Cette méthode s'appelle le [RAG](/fr/academy/what-is-rag/) (génération augmentée par la recherche)."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "knowledge-bases",
-          "tone": "mist",
-          "eyebrow": "Knowledge Bases",
-          "h2": "Vos textes,",
-          "h2_accent": "trouvés par le sens.",
-          "lead": "Une base lit une source et la garde découpée en courts passages. Quand un agent pose une question, il ne reçoit que les quelques passages qui conviennent.",
-          "link": {
-            "label": "Créer une Knowledge Base",
-            "href": "/fr/docs/knowledge-bases/create-a-knowledge-base/"
-          },
-          "steps": [
-            "Elle trouve par le sens : une question sur le renvoi d'un ordinateur trouve le passage intitulé Retours",
-            "Elle reste à jour : elle relit sa source, aussi souvent que vous le choisissez",
-            "Elle ne demande aucun compte : la recherche tourne sur votre serveur, avec un petit modèle local"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/product/agent-with-knowledge-base.jpg",
-            "width": 1600,
-            "height": 904,
-            "alt": "L'agent Reminder Writer dans le Studio, avec la base de connaissances Payment terms branchée",
-            "caption": "Un agent avec une Knowledge Base : il consulte les conditions de paiement à chaque relance."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "sources",
-          "eyebrow": "Ce qu'une base peut lire",
-          "h2": "Huit types",
-          "h2_accent": "de source.",
-          "note": "Files et SQLite lisent le serveur : ils sont faits pour une installation que vous faites tourner vous-même.",
-          "items": [
-            {
-              "title": "Text",
-              "body": "Des textes que vous tapez dans la base elle-même."
-            },
-            {
-              "title": "Files",
-              "body": "Des fichiers texte, Markdown, HTML ou JSON : un fichier, ou un dossier."
-            },
-            {
-              "title": "Web pages",
-              "body": "Des pages web que vous listez, une adresse par ligne."
-            },
-            {
-              "title": "Sitemap",
-              "body": "Toutes les pages d'un site, à partir de son sitemap."
-            },
-            {
-              "title": "RSS ou Atom",
-              "body": "Les derniers articles d'un fil d'actualité ou d'un blog."
-            },
-            {
-              "title": "API",
-              "body": "Une adresse web qui renvoie du texte ou du JSON."
-            },
-            {
-              "title": "PostgreSQL",
-              "body": "Les lignes d'une base PostgreSQL, lues avec une requête."
-            },
-            {
-              "title": "SQLite",
-              "body": "Les lignes d'un fichier SQLite, lues avec une requête."
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "id": "data-tables",
-          "tone": "mist",
-          "eyebrow": "Data Tables",
-          "h2": "Là où le travail",
-          "h2_accent": "est gardé.",
-          "lead": "Un agent ou un workflow oublie tout à la fin de son exécution. Une Data Table le garde, en lignes et en colonnes que vous pouvez ouvrir et filtrer dans le Studio.",
-          "link": {
-            "label": "Créer une Data Table",
-            "href": "/fr/docs/data-tables/create-a-data-table/"
-          },
-          "steps": [
-            "Garder ce qui a été fait : les relances envoyées, les factures lues",
-            "Donner des faits pour travailler : clients, produits, factures ouvertes",
-            "Passer le travail d'une solution à l'autre : l'une remplit une table, l'autre la lit",
-            "Montrer les données dans une application construite avec le SDK"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/product/data-table.jpg",
-            "width": 1600,
-            "height": 904,
-            "alt": "Une Data Table nommée trips ouverte dans le Studio : 31 lignes et 16 champs, avec des boutons pour trier et filtrer chaque colonne",
-            "caption": "Une Data Table dans le Studio : la table des voyages de l'équipe Trip Manager."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "which",
-          "eyebrow": "Laquelle choisir",
-          "h2": "Des textes ou des lignes ?",
-          "h2_accent": "Chacun a sa place.",
-          "items": [
-            {
-              "title": "L'agent doit connaître vos textes",
-              "body": "Une Knowledge Base : vos règles, vos guides, les pages de votre site."
-            },
-            {
-              "title": "Il doit consulter ou changer une valeur",
-              "body": "Une Data Table : une ligne par client, facture ou voyage."
-            },
-            {
-              "title": "Il doit se souvenir de la conversation",
-              "body": "Une session, branchée sur l'agent.",
-              "link": {
-                "label": "Agents",
-                "href": "/fr/agents/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Mes données quittent-elles mon serveur ?",
-            "a": "La recherche tourne sur votre serveur. Les passages qu'un agent reçoit sont envoyés à votre fournisseur de modèle d'IA, comme le reste de ce sur quoi l'agent travaille. Ne mettez pas dans une base ce qui ne doit pas quitter votre serveur."
-          },
-          {
-            "q": "Qui peut utiliser une Knowledge Base ?",
-            "a": "Un agent la consulte quand il le veut, avec un outil qui porte le nom de la base. Une étape IA peut la consulter une fois et ajouter les passages à son prompt. Et vous pouvez essayer une recherche dans le Studio."
-          },
-          {
-            "q": "Qui peut utiliser une Data Table ?",
-            "a": "Vous dans le Studio, une étape de workflow, un agent avec un outil, et une application construite avec le SDK."
-          },
-          {
-            "q": "Est-ce gratuit ?",
-            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
-          }
-        ]
-      }
-    },
     "monitoring": {
       "meta": {
         "title": "Observabilité de l'IA : agents, tokens et erreurs | Agentivity",
@@ -12832,6 +12666,201 @@
           "href": "#control"
         }
       ]
+    }
+  },
+  "knowledge_page": {
+    "meta": {
+      "title": "Base de connaissances IA et Data Tables pour vos agents | Agentivity",
+      "description": "Mettez vos règles dans une base de connaissances IA et vos données dans des tables. Tous vos agents s'en servent, même si vous changez de modèle d'IA."
+    },
+    "hero": {
+      "h1": "Les modèles d'IA changent.",
+      "h1_accent": "Ce que vous savez reste.",
+      "sub": "Mettez vos règles dans une base de connaissances IA, et vos données dans des tables. Tous vos agents s'en servent, quel que soit leur modèle d'IA.",
+      "diagram_alt": "Un agent IA se réveille et se branche aux documents qui l'entourent. Des lettres et des chiffres remontent le long des câbles, l'agent les absorbe et se remplit. D'autres documents se branchent, jusqu'à ce que l'agent soit plein et sourie.",
+      "cta": "Créer votre première base",
+      "cta_href": "/fr/start/"
+    },
+    "try": {
+      "h2": "Vous l'avez écrit.",
+      "h2_accent": "Votre agent s'en sert.",
+      "sub": "L'agent trouve la bonne base de connaissances, ouvre le bon document, puis répond à votre client avec ce qu'il y a lu.",
+      "base_label": "Vos bases de connaissances",
+      "bases": ["Catalogue produits", "Règles clients", "Guide des employés"],
+      "agent_label": "Votre agent",
+      "client_label": "Votre client",
+      "steps": ["Il cherche la bonne base", "Il ouvre le bon document"],
+      "found_label": "Il a trouvé",
+      "question_label": "Essayez une autre question",
+      "note": "Réponses d'un vrai agent, raccourcies. Les documents ont été écrits pour cette page."
+    },
+    "fill": {
+      "h2": "Ce qu'il faut y mettre,",
+      "h2_accent": "vous l'avez déjà.",
+      "sub": "Déposez vos fichiers PDF et Word, collez un texte, ou donnez l'adresse d'une page web. Une base peut aussi lire tout un site, un fil d'actualité, une API ou une base PostgreSQL.",
+      "shot_alt": "L'onglet « Try a search » de la base Customer rules dans le Studio : la question « It arrived broken. Do I have to pay? » et les cinq passages trouvés, chacun avec son document et son score.",
+      "sources_alt": "La fenêtre « New Knowledge Base » du Studio demande ce que la base va lire : une API, PostgreSQL, un fil d'actualité, un plan de site, des textes et fichiers, ou des pages web.",
+      "items": [
+        {
+          "title": "Interrogez-la avant vos agents",
+          "body": "Tapez une question et lisez les passages qu'un agent recevrait, avec le document d'où vient chacun."
+        },
+        {
+          "title": "Écrivez la réponse vous-même",
+          "body": "Certaines questions reviennent chaque semaine. Écrivez la question et sa réponse exacte : la base garde les deux."
+        },
+        {
+          "title": "Corrigez une règle une seule fois",
+          "body": "Changez le document, puis enregistrez et synchronisez. Tous les agents qui consultent cette base travaillent alors avec le nouveau texte."
+        }
+      ],
+      "link": {
+        "label": "Créer une Knowledge Base (en anglais)",
+        "href": "/fr/docs/knowledge-bases/create-a-knowledge-base/"
+      }
+    },
+    "table": {
+      "h2": "Vos agents font le travail.",
+      "h2_accent": "La table s'en souvient.",
+      "sub": "Deux agents traitent ces demandes de clients. Ils ajoutent une ligne pour chacune, et la changent quand le travail avance. Allez-y : triez, filtrez.",
+      "filter_all": "Toutes",
+      "rows": "lignes",
+      "note": "Une table de démonstration. Les clients sont désignés par un numéro.",
+      "items": [
+        {
+          "title": "Prête dès que vous la nommez",
+          "body": "Choisissez vos colonnes et leur type : texte, nombre, date, choix. C'est une vraie base de données, et vous n'avez rien à installer."
+        },
+        {
+          "title": "Ouverte à toute votre équipe d'agents",
+          "body": "Agents, automatisations et vos propres applications peuvent travailler dans la même table. Ce que l'un écrit sert aux autres."
+        },
+        {
+          "title": "À corriger et à emporter",
+          "body": "Changez une valeur vous-même dans le Studio, ou exportez les lignes en CSV ou en JSON."
+        }
+      ],
+      "link": {
+        "label": "Créer une Data Table (en anglais)",
+        "href": "/fr/docs/data-tables/create-a-data-table/"
+      }
+    },
+    "together": {
+      "h2": "Un agent s'arrête.",
+      "h2_accent": "Le suivant sait où reprendre.",
+      "sub": "La règle est dans la base. Le travail est dans la table. Deux agents n'ont besoin de rien d'autre pour se partager une tâche.",
+      "steps": [
+        {
+          "title": "Le premier agent trouve votre règle",
+          "body": "Un client veut payer en trois fois. L'agent cherche dans la base et trouve ce que vous avez décidé pour ce cas."
+        },
+        {
+          "title": "Il note ce qu'il a fait",
+          "body": "La demande, la règle suivie, sa décision et ce qu'il reste à faire : une ligne dans la table."
+        },
+        {
+          "title": "Le deuxième agent prend la suite",
+          "body": "Il cherche les lignes encore à faire et écrit les réponses. Il n'a jamais eu besoin de parler au premier."
+        },
+        {
+          "title": "Votre équipe voit où en est le travail",
+          "body": "Dans le Desk, où les personnes et les équipes IA travaillent ensemble, les lignes deviennent des chiffres, des listes et des graphiques."
+        }
+      ],
+      "cockpit_alt": "Le Cockpit « Demandes clients » dans le Desk : 12 demandes cette semaine, 10 terminées, 2 qui attendent une personne, 530 EUR de remboursements à valider, deux graphiques et les deux demandes à valider.",
+      "model": {
+        "title": "Et si un meilleur modèle d'IA sort le mois prochain ?",
+        "body": "Choisissez-le pour vos agents. Vos règles et vos lignes sont toujours là, et le travail continue à partir d'elles."
+      }
+    },
+    "rights": {
+      "h2": "La même table.",
+      "h2_accent": "Un rôle différent pour chaque agent.",
+      "sub": "Un agent ajoute les demandes, un autre les fait avancer, un troisième se contente de les compter. Pour chaque agent, vous activez ce dont son travail a besoin.",
+      "rights": [
+        "Lire",
+        "Ajouter",
+        "Modifier",
+        "Supprimer"
+      ],
+      "on": "Oui",
+      "off": "Non",
+      "agents": [
+        {
+          "name": "Agent des demandes",
+          "job": "Ajoute chaque nouvelle demande",
+          "rights": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Agent de suivi",
+          "job": "Fait avancer les demandes",
+          "rights": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "Agent du bilan",
+          "job": "Écrit le résumé de la semaine",
+          "rights": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "link": {
+        "label": "Donner une table à un agent (en anglais)",
+        "href": "/fr/docs/data-tables/give-a-table-to-an-agent/"
+      }
+    },
+    "faq": {
+      "h2": "Bonnes questions",
+      "items": [
+        {
+          "q": "Qu'est-ce qu'une base de connaissances IA ?",
+          "a": "C'est un ensemble de vos propres textes, dans lequel des agents IA peuvent chercher. L'agent pose une question et reçoit les quelques passages les plus proches par le sens. Il peut ainsi travailler à partir de ce que vous avez écrit."
+        },
+        {
+          "q": "Me faut-il une base de connaissances ou une table de données ?",
+          "a": "Prenez une base de connaissances pour ce qui s'écrit en phrases : règles, guides, contrats. Prenez une table pour ce qui se range en lignes : clients, commandes, demandes. Un agent peut se servir des deux."
+        },
+        {
+          "q": "Quels fichiers puis-je importer ?",
+          "a": "Des fichiers PDF, Word, texte et Markdown, jusqu'à 20 à la fois et 20 Mo chacun. Un document scanné ou une photo ne contient pas de texte à lire : son contenu n'est donc pas importé."
+        },
+        {
+          "q": "Comment une base reste-t-elle à jour ?",
+          "a": "Vous choisissez : à la main, après un délai, ou quand la source change. La base ne lit pas sa source en permanence. Elle la relit quand un agent la consulte et qu'une mise à jour est due."
+        },
+        {
+          "q": "Un agent trouve-t-il toujours la bonne réponse ?",
+          "a": "Non. Le meilleur passage n'arrive pas toujours en premier : un agent en reçoit donc plusieurs, et peut chercher à nouveau. Il peut quand même en manquer un ou mal le comprendre. Quand la base n'a rien, l'agent a pour consigne de le dire. Essayez d'abord vos vraies questions dans la base : vous voyez les passages dont il partirait."
+        },
+        {
+          "q": "Où vont mes données ?",
+          "a": "Vos documents et vos lignes sont gardés dans votre espace de travail. Les passages et les lignes qu'un agent lit sont envoyés au fournisseur du modèle d'IA que vous avez choisi, car le modèle en a besoin pour travailler."
+        },
+        {
+          "q": "Puis-je revenir à une version précédente ?",
+          "a": "Oui, pour les réglages d'une base et la structure d'une table. Les documents et les lignes ne font pas partie de ces versions : exportez-les si vous voulez en garder une copie."
+        }
+      ]
+    },
+    "end": {
+      "h2": "Commencez par un document.",
+      "h2_accent": "Celui sur lequel on vous pose toujours des questions.",
+      "sub": "Mettez-le dans une base et posez-lui une question. Donnez-la ensuite à votre premier agent. Les suivants s'en serviront aussi.",
+      "cta": "Créer votre première base",
+      "cta_href": "/fr/start/"
     }
   },
   "marketplace_page": {

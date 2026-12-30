@@ -10,7 +10,10 @@ export interface Props {
   title: string;
   description: string;
   lang?: string;
+  /** The image shared with the link, when the page has its own (an AI app, an article). */
   ogImage?: string;
+  /** Else the cover of this name, in the language of the page: public/og/cover-<name>-<lang>.jpg. */
+  cover?: string;
   schema?: object | object[];
   /** Kept out of search engines. 'follow': still let them follow the links of the page (the badges of /featured). */
   noindex?: boolean | 'follow';
@@ -29,7 +32,8 @@ const {
   title,
   description,
   lang = 'en',
-  ogImage = '/og/site-ai-teams-inside.png',
+  cover = 'default',
+  ogImage = `/og/cover-${cover}-${Astro.url.pathname.startsWith('/fr/') ? 'fr' : 'en'}.jpg`,
   schema,
   noindex = false,
   look = 'classic',

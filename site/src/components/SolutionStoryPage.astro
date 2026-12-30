@@ -59,7 +59,7 @@ const furtherItems = (st.yours?.further?.items ?? []).map((it: any) => {
   return { ...it, titleHtml: f[0], bodyHtml: f[1], usesHtml: f[2] };
 });
 ---
-<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.meta_description ?? item.summary} schema={faq} lang={lang} look="editorial">
+<Base title={item.meta_title ?? item.title + ' — ' + p.hero.eyebrow + ' | Agentivity'} description={item.meta_description ?? item.summary} schema={faq} lang={lang} cover="solutions" look="editorial">
 
 <SiteHeader lang={lang} ctaHref={st.cta.href} />
 
