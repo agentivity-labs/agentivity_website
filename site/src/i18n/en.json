@@ -91,6 +91,12 @@
               "href": "/vibeapps/"
             },
             {
+              "icon": "market",
+              "label": "Marketplace",
+              "body": "Free Templates and AI apps",
+              "href": "/marketplace/"
+            },
+            {
               "icon": "assistant",
               "label": "Assistant",
               "body": "Build by describing what you need",
@@ -361,6 +367,7 @@
           { "label": "Knowledge & Data", "href": "/knowledge-and-data/" },
           { "label": "Monitoring", "href": "/monitoring/" },
           { "label": "VibeApps", "href": "/vibeapps/" },
+          { "label": "Marketplace", "href": "/marketplace/" },
           { "label": "Solutions",      "href": "/solutions/" },
           { "label": "Services",       "href": "/services/" },
           { "label": "Pricing",        "href": "/pricing/" },
@@ -11003,10 +11010,10 @@
         "plan": "In the Business and Enterprise plans. Nothing to install, nothing to code.",
         "media": {
           "kind": "video",
-          "width": 1600,
-          "height": 868,
+          "width": 1920,
+          "height": 1080,
           "bar": "Monitoring · Organization",
-          "alt": "The Organization view of Monitoring: a whole AI company, its departments and teams in their groups, zoomed and explored",
+          "alt": "The Organization view of Monitoring: the whole organization in one graph, then a zoom on its spaces, then on one company, its departments and its agents",
           "pending": "Organization",
           "src": "/media/monitoring/mo-organization.mp4",
           "poster": "/media/monitoring/mo-organization-poster.webp"
@@ -11105,9 +11112,9 @@
             "body": "Each agent, team and workflow as a hexagon, grouped, filtered and coloured by its tags.",
             "media": {
               "kind": "image",
-              "width": 1600,
-              "height": 867,
-              "alt": "The Map of Monitoring",
+              "width": 2400,
+              "height": 1350,
+              "alt": "The Map of Monitoring: the agents, teams and workflows that ran in the last 35 days as hexagons, grouped by folder, the colour showing the tokens and the size the calls",
               "pending": "Map",
               "src": "/media/monitoring/mo-map.webp"
             }
@@ -11118,9 +11125,9 @@
             "body": "Your whole organization in one graph: teams, sub-teams, workflows and agents, coloured by errors, tokens or time.",
             "media": {
               "kind": "video",
-              "width": 1600,
-              "height": 868,
-              "alt": "The Organization view of Monitoring",
+              "width": 1920,
+              "height": 1080,
+              "alt": "The Organization view of Monitoring: the whole organization in one graph, then a zoom on its spaces, then on one company, its departments and its agents",
               "pending": "Organization",
               "src": "/media/monitoring/mo-organization.mp4",
               "poster": "/media/monitoring/mo-organization-poster.webp"
@@ -12045,6 +12052,134 @@
       ]
     }
   },
+"marketplace_page": {
+  "meta": {
+    "title": "AI Agent Marketplace: Free Templates and AI Apps | Agentivity",
+    "description": "Free templates of AI agents, teams and automations to import in your workspace, and AI apps with their source code. Take one and change it."
+  },
+  "hero": {
+    "h1": "Help yourself.",
+    "sub": "AI teams, agents, automations and whole apps, already built. All free. Take one, change it, do what you like with it.",
+    "cta": "Open Synergi",
+    "cta_href": "https://synergi.agentivity.io",
+    "alt": "Synergi, the marketplace of Agentivity: its search, its AI apps and its solutions sorted by job",
+    "note": ""
+  },
+  "doors": [
+    {
+      "href": "#templates",
+      "name": "Templates",
+      "title": "Teams, agents and automations",
+      "body": "One file to import in your workspace. No code."
+    },
+    {
+      "href": "#apps",
+      "name": "VibeApps",
+      "title": "Whole apps, with their source code",
+      "body": "Code to copy, change and publish as your own."
+    }
+  ],
+  "templates": {
+    "h2": "A whole team, in one file.",
+    "sub": "A Template holds everything: the agents, their instructions, the steps, the tables. Import it, and it is yours to change, in plain words.",
+    "team": "Team",
+    "inside": "In this file",
+    "parts": [
+      "AI agents",
+      "data tables",
+      "knowledge bases"
+    ],
+    "see": "See this Template",
+    "how": "How to import it",
+    "how_href": "/docs/getting-started/try-a-ready-made-solution/",
+    "kinds": [
+      {
+        "name": "Agents",
+        "line": "One agent for one precise job."
+      },
+      {
+        "name": "Automations",
+        "line": "Every step in order, with AI where it helps and a person where it matters."
+      }
+    ],
+    "lines": {
+      "media-content-creator": "A finished image from a plain description."
+    },
+    "more": "See all the Templates on Synergi",
+    "more_href": "https://synergi.agentivity.io/templates"
+  },
+  "apps": {
+    "h2": "Start from one.",
+    "h2_accent": "Or just steal the idea.",
+    "sub": "A VibeApp is a real app with a team of agents behind it. You take the code of the app, and its team as a Template.",
+    "see": "See the app",
+    "code": "Get the code",
+    "agents": "AI agents",
+    "items": {
+      "the-cube": {
+        "line": "Ask your data a question. The team builds the analysis.",
+        "alt": "theCube: a question typed in the chat, and the board of charts the team draws for it"
+      },
+      "trip-agency": {
+        "line": "A travel agency where every adviser has a whole team.",
+        "alt": "Trip Agency: an adviser asks the team for a trip, and the team plans it"
+      },
+      "momentum": {
+        "line": "AI coaches, and a plan that follows your week.",
+        "alt": "Momentum on a phone: the home screen, an exercise in 3D and the plan of the week"
+      },
+      "shopping-lab": {
+        "line": "Say what you want to buy. The team compares the stores.",
+        "alt": "Shopping Lab on a phone: the start screen, the product the team picked and the comparison"
+      },
+      "market-copilot": {
+        "line": "Ask about a crypto chart. The team reads it with you.",
+        "note": "A concept, not financial advice.",
+        "alt": "Market Copilot: a price chart, the plan of the team and the chat beside it"
+      }
+    }
+  },
+  "code": {
+    "words": [
+      "Copy it.",
+      "Change it.",
+      "Brand it.",
+      "Sell it."
+    ],
+    "sub": "The source code of every app is public, under the MIT licence. Nothing to ask, nothing to pay.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "link": "Open the code on GitHub"
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Is it really free?",
+        "a": "Yes: the Templates, the apps and their code. To run them, you need an Agentivity workspace and an AI model, billed by its provider."
+      },
+      {
+        "q": "Can I sell what I make from an app?",
+        "a": "Yes. The MIT licence lets you change the code, put your brand on it and sell it. You only have to keep the licence text with the code."
+      },
+      {
+        "q": "Do I need to know how to code?",
+        "a": "Not for a Template: you change it in the Studio, in plain words. To change the screens of an app, you need a developer, or an AI that writes code."
+      }
+    ]
+  },
+  "end": {
+    "take": {
+      "h2": "Find yours.",
+      "label": "Open Synergi",
+      "href": "https://synergi.agentivity.io"
+    },
+    "give": {
+      "h2": "Built one? Share it.",
+      "label": "How to publish",
+      "href": "/docs/guides/share-a-template/"
+    }
+  }
+},
 "prompt_studio_page": {
   "_comment": "The Prompt Studio page (/prompt-studio and /fr/prompt-studio), PromptStudioPage.astro, rewritten 2026-12-30 (texts by Content & CRO).",
   "meta": {
@@ -12230,6 +12365,10 @@
   "faq": {
     "h2": "Questions before you test",
     "items": [
+      {
+        "q": "What is prompt testing?",
+        "a": "Prompt testing means running your instructions on real examples and checking the answers before your agent uses them. When you change the instructions, you run the same examples again to see what got better and what broke."
+      },
       {
         "q": "Do I need to know how to write a prompt?",
         "a": "No. Write what you want in your own words, even in one sentence. Prompt Studio shows what is missing and suggests a better version."

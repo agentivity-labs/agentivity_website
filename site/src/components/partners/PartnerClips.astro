@@ -1,12 +1,12 @@
 ---
-// Four short loops of the real product, filmed in the agl workspace (src/data/partner-clips.ts), in a grid of two.
+// Four short loops of the real product (src/data/partner-clips.ts), in a grid of two.
 // Each plays only while on screen (the page includes VideoAutoplay).
 import { partnerClips, clipSrc } from '../../data/partner-clips';
 ---
 <ul class="pc">
   {partnerClips.map((c) => (
     <li>
-      <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1600" height="672" aria-label={c.alt} data-autoplay>
+      <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1920" height="1080" aria-label={c.alt} data-autoplay>
         <source src={clipSrc(c, 'mp4')} type="video/mp4" />
       </video>
       <span>{c.title}</span>

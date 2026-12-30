@@ -216,7 +216,7 @@ const start = (lang === 'fr' ? '/fr/start/' : '/start/') + (plan ? '?plan=' + pl
 .ls-hero-stage--presenter { grid-template-columns: auto minmax(0, 1fr); }
 .ls-hero-shot { position: relative; z-index: 1; margin: 0; }
 .ls-hero-shot .ed-shot-frame { background: #0E1116; border-color: rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
-.ls-hero-shot .ed-shot-frame img, .ls-hero-shot .ed-shot-frame video { display: block; width: 100%; height: var(--stage-h); object-fit: contain; }
+.ls-hero-shot .ed-shot-frame img, .ls-hero-shot .ed-shot-frame video { display: block; width: 100%; height: auto; max-height: var(--stage-h); object-fit: contain; }
 /* A hero with a loop of its own for phones: one of the two videos is shown (the hidden one never plays, so never loads). */
 .ls-hero-shot .ed-shot-frame video.ls-narrow { display: none; }
 @media (max-width: 600px) {

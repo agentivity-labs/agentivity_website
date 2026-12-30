@@ -63,6 +63,10 @@ html body.ed .h3-hero .ed-btn--navy { background: var(--sig); color: var(--sig-o
 html body.ed .ed-btn--yellow:hover, html body.ed .ed-band--navy .ed-btn--navy:hover, html body.ed .ed-final .ed-btn--navy:hover, html body.ed .sh .ed-btn--navy:hover,
 html body.ed .h3-hero .ed-btn--navy:hover { background: var(--sig-hover); }
 html body.ed .ed-band--yellow { background: var(--sig); color: var(--sig-on); }
+/* on the blue band, what is blue elsewhere (the accent of the title, the main button) is graphite, or it cannot be seen */
+html body.ed .ed-band--yellow h2 em { color: var(--ed-ink); }
+html body.ed .ed-band--yellow .ed-btn--navy, html body.ed .ed-band--yellow .ed-btn--yellow { background: var(--ed-ink); color: #fff; }
+html body.ed .ed-band--yellow .ed-btn--navy:hover, html body.ed .ed-band--yellow .ed-btn--yellow:hover { background: #24272E; }
 
 /* ---------- home: the hero on graphite with the quiet pixel mosaic, the bands under it and over the last section ---------- */
 html body.ed .h3-hero { position: relative; color: #fff; }

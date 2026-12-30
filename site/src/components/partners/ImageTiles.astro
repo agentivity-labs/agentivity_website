@@ -1,0 +1,28 @@
+---
+// A compact row of images to download (covers, squares, screenshots): a click on one downloads its full size.
+import { kitSrc, kitThumb, type KitImage } from '../../data/kit-images';
+interface Props { items: KitImage[]; cols: 3 | 5 | 6; width: number; height: number }
+const { items, cols, width, height } = Astro.props;
+const icon = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<ul class="it" style={`--cols:${cols}`}>
+  {items.map((x) => (
+    <li>
+      <a href={kitSrc(x.file)} download={x.file.split('/').pop()} aria-label={`Download: ${x.title}`}>
+        <img src={kitThumb(x.file)} alt={`${x.title} ${x.note}`} width={width} height={height} loading="lazy" decoding="async" />
+        <span><Fragment set:html={icon} />Download</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+.it { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; }
+.it a { display: flex; flex-direction: column; gap: 8px; color: var(--ed-ink-2); text-decoration: none; }
+.it img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid rgba(16, 26, 46, .1); }
+.it span { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; }
+.it a:hover { color: var(--ed-ink); }
+.it a:hover span { text-decoration: underline; }
+@media (max-width: 900px) { .it { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .it { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+</style>

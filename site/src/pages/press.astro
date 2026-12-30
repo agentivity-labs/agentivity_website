@@ -12,6 +12,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import VideoAutoplay from '../components/VideoAutoplay.astro';
 import plansData from '../data/plans.json';
 import { partnerClips, clipSrc } from '../data/partner-clips';
+import { kitScreens, kitCovers, kitSrc, kitThumb } from '../data/kit-images';
 
 const contact = '/services/#contact';
 const trial = plansData.trial;
@@ -52,11 +53,9 @@ const angles = [
   },
 ];
 
+const cover = kitCovers[0];
 const shots = [
-  ['agentivity-ai-company-live.jpg', 'An AI company, live', 'Northmoor Coffee Roasters in the Studio\'s Observation view: the chief executive, six departments, their managers and specialists.'],
-  ['agentivity-organization.jpg', 'The whole organisation', 'Every agent, team and workflow of a workspace in the Organization view of the monitoring, with the links between them.'],
-  ['agentivity-org-chart-studio.jpg', 'Its org chart in the Studio', 'The same company in the editor: the chief executive and the six departments.'],
-  ['agentivity-monitoring-map.jpg', 'The monitoring map', 'Every agent, team and workflow of a workspace, grouped by space and by folder.'],
+  ...kitScreens.map((x) => [x.file, x.title, x.note]),
   ['agentivity-desk-service-desk.jpg', 'The Desk', 'Where people use the company\'s AI teams: here the Service Desk, with the AI teams that run it, ready requests to start a ticket and the queue as it stands.'],
   ['agentivity-desk-contracts.jpg', 'A Desk cockpit', 'The Contracts page: supplier contracts checked against the company\'s own playbook, the reviews of the month and the red lines raised.'],
 ];
@@ -183,19 +182,25 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
         ))}
       </ul>
 
+      <h3 class="pr-h3">Cover</h3>
+      <div class="pr-clip">
+        <a href={kitSrc(cover.file)} download><img src={kitThumb(cover.file)} alt={`${cover.title} ${cover.note}`} width="800" height="479" loading="lazy" decoding="async" /></a>
+        <div class="pr-dl"><strong>{cover.title}</strong><span>JPG, 2540 × 1520.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={kitSrc(cover.file)} download>Download JPG</a></div>
+      </div>
+
       <h3 class="pr-h3">The organisation clip</h3>
       <div class="pr-clip">
-        <video muted loop playsinline preload="metadata" poster="/media/lp/ai-teams/organization.jpg" width="1200" height="900" aria-label="The organisation of an AI company in the Studio: a chief executive, departments, managers and specialists" data-autoplay>
+        <video muted loop playsinline preload="metadata" poster="/media/lp/ai-teams/organization.jpg" width="1920" height="1080" aria-label={"A whole AI company in the Studio's Observation view: a chief executive, six departments and their agents, then a zoom on the Marketing department"} data-autoplay>
           <source src="/media/lp/ai-teams/organization.mp4" type="video/mp4" />
         </video>
-        <div class="pr-dl"><strong>A company of AI agents, on one screen</strong><span>MP4, 10 seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href="/media/lp/ai-teams/organization.mp4" download>Download MP4</a></div>
+        <div class="pr-dl"><strong>A company of AI agents, on one screen</strong><span>MP4, 1920 × 1080, 11 seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href="/media/lp/ai-teams/organization.mp4" download>Download MP4</a></div>
       </div>
 
       <h3 class="pr-h3">More clips</h3>
       <ul class="pr-clips">
         {partnerClips.map((c) => (
           <li>
-            <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1600" height="672" aria-label={c.alt} data-autoplay>
+            <video muted loop playsinline preload="none" poster={clipSrc(c, 'jpg')} width="1920" height="1080" aria-label={c.alt} data-autoplay>
               <source src={clipSrc(c, 'mp4')} type="video/mp4" />
             </video>
             <div class="pr-dl"><strong>{c.title}</strong><span>MP4, {Math.round(c.seconds)} seconds, loop, no sound.</span><a class="ed-btn ed-btn--sm ed-btn--navy" href={clipSrc(c, 'mp4')} download>Download MP4</a></div>
@@ -258,7 +263,7 @@ const inThePress: { outlet: string; title: string; href: string; date: string }[
 .pr-clips video { display: block; width: 100%; height: auto; border-radius: 4px; background: #0E1116; }
 .pr-clips li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 720px) { .pr-clips { grid-template-columns: 1fr; } }
-.pr-clip video { display: block; width: 100%; height: auto; border-radius: 4px; background: #0E1116; }
+.pr-clip video, .pr-clip img { display: block; width: 100%; height: auto; border-radius: 4px; background: #0E1116; }
 .pr-dl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: var(--ed-ink-2); font-size: 15px; }
 .pr-dl strong { color: var(--ed-ink); font-size: 17px; }
 .pr-dl .ed-btn { margin-top: 8px; }

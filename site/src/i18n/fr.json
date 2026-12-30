@@ -117,6 +117,12 @@
               "href": "/fr/vibeapps/"
             },
             {
+              "icon": "market",
+              "label": "Marketplace",
+              "body": "Templates et apps IA, gratuits",
+              "href": "/fr/marketplace/"
+            },
+            {
               "icon": "assistant",
               "label": "Assistant",
               "body": "Construisez en décrivant votre besoin",
@@ -413,6 +419,10 @@
           {
             "label": "VibeApps",
             "href": "/fr/vibeapps/"
+          },
+          {
+            "label": "Marketplace",
+            "href": "/fr/marketplace/"
           },
           {
             "label": "Cas d'usage",
@@ -11123,10 +11133,10 @@
         "plan": "Dans les offres Business et Enterprise. Rien à installer, rien à coder.",
         "media": {
           "kind": "video",
-          "width": 1600,
-          "height": 868,
+          "width": 1920,
+          "height": 1080,
           "bar": "Monitoring · Organisation",
-          "alt": "La vue Organisation du Monitoring : toute une entreprise IA, ses départements et ses équipes dans leurs groupes, explorée en zoomant",
+          "alt": "La vue Organization du Monitoring : toute l'organisation en un seul graphe, puis un zoom sur ses espaces, puis sur une entreprise, ses départements et ses agents",
           "pending": "Organization",
           "src": "/media/monitoring/mo-organization.mp4",
           "poster": "/media/monitoring/mo-organization-poster.webp"
@@ -11225,9 +11235,9 @@
             "body": "Chaque agent, équipe et workflow en hexagone, regroupé, filtré et coloré selon ses tags.",
             "media": {
               "kind": "image",
-              "width": 1600,
-              "height": 867,
-              "alt": "La Map du Monitoring",
+              "width": 2400,
+              "height": 1350,
+              "alt": "La Map du Monitoring : les agents, équipes et workflows actifs ces 35 derniers jours en hexagones, regroupés par dossier, la couleur montrant les tokens et la taille les appels",
               "pending": "Map",
               "src": "/media/monitoring/mo-map.webp"
             }
@@ -11238,9 +11248,9 @@
             "body": "Toute votre organisation en un seul graphe : équipes, sous-équipes, workflows et agents, colorés par erreurs, tokens ou temps.",
             "media": {
               "kind": "video",
-              "width": 1600,
-              "height": 868,
-              "alt": "La vue Organization du Monitoring",
+              "width": 1920,
+              "height": 1080,
+              "alt": "La vue Organization du Monitoring : toute l'organisation en un seul graphe, puis un zoom sur ses espaces, puis sur une entreprise, ses départements et ses agents",
               "pending": "Organization",
               "src": "/media/monitoring/mo-organization.mp4",
               "poster": "/media/monitoring/mo-organization-poster.webp"
@@ -12824,6 +12834,134 @@
       ]
     }
   },
+  "marketplace_page": {
+    "meta": {
+      "title": "Marketplace d'agents IA : templates et apps gratuits | Agentivity",
+      "description": "Des templates gratuits d'agents, d'équipes et d'automatisations à importer dans votre espace, et des apps IA avec leur code source. Prenez et changez."
+    },
+    "hero": {
+      "h1": "Servez-vous.",
+      "sub": "Des équipes IA, des agents, des automatisations et des apps entières, déjà construits. Tout est gratuit. Prenez, changez, faites-en ce que vous voulez.",
+      "cta": "Ouvrir Synergi",
+      "cta_href": "https://synergi.agentivity.io",
+      "alt": "Synergi, la marketplace d'Agentivity : sa recherche, ses apps IA et ses solutions rangées par métier",
+      "note": "Synergi et les pages des apps sont en anglais."
+    },
+    "doors": [
+      {
+        "href": "#templates",
+        "name": "Templates",
+        "title": "Des équipes, des agents, des automatisations",
+        "body": "Un fichier à importer dans votre espace. Sans code."
+      },
+      {
+        "href": "#apps",
+        "name": "VibeApps",
+        "title": "Des apps entières, avec leur code source",
+        "body": "Du code à copier, à changer et à publier comme le vôtre."
+      }
+    ],
+    "templates": {
+      "h2": "Toute une équipe, dans un fichier.",
+      "sub": "Un Template contient tout : les agents, leurs consignes, les étapes, les tables. Importez-le : il est à vous, et vous le changez avec vos mots.",
+      "team": "Équipe",
+      "inside": "Dans ce fichier",
+      "parts": [
+        "agents IA",
+        "tables de données",
+        "bases de connaissances"
+      ],
+      "see": "Voir ce Template",
+      "how": "Comment l'importer",
+      "how_href": "/fr/docs/getting-started/try-a-ready-made-solution/",
+      "kinds": [
+        {
+          "name": "Agents",
+          "line": "Un agent pour un travail précis."
+        },
+        {
+          "name": "Automatisations",
+          "line": "Chaque étape dans l'ordre, avec l'IA où elle aide et une personne où ça compte."
+        }
+      ],
+      "lines": {
+        "media-content-creator": "Une image finie à partir d'une simple description."
+      },
+      "more": "Voir tous les Templates sur Synergi",
+      "more_href": "https://synergi.agentivity.io/templates"
+    },
+    "apps": {
+      "h2": "Partez d'une app.",
+      "h2_accent": "Ou piquez juste l'idée.",
+      "sub": "Une VibeApp est une vraie app, avec une équipe d'agents derrière. Vous prenez le code de l'app, et son équipe en Template.",
+      "see": "Voir l'app",
+      "code": "Prendre le code",
+      "agents": "agents IA",
+      "items": {
+        "the-cube": {
+          "line": "Posez une question à vos données. L'équipe construit l'analyse.",
+          "alt": "theCube : une question tapée dans le chat, et le tableau de graphiques que l'équipe dessine"
+        },
+        "trip-agency": {
+          "line": "Une agence de voyages où chaque conseiller a toute une équipe.",
+          "alt": "Trip Agency : un conseiller demande un voyage à l'équipe, et l'équipe le prépare"
+        },
+        "momentum": {
+          "line": "Des coachs IA, et un plan qui suit votre semaine.",
+          "alt": "Momentum sur un téléphone : l'accueil, un exercice en 3D et le plan de la semaine"
+        },
+        "shopping-lab": {
+          "line": "Dites ce que vous cherchez. L'équipe compare les magasins.",
+          "alt": "Shopping Lab sur un téléphone : l'écran de départ, le produit choisi par l'équipe et la comparaison"
+        },
+        "market-copilot": {
+          "line": "Interrogez un graphique crypto. L'équipe le lit avec vous.",
+          "note": "Un concept, pas un conseil financier.",
+          "alt": "Market Copilot : un graphique de prix, le plan de l'équipe et le chat à côté"
+        }
+      }
+    },
+    "code": {
+      "words": [
+        "Copiez.",
+        "Changez.",
+        "Signez.",
+        "Vendez."
+      ],
+      "sub": "Le code source de chaque app est public, sous licence MIT. Rien à demander, rien à payer.",
+      "copy": "Copier",
+      "copied": "Copié",
+      "link": "Ouvrir le code sur GitHub"
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "C'est vraiment gratuit ?",
+          "a": "Oui : les Templates, les apps et leur code. Pour les faire tourner, il faut un espace Agentivity et un modèle d'IA, facturé par son fournisseur."
+        },
+        {
+          "q": "Puis-je vendre ce que je fais à partir d'une app ?",
+          "a": "Oui. La licence MIT vous laisse changer le code, y mettre votre marque et le vendre. Il faut seulement garder le texte de la licence avec le code."
+        },
+        {
+          "q": "Faut-il savoir coder ?",
+          "a": "Pas pour un Template : vous le changez dans le Studio, avec vos mots. Pour changer les écrans d'une app, il faut un développeur, ou une IA qui écrit du code."
+        }
+      ]
+    },
+    "end": {
+      "take": {
+        "h2": "Trouvez la vôtre.",
+        "label": "Ouvrir Synergi",
+        "href": "https://synergi.agentivity.io"
+      },
+      "give": {
+        "h2": "Vous en avez créé une ? Partagez-la.",
+        "label": "Comment publier (en anglais)",
+        "href": "/docs/guides/share-a-template/"
+      }
+    }
+  },
   "prompt_studio_page": {
     "_comment": "The Prompt Studio page (/prompt-studio and /fr/prompt-studio), PromptStudioPage.astro, rewritten 2026-12-30 (texts by Content & CRO).",
     "meta": {
@@ -13009,6 +13147,10 @@
     "faq": {
       "h2": "Vos questions avant de tester",
       "items": [
+        {
+          "q": "Que veut dire tester un prompt ?",
+          "a": "Tester un prompt, c'est essayer vos consignes sur de vrais exemples et vérifier les réponses avant que votre agent ne les utilise. Quand vous changez les consignes, vous relancez les mêmes exemples pour voir ce qui s'améliore et ce qui se casse."
+        },
         {
           "q": "Faut-il savoir écrire un prompt ?",
           "a": "Non. Écrivez ce que vous voulez avec vos mots, même en une phrase. Prompt Studio montre ce qui manque et propose une meilleure version."

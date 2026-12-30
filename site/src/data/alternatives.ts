@@ -135,8 +135,8 @@ export const agentivity = {
     { title: 'The Desk and VibeApps', body: 'Colleagues use what you built on the Desk, with a cockpit per department and what waits for their answer. With the SDK, a developer builds your own app with a team of agents behind it.' },
   ],
   shots: [
-    { src: '/media/partners/clips/c5-automations.jpg', video: '/media/partners/clips/c5-automations.mp4', width: 1600, height: 672, alt: 'An automation in the Studio: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there.' },
-    { src: '/media/lp/ai-teams/organization.jpg', video: '/media/lp/ai-teams/organization.mp4', width: 1200, height: 900, alt: 'An AI company in Observation: a chief executive, six departments and their teams of agents, the tasks lighting up as they are done.' },
+    { src: '/media/partners/clips/c5-automations.jpg', video: '/media/partners/clips/c5-automations.mp4', width: 1920, height: 1080, alt: 'An automation in the Studio: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there.' },
+    { src: '/media/lp/ai-teams/organization.jpg', video: '/media/lp/ai-teams/organization.mp4', width: 1920, height: 1080, alt: 'An AI company in Observation: a chief executive, six departments and their agents, then a zoom on the Marketing department.' },
     { src: '/media/alternatives/agentivity-desk.webp', width: 1120, height: 790, alt: "The Marketing cockpit of the Desk: the department's agents, what to make today, what waits for an answer, and the reach of what went out." },
   ] as Figure[],
   shines: [

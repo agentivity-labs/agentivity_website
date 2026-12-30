@@ -1,0 +1,317 @@
+---
+// The Marketplace page (/marketplace and /fr/marketplace). Rebuilt on 2026-12-30 on the founder's remarks: people know what a
+// marketplace is, so the page shows the real one (Synergi, a full-page picture that scrolls in its window), the two
+// things one finds there: the Templates (a team opened, then the agents and the automations) and the AI apps with their
+// own colours and screens, and what one may do with their code. It does not follow the layout of the other product pages.
+// Texts: "marketplace_page" of en.json / fr.json. The screens are those of the app pages (public/media/apps): a new version
+// there shows here too. public/media/marketplace/synergi.webp and synergi-mobile.webp are taken again when Synergi changes.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import VideoAutoplay from './VideoAutoplay.astro';
+import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
+
+const lang: Lang = (Astro.props as { lang?: Lang }).lang ?? 'en';
+const t = useTranslations(lang);
+const p = t.marketplace_page as any;
+const repo = 'https://github.com/agentivity-labs/awesome-ai-vibe-apps';
+const media = '/media/apps';
+
+type App = { id: string; name: string; agents: number; folder: string; video?: string; screen?: string; phones?: string[]; size?: [number, number] };
+const apps: App[] = [
+  { id: 'the-cube', name: 'theCube', agents: 5, folder: 'productivity/the_cube', video: 'the-cube/the-cube', size: [1440, 900] },
+  { id: 'momentum', name: 'Momentum', agents: 5, folder: 'health_and_fitness/momentum', phones: ['momentum/exercise-3d', 'momentum/home', 'momentum/plan-changed'], size: [780, 1688] },
+  { id: 'trip-agency', name: 'Trip Agency', agents: 13, folder: 'travel_and_leisure/trip_agency', video: 'trip-agency/trip-agency', size: [1024, 768] },
+  { id: 'shopping-lab', name: 'Shopping Lab', agents: 9, folder: 'shopping_and_money/shopping_lab', phones: ['shopping-lab/screens/start', 'shopping-lab/screens/results', 'shopping-lab/screens/compare'], size: [750, 1624] },
+  { id: 'market-copilot', name: 'Market Copilot', agents: 5, folder: 'shopping_and_money/market_copilot', screen: 'market-copilot/screens/copilot', size: [1600, 1000] },
+];
+
+// The Templates, as Synergi lists them: their cover there (copied to public/media/marketplace/templates), their line from the
+// catalogue of /solutions/ when they have a page on this site, else from the texts of this page. Only those that work on their
+// own: never the team of an AI app (founder, 2026-12-30), which is taken with its app.
+const cards = (t.use_cases_page as any).catalogue.cards;
+const synergi = (id: string) => `https://synergi.agentivity.io/templates/${id}`;
+const cover = (id: string) => `/media/marketplace/templates/${id}.webp`;
+const line = (id: string, page = id) => p.templates.lines[id] ?? cards[page]?.line;
+const kinds = [
+  [['contract-checker', 'Contract Checker'], ['invoice-clerk', 'Invoice Clerk']],
+  [['expense-checker', 'Expense Checker'], ['cv-screening', 'CV Screening', 'cv-screener'], ['image-creator', 'Image Creator'], ['quote-desk', 'Quote Desk'], ['purchase-request-desk', 'Purchase Request Desk'], ['media-content-creator', 'Media Content Creator']],
+];
+// What the Service Desk file holds, as its page on Synergi says: nine agents, four tables, three knowledge bases.
+const inside = [
+  ['Front Desk Lead', 'IT & Equipment Specialist', 'Accounts & Access Specialist', 'Workplace & HR Specialist', 'Ticket Agent', 'Resolution Lead', 'IT & Equipment Resolution', 'Accounts & Access Resolution', 'Workplace & HR Resolution'],
+  ['Tickets', 'Employees', 'Knowledge Updates', 'Who to call'],
+  ['IT & Equipment', 'Accounts & Access', 'Workplace & HR'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
+---
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} look="editorial">
+
+<SiteHeader lang={lang} />
+
+<main class="mk ed-page ed-band--navy">
+
+  <!-- 1. The real marketplace, in its window -->
+  <section class="ed-wrap mk-hero">
+    <h1>{p.hero.h1}</h1>
+    <div class="mk-hero-side">
+      <p>{p.hero.sub}</p>
+      <div class="mk-act">
+        <a class="ed-btn ed-btn--navy" href={p.hero.cta_href} target="_blank" rel="noopener">{p.hero.cta}</a>
+      </div>
+      {p.hero.note && <p class="mk-small">{p.hero.note}</p>}
+    </div>
+  </section>
+  <a class="mk-window" href={p.hero.cta_href} target="_blank" rel="noopener">
+    <span class="mk-window-bar"><i></i><i></i><i></i><b>synergi.agentivity.io</b></span>
+    <span class="mk-window-view"><picture><source media="(max-width: 700px)" srcset="/media/marketplace/synergi-mobile.webp" width="780" height="8576" /><img src="/media/marketplace/synergi.webp" width="1600" height="5012" alt={p.hero.alt} fetchpriority="high" /></picture></span>
+  </a>
+
+  <!-- 2. The two things one finds there, and where each goes -->
+  <nav class="ed-wrap mk-doors">
+    {p.doors.map((door: any) => <a href={door.href}><span>{door.name} ↓</span><strong>{door.title}</strong><em>{door.body}</em></a>)}
+  </nav>
+
+  <!-- 3. The Templates: one opened to show what the file holds, then the others by kind -->
+  <section class="mk-tpl" id="templates">
+    <div class="ed-wrap">
+      <header class="mk-tpl-head"><h2 class="mk-big">{p.templates.h2}</h2><p>{p.templates.sub}</p></header>
+      <article class="mk-open">
+        <div class="mk-open-main">
+          <img src={cover('service-desk')} width="1400" height="933" alt="" loading="lazy" decoding="async" />
+          <p class="mk-kind">{p.templates.team}</p>
+          <h3>Service Desk</h3>
+          <p>{line('service-desk')}</p>
+          <p class="mk-open-act">
+            <a class="mk-app-btn" href={synergi('service-desk')} target="_blank" rel="noopener">{p.templates.see}</a>
+            <a class="mk-text-link" href={p.templates.how_href}>{p.templates.how} →</a>
+          </p>
+        </div>
+        <div class="mk-open-in">
+          <h4>{p.templates.inside}</h4>
+          <dl>
+            {inside.map((names, i) => <div><dt><b>{names.length}</b> {p.templates.parts[i]}</dt><dd>{names.map((name) => <span>{name}</span>)}</dd></div>)}
+          </dl>
+        </div>
+      </article>
+      {kinds.map((list, i) => (
+        <div class="mk-row">
+          <header><h3>{p.templates.kinds[i].name}</h3><p>{p.templates.kinds[i].line}</p></header>
+          <ul class={`mk-cards mk-cards--${list.length}`}>
+            {list.map(([id, name, page]) => (
+              <li><a href={synergi(id)} target="_blank" rel="noopener"><img src={cover(id)} width="900" height="600" alt="" loading="lazy" decoding="async" /><strong>{name}</strong><span>{line(id, page)}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="mk-tpl-more"><a class="mk-text-link" href={p.templates.more_href} target="_blank" rel="noopener">{p.templates.more} →</a></p>
+    </div>
+  </section>
+
+  <!-- 4. The real apps: each a panel in its own colours, sliding over the one before -->
+  <section class="mk-apps" id="apps">
+    <header class="ed-wrap mk-apps-head"><h2 class="mk-big">{p.apps.h2}<br />{p.apps.h2_accent}</h2><p>{p.apps.sub}</p></header>
+    {apps.map((app) => {
+      const text = p.apps.items[app.id];
+      const [w, h] = app.size!;
+      return (
+        <article class={`mk-app mk-app--${app.id}`}>
+          <div class="mk-app-text">
+            <h3>{app.name}</h3>
+            <p>{text.line}</p>
+            {text.note && <p class="mk-small">{text.note}</p>}
+            <p class="mk-app-tags"><span>{app.agents} {p.apps.agents}</span><span>React</span><span>MIT</span></p>
+            <div class="mk-app-act">
+              <a class="mk-app-btn" href={`${repo}/tree/main/${app.folder}`} target="_blank" rel="noopener">{p.apps.code}</a>
+              <a class="mk-text-link" href={`/apps/${app.id}/`}>{p.apps.see} →</a>
+            </div>
+          </div>
+          {app.phones
+            ? <div class="mk-phones" role="img" aria-label={text.alt}>{app.phones.map((src) => <img src={`${media}/${src}.webp`} width={w} height={h} alt="" loading="lazy" decoding="async" />)}</div>
+            : <div class="mk-screen">
+                {app.video
+                  ? <video muted loop playsinline preload="none" poster={`${media}/${app.video}-poster.webp`} width={w} height={h} aria-label={text.alt} data-autoplay><source src={`${media}/${app.video}.mp4`} type="video/mp4" /></video>
+                  : <img src={`${media}/${app.screen}.webp`} width={w} height={h} alt={text.alt} loading="lazy" decoding="async" />}
+              </div>}
+        </article>
+      );
+    })}
+  </section>
+
+  <!-- 5. What one may do with the code -->
+  <section class="ed-wrap mk-code" id="code">
+    <p class="mk-words">{p.code.words.map((word: string) => <span>{word}</span>)}</p>
+    <div class="mk-code-side">
+      <p>{p.code.sub}</p>
+      <div class="mk-term">
+        <button type="button" data-copy={`git clone ${repo}.git`} data-done={p.code.copied}>{p.code.copy}</button>
+        <code><span>$</span> git clone {repo}.git</code>
+        <ul>{apps.map((app) => <li><a href={`${repo}/tree/main/${app.folder}`} target="_blank" rel="noopener">{app.folder}/</a></li>)}<li><a href={`${repo}/blob/main/LICENSE`} target="_blank" rel="noopener">LICENSE</a></li></ul>
+      </div>
+      <a class="mk-text-link" href={repo} target="_blank" rel="noopener">{p.code.link} →</a>
+    </div>
+  </section>
+
+  <!-- 6. Three plain answers -->
+  <section class="ed-wrap mk-faq" id="faq">
+    {p.faq.items.map((item: { q: string; a: string }) => <div><h3>{item.q}</h3><p>{item.a}</p></div>)}
+  </section>
+
+  <!-- 7. Take one, or give one -->
+  <section class="mk-end" id="cta">
+    <a class="mk-end-take" href={p.end.take.href} target="_blank" rel="noopener"><strong>{p.end.take.h2}</strong><span>{p.end.take.label} →</span></a>
+    <a class="mk-end-give" href={p.end.give.href}><strong>{p.end.give.h2}</strong><span>{p.end.give.label} →</span></a>
+  </section>
+
+</main>
+
+<SiteFooter lang={lang} />
+<VideoAutoplay />
+
+<script is:inline>
+document.querySelectorAll('.mk-term button').forEach((button) => button.addEventListener('click', () => {
+  const label = button.textContent;
+  navigator.clipboard.writeText(button.dataset.copy).then(() => { button.textContent = button.dataset.done; setTimeout(() => { button.textContent = label; }, 1600); });
+}));
+</script>
+
+</Base>
+
+<style>
+.mk { color: #fff; overflow: clip; }
+.mk h1, .mk h2, .mk h3, .mk p { margin: 0; }
+.mk h3, .mk h4 { font-weight: 700; }
+.mk-big { font-size: clamp(38px, 5.2vw, 76px); text-wrap: balance; line-height: 1; letter-spacing: -.04em; font-weight: 700; }
+.mk-small { font-size: 15px; opacity: .7; }
+.mk-text-link { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mk-text-link:hover { text-decoration-thickness: 2px; }
+
+/* 1. Hero: the words on one line with their promise, the window under them as wide as the screen allows. */
+.mk-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 80px); align-items: end; padding-block: clamp(40px, 5vw, 72px) clamp(32px, 4vw, 52px); }
+.mk-hero h1 { font-size: clamp(56px, 8.4vw, 124px); line-height: .92; letter-spacing: -.055em; white-space: nowrap; }
+.mk-hero-side { display: flex; flex-direction: column; gap: 20px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--ed-on-navy); }
+.mk-act { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; color: #fff; }
+.mk-window { display: block; width: min(1480px, 100% - 32px); margin-inline: auto; border: 1px solid #34373E; border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 0 120px rgba(var(--sig-rgb), .28); }
+.mk-window-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; background: #1D2026; }
+.mk-window-bar i { width: 11px; height: 11px; border-radius: 50%; background: #474B54; }
+.mk-window-bar b { margin-left: 12px; font-size: 13px; font-weight: 500; color: var(--ed-on-navy); }
+.mk-window-view { display: block; height: clamp(300px, 48vw, 690px); overflow: hidden; container-type: size; }
+.mk-window-view img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-window-view img { animation: mk-browse 34s ease-in-out 2s infinite alternate; }
+  .mk-window:hover img { animation-play-state: paused; }
+}
+@keyframes mk-browse { 0%, 6% { transform: none; } 94%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+
+/* 2. The two doors, right under the window. */
+.mk-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: clamp(40px, 5vw, 72px); margin-bottom: clamp(56px, 7vw, 104px); }
+.mk-doors a { display: flex; flex-direction: column; gap: 12px; padding: 26px clamp(20px, 3vw, 44px) 6px 0; border-top: 2px solid #fff; color: #fff; text-decoration: none; }
+.mk-doors a + a { padding-left: clamp(20px, 3vw, 44px); padding-right: 0; border-left: 1px solid #34373E; }
+.mk-doors span { font-size: 17px; font-weight: 700; color: var(--sig); }
+.mk-doors strong { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.mk-doors em { font-style: normal; font-size: 18px; line-height: 1.45; color: var(--ed-on-navy); }
+.mk-doors a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* 3. The Templates, on the pale sky of their covers. */
+.mk-tpl { padding-block: clamp(72px, 9vw, 136px); background: #E6EEF9; color: var(--ed-ink); }
+.mk-tpl-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 60px; align-items: end; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
+.mk-open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); margin-top: clamp(32px, 4vw, 56px); border-radius: 18px; overflow: hidden; background: #fff; }
+.mk-open-main img { width: calc(100% + 2 * var(--in)); max-width: none; height: auto; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 12px; }
+.mk-open > div { --in: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; padding: var(--in); font-size: 18px; line-height: 1.45; }
+.mk-open h3 { font-size: clamp(34px, 3.8vw, 54px); line-height: 1; letter-spacing: -.04em; }
+.mk-open-in { border-left: 1px solid var(--ed-line); }
+.mk-open h4 { margin: 0 0 8px; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.03em; }
+.mk-kind { align-self: flex-start; padding: 5px 12px; border-radius: 99px; background: var(--ed-ink); color: #fff; font-size: 14px; font-weight: 700; }
+.mk-open dl { display: flex; flex-direction: column; gap: 32px; margin: 0; }
+.mk-open dt { font-size: 16px; margin-bottom: 7px; }
+.mk-open dt b { font-size: 28px; letter-spacing: -.03em; }
+.mk-open dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.mk-open dd span { padding: 7px 12px; border-radius: 6px; background: #E6EEF9; font-size: 15.5px; line-height: 1.4; }
+.mk-open-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 10px; --app-btn: var(--ed-ink); }
+.mk-row { display: grid; grid-template-columns: minmax(200px, 3fr) minmax(0, 10fr); gap: 24px clamp(24px, 3.5vw, 52px); margin-top: clamp(48px, 6vw, 88px); padding-top: 26px; border-top: 2px solid var(--ed-ink); }
+.mk-row h3 { font-size: clamp(28px, 2.7vw, 38px); line-height: 1.05; letter-spacing: -.035em; margin-bottom: 12px; }
+.mk-row header p { font-size: 17px; line-height: 1.45; color: var(--ed-ink-2); }
+.mk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; margin: 0; padding: 0; list-style: none; }
+.mk-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mk-cards a { display: flex; flex-direction: column; gap: 5px; color: var(--ed-ink-2); font-size: 16px; line-height: 1.42; text-decoration: none; }
+.mk-cards img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 9px; transition: transform .25s; }
+.mk-cards a:hover img { transform: translateY(-4px); }
+.mk-cards strong { font-size: 20px; color: var(--ed-ink); }
+.mk-cards a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.mk-tpl .mk-tpl-more { margin-top: 56px; font-size: 20px; }
+
+/* 4. The apps: panels as tall as the screen, each stopping under the header while the next one slides over it. */
+.mk-apps { padding-top: clamp(88px, 11vw, 168px); }
+.mk-apps-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 60px; align-items: end; padding-bottom: clamp(36px, 5vw, 72px); }
+.mk-apps-head p { font-size: 18px; line-height: 1.5; color: var(--ed-on-navy); }
+.mk-app { position: sticky; top: 68px; display: grid; grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: center; min-height: min(calc(100vh - 68px), 860px); padding: clamp(32px, 4vw, 56px) 0 clamp(32px, 4vw, 56px) max(24px, calc(50vw - 570px)); overflow: hidden; }
+.mk-app-text { display: flex; flex-direction: column; gap: 18px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; }
+.mk-app h3 { font-size: clamp(40px, 5vw, 76px); line-height: .95; letter-spacing: -.045em; font-weight: 700; }
+.mk-app-tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; }
+.mk-app-tags span { padding: 5px 11px; border: 1px solid currentColor; border-radius: 99px; opacity: .8; }
+.mk-app-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 8px; font-size: 17px; }
+.mk-app-btn { padding: 14px 22px; border-radius: 4px; background: var(--app-btn); color: var(--app-btn-on, #fff); font-weight: 700; text-decoration: none; }
+.mk-app-btn:hover { filter: brightness(1.12); }
+.mk-screen { border-radius: 14px 0 0 14px; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, .28); }
+.mk-screen img, .mk-screen video { display: block; width: 100%; height: auto; }
+.mk-phones { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 1.8vw, 28px); padding-right: 24px; }
+.mk-phones img { width: 30%; max-width: 290px; height: auto; border-radius: clamp(16px, 2.2vw, 34px); border: clamp(4px, .5vw, 8px) solid #15151B; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+.mk-phones img:nth-child(1) { transform: translateY(7%); }
+.mk-phones img:nth-child(3) { transform: translateY(-7%); }
+.mk-app--the-cube { background: linear-gradient(115deg, #FF4F79, #FF9A2E); color: #1A0A10; --app-btn: #1A0A10; }
+.mk-app--momentum { background: radial-gradient(circle at 75% 40%, #4B2FA8, #150D33 70%); color: #fff; --app-btn: #8B6CFF; }
+.mk-app--trip-agency { background: linear-gradient(160deg, #0E4A5A, #0B2A3C); color: #fff; --app-btn: #FF6B3D; --app-btn-on: #1C0A03; }
+.mk-app--shopping-lab { background: #E4DFFF; color: #17132E; --app-btn: #5946E0; }
+.mk-app--market-copilot { background: linear-gradient(150deg, #E07B39, #A94A12); color: #160A03; --app-btn: #160A03; }
+
+/* 5. The code. */
+.mk-code { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(96px, 12vw, 180px); }
+.mk-words { display: flex; flex-direction: column; font-size: clamp(44px, 6.4vw, 100px); line-height: 1; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
+.mk-words span:last-child { color: var(--sig); }
+.mk-code-side { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; min-width: 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--ed-on-navy); }
+.mk-term { position: relative; width: 100%; padding: 58px 22px 22px; border: 1px solid #34373E; border-radius: 10px; background: #08090B; font-family: var(--ed-mono); font-size: 14px; line-height: 1.6; color: #fff; }
+.mk-term code { font: inherit; overflow-wrap: anywhere; }
+.mk-term code span { color: var(--sig); }
+.mk-term button { position: absolute; top: 14px; right: 14px; padding: 6px 13px; border: 1px solid #474B54; border-radius: 4px; background: none; color: #fff; font: 600 13px/1.4 inherit; cursor: pointer; }
+.mk-term button:hover { border-color: #fff; }
+.mk-term ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.mk-term li a { color: var(--ed-on-navy); text-decoration: none; }
+.mk-term li a:hover { color: #fff; text-decoration: underline; }
+
+/* 6. The answers, open. */
+.mk-faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 60px); padding-block: clamp(88px, 10vw, 150px); }
+.mk-faq h3 { font-size: 22px; line-height: 1.25; margin-bottom: 12px; }
+.mk-faq p { font-size: 17px; line-height: 1.55; color: var(--ed-on-navy); }
+
+/* 7. Take one, or give one. */
+.mk-end { display: grid; grid-template-columns: 7fr 5fr; }
+.mk-end a { display: flex; flex-direction: column; justify-content: space-between; gap: 60px; min-height: 340px; padding: clamp(28px, 4vw, 56px) max(24px, 4vw); text-decoration: none; font-size: 20px; font-weight: 700; }
+.mk-end strong { font-size: clamp(38px, 5.4vw, 84px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.mk-end a.mk-end-give strong { font-size: clamp(30px, 3.4vw, 52px); }
+.mk-end a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.mk-end-take { background: var(--sig); color: var(--ed-ink); }
+.mk-end-give { background: #fff; color: var(--ed-ink); }
+
+#templates, #apps, #code, #faq { scroll-margin-top: 68px; }
+
+@media (max-width: 900px) {
+  .mk-hero, .mk-code, .mk-apps-head, .mk-tpl-head, .mk-open, .mk-row, .mk-faq, .mk-end { grid-template-columns: minmax(0, 1fr); }
+  .mk-app { position: static; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 44px 0 44px 20px; gap: 32px; }
+  .mk-app-text { padding-right: 20px; }
+  .mk-phones { padding-right: 20px; }
+  .mk-phones img { width: 31%; }
+  .mk-window-view { height: 118vw; max-height: 620px; }
+  .mk-end a { min-height: 220px; }
+  .mk-open-in { border-left: 0; border-top: 1px solid var(--ed-line); }
+}
+@media (max-width: 640px) {
+  .mk-doors, .mk-cards--2 { grid-template-columns: minmax(0, 1fr); }
+  .mk-doors a, .mk-doors a + a { padding: 22px 0; border-left: 0; }
+  .mk-doors a + a { border-top: 1px solid #34373E; }
+  .mk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+}
+</style>

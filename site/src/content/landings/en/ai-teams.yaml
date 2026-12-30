@@ -31,9 +31,9 @@ sections:
     shot:
       src: /media/lp/ai-teams/organization.jpg
       video: /media/lp/ai-teams/organization.mp4
-      width: 1200
-      height: 900
-      alt: "A whole AI organization in the Studio: a chief executive, six departments and their teams"
+      width: 1920
+      height: 1080
+      alt: "A whole AI company in the Studio's Observation view: a chief executive, six departments and their agents, then a zoom on the Marketing department"
 
   - type: sales-statement
     title: Right now,

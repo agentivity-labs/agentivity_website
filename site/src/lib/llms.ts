@@ -68,6 +68,7 @@ const product = [
   ['Knowledge & Data', '/knowledge-and-data/', 'Knowledge Bases and Data Tables for your agents'],
   ['Monitoring', '/monitoring/', 'the tokens, traces and errors of every agent, team and automation, in Business and Enterprise'],
   ['VibeApps', '/vibeapps/', 'applications that adapt to the person, with an AI team behind them'],
+  ['Marketplace', '/marketplace/', 'free Templates of AI teams, agents and automations to import in your workspace and change, and AI apps with their source code (MIT)'],
   ['Assistant', '/assistant/', 'build an agent, a team or an automation by describing it'],
   ['Desk by Agentivity', '/desk/', "your company's AI agents, teams and automations in one place, following your rules; everyone uses the same proven tools instead of building their own"],
   ['For your own projects', '/solutions/your-own-projects/', 'automate your own work and side projects, with AI where it takes judgment'],
