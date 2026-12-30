@@ -12953,7 +12953,53 @@
     }
   },
   "connections_page": {
-    "app_page": { "crumb": "Connexions", "crumbs_label": "Fil d'Ariane", "back": "Voir toutes les connexions", "pair": "{app} et Agentivity", "in_words": "{app}, en ses propres mots", "flow_alt": "L’exemple dessiné en automatisation, étape par étape", "publisher": "Vous éditez {app} ? Dites-nous le cas d’usage à montrer ici.", "publisher_link": "Pour les éditeurs d’applications", "starts": "Lance le travail", "steps": "Ce que vos agents peuvent faire", "ops_title": "Ce que vos agents font dans {app}", "setup": "La mise en place", "clip_h2": "Une automatisation, dans le Studio.", "clip_sub": "Ici une autre automatisation construite dans le Studio : un agent IA note chaque nouveau lead, puis d’autres applications prennent la suite. La vôtre avec {app} se construit de la même façon, étape par étape.", "related": "Connexions liées", "jobs_title": "Des missions pour un agent IA {app}", "job_starts": "Démarre", "job_does": "Fait", "job_approves": "Une personne valide", "job_note": "Bon à savoir", "job_example": "L’exemple ci-dessous, étape par étape.", "see_also": "Voir aussi", "hub": {"in_app":"Dans {app}","start":"Le point de départ","in_tools":"Dans vos outils","tagline":"L’usine à IA dans le cloud","workflow":"Automatisation","kb":"Base de connaissances","kb_sub":"répond avec vos documents","desk":"Desk","desk_card":"Réponse à vérifier","approve":"Approuver","edit":"Modifier","desk_b":"Vous validez","desk_t":"ce que l’agent a préparé.","data":"Data Tables","data_b":"Chaque demande gardée,","data_t":"triée, prête à chercher.","monitoring":"Monitoring","traced":"Tracé","alerts":"Alertes","mon_b":"Chaque exécution tracée ;","mon_t":"une alerte si une étape échoue."} },
+    "app_page": {
+      "crumb": "Connexions",
+      "crumbs_label": "Fil d'Ariane",
+      "back": "Voir toutes les connexions",
+      "pair": "{app} et Agentivity",
+      "in_words": "{app}, en ses propres mots",
+      "flow_alt": "L’exemple dessiné en automatisation, étape par étape",
+      "publisher": "Vous éditez {app} ? Dites-nous le cas d’usage à montrer ici.",
+      "publisher_link": "Pour les éditeurs d’applications",
+      "starts": "Lance le travail",
+      "steps": "Ce que vos agents peuvent faire",
+      "ops_title": "Ce que vos agents font dans {app}",
+      "setup": "La mise en place",
+      "clip_h2": "Une automatisation, dans le Studio.",
+      "clip_sub": "Ici une autre automatisation construite dans le Studio : un agent IA note chaque nouveau lead, puis d’autres applications prennent la suite. La vôtre avec {app} se construit de la même façon, étape par étape.",
+      "related": "Connexions liées",
+      "jobs_title": "Des missions pour un agent IA {app}",
+      "job_starts": "Démarre",
+      "job_does": "Fait",
+      "job_approves": "Une personne valide",
+      "job_note": "Bon à savoir",
+      "job_example": "L’exemple ci-dessous, étape par étape.",
+      "see_also": "Voir aussi",
+      "hub": {
+        "in_app": "Dans {app}",
+        "start": "Le point de départ",
+        "in_tools": "Dans vos outils",
+        "tagline": "L’usine à IA dans le cloud",
+        "workflow": "Automatisation",
+        "kb": "Base de connaissances",
+        "kb_sub": "répond avec vos documents",
+        "desk": "Desk",
+        "desk_card": "Réponse à vérifier",
+        "approve": "Approuver",
+        "edit": "Modifier",
+        "desk_b": "Vous validez",
+        "desk_t": "ce que l’agent a préparé.",
+        "data": "Data Tables",
+        "data_b": "Chaque demande gardée,",
+        "data_t": "triée, prête à chercher.",
+        "monitoring": "Monitoring",
+        "traced": "Tracé",
+        "alerts": "Alertes",
+        "mon_b": "Chaque exécution tracée ;",
+        "mon_t": "une alerte si une étape échoue."
+      }
+    },
     "_comment": "The Connections page (/connections and /fr/connections), refounded on value (2026-11-19): what changes for the customer's teams first, the integrations in sliding rows with \"and many more\", three plain steps, one line of trust. No feature explanation (step or tool, AI models): that is for the docs. The list itself is in src/data/connections.ts.",
     "meta": {
       "title": "Connexions : vos agents IA dans vos applications | Agentivity",
@@ -12961,200 +13007,188 @@
     },
     "hero": {
       "eyebrow": "Connexions",
-      "h1": "Le travail entre vos applications,",
+      "h1": "Le travail entre vos apps,",
       "h1_accent": "fait pour vous.",
-      "sub": "Recopier une commande dans un tableau, mettre à jour un client, prévenir l'équipe : les petites tâches entre vos outils prennent des heures chaque semaine. Connectez vos applications une fois, et vos agents IA s'en chargent, dans les outils que vous utilisez déjà. Vous gardez les décisions.",
+      "sub": "Connectez vos apps une fois. Vos agents IA et vos automatisations font ensuite les petites tâches que vous faites à la main, dans les outils que vous utilisez déjà. Vous gardez les décisions.",
       "cta": "Démarrer l'essai",
+      "secondary": "Trouver votre app",
       "cta_href": "/fr/start/?plan=pro",
-      "secondary": "Voir les applications",
       "secondary_href": "#apps",
-      "loop": {
-        "agent": "Agent IA",
-        "alt": "Un agent IA au milieu des applications avec lesquelles il travaille. Une nouvelle commande Shopify le lance ; il vérifie le paiement dans Stripe, ajoute la commande dans un Google Sheet, met à jour le client dans HubSpot et prévient l'équipe commerciale dans Slack. Puis un ticket Zendesk, puis un rendez-vous pris dans Calendly.",
-        "stories": [
-          {
-            "steps": [
-              {
-                "app": "shopify",
-                "dir": "in",
-                "label": "Nouvelle commande"
-              },
-              {
-                "app": "stripe",
-                "dir": "out",
-                "label": "Vérifier le paiement"
-              },
-              {
-                "app": "googlesheets",
-                "dir": "out",
-                "label": "L'ajouter au tableau"
-              },
-              {
-                "app": "hubspot",
-                "dir": "out",
-                "label": "Mettre à jour le client"
-              },
-              {
-                "app": "slack",
-                "dir": "out",
-                "label": "Prévenir les ventes"
-              }
-            ]
-          },
-          {
-            "steps": [
-              {
-                "app": "zendesk",
-                "dir": "in",
-                "label": "Nouveau ticket"
-              },
-              {
-                "app": "notion",
-                "dir": "out",
-                "label": "Trouver la réponse"
-              },
-              {
-                "app": "jira",
-                "dir": "out",
-                "label": "Ouvrir un bug"
-              },
-              {
-                "app": "zendesk",
-                "dir": "out",
-                "label": "Répondre au client"
-              },
-              {
-                "app": "slack",
-                "dir": "out",
-                "label": "Prévenir le produit"
-              }
-            ]
-          },
-          {
-            "steps": [
-              {
-                "app": "calendly",
-                "dir": "in",
-                "label": "Rendez-vous pris"
-              },
-              {
-                "app": "hubspot",
-                "dir": "out",
-                "label": "Chercher l'entreprise"
-              },
-              {
-                "app": "googledocs",
-                "dir": "out",
-                "label": "Rédiger la note"
-              },
-              {
-                "app": "googlecalendar",
-                "dir": "out",
-                "label": "La joindre au rendez-vous"
-              }
-            ]
-          }
-        ]
-      }
+      "diagram_alt": "Huit vraies apps, et entre elles un agent IA et une automatisation au travail. Ils lisent HubSpot, Google Calendar, Shopify et Zendesk, puis remplissent Notion, Slack, Google Sheets et QuickBooks. Personne ne recopie rien à la main."
+    },
+    "apps": {
+      "eyebrow": "Vos apps",
+      "h2": "Votre app est sûrement là.",
+      "h2_accent": "Cherchez-la.",
+      "sub": "Clients, paiements, documents, messages : choisissez une app, et voyez ce que vos agents peuvent y faire.",
+      "search_placeholder": "Tapez le nom de votre app",
+      "all": "Voir toutes les apps",
+      "empty": "Nous n'avons pas encore de connexion prête pour cette app. Si elle a une API ou un serveur MCP, vous pouvez la connecter vous-même.",
+      "missing": "Il manque une app ?",
+      "missing_link": "Dites-nous laquelle"
+    },
+    "value": {
+      "eyebrow": "Ce que vos connexions vous apportent",
+      "h2": "Vos apps travaillent ensemble.",
+      "h2_accent": "Vous ne faites plus le lien.",
+      "sub": "Ce que vous copiez, cherchez et transmettez d'une app à l'autre, vos agents peuvent le faire.",
+      "items": [
+        {
+          "title": "Du temps pour votre vrai métier",
+          "body": "Les petites tâches entre vos apps n'attendent plus après vous."
+        },
+        {
+          "title": "Moins de fenêtres à ouvrir",
+          "body": "L'agent cherche dans vos apps et vous apporte la réponse."
+        },
+        {
+          "title": "La même info partout",
+          "body": "Ce qui change dans une app est transmis aux autres."
+        },
+        {
+          "title": "Rien à réapprendre pour votre équipe",
+          "body": "Chacun garde ses apps et ses habitudes."
+        }
+      ]
     },
     "teams": {
-      "h2": "Ce qui change pour vos équipes",
-      "sub": "Les mêmes agents IA, au travail là où chaque équipe travaille déjà.",
+      "eyebrow": "Pour chaque métier",
+      "h2": "Chaque équipe garde ses outils.",
+      "h2_accent": "Le travail passe de l'une à l'autre.",
+      "sub": "Choisissez votre métier, et voyez ce que vos agents font à votre place.",
       "items": [
         {
           "team": "Ventes",
-          "title": "Votre CRM est toujours à jour.",
-          "body": "Après chaque appel ou e-mail, l'agent note le compte rendu et la prochaine étape sur le contact. Votre pipeline montre ce qui s'est vraiment passé.",
-          "logos": [
-            "hubspot",
-            "salesforce",
-            "googlecalendar"
-          ]
+          "title": "Un CRM à jour, sans y passer vos soirées.",
+          "points": [
+            "Les nouveaux contacts sont ajoutés pour vous",
+            "Les notes et la prochaine étape sont écrites sur la fiche",
+            "L'historique du client est prêt avant chaque rendez-vous"
+          ],
+          "key": "sales",
+          "alt": "Un agent IA travaille entre les apps : Google Calendar (rendez-vous lus), puis HubSpot (contacts ajoutés) et Google Docs (historique prêt)."
         },
         {
           "team": "Support",
-          "title": "Chaque ticket arrive avec son contexte.",
-          "body": "Qui est le client, ce qu'il a acheté, ce qu'il a déjà demandé : l'agent rassemble tout et prépare la réponse. Votre équipe répond mieux, et plus vite.",
-          "logos": [
-            "zendesk",
-            "intercom",
-            "shopify"
-          ]
+          "title": "La réponse est prête, avec tout le contexte.",
+          "points": [
+            "L'agent retrouve le client et ses commandes",
+            "Il prépare la réponse, et vous l'envoyez",
+            "Un bug part directement dans l'outil de l'équipe produit"
+          ],
+          "key": "support",
+          "alt": "Un agent IA travaille entre les apps : Zendesk (question lue) et Shopify (commandes lues), puis de nouveau Zendesk (réponse prête)."
         },
         {
           "team": "Finance",
-          "title": "Paiements vérifiés, factures classées.",
-          "body": "L'agent rapproche chaque paiement de sa commande et classe la facture. Ce qui ne tombe pas juste va à une personne, jamais corrigé en silence.",
-          "logos": [
-            "stripe",
-            "quickbooks",
-            "xero"
-          ]
+          "title": "Vous ne traitez que les écarts.",
+          "points": [
+            "Les paiements sont rapprochés de leurs commandes",
+            "Les factures sont classées au bon endroit",
+            "Chaque écart est montré à une personne"
+          ],
+          "key": "finance",
+          "alt": "Un agent IA travaille entre les apps : Stripe (paiements lus) et QuickBooks (factures lues), puis Slack (écarts signalés)."
         },
         {
           "team": "Marketing",
-          "title": "Chaque contact est relancé.",
-          "body": "Un formulaire est rempli ou un rendez-vous est pris : l'agent ajoute le contact, envoie le bon e-mail et prévient la bonne personne.",
-          "logos": [
-            "typeform",
-            "mailchimp",
-            "calendly"
-          ]
+          "title": "Chaque nouveau contact a de vos nouvelles.",
+          "points": [
+            "Un formulaire rempli ajoute le contact à votre liste",
+            "Le bon e-mail part ensuite",
+            "La bonne personne de l'équipe est prévenue"
+          ],
+          "key": "marketing",
+          "alt": "Un agent IA travaille entre les apps : Typeform (réponses lues) et Calendly (rendez-vous lus), puis Mailchimp (contacts ajoutés)."
         },
         {
           "team": "Opérations",
-          "title": "Les commandes avancent toutes seules.",
-          "body": "Une nouvelle commande arrive dans le tableau, le client est mis à jour et l'équipe est prévenue, sans que personne ne recopie une ligne.",
-          "logos": [
-            "shopify",
-            "googlesheets",
-            "slack"
-          ]
-        },
-        {
-          "team": "Tout le monde",
-          "title": "Plus personne ne demande où on en est.",
-          "body": "Quand le travail est fait, le résultat est dans le bon canal ou le bon document, à la vue de tous.",
-          "logos": [
-            "slack",
-            "notion",
-            "googledocs"
-          ]
+          "title": "Les commandes avancent, et personne ne les ressaisit.",
+          "points": [
+            "Chaque commande est ajoutée à votre tableau",
+            "La fiche du client est mise à jour",
+            "L'équipe est prévenue dans son canal habituel"
+          ],
+          "key": "operations",
+          "alt": "Un agent IA travaille entre les apps : Shopify (commandes lues), puis Google Sheets (lignes ajoutées) et Slack (équipe prévenue)."
         }
       ]
-    },
-    "apps": {
-      "h2": "Compatible avec les applications que vous utilisez déjà",
-      "sub": "De nouvelles applications arrivent chaque semaine.",
-      "more": "Et bien d’autres…"
-    },
-    "clip": { "h2": "Vos applications, dans un seul workflow.", "sub": "Un vrai workflow construit dans le Studio : un agent IA note chaque nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite.", "alt": "Un workflow dans l’éditeur du Studio : un agent IA note un nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite ; ensuite le catalogue des applications ouvert à côté" },
-    "ask": {
-      "h2": "Besoin d'une autre application ?",
-      "body": "Dites-nous laquelle, et ce que vous voulez que vos agents en fassent.",
-      "cta": "Dites-le-nous"
     },
     "steps": {
-      "h2": "En route en trois étapes",
+      "eyebrow": "Pour commencer",
+      "h2": "Connectez une app. Dites ce qu'il faut faire.",
+      "h2_accent": "L'Assistant construit la suite.",
       "items": [
         {
-          "title": "Connectez vos applications",
-          "body": "Connectez-vous une fois avec votre compte. Une seule connexion Google ouvre Sheets, Docs, Drive et Calendar."
+          "title": "Connectez votre app",
+          "body": "Un guide vous montre quoi faire à chaque étape. Pour Google, vous vous connectez avec votre compte."
         },
         {
-          "title": "Dites ce qu'il vous faut",
-          "body": "Décrivez la tâche avec vos mots. L'Assistant construit l'agent ou l'automatisation pour vous."
+          "title": "Dites ce que vous voulez",
+          "body": "Avec vos mots. L'Assistant vous montre un plan, puis construit l'agent ou l'automatisation."
         },
         {
-          "title": "Laissez faire",
-          "body": "Le travail se fait tout seul, ou quand votre équipe le demande depuis le Desk."
+          "title": "Essayez, puis laissez tourner",
+          "body": "Le travail se lance ensuite tout seul, ou quand votre équipe le demande."
+        }
+      ],
+      "image_alt": "Le Studio, vu en relief : une nouvelle demande arrive chez un agent IA, qui travaille ensuite avec trois apps : HubSpot, Google Sheets et Slack."
+    },
+    "control": {
+      "eyebrow": "Vous gardez la main",
+      "h2": "Vos agents n'ont que les accès",
+      "h2_accent": "que vous leur donnez.",
+      "sub": "Vous pouvez en ajouter ou en retirer à tout moment.",
+      "items": [
+        {
+          "title": "Il commence par lire",
+          "body": "Vous autorisez ensuite chaque type de changement : ajouter, modifier, envoyer ou supprimer."
+        },
+        {
+          "title": "Vos clés restent secrètes",
+          "body": "Elles sont chiffrées, et ne s'affichent plus une fois enregistrées."
+        },
+        {
+          "title": "Vous coupez quand vous voulez",
+          "body": "Supprimez une connexion, et vos agents ne peuvent plus s'en servir."
+        }
+      ],
+      "link": "Comment nous protégeons vos données",
+      "href": "/fr/legal/dpa/"
+    },
+    "faq": {
+      "h2": "Vos questions avant de connecter",
+      "items": [
+        {
+          "q": "Faut-il savoir coder ?",
+          "a": "Non. Un guide vous montre où trouver la clé de votre app, et vous la collez une seule fois. Ensuite, vous choisissez les actions dans une liste, ou vous décrivez le travail à l'Assistant."
+        },
+        {
+          "q": "Et si mon app n'est pas dans la liste ?",
+          "a": "Si elle a une API, vous pouvez la connecter avec son adresse et sa clé. Un agent peut aussi utiliser les outils d'un serveur MCP. Vous pouvez aussi nous dire quelle app il vous faut."
+        },
+        {
+          "q": "Un agent peut-il modifier ou supprimer quelque chose dans mes apps ?",
+          "a": "Seulement si vous l'autorisez. Au début, un agent lit et ne change rien. Vous activez vous-même chaque changement, et vous pouvez demander l'accord d'une personne avant."
+        },
+        {
+          "q": "Que voit Agentivity dans mon compte Google ?",
+          "a": "Vous vous connectez chez Google, donc nous ne voyons jamais votre mot de passe. La connexion sert à Sheets, Docs, Agenda, Drive, Slides, Forms, Contacts et Tasks. Dans Drive, elle ne voit que les fichiers qu'elle crée ou que vous ouvrez avec elle. Elle ne demande jamais Gmail."
+        },
+        {
+          "q": "Que se passe-t-il si une connexion ne marche plus ?",
+          "a": "L'étape qui l'utilise s'arrête et vous dit pourquoi. Vous vous reconnectez ou vous remplacez la clé à un seul endroit, et tout ce qui utilise cette connexion marche de nouveau."
         }
       ]
     },
-    "trust": {
-      "body": "Vous décidez ce qu'un agent peut modifier : au départ, il ne fait que lire. Vos clés restent chiffrées dans votre espace.",
-      "link": "Comment nous protégeons vos données",
-      "href": "/fr/legal/dpa/"
+    "final": {
+      "h2": "Quelle app ouvrez-vous en premier le matin ?",
+      "h2_accent": "Commencez par celle-là.",
+      "sub": "Connectez-la, puis confiez à un agent une tâche que vous y faites à la main.",
+      "button": "Connecter votre première app"
+    },
+    "clip": {
+      "alt": "Un workflow dans l’éditeur du Studio : un agent IA note un nouveau lead, puis HubSpot, Google Sheets, Slack, Notion et Google Calendar prennent la suite ; ensuite le catalogue des applications ouvert à côté"
     },
     "cta": {
       "h2": "Confiez les petites tâches à vos agents IA",

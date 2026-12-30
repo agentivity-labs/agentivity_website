@@ -1,16 +1,15 @@
 ---
-// The Connections page (/connections and /fr/connections), refounded on value (2026-11-19): the promise with an AI agent at work
-// among the apps, what changes for each team, every integration in rows that slide past with "and many more", three plain
-// steps and one line of trust. No feature explanation here (step or tool, AI models): that belongs to the docs. Adding an
-// integration to src/data/connections.ts is all it takes for it to show; the page never counts them. Texts from the
-// "connections_page" block of en.json / fr.json, the marks from src/data/brand-logos.ts (an app without one shows its initial).
+// The Connections page (/connections and /fr/connections), rewritten as a selling page (2026-12-30, texts by Content & CRO):
+// the promise with an AI agent at work among the apps; your app, to look for; what connecting brings (four gains in a
+// mosaic, as on /workflows/); one kind of work at a time; how to start, beside a real automation in the Studio; the access
+// you give; questions; the last call. Adding an integration to src/data/connections.ts is all it takes for it to show; the
+// page never counts them. Texts from the "connections_page" block of en.json / fr.json ("clip" and "cta" there are the
+// pages of each app), the marks from src/data/brand-logos.ts (an app without one shows its initial).
 import Base from '../layouts/Base.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import StartFree from './StartFree.astro';
 import TrialNote from './TrialNote.astro';
-import AppHubLoop from './AppHubLoop.astro';
-import VideoAutoplay from './VideoAutoplay.astro';
 import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { connections, nameOf } from '../data/connections';
 import { brandLogos, brandFiles } from '../data/brand-logos';
@@ -22,14 +21,24 @@ const t = useTranslations(lang);
 const p = t.connections_page as any;
 const mark = (id?: string) => (id ? brandLogos[id] : undefined);
 const file = (id?: string) => (id ? brandFiles[id] : undefined);
-// Every integration (the apps and the AI models), in rows that slide past, as on the home.
+// Every integration (the apps and the AI models): in rows that slide past, and all of them in a list to search.
 const all = connections.filter((item) => item.group !== 'build');
 // An app with a page of its own (src/content/integrations) links to it from its tile.
 const pageOf = await integrationHrefs(lang);
-const ROWS = 6;
+const ROWS = 3;
 const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROWS === r));
+// The hero drawing (an AI agent and an automation at work between eight apps), animated, still with less motion, cut for phones.
+const heroBase = `/media/connections/conn-hero-${lang}`;
+const contact = getLocalePath(lang, '/services') + '#contact';
+// The four gains, in a mosaic of two columns with different heights (the first one large).
+const gainKeys = ['main', 'search', 'same', 'team'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
 ---
-<Base title={p.meta.title} description={p.meta.description} lang={lang} look="editorial">
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} look="editorial">
 
 <SiteHeader lang={lang} ctaHref={p.hero.cta_href} />
 
@@ -37,51 +46,45 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
 
   <!-- 1. The promise, and an agent at work among the apps -->
   <section class="ed-wrap cn-hero">
-    <p class="ed-eyebrow">{p.hero.eyebrow}</p>
-    <h1>{p.hero.h1} <em>{p.hero.h1_accent}</em></h1>
+    <p class="cn-crumb"><a href={getLocalePath(lang, '/how-it-works/')}>{(t.product_pages as any).crumb}</a> · {p.hero.eyebrow}</p>
+    <h1>{p.hero.h1}<br /> <em class="ed-mark">{p.hero.h1_accent}</em></h1>
     <p class="cn-lead">{p.hero.sub}</p>
     <div class="cn-act">
       <a class="ed-btn ed-btn--navy" href={p.hero.cta_href}>{p.hero.cta}</a>
-      <TrialNote lang={lang} />
-      <a class="ed-link" href={p.hero.secondary_href}>{p.hero.secondary}</a>
+      <a class="ed-btn ed-btn--line" href={p.hero.secondary_href}>{p.hero.secondary}</a>
     </div>
-    <div class="cn-hub"><AppHubLoop d={p.hero.loop} /></div>
+    <TrialNote lang={lang} />
+    <figure class="cn-hero-diagram">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset={`${heroBase}-mobile.webp`} width="800" height="1300" />
+        <source media="(prefers-reduced-motion: reduce)" srcset={`${heroBase}.webp`} />
+        <source media="(max-width: 640px)" srcset={`${heroBase}-mobile.svg`} width="800" height="1300" />
+        <img src={`${heroBase}.svg`} width="1600" height="820" alt={p.hero.diagram_alt} />
+      </picture>
+    </figure>
   </section>
 
-  <!-- 2. What changes for each team -->
-  <section class="ed-band--mist">
-    <div class="ed-wrap ed-sec">
-      <header class="ed-sec-head">
-        <h2 class="ed-h2 ed-h2--md">{p.teams.h2}</h2>
-        <p class="ed-sec-sub">{p.teams.sub}</p>
-      </header>
-      <ul class="cn-teams">
-        {p.teams.items.map((item: any) => (
-          <li>
-            <span class="cn-teams-logos">{item.logos.map((id: string) => mark(id) && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark(id)!.d} /></svg>)}</span>
-            <span class="cn-teams-team">{item.team}</span>
-            <strong>{item.title}</strong>
-            <span>{item.body}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 3. Every integration, sliding past, and many more -->
+  <!-- 2. Your app: look for it; the apps slide past until you type -->
   <section class="ed-wrap ed-sec" id="apps">
     <header class="ed-sec-head">
-      <h2 class="ed-h2 ed-h2--md">{p.apps.h2}</h2>
+      <p class="ed-eyebrow">{p.apps.eyebrow}</p>
+      <h2 class="ed-h2">{p.apps.h2} <em>{p.apps.h2_accent}</em></h2>
       <p class="ed-sec-sub">{p.apps.sub}</p>
     </header>
-    <div class="cn-marquee" aria-label={p.apps.h2}>
+    <div class="cn-find">
+      <label class="cn-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <input type="search" placeholder={p.apps.search_placeholder} aria-label={p.apps.search_placeholder} autocomplete="off" />
+      </label>
+      <button type="button" class="ed-btn ed-btn--line cn-all-btn" aria-expanded="false">{p.apps.all}</button>
+    </div>
+    <div class="cn-marquee" aria-hidden="true">
       {rows.map((row) => (
         <div class="cn-marquee-row">
           <ul class="cn-marquee-track">
-            {[...row, ...row].map((item, i) => (
-              <li aria-hidden={i >= row.length ? 'true' : undefined}>
-                {pageOf.get(item.name) && <a class="cn-tile-link" href={pageOf.get(item.name)} tabindex={i >= row.length ? -1 : undefined} aria-label={nameOf(item, lang)}></a>}
-                {mark(item.logo) ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark(item.logo)!.d} /></svg> : file(item.logo) ? <img class="cn-file" src={file(item.logo)} alt="" width="22" height="22" loading="lazy" /> : <b aria-hidden="true">{nameOf(item, lang).charAt(0)}</b>}
+            {[...row, ...row].map((item) => (
+              <li>
+                {mark(item.logo) ? <svg viewBox="0 0 24 24"><path d={mark(item.logo)!.d} /></svg> : file(item.logo) ? <img class="cn-file" src={file(item.logo)} alt="" width="22" height="22" loading="lazy" /> : <b>{nameOf(item, lang).charAt(0)}</b>}
                 <span>{nameOf(item, lang)}</span>
               </li>
             ))}
@@ -89,122 +92,285 @@ const rows = Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROW
         </div>
       ))}
     </div>
-    <p class="cn-more-line"><span>{p.apps.more}</span></p>
-    <div class="cn-ask">
-      <div>
-        <strong>{p.ask.h2}</strong>
-        <span>{p.ask.body}</span>
-      </div>
-      <a class="ed-btn ed-btn--sm ed-btn--line" href={getLocalePath(lang, '/services') + '#contact'}>{p.ask.cta}</a>
+    <ul class="cn-grid" hidden>
+      {all.map((item) => (
+        <li data-name={nameOf(item, lang).toLowerCase()}>
+          {pageOf.get(item.name) && <a class="cn-tile-link" href={pageOf.get(item.name)} aria-label={nameOf(item, lang)}></a>}
+          {mark(item.logo) ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark(item.logo)!.d} /></svg> : file(item.logo) ? <img class="cn-file" src={file(item.logo)} alt="" width="22" height="22" loading="lazy" /> : <b aria-hidden="true">{nameOf(item, lang).charAt(0)}</b>}
+          <span>{nameOf(item, lang)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="cn-empty" hidden>{p.apps.empty}</p>
+    <p class="cn-missing">{p.apps.missing} <a class="ed-link" href={contact}>{p.apps.missing_link}</a></p>
+  </section>
+
+  <!-- 3. What connecting brings: four gains, a large title and one line each -->
+  <section class="ed-band--navy" id="value">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.value.eyebrow}</p>
+        <h2 class="ed-h2">{p.value.h2} <em>{p.value.h2_accent}</em></h2>
+        <p class="ed-sec-sub cn-value-sub">{p.value.sub}</p>
+      </header>
+      <ul class="cn-bento">
+        {p.value.items.map((item: { title: string; body: string }, i: number) => (
+          <li class={`cn-tile cn-tile--${gainKeys[i]}`}>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- 3b. A real workflow among these apps, in the Studio (added 2026-12-09) -->
-  <section class="ed-wrap ed-sec" id="workflow">
-    <header class="ed-sec-head">
-      <h2 class="ed-h2 ed-h2--md">{p.clip.h2}</h2>
-      <p class="ed-sec-sub">{p.clip.sub}</p>
-    </header>
-    <figure class="cn-clip">
-      <video muted loop playsinline preload="none" poster="/media/partners/clips/c5-automations.jpg" width="1600" height="672" aria-label={p.clip.alt} data-autoplay>
-        <source src="/media/partners/clips/c5-automations.mp4" type="video/mp4" />
-      </video>
-    </figure>
-  </section>
-
-  <!-- 4. Three plain steps, and one line of trust -->
-  <section class="ed-band--mist">
+  <!-- 4. One kind of work at a time (tabs; all of them, one under the other, without JavaScript) -->
+  <section class="ed-band--mist" id="teams">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <h2 class="ed-h2 ed-h2--md">{p.steps.h2}</h2>
+        <p class="ed-eyebrow">{p.teams.eyebrow}</p>
+        <h2 class="ed-h2">{p.teams.h2} <em>{p.teams.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.teams.sub}</p>
       </header>
-      <ol class="cn-steps">
+      <div class="cn-tabs" role="tablist" hidden>
+        {p.teams.items.map((item: any, i: number) => (
+          <button type="button" role="tab" id={`cn-tab-${i}`} aria-controls={`cn-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{item.team}</button>
+        ))}
+      </div>
+      <div class="cn-panels">
+        {p.teams.items.map((item: any, i: number) => (
+          <div class="cn-panel" role="tabpanel" id={`cn-panel-${i}`} aria-labelledby={`cn-tab-${i}`}>
+            <div>
+              <p class="cn-panel-team">{item.team}</p>
+              <h3>{item.title}</h3>
+              <ul>{item.points.map((pt: string) => <li>{pt}</li>)}</ul>
+            </div>
+            <img class="cn-panel-img" src={`/media/connections/team-${item.key}-${lang}.svg`} alt={item.alt} width="1920" height="1440" loading="lazy" decoding="async" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. How to start, then a real automation among these apps in the Studio -->
+  <section class="ed-wrap ed-sec" id="steps">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{p.steps.eyebrow}</p>
+      <h2 class="ed-h2">{p.steps.h2} <em>{p.steps.h2_accent}</em></h2>
+    </header>
+    <ol class="cn-steps">
         {p.steps.items.map((step: any, i: number) => (
           <li>
-            <p class="cn-step-n"><span>{i + 1}</span></p>
-            <strong>{step.title}</strong>
-            <span>{step.body}</span>
+            <span class="cn-step-n">{i + 1}</span>
+            <div><strong>{step.title}</strong><span>{step.body}</span></div>
           </li>
         ))}
       </ol>
-      <p class="cn-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-        <span>{p.trust.body} <a class="ed-link" href={p.trust.href}>{p.trust.link}</a></span>
-      </p>
+    <figure class="cn-start-shot">
+      <img src="/media/connections/start-3d.webp" width="2400" height="1395" alt={p.steps.image_alt} loading="lazy" decoding="async" />
+    </figure>
+  </section>
+
+  <!-- 6. The access you give -->
+  <section class="ed-band--navy" id="control">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.control.eyebrow}</p>
+        <h2 class="ed-h2">{p.control.h2} <em>{p.control.h2_accent}</em></h2>
+        <p class="ed-sec-sub cn-value-sub">{p.control.sub}</p>
+      </header>
+      <ul class="cn-control">
+        {p.control.items.map((item: { title: string; body: string }) => (
+          <li><strong>{item.title}</strong><span>{item.body}</span></li>
+        ))}
+      </ul>
+      <p class="cn-control-link"><a class="ed-link" href={p.control.href}>{p.control.link}</a></p>
     </div>
   </section>
 
-  <!-- 5. The last call -->
-  <section class="ed-band--yellow">
+  <!-- 7. Questions -->
+  <section class="ed-wrap ed-sec" id="faq">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2">{p.faq.h2}</h2>
+    </header>
+    <div class="cn-faq">
+      {p.faq.items.map((item: { q: string; a: string }) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 8. The last call -->
+  <section class="ed-band--yellow" id="cta">
     <div class="ed-wrap ed-final">
-      <h2>{p.cta.h2}</h2>
-      <p class="ed-final-sub">{p.cta.sub}</p>
-      <StartFree lang={lang} label={p.cta.button} plan="pro" />
+      <h2>{p.final.h2} <em>{p.final.h2_accent}</em></h2>
+      <p class="ed-final-sub">{p.final.sub}</p>
+      <StartFree lang={lang} label={p.final.button} plan="pro" />
     </div>
   </section>
 
 </main>
 
-<VideoAutoplay />
-
 <SiteFooter lang={lang} />
 
 </Base>
 
+<script>
+  // Your app: typing filters the list of every app (the rows that slide past give way to it); "See all the apps" opens it.
+  const find = document.querySelector<HTMLInputElement>('#apps .cn-search input');
+  const allBtn = document.querySelector<HTMLButtonElement>('#apps .cn-all-btn');
+  const grid = document.querySelector<HTMLElement>('#apps .cn-grid');
+  const marquee = document.querySelector<HTMLElement>('#apps .cn-marquee');
+  const empty = document.querySelector<HTMLElement>('#apps .cn-empty');
+  if (find && allBtn && grid && marquee && empty) {
+    const tiles = [...grid.querySelectorAll<HTMLElement>('li')];
+    let open = false;
+    const show = () => {
+      const q = find.value.trim().toLowerCase();
+      let n = 0;
+      tiles.forEach((li) => { const on = !q || (li.dataset.name ?? '').includes(q); li.hidden = !on; if (on) n++; });
+      const list = open || q !== '';
+      grid.hidden = !list || n === 0;
+      marquee.hidden = list;
+      empty.hidden = !(q !== '' && n === 0);
+      allBtn.setAttribute('aria-expanded', String(open));
+    };
+    find.addEventListener('input', show);
+    allBtn.addEventListener('click', () => { open = !open; show(); });
+  }
+
+  // One kind of work at a time: the tabs show up with JavaScript; without it, every panel stays, one under the other.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#teams [role="tab"]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('#teams [role="tabpanel"]')];
+  if (tabs.length) {
+    tabs[0].parentElement!.hidden = false;
+    const select = (i: number, focus = false) => {
+      tabs.forEach((tab, k) => { tab.setAttribute('aria-selected', String(k === i)); tab.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((panel, k) => { panel.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0);
+  }
+</script>
+
 <style>
-.cn-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding-block: clamp(48px, 7vw, 96px) clamp(48px, 6vw, 80px); }
-.cn-hero h1 { font-family: var(--ed-serif); font-size: clamp(42px, 6vw, 88px); line-height: 1; letter-spacing: -.02em; max-width: 14em; text-wrap: balance; }
-.cn-hero h1 em { display: block; font-style: italic; }
-.cn-lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 40em; text-wrap: balance; }
-.cn-act { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cn-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding-block: clamp(48px, 7vw, 88px) clamp(48px, 6vw, 80px); }
+.cn-crumb { font-size: 14.5px; color: var(--ed-ink-3); }
+.cn-crumb a { color: var(--ed-ink-2); font-weight: 600; }
+.cn-crumb a:hover { color: var(--ed-ink); }
+.cn-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 7.4vw, 112px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.cn-hero h1 em { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cn-lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
+.cn-act { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; justify-content: center; }
 
-/* The hero: the agent among the apps, played on the Studio's dark canvas. */
-.cn-hub { width: 100%; margin-top: 12px; aspect-ratio: 1400 / 600; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(16, 26, 46, .6); }
-@media (max-width: 640px) { .cn-hub { aspect-ratio: 600 / 860; } }
+/* The hero drawing sits on a faint grid that fades out towards the edges, like a corner of the Studio's canvas (as on /workflows/). */
+.cn-hero { isolation: isolate; }
+figure.cn-hero-diagram { position: relative; width: 100%; margin: clamp(20px, 3vw, 40px) 0 0; }
+figure.cn-hero-diagram::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(31, 95, 214, .07) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(31, 95, 214, .07) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); }
+.cn-hero-diagram img { display: block; width: 100%; height: auto; }
 
-/* What changes for each team. */
-.cn-teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.cn-teams li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
-.cn-teams strong { font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--ed-ink); }
-.cn-teams-logos { display: flex; gap: 10px; }
-.cn-teams-logos svg { width: 22px; height: 22px; fill: var(--ed-ink-3); }
-.cn-teams-team { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-ink-3); }
-
-/* The integrations, in rows that slide past (paused under the mouse; standing still, wrapped, for less motion). */
+/* Your app: a search, the rows that slide past, the list of every app. */
+.cn [hidden] { display: none !important; }
+.cn-find { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.cn-search { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid var(--ed-line-2); border-radius: 10px; background: #fff; }
+.cn-search:focus-within { border-color: var(--sig-ink); box-shadow: 0 0 0 3px rgba(77, 141, 255, .2); }
+.cn-search svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ed-ink-3); stroke-width: 2; stroke-linecap: round; }
+.cn-search input:focus, .cn-search input:focus-visible { outline: none; box-shadow: none; }
+.cn-search input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: none; font: inherit; font-size: 17px; color: var(--ed-ink); }
 .cn-marquee { display: flex; flex-direction: column; gap: 10px; }
 .cn-marquee-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.cn-marquee-track { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0 10px 0 0; list-style: none; animation: cn-slide 90s linear infinite; }
+.cn-marquee-track { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0 10px 0 0; list-style: none; animation: cn-slide 120s linear infinite; }
 .cn-marquee-row:nth-child(even) .cn-marquee-track { animation-direction: reverse; }
 .cn-marquee:hover .cn-marquee-track { animation-play-state: paused; }
-.cn-marquee-track li { position: relative; flex: none; display: flex; align-items: center; gap: 10px; width: 200px; min-height: 56px; padding: 10px 14px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; font-weight: 600; color: var(--ed-ink-2); }
+.cn-marquee-track li, .cn-grid li { position: relative; flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--ed-line); font-size: 15.5px; font-weight: 600; color: var(--ed-ink-2); }
+.cn-marquee-track li { width: 200px; }
+.cn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .cn-tile-link { position: absolute; inset: 0; border-radius: inherit; }
 .cn-tile-link:hover { box-shadow: 0 0 0 2px var(--ed-navy); }
-.cn-marquee-track svg { flex: none; width: 22px; height: 22px; fill: var(--ed-ink-3); }
-.cn-marquee-track b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ed-mist); font-size: 13px; color: var(--ed-ink-3); }
+.cn-marquee-track svg, .cn-grid svg { flex: none; width: 22px; height: 22px; fill: var(--ed-ink-3); }
+.cn-marquee-track b, .cn-grid b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ed-mist); font-size: 13px; color: var(--ed-ink-3); }
 .cn-file { flex: none; display: block; width: 22px; height: 22px; object-fit: contain; }
-.cn-more-line { margin-top: clamp(24px, 3vw, 36px); text-align: center; }
-.cn-more-line span { display: inline-block; padding: .05em .35em; background: var(--ed-yellow); color: var(--ed-ink); font-family: var(--ed-serif); font-style: italic; font-size: clamp(36px, 5vw, 64px); line-height: 1.1; }
+.cn-empty { margin: 0; padding: 20px 22px; border-radius: 10px; background: var(--ed-mist); color: var(--ed-ink-2); }
+.cn-missing { margin-top: 24px; color: var(--ed-ink-2); }
 @keyframes cn-slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .cn-marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-  .cn-marquee-track li[aria-hidden] { display: none; }
   .cn-marquee-row { -webkit-mask-image: none; mask-image: none; }
 }
-.cn-clip { margin: 0; overflow: hidden; border-radius: 4px; border: 1px solid var(--ed-line); background: #0B0E13; }
-.cn-clip video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 672; }
-.cn-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 40px; padding: 24px 28px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); }
-.cn-ask div { display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: var(--ed-ink-2); }
-.cn-ask strong { font-size: 19px; color: var(--ed-ink); }
 
-/* Three plain steps, and the line of trust. */
-.cn-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.cn-steps li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
-.cn-steps strong { font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--ed-ink); }
-.cn-step-n span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--ed-navy); color: #fff; font-size: 13px; font-weight: 700; }
-.cn-note { display: flex; align-items: flex-start; gap: 12px; margin-top: 32px; font-size: 16.5px; line-height: 1.55; color: var(--ed-ink-2); }
-.cn-note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--ed-navy); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* What connecting brings: a mosaic on the dark band, two columns of different heights that end level. */
+.cn-value-sub { color: rgba(255, 255, 255, .68); }
+.cn-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "main search" "main search" "main same" "team same" "team same"; grid-auto-rows: minmax(72px, auto); gap: 16px; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.cn-tile { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(22px, 2.4vw, 30px); border-radius: 20px; overflow: hidden; }
+.cn-tile h3 { margin: 0 0 10px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.cn-tile p { margin: 0; font-size: 17px; line-height: 1.45; opacity: .72; }
+.cn-tile--main { grid-area: main; background: var(--sig); color: #fff; }
+.cn-tile--main h3 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -.025em; }
+.cn-tile--main p { font-size: clamp(18px, 1.6vw, 22px); opacity: .9; }
+.cn-tile--search { grid-area: search; background: #fff; color: var(--ed-navy); }
+.cn-tile--same { grid-area: same; background: linear-gradient(160deg, #2D4796, #1C2B63); color: #fff; }
+.cn-tile--team { grid-area: team; background: #E8EFFF; color: var(--ed-navy); }
+@media (max-width: 760px) {
+  .cn-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "search" "same" "team"; }
+  .cn-tile { min-height: 180px; }
+}
+
+/* One kind of work at a time. */
+.cn-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.cn-tabs button { padding: 10px 18px; border: 1px solid var(--ed-line-2); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: var(--ed-ink-2); cursor: pointer; }
+.cn-tabs button[aria-selected="true"] { border-color: var(--ed-navy); background: var(--ed-navy); color: #fff; }
+.cn-tabs button:focus-visible { outline: 2px solid var(--sig-ink); outline-offset: 2px; }
+.cn-panels { display: flex; flex-direction: column; gap: 16px; }
+.cn-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(20px, 2.6vw, 32px); border-radius: 20px; background: #fff; border: 1px solid var(--ed-line); }
+.cn-panel[hidden] { display: none; }
+.cn-panel-team { margin: 0 0 10px; font-family: var(--ed-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sig-ink); }
+.cn-panel h3 { margin: 0 0 18px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.015em; color: var(--ed-ink); }
+.cn-panel ul { margin: 0; padding: 0; list-style: none; }
+.cn-panel li { padding: 12px 0 12px 30px; border-top: 1px solid var(--ed-line); position: relative; font-size: 17px; color: var(--ed-ink-2); }
+.cn-panel li::before { content: "✓"; position: absolute; left: 0; top: 12px; font-weight: 700; color: var(--sig-ink); }
+.cn-panel-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+
+/* How to start, then the Studio in relief at full width. */
+.cn-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.cn-steps li { display: flex; gap: 16px; align-items: flex-start; }
+.cn-steps li div { display: flex; flex-direction: column; gap: 6px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.cn-steps strong { font-size: 21px; color: var(--ed-ink); }
+.cn-step-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--sig); color: #fff; font-size: 15px; font-weight: 700; }
+.cn-start-shot { margin: clamp(28px, 4vw, 48px) 0 0; }
+.cn-start-shot img { display: block; width: 100%; height: auto; }
+
+/* The access you give. */
+.cn-control { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0; list-style: none; }
+.cn-control li { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid var(--sig); font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.cn-control strong { font-size: 22px; color: #fff; }
+.cn-control-link { margin-top: 28px; }
+.cn-control-link a { color: #fff; }
+
+/* Questions. */
+.cn-faq details { border-bottom: 1px solid var(--ed-line-2); }
+.cn-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 21px; font-weight: 700; color: var(--ed-ink); }
+.cn-faq summary::-webkit-details-marker { display: none; }
+.cn-faq summary::after { content: "+"; flex: none; font-family: var(--ed-serif); font-size: 34px; line-height: 1; font-weight: 400; }
+.cn-faq details[open] summary::after { content: "–"; }
+.cn-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
+
+#apps, #value, #teams, #steps, #control, #faq, #cta { scroll-margin-top: 78px; }
 
 @media (max-width: 900px) {
-  .cn-teams, .cn-steps { grid-template-columns: minmax(0, 1fr); }
+  .cn-steps, .cn-panel { grid-template-columns: minmax(0, 1fr); }
+  .cn-control { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 560px) { .cn-faq summary { font-size: 19px; } }
 </style>

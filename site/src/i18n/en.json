@@ -12174,7 +12174,53 @@
     }
   },
 "connections_page": {
-  "app_page": { "crumb": "Connections", "crumbs_label": "Breadcrumb", "back": "See all connections", "pair": "{app} and Agentivity", "in_words": "{app}, in its own words", "flow_alt": "The example drawn as an automation, step by step", "publisher": "Do you make {app}? Tell us the use case you would show here.", "publisher_link": "For app publishers", "starts": "Starts the work", "steps": "Steps your agents can take", "ops_title": "What your agents do in {app}", "setup": "Set it up", "clip_h2": "An automation, in the Studio.", "clip_sub": "Here another automation built in the Studio: an AI agent scores each new lead, then other apps take it from there. Yours with {app} is built the same way, step by step.", "related": "Related connections", "jobs_title": "Jobs for a {app} AI agent", "job_starts": "Starts", "job_does": "Does", "job_approves": "A person approves", "job_note": "Good to know", "job_example": "The example below, drawn step by step.", "see_also": "See also", "hub": {"in_app":"In {app}","start":"Where it starts","in_tools":"In your tools","tagline":"The AI factory in the cloud","workflow":"Automation","kb":"Knowledge base","kb_sub":"answers with your documents","desk":"Desk","desk_card":"Reply to check","approve":"Approve","edit":"Edit","desk_b":"You approve","desk_t":"what the agent drafted.","data":"Data Tables","data_b":"Every request kept,","data_t":"sorted, ready to search.","monitoring":"Monitoring","traced":"Traced","alerts":"Alerts","mon_b":"Each run traced;","mon_t":"an alert if a step fails."} },
+  "app_page": {
+    "crumb": "Connections",
+    "crumbs_label": "Breadcrumb",
+    "back": "See all connections",
+    "pair": "{app} and Agentivity",
+    "in_words": "{app}, in its own words",
+    "flow_alt": "The example drawn as an automation, step by step",
+    "publisher": "Do you make {app}? Tell us the use case you would show here.",
+    "publisher_link": "For app publishers",
+    "starts": "Starts the work",
+    "steps": "Steps your agents can take",
+    "ops_title": "What your agents do in {app}",
+    "setup": "Set it up",
+    "clip_h2": "An automation, in the Studio.",
+    "clip_sub": "Here another automation built in the Studio: an AI agent scores each new lead, then other apps take it from there. Yours with {app} is built the same way, step by step.",
+    "related": "Related connections",
+    "jobs_title": "Jobs for a {app} AI agent",
+    "job_starts": "Starts",
+    "job_does": "Does",
+    "job_approves": "A person approves",
+    "job_note": "Good to know",
+    "job_example": "The example below, drawn step by step.",
+    "see_also": "See also",
+    "hub": {
+      "in_app": "In {app}",
+      "start": "Where it starts",
+      "in_tools": "In your tools",
+      "tagline": "The AI factory in the cloud",
+      "workflow": "Automation",
+      "kb": "Knowledge base",
+      "kb_sub": "answers with your documents",
+      "desk": "Desk",
+      "desk_card": "Reply to check",
+      "approve": "Approve",
+      "edit": "Edit",
+      "desk_b": "You approve",
+      "desk_t": "what the agent drafted.",
+      "data": "Data Tables",
+      "data_b": "Every request kept,",
+      "data_t": "sorted, ready to search.",
+      "monitoring": "Monitoring",
+      "traced": "Traced",
+      "alerts": "Alerts",
+      "mon_b": "Each run traced;",
+      "mon_t": "an alert if a step fails."
+    }
+  },
   "_comment": "The Connections page (/connections and /fr/connections), refounded on value (2026-11-19): what changes for the customer's teams first, the integrations in sliding rows with \"and many more\", three plain steps, one line of trust. No feature explanation (step or tool, AI models): that is for the docs. The list itself is in src/data/connections.ts.",
   "meta": {
     "title": "Connections: The Work Between Your Apps, Done | Agentivity",
@@ -12184,198 +12230,186 @@
     "eyebrow": "Connections",
     "h1": "The work between your apps,",
     "h1_accent": "done for you.",
-    "sub": "Copying an order into a sheet, updating a customer, telling the team: the small jobs between your tools eat hours every week. Connect your apps once, and your AI agents do them, in the tools you already use. You keep the decisions.",
+    "sub": "Connect your apps once. Your AI agents and automations then do the small jobs you do by hand today, in the tools you already use. You keep the decisions.",
     "cta": "Start your trial",
+    "secondary": "Find your app",
     "cta_href": "/start/?plan=pro",
-    "secondary": "See the apps",
     "secondary_href": "#apps",
-    "loop": {
-      "agent": "AI Agent",
-      "alt": "An AI agent among the apps it works with. A new Shopify order starts it; it checks the payment in Stripe, adds the order to a Google Sheet, updates the customer in HubSpot and tells the sales team in Slack. Then a Zendesk ticket, then a meeting booked in Calendly.",
-      "stories": [
-        {
-          "steps": [
-            {
-              "app": "shopify",
-              "dir": "in",
-              "label": "New order"
-            },
-            {
-              "app": "stripe",
-              "dir": "out",
-              "label": "Check the payment"
-            },
-            {
-              "app": "googlesheets",
-              "dir": "out",
-              "label": "Add it to the sheet"
-            },
-            {
-              "app": "hubspot",
-              "dir": "out",
-              "label": "Update the customer"
-            },
-            {
-              "app": "slack",
-              "dir": "out",
-              "label": "Tell the sales team"
-            }
-          ]
-        },
-        {
-          "steps": [
-            {
-              "app": "zendesk",
-              "dir": "in",
-              "label": "New ticket"
-            },
-            {
-              "app": "notion",
-              "dir": "out",
-              "label": "Find the answer"
-            },
-            {
-              "app": "jira",
-              "dir": "out",
-              "label": "Open a bug"
-            },
-            {
-              "app": "zendesk",
-              "dir": "out",
-              "label": "Reply to the customer"
-            },
-            {
-              "app": "slack",
-              "dir": "out",
-              "label": "Warn the product team"
-            }
-          ]
-        },
-        {
-          "steps": [
-            {
-              "app": "calendly",
-              "dir": "in",
-              "label": "Meeting booked"
-            },
-            {
-              "app": "hubspot",
-              "dir": "out",
-              "label": "Look up the company"
-            },
-            {
-              "app": "googledocs",
-              "dir": "out",
-              "label": "Write the briefing"
-            },
-            {
-              "app": "googlecalendar",
-              "dir": "out",
-              "label": "Add it to the meeting"
-            }
-          ]
-        }
-      ]
-    }
+    "diagram_alt": "Eight real apps, and an AI agent and an automation at work between them. They read HubSpot, Google Calendar, Shopify and Zendesk, then fill in Notion, Slack, Google Sheets and QuickBooks. Nobody copies anything by hand."
+  },
+  "apps": {
+    "eyebrow": "Your apps",
+    "h2": "Your app is probably here.",
+    "h2_accent": "Look for it.",
+    "sub": "Customers, payments, documents, messages: choose an app, and see what your agents can do in it.",
+    "search_placeholder": "Type the name of your app",
+    "all": "See all the apps",
+    "empty": "We don't have a ready connection for this app yet. If it has an API or an MCP server, you can connect it yourself.",
+    "missing": "Is an app missing?",
+    "missing_link": "Tell us which one"
+  },
+  "value": {
+    "eyebrow": "What connecting your apps brings you",
+    "h2": "Your apps work together.",
+    "h2_accent": "You are no longer the link.",
+    "sub": "What you copy, search for and pass on between two apps, your agents can now do.",
+    "items": [
+      {
+        "title": "Time for your real job",
+        "body": "The small jobs between your apps no longer wait for you."
+      },
+      {
+        "title": "Fewer windows to open",
+        "body": "The agent searches your apps and brings you the answer."
+      },
+      {
+        "title": "The same information everywhere",
+        "body": "What changes in one app is passed on to the others."
+      },
+      {
+        "title": "Nothing new to learn for your team",
+        "body": "Everyone keeps their apps and their habits."
+      }
+    ]
   },
   "teams": {
-    "h2": "What changes for your teams",
-    "sub": "The same AI agents, working where each team already works.",
+    "eyebrow": "For each kind of work",
+    "h2": "Each team keeps its own tools.",
+    "h2_accent": "The work moves between them.",
+    "sub": "Choose your work, and see what your agents take off your hands.",
     "items": [
       {
         "team": "Sales",
-        "title": "Your CRM is always up to date.",
-        "body": "After each call or email, the agent writes the notes and the next step on the contact. Your pipeline shows what really happened.",
-        "logos": [
-          "hubspot",
-          "salesforce",
-          "googlecalendar"
-        ]
+        "title": "An up-to-date CRM, without evenings spent filling it in.",
+        "points": [
+          "New contacts are added for you",
+          "Notes and the next step are written on the contact",
+          "The customer's history is ready before each meeting"
+        ],
+        "key": "sales",
+        "alt": "An AI agent works between the apps: Google Calendar (meetings read), then HubSpot (contacts added) and Google Docs (history ready)."
       },
       {
         "team": "Support",
-        "title": "Every ticket arrives with its context.",
-        "body": "Who the customer is, what they bought, what they asked before: the agent gathers it and drafts the reply. Your team answers better, and faster.",
-        "logos": [
-          "zendesk",
-          "intercom",
-          "shopify"
-        ]
+        "title": "The answer is ready, with the whole context.",
+        "points": [
+          "The agent finds the customer and their orders",
+          "It drafts the reply, and you send it",
+          "A bug goes straight to the product team's tool"
+        ],
+        "key": "support",
+        "alt": "An AI agent works between the apps: Zendesk (question read) and Shopify (orders read), then Zendesk again (reply ready)."
       },
       {
         "team": "Finance",
-        "title": "Payments checked, invoices filed.",
-        "body": "The agent matches each payment with its order and files the invoice. What does not add up goes to a person, never fixed in silence.",
-        "logos": [
-          "stripe",
-          "quickbooks",
-          "xero"
-        ]
+        "title": "You only handle what doesn't match.",
+        "points": [
+          "Payments are matched with their orders",
+          "Invoices are filed in the right place",
+          "Each difference is shown to a person"
+        ],
+        "key": "finance",
+        "alt": "An AI agent works between the apps: Stripe (payments read) and QuickBooks (invoices read), then Slack (differences shown)."
       },
       {
         "team": "Marketing",
-        "title": "Every lead followed up.",
-        "body": "A form is answered or a meeting is booked: the agent adds the contact, sends the right email and tells the right person.",
-        "logos": [
-          "typeform",
-          "mailchimp",
-          "calendly"
-        ]
+        "title": "Every new contact hears from you.",
+        "points": [
+          "A completed form adds the contact to your list",
+          "The right email goes out next",
+          "The right person on your team is told"
+        ],
+        "key": "marketing",
+        "alt": "An AI agent works between the apps: Typeform (answers read) and Calendly (meetings read), then Mailchimp (contacts added)."
       },
       {
         "team": "Operations",
-        "title": "Orders flow on their own.",
-        "body": "A new order lands in the sheet, the customer is updated and the team is told, without anyone copying a line.",
-        "logos": [
-          "shopify",
-          "googlesheets",
-          "slack"
-        ]
-      },
-      {
-        "team": "Everyone",
-        "title": "Nobody has to ask where things stand.",
-        "body": "When the work is done, the result is in the right channel or the right document, for everyone to see.",
-        "logos": [
-          "slack",
-          "notion",
-          "googledocs"
-        ]
+        "title": "Orders move forward, and nobody types them again.",
+        "points": [
+          "Each order is added to your spreadsheet",
+          "The customer's record is updated",
+          "The team is told in its usual channel"
+        ],
+        "key": "operations",
+        "alt": "An AI agent works between the apps: Shopify (orders read), then Google Sheets (rows added) and Slack (team notified)."
       }
     ]
   },
-  "apps": {
-    "h2": "Works with the apps you already use",
-    "sub": "New apps arrive every week.",
-    "more": "And many more…"
-  },
-  "clip": { "h2": "Your apps, in one workflow.", "sub": "A real workflow built in the Studio: an AI agent scores each new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there.", "alt": "A workflow in the Studio editor: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there; then the catalog of applications open beside it" },
-  "ask": {
-    "h2": "Need another app?",
-    "body": "Tell us which one, and what you want your agents to do with it.",
-    "cta": "Tell us"
-  },
   "steps": {
-    "h2": "Up and running in three steps",
+    "eyebrow": "How to start",
+    "h2": "Connect an app. Say what you need.",
+    "h2_accent": "The Assistant builds the rest.",
     "items": [
       {
-        "title": "Connect your apps",
-        "body": "Sign in once with your account. One Google sign-in opens Sheets, Docs, Drive and Calendar together."
+        "title": "Connect your app",
+        "body": "A guide shows you what to do at each step. For Google, you sign in with your account."
       },
       {
         "title": "Say what you need",
-        "body": "Describe the job in plain words. The Assistant builds the agent or the automation for you."
+        "body": "In your own words. The Assistant shows you a plan, then builds the agent or the automation."
       },
       {
-        "title": "Let it run",
-        "body": "The work happens on its own, or when your team asks for it from the Desk."
+        "title": "Try it, then let it run",
+        "body": "The work then starts by itself, or when your team asks for it."
+      }
+    ],
+    "image_alt": "The Studio, seen in relief: a new request goes to an AI agent, which then works with three apps: HubSpot, Google Sheets and Slack."
+  },
+  "control": {
+    "eyebrow": "You stay in control",
+    "h2": "Your agents only have the access",
+    "h2_accent": "you give them.",
+    "sub": "You can add or remove access at any time.",
+    "items": [
+      {
+        "title": "It reads first",
+        "body": "You then allow each kind of change: add, edit, send or delete."
+      },
+      {
+        "title": "Your keys stay secret",
+        "body": "They are encrypted, and never shown again once saved."
+      },
+      {
+        "title": "You can stop at any time",
+        "body": "Delete a connection, and your agents can no longer use it."
+      }
+    ],
+    "link": "How we protect your data",
+    "href": "/legal/dpa/"
+  },
+  "faq": {
+    "h2": "Questions before you connect",
+    "items": [
+      {
+        "q": "Do I need to know how to code?",
+        "a": "No. A guide shows you where to find the key of your app, and you paste it once. You then choose the actions from a list, or describe the work to the Assistant."
+      },
+      {
+        "q": "What if my app isn't in the list?",
+        "a": "If it has an API, you can connect it with its address and its key. An agent can also use the tools of an MCP server. You can also tell us which app you need."
+      },
+      {
+        "q": "Can an agent change or delete something in my apps?",
+        "a": "Only if you allow it. At first, an agent reads and changes nothing. You turn on each change yourself, and you can ask for a person's approval first."
+      },
+      {
+        "q": "What can Agentivity see in my Google account?",
+        "a": "You sign in with Google, so we never see your password. The connection serves Sheets, Docs, Calendar, Drive, Slides, Forms, Contacts and Tasks. In Drive, it only sees the files it creates or the ones you open with it. It never asks for Gmail."
+      },
+      {
+        "q": "What happens if a connection stops working?",
+        "a": "The step that uses it stops and tells you why. You sign in again or replace the key in one place, and everything that uses this connection works again."
       }
     ]
   },
-  "trust": {
-    "body": "You decide what an agent may change: at first, it only reads. Your keys stay encrypted in your workspace.",
-    "link": "How we protect your data",
-    "href": "/legal/dpa/"
+  "final": {
+    "h2": "Which app do you open first in the morning?",
+    "h2_accent": "Start with that one.",
+    "sub": "Connect it, then give an agent one job you do there by hand.",
+    "button": "Connect your first app"
+  },
+  "clip": {
+    "alt": "A workflow in the Studio editor: an AI agent scores a new lead, then HubSpot, Google Sheets, Slack, Notion and Google Calendar take it from there; then the catalog of applications open beside it"
   },
   "cta": {
     "h2": "Hand the busywork to your AI agents",
