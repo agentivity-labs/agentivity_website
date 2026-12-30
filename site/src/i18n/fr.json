@@ -10940,134 +10940,6 @@
       "h2_accent": "c'est une équipe IA.",
       "sub": "Essayez dans le cloud : rien à installer."
     },
-    "prompt_studio": {
-      "meta": {
-        "title": "Tester un prompt dans Prompt Studio avant de publier | Agentivity",
-        "description": "Tester un prompt sur vos cas enregistrés : chaque version reçoit un score, et vous gardez la meilleure. Les consignes d'un agent font la qualité de son travail."
-      },
-      "hero": {
-        "name": "Prompt Studio",
-        "h1": "De meilleures consignes,",
-        "h1_accent": "de meilleurs agents.",
-        "sub": "Tester un prompt sur les cas que vous avez enregistrés : chaque version reçoit un score, et vous gardez celle qui marche le mieux. Les consignes d'un agent font la qualité de son travail : Prompt Studio vous permet d'y travailler à part.",
-        "secondary": {
-          "label": "Lire le guide",
-          "href": "/fr/docs/prompts/what-prompt-studio-is/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/prompt-studio.mp4",
-          "poster": "/media/prompt-studio.jpg",
-          "width": 1280,
-          "height": 640,
-          "alt": "Un enregistrement de Prompt Studio : un prompt d'une ligne pour une relance de paiement est amélioré en plusieurs essais, chaque essai reçoit une note, la meilleure version remplace le prompt, puis ses cas de test sont exécutés",
-          "caption": "Un prompt d'une ligne, amélioré essai après essai : chaque version reçoit une note, et la meilleure le remplace. Enregistré dans le Studio, accéléré."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "how",
-          "tone": "mist",
-          "eyebrow": "Comment ça marche",
-          "h2": "Écrire, essayer,",
-          "h2_accent": "vérifier, améliorer.",
-          "lead": "Quand le prompt est bon, copiez-le dans les consignes d'un agent ou dans une étape IA d'un workflow.",
-          "steps": [
-            "Écrivez le prompt, avec des emplacements pour les valeurs qui changent",
-            "Essayez-le sur un exemple et lisez la réponse",
-            "Vérifiez-le sur des cas enregistrés, chacun avec la réponse attendue",
-            "Demandez une analyse de ses points forts et faibles, et une meilleure version"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/product/prompt-studio-screen.jpg",
-            "width": 1600,
-            "height": 904,
-            "alt": "Prompt Studio : les onglets Playground et Test Cases, les boutons Run et Analyze, le prompt amélioré dans l'éditeur, l'optimisation à droite avec la note de chaque tour, et les exécutions en bas, notées 2,4 puis 10",
-            "caption": "Prompt Studio, dans le Studio : le prompt au centre, ses réglages à droite, chaque essai dans la console en dessous."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "screen",
-          "eyebrow": "Avec quoi vous travaillez",
-          "h2": "Tout pour bien faire,",
-          "h2_accent": "sur un seul écran.",
-          "items": [
-            {
-              "title": "Playground",
-              "body": "Écrivez le prompt et essayez-le librement."
-            },
-            {
-              "title": "Inputs",
-              "body": "Les valeurs qui changent d'une demande à l'autre, comme un nom ou un montant."
-            },
-            {
-              "title": "Test Cases",
-              "body": "Gardez des cas avec la réponse attendue, et lancez-les tous en une fois."
-            },
-            {
-              "title": "Analyze",
-              "body": "Une analyse du prompt : ce qui marche, ce qui ne marche pas, et une meilleure version."
-            },
-            {
-              "title": "Votre modèle",
-              "body": "Choisissez la connexion au modèle et ses réglages, pour tester avec le modèle qu'utilisera votre agent."
-            },
-            {
-              "title": "Debug console",
-              "body": "L'historique de ce que vous avez lancé, avec le résultat de chaque exécution."
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "use",
-          "eyebrow": "Puis utilisez-le",
-          "h2": "Dans un agent,",
-          "h2_accent": "ou dans un workflow.",
-          "items": [
-            {
-              "title": "Dans un agent",
-              "body": "Collez-le dans les consignes d'un agent.",
-              "link": {
-                "label": "Agents",
-                "href": "/fr/agents/"
-              }
-            },
-            {
-              "title": "Dans un workflow",
-              "body": "Utilisez-le dans une étape IA, parmi vos étapes fixes.",
-              "link": {
-                "label": "Workflows",
-                "href": "/fr/workflows/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Faut-il savoir coder ?",
-            "a": "Non. Vous écrivez avec vos mots. Prompt Studio lance le prompt, le note et propose une meilleure version."
-          },
-          {
-            "q": "Avec quel modèle teste-t-il ?",
-            "a": "La connexion au modèle que vous choisissez dans ses réglages, avec votre propre clé."
-          },
-          {
-            "q": "Les versions précédentes sont-elles gardées ?",
-            "a": "Oui. Vous gardez des versions nommées d'un prompt, et vous pouvez revenir à l'une d'elles."
-          },
-          {
-            "q": "Est-ce gratuit ?",
-            "a": "Vous pouvez l'essayer 14 jours, sans carte. La page des tarifs présente ce que comprend chaque offre."
-          }
-        ]
-      }
-    },
     "knowledge": {
       "meta": {
         "title": "Base de connaissances IA et Data Tables pour vos agents | Agentivity",
@@ -12950,6 +12822,224 @@
           "href": "#control"
         }
       ]
+    }
+  },
+  "prompt_studio_page": {
+    "_comment": "The Prompt Studio page (/prompt-studio and /fr/prompt-studio), PromptStudioPage.astro, rewritten 2026-12-30 (texts by Content & CRO).",
+    "meta": {
+      "title": "Tester un prompt dans Prompt Studio avant de publier | Agentivity",
+      "description": "Tester un prompt avant de le confier à un agent : relancez vos cas enregistrés à chaque changement, comparez les notes, et gardez la meilleure version."
+    },
+    "hero": {
+      "eyebrow": "Prompt Studio",
+      "h1": "De meilleures consignes,",
+      "h1_accent": "de meilleurs agents.",
+      "sub": "Un prompt, c'est ce que vous demandez à une IA. Prompt Studio le teste, trouve ce qui manque et le réécrit, jusqu'à obtenir des consignes prêtes pour votre agent.",
+      "cta": "Démarrer l'essai",
+      "secondary": "Voir comment il s'améliore",
+      "secondary_href": "#improve",
+      "diagram_alt": "Un prompt d'une phrase devient des consignes complètes : le ton, la longueur et quoi faire quand il manque une information s'ajoutent un à un. Sa note monte à chaque fois, puis l'agent IA est prêt."
+    },
+    "why": {
+      "eyebrow": "Pourquoi c'est important",
+      "title": "Même la meilleure IA",
+      "title_em": "ne lit pas dans vos pensées.",
+      "lead": "Une IA plus intelligente devine mieux. Mais elle ne sait toujours pas ce que vous attendez. Dites-le clairement, et toute son intelligence sert le résultat que vous voulez.",
+      "items": [
+        {
+          "title": "Elle connaît le monde, pas votre façon de travailler",
+          "text": "Vos règles, votre ton, ce que vous ferez de la réponse : dites-le-lui, et elle peut en tenir compte."
+        },
+        {
+          "title": "Plusieurs réponses sont justes. Une seule est la vôtre.",
+          "text": "Une demande vague laisse l'IA choisir. Une demande claire lui montre ce que vous attendez."
+        },
+        {
+          "title": "Un travail régulier, même en votre absence",
+          "text": "Votre agent répète la même tâche sans vous. Une consigne claire l'aide à la faire chaque fois de la même façon."
+        },
+        {
+          "title": "Les astuces changent. La clarté reste.",
+          "text": "Les formules magiques ne dureront pas. Dire ce que vous voulez, si, et Prompt Studio vous aide à l'écrire, à le tester et à le noter."
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "Ce que vous y gagnez",
+      "h2": "Vous voyez les erreurs.",
+      "h2_accent": "Avant vos clients.",
+      "sub": "Essayez votre prompt sur de vraies situations tant que c'est un brouillon. Votre agent démarre ensuite avec des consignes que vous avez vérifiées.",
+      "items": [
+        {
+          "title": "Moins de réponses à corriger",
+          "body": "Corrigez le prompt une fois, plutôt que chaque réponse."
+        },
+        {
+          "title": "Une note, pas une impression",
+          "body": "Chaque réponse est notée sur les mêmes points. Vous voyez si votre changement a servi."
+        },
+        {
+          "title": "Ce qui marchait marche encore",
+          "body": "Relancez vos tests après chaque changement, et voyez ce qui a baissé."
+        },
+        {
+          "title": "Pas besoin d'être expert",
+          "body": "Vous savez ce que vous voulez. Prompt Studio vous aide à l'écrire."
+        }
+      ]
+    },
+    "improve": {
+      "eyebrow": "L'amélioration automatique",
+      "h2": "Il teste, il corrige, il recommence.",
+      "h2_accent": "Vous gardez le meilleur.",
+      "sub": "Écrivez votre demande et choisissez le nombre d'essais. Prompt Studio fait le travail, et chaque essai se sert de ce que les précédents ont montré.",
+      "items": [
+        {
+          "title": "Il note chaque réponse",
+          "body": "Votre prompt est lancé sur l'exemple que vous donnez. La réponse est notée sur plusieurs points, comme l'exactitude, le ton et le format."
+        },
+        {
+          "title": "Il trouve ce qui n'a pas marché",
+          "body": "Pour chaque point faible, il relève ce qui était attendu et ce qui est sorti."
+        },
+        {
+          "title": "Il réécrit ce qui est faible",
+          "body": "Il garde ce qui marche déjà, corrige le reste, puis teste à nouveau."
+        },
+        {
+          "title": "Vous appliquez la meilleure version",
+          "body": "Suivez la note, essai après essai. À la fin, appliquez la meilleure version en un clic."
+        }
+      ],
+      "image_alt": "Une boucle en trois étapes : tester, trouver ce qui ne va pas, réécrire. À côté, la note de chaque essai sur une courbe. Le meilleur essai est mis en avant, avec un bouton Appliquer.",
+      "note": "Vous voulez juste un avis ? L'analyse montre ce que votre prompt fait bien, ce qui manque et si c'est grave, avec une meilleure version prête à appliquer."
+    },
+    "test": {
+      "eyebrow": "Vos cas de test",
+      "h2": "Ce qui marche aujourd'hui",
+      "h2_accent": "doit encore marcher demain.",
+      "sub": "En corrigeant un prompt pour une situation, on peut l'abîmer pour une autre. Les cas de test vous le montrent. Chacun garde une situation et la réponse que vous attendez, et vous les relancez après chaque changement.",
+      "items": [
+        {
+          "title": "Gardez les situations qui comptent",
+          "body": "Pour chacune, notez les informations que reçoit votre agent et la réponse que vous voulez."
+        },
+        {
+          "title": "Dites comment juger",
+          "body": "Écrivez vos règles. Un juge IA les suit à chaque test."
+        },
+        {
+          "title": "Lancez tous les tests en un clic",
+          "body": "Chaque situation enregistrée est essayée avec votre prompt, et chaque réponse reçoit sa note."
+        },
+        {
+          "title": "Voyez ce qui a baissé, et pourquoi",
+          "body": "Lisez la réponse à côté de celle que vous attendiez, avec la raison de la note. Les notes précédentes restent là pour comparer."
+        }
+      ],
+      "image_alt": "Quatre cas de test enregistrés sont lancés l'un après l'autre, et chacun reçoit une note. Le moins bien noté s'ouvre : la réponse attendue, la réponse reçue et la raison de la note."
+    },
+    "versions": {
+      "eyebrow": "Vos versions",
+      "h2": "Gardez chaque bonne version.",
+      "h2_accent": "Comparez avant de choisir.",
+      "sub": "Essayez une nouvelle idée sans perdre ce qui marche déjà.",
+      "items": [
+        {
+          "title": "Revenez en arrière quand vous voulez",
+          "body": "Donnez un nom à une version : elle reste telle quelle. Rouvrez-la dès que vous en avez besoin."
+        },
+        {
+          "title": "Voyez ce que chacune a donné",
+          "body": "Chaque version montre sa dernière note et la quantité d'IA utilisée. Parfois, un prompt plus court fait presque aussi bien, avec bien moins."
+        },
+        {
+          "title": "Essayez un autre modèle d'IA",
+          "body": "Lancez les mêmes tests sur un autre modèle de votre connexion. Le juge reste le même : vous pouvez comparer les notes."
+        }
+      ],
+      "image_alt": "Trois versions enregistrées d'un prompt, chacune avec son nom, sa dernière note et la quantité d'IA utilisée. L'une d'elles est choisie."
+    },
+    "control": {
+      "eyebrow": "Vous gardez la main",
+      "h2": "Vos critères.",
+      "h2_accent": "Votre dernier mot.",
+      "sub": "Prompt Studio propose et note. Vous décidez.",
+      "items": [
+        {
+          "title": "Noté sur ce qui compte pour vous",
+          "body": "Ton, longueur, exactitude : écrivez ce que la note doit vérifier."
+        },
+        {
+          "title": "Pas de note sans raison",
+          "body": "Lisez ce qui l'a fait baisser, et ouvrez l'essai pour en voir chaque étape."
+        },
+        {
+          "title": "Amélioré seulement si vous le dites",
+          "body": "Une meilleure version est une proposition. Elle remplace votre prompt quand vous l'appliquez."
+        }
+      ],
+      "image_alt": "Vos règles, le ton, la longueur et l'exactitude, sont vérifiées une à une, et donnent ensemble la note."
+    },
+    "use": {
+      "eyebrow": "Puis utilisez-le",
+      "h2": "Votre prompt est prêt.",
+      "h2_accent": "Mettez-le au travail.",
+      "sub": "Copiez-le là où le travail se fait.",
+      "items": [
+        {
+          "title": "Dans un agent",
+          "body": "Il devient les consignes que l'agent suit à chaque demande.",
+          "link": {
+            "label": "Agents",
+            "href": "/fr/agents/"
+          }
+        },
+        {
+          "title": "Dans une automatisation",
+          "body": "Il guide l'étape où l'IA lit, écrit ou trie. Fixez aussi le format de la réponse, et l'étape suivante peut s'en servir.",
+          "link": {
+            "label": "Automatisations",
+            "href": "/fr/workflows/"
+          }
+        }
+      ],
+      "image_alt": "Un prompt terminé va à deux endroits : un agent IA, et l'étape IA d'une automatisation."
+    },
+    "faq": {
+      "h2": "Vos questions avant de tester",
+      "items": [
+        {
+          "q": "Faut-il savoir écrire un prompt ?",
+          "a": "Non. Écrivez ce que vous voulez avec vos mots, même en une phrase. Prompt Studio montre ce qui manque et propose une meilleure version."
+        },
+        {
+          "q": "Qu'est-ce qu'un cas de test ?",
+          "a": "Une situation que vous enregistrez, avec la réponse que vous attendez. Elle vous permet de vérifier votre prompt après chaque changement, sans tout retaper."
+        },
+        {
+          "q": "L'amélioration automatique utilise-t-elle mes cas de test ?",
+          "a": "Non. Elle travaille sur un exemple. Quand vous avez appliqué la nouvelle version, lancez vos cas de test pour la vérifier sur toutes vos autres situations."
+        },
+        {
+          "q": "Puis-je améliorer un agent que j'ai déjà ?",
+          "a": "Oui. Copiez ses consignes dans Prompt Studio, testez-les, améliorez-les, puis remettez-les dans l'agent."
+        },
+        {
+          "q": "Qui donne la note ?",
+          "a": "Un modèle d'IA, selon les règles que vous avez écrites, ou les nôtres si vous n'en avez pas. Servez-vous de la note pour comparer, et lisez les réponses avant de décider."
+        },
+        {
+          "q": "Quel modèle d'IA utilise-t-il ?",
+          "a": "Celui que vous connectez avec votre propre clé. Chaque essai est une demande envoyée à ce modèle : commencez donc par quelques essais."
+        }
+      ]
+    },
+    "cta": {
+      "h2": "Votre agent peut mieux faire.",
+      "h2_accent": "Montrez-lui comment.",
+      "sub": "Prenez la réponse que vous corrigez le plus souvent, et commencez par son prompt.",
+      "button": "Améliorer votre premier prompt"
     }
   },
   "connections_page": {

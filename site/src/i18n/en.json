@@ -10820,134 +10820,6 @@
       "h2_accent": "is an AI team.",
       "sub": "Try it in the cloud: nothing to install."
     },
-    "prompt_studio": {
-      "meta": {
-        "title": "Prompt Testing in Prompt Studio, Before You Publish | Agentivity",
-        "description": "Prompt testing for your agents' instructions: try each version on the cases you saved, compare the scores, and keep the one that works best."
-      },
-      "hero": {
-        "name": "Prompt Studio",
-        "h1": "Better instructions,",
-        "h1_accent": "better agents.",
-        "sub": "Prompt testing on the cases you saved: each version gets a score, and you keep the one that works best. The instructions of an agent decide how well it works, so Prompt Studio lets you work on them by themselves.",
-        "secondary": {
-          "label": "Read the guide",
-          "href": "/docs/prompts/what-prompt-studio-is/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/prompt-studio.mp4",
-          "poster": "/media/prompt-studio.jpg",
-          "width": 1280,
-          "height": 640,
-          "alt": "A recording of Prompt Studio: a one-line prompt for a payment reminder is improved over several tries, each try gets a score, the best version replaces the prompt, then its test cases run",
-          "caption": "A one-line prompt, improved try after try: each version gets a score, and the best one replaces it. Recorded in the Studio, played faster."
-        }
-      },
-      "blocks": [
-        {
-          "type": "steps",
-          "id": "how",
-          "tone": "mist",
-          "eyebrow": "How it works",
-          "h2": "Write, try,",
-          "h2_accent": "check, improve.",
-          "lead": "When the prompt is good, copy it into the instructions of an agent or into an AI step of a workflow.",
-          "steps": [
-            "Write the prompt, with places for the values that change",
-            "Try it on an example and read the answer",
-            "Check it against cases you saved, each with the answer you expect",
-            "Ask for an analysis of its strong and weak points, and for a better version"
-          ],
-          "media": {
-            "kind": "image",
-            "src": "/media/product/prompt-studio-screen.jpg",
-            "width": 1600,
-            "height": 904,
-            "alt": "Prompt Studio: the tabs Playground and Test Cases, the buttons Run and Analyze, the improved prompt in the editor, the optimization on the right with its score for each round, and the executions at the bottom, scored 2.4 then 10",
-            "caption": "Prompt Studio, in the Studio: the prompt in the middle, its settings on the right, every try in the console below."
-          }
-        },
-        {
-          "type": "cards",
-          "id": "screen",
-          "eyebrow": "What you work with",
-          "h2": "Everything to get it right,",
-          "h2_accent": "on one screen.",
-          "items": [
-            {
-              "title": "Playground",
-              "body": "Write the prompt and try it freely."
-            },
-            {
-              "title": "Inputs",
-              "body": "The values that change from one request to the next, such as a name or an amount."
-            },
-            {
-              "title": "Test cases",
-              "body": "Keep cases with the answer you expect, and run them all at once."
-            },
-            {
-              "title": "Analyze",
-              "body": "An analysis of the prompt: what works, what does not, and a better version."
-            },
-            {
-              "title": "Your model",
-              "body": "Choose the model connection and its settings, to test with the model your agent will use."
-            },
-            {
-              "title": "Debug console",
-              "body": "The history of what you ran, with the output of each execution."
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "use",
-          "eyebrow": "Then use it",
-          "h2": "In an agent,",
-          "h2_accent": "or in a workflow.",
-          "items": [
-            {
-              "title": "In an agent",
-              "body": "Paste it into the instructions of an agent.",
-              "link": {
-                "label": "Agents",
-                "href": "/agents/"
-              }
-            },
-            {
-              "title": "In a workflow",
-              "body": "Use it in an AI step, among your fixed steps.",
-              "link": {
-                "label": "Workflows",
-                "href": "/workflows/"
-              }
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Do I need to code?",
-            "a": "No. You write in plain words. Prompt Studio runs the prompt, scores it and proposes a better version."
-          },
-          {
-            "q": "Which model does it test with?",
-            "a": "The model connection you choose in its settings, with your own key."
-          },
-          {
-            "q": "Are earlier versions kept?",
-            "a": "Yes. You keep named versions of a prompt, and can go back to one."
-          },
-          {
-            "q": "Is it free?",
-            "a": "You can try it for 14 days, no card. The pricing page lists what each plan includes."
-          }
-        ]
-      }
-    },
     "knowledge": {
       "meta": {
         "title": "AI Knowledge Base and Data Tables for Your Agents | Agentivity",
@@ -12173,6 +12045,224 @@
       ]
     }
   },
+"prompt_studio_page": {
+  "_comment": "The Prompt Studio page (/prompt-studio and /fr/prompt-studio), PromptStudioPage.astro, rewritten 2026-12-30 (texts by Content & CRO).",
+  "meta": {
+    "title": "Prompt Testing in Prompt Studio, Before You Publish | Agentivity",
+    "description": "Prompt testing for your agents' instructions: run your saved cases after every change, compare the scores, and keep the version that works best."
+  },
+  "hero": {
+    "eyebrow": "Prompt Studio",
+    "h1": "Better instructions,",
+    "h1_accent": "better agents.",
+    "sub": "A prompt is what you ask an AI to do. Prompt Studio tests it, finds what is missing and rewrites it, until you have instructions ready for your agent.",
+    "cta": "Start your trial",
+    "secondary": "See how it improves",
+    "secondary_href": "#improve",
+    "diagram_alt": "A one-sentence prompt becomes full instructions: the tone, the length and what to do when information is missing are added one by one. Its score rises each time, then the AI agent is ready."
+  },
+  "why": {
+    "eyebrow": "Why it matters",
+    "title": "Even the smartest AI",
+    "title_em": "can't read your mind.",
+    "lead": "A smarter AI makes better guesses. But it still doesn't know what you expect. Say it clearly, and all its intelligence works for the result you want.",
+    "items": [
+      {
+        "title": "It knows the world, not the way you work",
+        "text": "Your rules, your tone, what you will do with the answer: tell it, and it can use them."
+      },
+      {
+        "title": "Several answers are right. Only one is yours.",
+        "text": "A vague request lets the AI choose. A clear one shows it what you expect."
+      },
+      {
+        "title": "Steady work, even when you're not there",
+        "text": "Your agent repeats the same task without you. A clear instruction helps it do the task the same way each time."
+      },
+      {
+        "title": "Tricks change. Clarity stays.",
+        "text": "Magic formulas won't last. Saying what you want will, and Prompt Studio helps you say it, test it and score it."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "What you gain",
+    "h2": "You see the mistakes.",
+    "h2_accent": "Before your customers do.",
+    "sub": "Try your prompt on real situations while it is still a draft. Your agent then starts with instructions that you have checked.",
+    "items": [
+      {
+        "title": "Fewer answers to correct",
+        "body": "Fix the prompt once, rather than every answer."
+      },
+      {
+        "title": "A score, not an impression",
+        "body": "Each answer is scored on the same points. You see if your change helped."
+      },
+      {
+        "title": "What worked still works",
+        "body": "Run your tests again after each change, and see what got worse."
+      },
+      {
+        "title": "No need to be an expert",
+        "body": "You know what you want. Prompt Studio helps you write it."
+      }
+    ]
+  },
+  "improve": {
+    "eyebrow": "Automatic improvement",
+    "h2": "It tests, corrects and starts again.",
+    "h2_accent": "You keep the best.",
+    "sub": "Write your request and choose the number of rounds. Prompt Studio does the work, and each round uses what the last ones showed.",
+    "items": [
+      {
+        "title": "It scores every answer",
+        "body": "Your prompt runs on the example you give. The answer is scored on several points, such as accuracy, tone and format."
+      },
+      {
+        "title": "It finds what went wrong",
+        "body": "For each weak point, it notes what was expected and what came out."
+      },
+      {
+        "title": "It rewrites what is weak",
+        "body": "It keeps what already works, corrects the rest, then tests again."
+      },
+      {
+        "title": "You apply the best version",
+        "body": "Follow the score, round after round. When it is done, apply the best version in one click."
+      }
+    ],
+    "image_alt": "A loop in three steps: test, find what is wrong, rewrite. Beside it, the score of each round on a curve. The best round is highlighted, with an Apply button.",
+    "note": "Just want advice? The analysis shows what your prompt does well, what is missing and how serious it is, with a better version ready to apply."
+  },
+  "test": {
+    "eyebrow": "Your test cases",
+    "h2": "What works today",
+    "h2_accent": "must still work tomorrow.",
+    "sub": "When you correct a prompt for one situation, you can break it for another. Test cases show you. Each one holds a situation and the answer you expect, and you run them again after every change.",
+    "items": [
+      {
+        "title": "Save the situations that matter",
+        "body": "For each one, note the information your agent receives and the answer you want."
+      },
+      {
+        "title": "Say how to judge",
+        "body": "Write your rules. An AI judge follows them for every test."
+      },
+      {
+        "title": "Run them all in one click",
+        "body": "Every saved situation is tried with your prompt, and each answer gets its score."
+      },
+      {
+        "title": "See what got worse, and why",
+        "body": "Read the answer beside the one you expected, with the reason for the score. Earlier scores stay there to compare."
+      }
+    ],
+    "image_alt": "Four saved test cases run one after the other, and each gets a score. The lowest one opens: the answer you expected, the answer received, and the reason for the score."
+  },
+  "versions": {
+    "eyebrow": "Your versions",
+    "h2": "Keep every good version.",
+    "h2_accent": "Compare before you choose.",
+    "sub": "Try a new idea without losing what already works.",
+    "items": [
+      {
+        "title": "Go back when you want",
+        "body": "Give a version a name, and it stays as it is. Open it again whenever you need it."
+      },
+      {
+        "title": "See how each one did",
+        "body": "Each version shows its latest score and how much AI it used. Sometimes a shorter prompt does almost as well, with much less."
+      },
+      {
+        "title": "Try another AI model",
+        "body": "Run the same tests on another model of your connection. The judge stays the same, so you can compare the scores."
+      }
+    ],
+    "image_alt": "Three saved versions of a prompt, each with its name, its latest score and the AI it used. One is chosen."
+  },
+  "control": {
+    "eyebrow": "You stay in control",
+    "h2": "Your criteria.",
+    "h2_accent": "Your final say.",
+    "sub": "Prompt Studio suggests and scores. You decide.",
+    "items": [
+      {
+        "title": "Scored on what matters to you",
+        "body": "Tone, length, accuracy: write what the score must check."
+      },
+      {
+        "title": "No score without a reason",
+        "body": "Read what lowered it, and open the run to see each step."
+      },
+      {
+        "title": "Improved only when you say so",
+        "body": "A better version is a suggestion. It replaces your prompt when you apply it."
+      }
+    ],
+    "image_alt": "Your rules, tone, length and accuracy, are each checked, and together they give the score."
+  },
+  "use": {
+    "eyebrow": "Then use it",
+    "h2": "Your prompt is ready.",
+    "h2_accent": "Put it to work.",
+    "sub": "Copy it to the place where the work is done.",
+    "items": [
+      {
+        "title": "In an agent",
+        "body": "It becomes the instructions the agent follows for each request.",
+        "link": {
+          "label": "Agents",
+          "href": "/agents/"
+        }
+      },
+      {
+        "title": "In an automation",
+        "body": "It guides the step where the AI reads, writes or sorts. Set the format of the answer too, and the next step can use it.",
+        "link": {
+          "label": "Automations",
+          "href": "/workflows/"
+        }
+      }
+    ],
+    "image_alt": "One finished prompt goes to two places: an AI agent, and the AI step of an automation."
+  },
+  "faq": {
+    "h2": "Questions before you test",
+    "items": [
+      {
+        "q": "Do I need to know how to write a prompt?",
+        "a": "No. Write what you want in your own words, even in one sentence. Prompt Studio shows what is missing and suggests a better version."
+      },
+      {
+        "q": "What is a test case?",
+        "a": "A situation that you save, with the answer you expect. It lets you check your prompt again after each change, without typing everything again."
+      },
+      {
+        "q": "Does the automatic improvement use my test cases?",
+        "a": "No. It works on one example. When you have applied the new version, run your test cases to check it on all your other situations."
+      },
+      {
+        "q": "Can I improve an agent I already have?",
+        "a": "Yes. Copy its instructions into Prompt Studio, test and improve them, then put them back in the agent."
+      },
+      {
+        "q": "Who gives the score?",
+        "a": "An AI model, following the rules you wrote, or ours if you wrote none. Use the score to compare versions, and read the answers yourself before you decide."
+      },
+      {
+        "q": "Which AI model does it use?",
+        "a": "The one you connect with your own key. Each try is a request to that model, so start with a few rounds."
+      }
+    ]
+  },
+  "cta": {
+    "h2": "Your agent can do better.",
+    "h2_accent": "Show it how.",
+    "sub": "Take the answer you correct most often, and start with its prompt.",
+    "button": "Improve your first prompt"
+  }
+},
 "connections_page": {
   "app_page": {
     "crumb": "Connections",

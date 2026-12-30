@@ -1,0 +1,254 @@
+---
+// The Prompt Studio page (/prompt-studio and /fr/prompt-studio), rewritten as a selling page (2026-12-30, texts by Content &
+// CRO): the promise with a drawing of a prompt that gets better; what testing brings (four gains in a mosaic, as on
+// /workflows/ and /connections/); improve a prompt; test it; you decide what a good answer is; then use it; questions; the
+// last call. Texts from the "prompt_studio_page" block of en.json / fr.json, visuals from public/media/prompt-studio/.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import StartFree from './StartFree.astro';
+import TrialNote from './TrialNote.astro';
+import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
+
+const lang: Lang = (Astro.props as { lang?: Lang }).lang ?? 'en';
+const t = useTranslations(lang);
+const p = t.prompt_studio_page as any;
+const dir = '/media/prompt-studio';
+// A drawing of a section, in the reader's language: animated (SVG), standing still and finished with less motion (WebP).
+const shot = (id: string) => ({ svg: `${dir}/ps-${id}-${lang}.svg`, still: `${dir}/ps-${id}-${lang}.webp` });
+const heroBase = `${dir}/ps-hero-${lang}`;
+const gainKeys = ['main', 'side', 'tall', 'low'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
+type Item = { title: string; body: string; link?: { label: string; href: string } };
+---
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} ogImage={`/og/prompt-studio-${lang}.png`} look="editorial">
+
+<SiteHeader lang={lang} />
+
+<main class="ps ed-page">
+
+  <!-- 1. The promise, and a prompt that gets better -->
+  <section class="ed-wrap ps-hero">
+    <p class="ps-crumb"><a href={getLocalePath(lang, '/how-it-works/')}>{(t.product_pages as any).crumb}</a> · {p.hero.eyebrow}</p>
+    <h1>{p.hero.h1}<br /> <em class="ed-mark">{p.hero.h1_accent}</em></h1>
+    <p class="ps-lead">{p.hero.sub}</p>
+    <div class="ps-act">
+      <a class="ed-btn ed-btn--navy" href={getLocalePath(lang, '/start/')}>{p.hero.cta}</a>
+      <a class="ed-btn ed-btn--line" href={p.hero.secondary_href}>{p.hero.secondary}</a>
+    </div>
+    <TrialNote lang={lang} />
+    <figure class="ps-hero-diagram">
+      <picture>
+          <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset={`${heroBase}-mobile.webp`} width="800" height="1160" />
+          <source media="(prefers-reduced-motion: reduce)" srcset={`${heroBase}.webp`} />
+          <source media="(max-width: 640px)" srcset={`${heroBase}-mobile.svg`} width="800" height="1160" />
+          <img src={`${heroBase}.svg`} width="1600" height="820" alt={p.hero.diagram_alt} />
+        </picture>
+    </figure>
+  </section>
+
+  <!-- 1b. Why instructions will always matter, even with a smarter AI: large text, four numbered points -->
+  <section class="ed-wrap ed-sec ps-why" id="why">
+    <header class="ps-why-head">
+      <p class="ed-eyebrow">{p.why.eyebrow}</p>
+      <h2 class="ed-h2">{p.why.title} <em>{p.why.title_em}</em></h2>
+      <p class="ps-why-lead">{p.why.lead}</p>
+    </header>
+    <ol class="ps-why-list">
+      {p.why.items.map((item: { title: string; text: string }, i: number) => (
+        <li><span class="ps-why-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 2. What testing brings: four gains, a large title and one line each -->
+  <section class="ed-band--navy" id="value">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.value.eyebrow}</p>
+        <h2 class="ed-h2">{p.value.h2} <em>{p.value.h2_accent}</em></h2>
+        <p class="ed-sec-sub ps-on-dark">{p.value.sub}</p>
+      </header>
+      <ul class="ps-bento">
+        {p.value.items.map((item: Item, i: number) => (
+          <li class={`ps-tile ps-tile--${gainKeys[i]}`}><h3>{item.title}</h3><p>{item.body}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Improve, 4. Test, 5. Versions: the text on one side, what it looks like on the other -->
+  {['improve', 'test', 'versions'].map((key, k) => (
+    <section class:list={[{ 'ed-band--mist': k !== 1 }]} id={key}>
+      <div class:list={['ed-wrap ed-sec ps-split', { 'ps-split--flip': k === 1 }]}>
+        <div class="ps-split-text">
+          <p class="ed-eyebrow">{p[key].eyebrow}</p>
+          <h2 class="ed-h2 ed-h2--md">{p[key].h2} <em>{p[key].h2_accent}</em></h2>
+          <p class="ed-sec-sub">{p[key].sub}</p>
+          <ol class="ps-points">
+            {p[key].items.map((item: Item, i: number) => (
+              <li><span class="ps-n">{i + 1}</span><div><strong>{item.title}</strong><span>{item.body}</span></div></li>
+            ))}
+          </ol>
+          {p[key].note && <p class="ps-note">{p[key].note}</p>}
+        </div>
+        <figure class="ps-shot">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset={shot(key).still} /><img src={shot(key).svg} width="960" height="720" alt={p[key].image_alt} loading="lazy" decoding="async" /></picture>
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <!-- 5. You decide what a good answer is -->
+  <section class="ed-band--navy" id="control">
+    <div class="ed-wrap ed-sec ps-split">
+      <div class="ps-split-text">
+        <p class="ed-eyebrow">{p.control.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{p.control.h2} <em>{p.control.h2_accent}</em></h2>
+        <p class="ed-sec-sub ps-on-dark">{p.control.sub}</p>
+        <ul class="ps-control">
+          {p.control.items.map((item: Item) => <li><strong>{item.title}</strong><span>{item.body}</span></li>)}
+        </ul>
+      </div>
+      <figure class="ps-shot">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset={shot('control').still} /><img src={shot('control').svg} width="960" height="720" alt={p.control.image_alt} loading="lazy" decoding="async" /></picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. Then use it, in an agent or in an automation -->
+  <section class="ed-band--mist" id="use">
+    <div class="ed-wrap ed-sec ps-split ps-split--flip">
+      <div class="ps-split-text">
+        <p class="ed-eyebrow">{p.use.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{p.use.h2} <em>{p.use.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.use.sub}</p>
+        <ul class="ps-use">
+          {p.use.items.map((item: Item) => (
+            <li><strong>{item.title}</strong><span>{item.body}</span>{item.link && <a class="ed-link" href={item.link.href}>{item.link.label} →</a>}</li>
+          ))}
+        </ul>
+      </div>
+      <figure class="ps-shot">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset={shot('use').still} /><img src={shot('use').svg} width="960" height="720" alt={p.use.image_alt} loading="lazy" decoding="async" /></picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. Questions -->
+  <section class="ed-wrap ed-sec" id="faq">
+    <header class="ed-sec-head"><h2 class="ed-h2">{p.faq.h2}</h2></header>
+    <div class="ps-faq">
+      {p.faq.items.map((item: { q: string; a: string }) => (
+        <details><summary>{item.q}</summary><p>{item.a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 8. The last call -->
+  <section class="ed-band--yellow" id="cta">
+    <div class="ed-wrap ed-final">
+      <h2>{p.cta.h2} <em>{p.cta.h2_accent}</em></h2>
+      <p class="ed-final-sub">{p.cta.sub}</p>
+      <StartFree lang={lang} label={p.cta.button} plan="pro" />
+    </div>
+  </section>
+
+</main>
+
+<SiteFooter lang={lang} />
+
+</Base>
+
+<style>
+.ps-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding-block: clamp(48px, 7vw, 88px) clamp(48px, 6vw, 80px); isolation: isolate; }
+.ps-crumb { font-size: 14.5px; color: var(--ed-ink-3); }
+.ps-crumb a { color: var(--ed-ink-2); font-weight: 600; }
+.ps-crumb a:hover { color: var(--ed-ink); }
+.ps-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 7.4vw, 112px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.ps-hero h1 em { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ps-lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
+.ps-act { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; justify-content: center; }
+/* The hero drawing sits on a faint grid that fades out towards the edges, like a corner of the Studio's canvas (as on /workflows/). */
+figure.ps-hero-diagram { position: relative; width: 100%; margin: clamp(20px, 3vw, 40px) 0 0; }
+figure.ps-hero-diagram::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(31, 95, 214, .07) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(31, 95, 214, .07) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); }
+.ps-hero-diagram img { display: block; width: 100%; height: auto; }
+
+/* The short paragraph under the improvement steps, about the analysis. */
+.ps-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--ed-line); font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
+
+/* Why it matters: the heading on the left, the four points on the right, each under a thin rule. */
+.ps-why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: start; border-top: 1px solid var(--ed-line, rgba(15, 23, 42, .1)); }
+.ps-why-head h2 em { display: block; }
+.ps-why-lead { margin-top: 20px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--ed-ink-2); max-width: 30em; }
+.ps-why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.ps-why-list li { border-top: 2px solid var(--ed-ink); padding-top: 16px; }
+.ps-why-n { display: block; font-family: var(--ed-serif); font-size: 15px; color: var(--ed-ink-3); margin-bottom: 8px; }
+.ps-why-list h3 { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.25; font-weight: 700; color: var(--ed-ink); }
+.ps-why-list p { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--ed-ink-2); }
+
+/* What testing brings: a mosaic on the dark band, two columns of different heights that end level. */
+.ps-on-dark { color: rgba(255, 255, 255, .68); }
+.ps-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "main side" "main side" "main tall" "low tall" "low tall"; grid-auto-rows: minmax(72px, auto); gap: 16px; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.ps-tile { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(22px, 2.4vw, 30px); border-radius: 20px; overflow: hidden; }
+.ps-tile h3 { margin: 0 0 10px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.ps-tile p { margin: 0; font-size: 17px; line-height: 1.45; opacity: .72; }
+.ps-tile--main { grid-area: main; background: var(--sig); color: #fff; }
+.ps-tile--main h3 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -.025em; }
+.ps-tile--main p { font-size: clamp(18px, 1.6vw, 22px); opacity: .9; }
+.ps-tile--side { grid-area: side; background: #fff; color: var(--ed-navy); }
+.ps-tile--tall { grid-area: tall; background: linear-gradient(160deg, #2D4796, #1C2B63); color: #fff; }
+.ps-tile--low { grid-area: low; background: #E8EFFF; color: var(--ed-navy); }
+
+/* A section with its text on one side and its visual on the other. */
+.ps-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.ps-split--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.ps-split--flip .ps-split-text { order: 2; }
+.ps-split-text .ed-sec-sub { margin: 16px 0 0; }
+.ps-split-text h2 em { display: block; }
+.ps-shot { margin: 0; }
+.ps-shot img { display: block; width: 100%; height: auto; }
+.ps-points { display: flex; flex-direction: column; gap: 20px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ps-points li { display: flex; gap: 14px; align-items: flex-start; }
+.ps-points li div { display: flex; flex-direction: column; gap: 4px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
+.ps-points strong { font-size: 20px; color: var(--ed-ink); }
+.ps-n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--sig); color: #fff; font-size: 14px; font-weight: 700; }
+.ps-control { display: flex; flex-direction: column; gap: 18px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ps-control li { display: flex; flex-direction: column; gap: 4px; padding-left: 18px; border-left: 2px solid var(--sig); font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.ps-control strong { font-size: 20px; color: #fff; }
+.ps-use { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ps-use li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.5; color: var(--ed-ink-2); }
+.ps-use strong { font-size: 20px; color: var(--ed-ink); }
+.ps-use a { margin-top: auto; align-self: flex-start; }
+
+/* Questions. */
+.ps-faq details { border-bottom: 1px solid var(--ed-line-2); }
+.ps-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 21px; font-weight: 700; color: var(--ed-ink); }
+.ps-faq summary::-webkit-details-marker { display: none; }
+.ps-faq summary::after { content: "+"; flex: none; font-family: var(--ed-serif); font-size: 34px; line-height: 1; font-weight: 400; }
+.ps-faq details[open] summary::after { content: "–"; }
+.ps-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
+
+#why, #value, #improve, #test, #versions, #control, #use, #faq, #cta { scroll-margin-top: 78px; }
+
+@media (max-width: 900px) {
+  .ps-why { grid-template-columns: minmax(0, 1fr); }
+  .ps-split, .ps-split--flip { grid-template-columns: minmax(0, 1fr); }
+  .ps-split--flip .ps-split-text { order: 0; }
+}
+@media (max-width: 760px) {
+  .ps-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "side" "tall" "low"; }
+  .ps-tile { min-height: 180px; }
+  .ps-why-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ps-use { grid-template-columns: minmax(0, 1fr); }
+  .ps-faq summary { font-size: 19px; }
+}
+</style>
