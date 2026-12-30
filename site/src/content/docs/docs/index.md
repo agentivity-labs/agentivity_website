@@ -92,7 +92,7 @@ Also in this section: [how a person stays in control](/docs/introduction/how-a-p
 
 - [The four showcases and what each one teaches](/docs/showcases/the-four-showcases/)
 - [Invoice Clerk](/docs/showcases/invoice-clerk/): one agent with tools and a table
-- [Shopping Lab](/docs/showcases/shopping-lab/): nine agents one after another
+- [Shopping Lab](/docs/showcases/shopping-lab/): nine agents that hand the work over
 - [Trip Agency](/docs/showcases/trip-manager-team/): a manager and its specialists
 - [CV Screening](/docs/showcases/cv-screening/): a workflow with AI steps
 
@@ -130,5 +130,5 @@ Also in this section: [how a person stays in control](/docs/introduction/how-a-p
 ## Good to know
 
 - These pages describe what Agentivity does today. Anything planned is labelled as planned.
-- For examples of what people build with it, see the [use cases](/use-cases).
-- To see how the Studio works before you install it, read [how it works](/how-it-works).
+- For examples of what people build with it, see the [use cases](/solutions/).
+- To see how the Studio works before you install it, read [how it works](/how-it-works/).

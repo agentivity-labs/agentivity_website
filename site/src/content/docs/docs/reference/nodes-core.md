@@ -330,7 +330,7 @@ Displays a generated or referenced image directly on the node, and in the chat w
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `value` | ImageRef | yes |  | The image to display: an image generator's output (`some_node.image`), an address (https://…), or an image in base64. |
+| `value` | ImageRef | yes |  | The image to display: an image generator's output (`some_node.image`), an address (`https://…`), or an image in base64. |
 | `caption` | Text | no |  | Optional: the text under the image in the chat. |
 
 **Outputs**
@@ -423,7 +423,7 @@ Changes the brightness, contrast and saturation of an image, blurs or sharpens i
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `brightness` | Number | no | `0` | From -100 (darker) to 100 (lighter); 0 changes nothing. |
 | `contrast` | Number | no | `0` | From -100 to 100; 0 changes nothing. |
 | `saturation` | Number | no | `0` | From -100 (black and white) to 100 (vivid); 0 changes nothing. |
@@ -456,7 +456,7 @@ Crops an image to a shape around its subject, or to a rectangle in pixels, on th
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `shape` | Choice | no | `1:1` | The shape kept: the largest part of it around the focus, or the rectangle below. Choices: `1:1`, `4:5`, `3:4`, `2:3`, `9:16`, `16:9`, `3:2`, `4:3`, `area`. |
 | `focus_x` | Number | no | `50` | Where the crop centres across, in percent of the width. |
 | `focus_y` | Number | no | `50` | Where the crop centres down, in percent of the height. |
@@ -491,8 +491,8 @@ Crops, resizes, fits to a platform's format, adjusts, writes a text and lays a l
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
-| `operations` | Text | no | `[]` | The operations, as a JSON list done in its order: crop, resize, fit, rotate, flip, adjust, blur, sharpen, text, overlay, border, round. For example [{"op": "fit", "size": "story"}, {"op": "text", "text": "5 tips", "position": "top", "size": 7}, {"op": "overlay", "image": "https://…/logo.png", "width": 15}]. Sizes: "1080x1350" or instagram_square, instagram_portrait, story, linkedin, linkedin_square, x, facebook, youtube_thumbnail, pinterest. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
+| `operations` | Text | no | `[]` | The operations, as a JSON list done in its order: crop, resize, fit, rotate, flip, adjust, blur, sharpen, text, overlay, border, round. For example [{"op": "fit", "size": "story"}, {"op": "text", "text": "5 tips", "position": "top", "size": 7}, {"op": "overlay", "image": "`https://…/logo.png`", "width": 15}]. Sizes: "1080x1350" or instagram_square, instagram_portrait, story, linkedin, linkedin_square, x, facebook, youtube_thumbnail, pinterest. |
 | `format` | Choice | no | `auto` | File format of the image made. Choices: `auto`, `png`, `jpeg`, `webp`. |
 | `quality` | Number | no | `90` | Quality of a JPEG or WebP, from 1 to 100. |
 
@@ -520,7 +520,7 @@ Puts an image to a platform's format (Instagram, story, LinkedIn, X…) or to a 
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `size` | Choice | no | `instagram_square` | The format: a platform's, or custom for the width and height below. Choices: `instagram_square`, `instagram_portrait`, `story`, `linkedin`, `linkedin_square`, `x`, `facebook`, `youtube_thumbnail`, `pinterest`, `custom`. |
 | `width` | Number | no |  | Width in pixels, for a custom size. |
 | `height` | Number | no |  | Height in pixels, for a custom size. |
@@ -556,7 +556,7 @@ Puts a border around an image and rounds its corners, on the server.
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `border_width` | Number | no | `20` | Width of the border, in pixels; 0 for none. The border makes the image larger. |
 | `border_color` | Text | no | `#FFFFFF` | Colour of the border, as a hex code: #FFFFFF. |
 | `corner_radius` | Number | no | `0` | Radius of the rounded corners, in pixels; 0 for square corners. Kept by PNG and WebP, not JPEG. |
@@ -587,8 +587,8 @@ Lays another image over an image (a logo, a watermark), at a place and a width, 
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
-| `overlay` | ImageRef | yes |  | The image to lay: a logo's address (https://…), a step's image, or an image in base64. A PNG keeps its transparency. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
+| `overlay` | ImageRef | yes |  | The image to lay: a logo's address (`https://…`), a step's image, or an image in base64. A PNG keeps its transparency. |
 | `position` | Choice | no | `bottom-right` | Where it goes. Choices: `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`. |
 | `width` | Number | no | `20` | Its width, in percent of the image's width. |
 | `margin` | Number | no | `4` | Space from the edges, in percent of the image's shorter side. |
@@ -620,7 +620,7 @@ Writes a text over an image (a title, a caption), wrapped to its width, on the s
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `text` | Text | yes |  | The text to write. A new line starts a new line. |
 | `position` | Choice | no | `bottom` | Where the text goes. Choices: `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`. |
 | `size` | Number | no | `6` | Size of the letters, in percent of the image's height. |
@@ -657,7 +657,7 @@ Rotates an image by an angle and flips it as in a mirror, on the server.
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (https://…), or an image in base64. |
+| `image` | ImageRef | yes |  | The image: an image generator's output (`some_node.image`), another image step's, an address (`https://…`), or an image in base64. |
 | `rotate` | Number | no | `0` | Angle to turn, in degrees, clockwise; 0 for none. |
 | `background` | Text | no |  | Colour of the corners an angle leaves, as a hex code; empty for transparent. |
 | `flip` | Choice | no | `none` | Flips it as in a mirror, after turning it. Choices: `none`, `horizontal`, `vertical`. |

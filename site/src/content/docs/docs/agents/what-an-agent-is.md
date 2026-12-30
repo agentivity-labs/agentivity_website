@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/agents/what-an-agent-is.md. Do not edit here: edit the source and publish again. -->
 
-An agent is one AI specialist with a role. This page explains what an agent is made of, so that the other pages of this section are easier to follow.
+[An agent](/academy/what-is-an-ai-agent/) is one AI specialist with a role. This page explains what an agent is made of, so that the other pages of this section are easier to follow.
 
 In these pages, the example is an agent named `Reminder Writer`. It writes a polite payment reminder for a customer who has not paid an invoice.
 

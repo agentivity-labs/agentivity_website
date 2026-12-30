@@ -1,6 +1,6 @@
 ---
 title: "Create a Data Table"
-description: "How to create a Data Table in the Studio and give it its first columns."
+description: "How to create a Data Table in the Studio and give it its first columns, so that your agents and automations can read and fill it."
 sidebar:
   order: 2
 editUrl: false

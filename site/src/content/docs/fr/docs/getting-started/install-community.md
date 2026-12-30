@@ -21,12 +21,12 @@ Cette page vous permet de faire tourner Agentivity sur votre propre machine ou s
 Lancez cette commande dans un terminal :
 
 ```bash
-docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
 ```
 
 Ce que fait la commande :
 
-- `-p 5005:5005` rend Agentivity accessible sur le port 5005 de votre machine. Si ce port est déjà utilisé, changez le premier nombre, par exemple `-p 8080:5005`, et ouvrez le port 8080.
+- `-p 127.0.0.1:5005:5005` rend Agentivity accessible sur le port 5005 de votre machine, depuis votre machine seulement. L'édition Community n'a pas de connexion : toute personne qui atteint le port peut s'en servir, et cette forme tient les autres ordinateurs à l'écart. Si ce port est déjà utilisé, changez le premier nombre après l'adresse, par exemple `-p 127.0.0.1:8080:5005`, et ouvrez le port 8080. Pour ouvrir l'accès à d'autres machines en connaissance de cause, lisez d'abord [Garder votre serveur privé](/fr/docs/guides/keep-your-server-private/).
 - `-v agentivity-data:/app/_data` conserve vos données dans un volume Docker nommé `agentivity-data` : elles survivent à un redémarrage ou à une mise à jour.
 - `--name agentivity` donne un nom au conteneur, pour l'arrêter et le démarrer facilement.
 
@@ -46,21 +46,21 @@ Le Studio s'ouvre avec un court guide de bienvenue. C'est là que vous construis
 
 Agentivity n'a encore ni écran de connexion, ni mot de passe, ni jeton. Toute personne qui peut joindre le serveur peut l'utiliser. La connexion par compte arrivera avec les versions cloud.
 
-**Pour essayer et pour développer, il n'y a rien à régler.** Par défaut, le serveur accepte les appels de n'importe quelle page web : une VibeApp ou un exemple servi depuis un autre port, une autre machine ou un autre domaine fonctionne tout de suite. Les appels qui ne viennent pas d'un navigateur (un script, une application mobile, un autre serveur) ont toujours été acceptés.
+**Par défaut, le serveur ne laisse l'appeler que ses propres pages.** Le Studio est livré par le serveur, il marche donc tout de suite. Une page web d'une autre origine, comme une VibeApp ou un exemple servi depuis un autre port, une autre machine ou un autre domaine, est refusée par le serveur (une erreur 403, `origin_not_allowed`). C'est le cas depuis l'image 0.1.189. Les appels qui ne viennent pas d'un navigateur (un script, une application mobile, un autre serveur) sont acceptés, comme avant.
 
-C'est simple, mais ce n'est pas sûr. Faites-le sur votre propre machine, ou sur un réseau de confiance.
+Il n'y a toujours pas de connexion : toute personne qui peut joindre le serveur peut l'utiliser. Faites-le sur votre propre machine, ou sur un réseau de confiance.
 
-**Pour une vraie mise en production, faites deux choses.**
+**Pour laisser une VibeApp appeler le serveur, et pour une vraie mise en production, faites deux choses.**
 
-1. **Limitez les pages qui peuvent appeler le serveur à celles de votre VibeApp.** Donnez leurs adresses au démarrage du conteneur, un réglage par adresse :
+1. **Nommez les pages qui peuvent appeler le serveur, celles de votre VibeApp.** Donnez leurs adresses au démarrage du conteneur, un réglage par adresse. Pour essayer une VibeApp sur votre machine, nommez son adresse locale, par exemple `http://localhost:5173` :
 
    ```bash
-   docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data \
+   docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data \
      -e Cors__AllowedOrigins__0=https://app.mydomain.com \
      agentivitylabs/agentivity
    ```
 
-   Pour une autre adresse, ajoutez `Cors__AllowedOrigins__1`, puis `__2`, et ainsi de suite. Sans ce réglage, n'importe quel site web ouvert par un visiteur qui peut joindre votre serveur peut l'appeler en arrière-plan.
+   Pour une autre adresse, ajoutez `Cors__AllowedOrigins__1`, puis `__2`, et ainsi de suite. Sans ce réglage, une VibeApp servie ailleurs est refusée. N'écrivez pas `*` : il laisse de nouveau entrer toutes les pages, et le serveur écrit un avertissement dans son journal.
 
 2. **N'exposez pas le serveur sans protection**, puisqu'il n'a pas d'écran de connexion. Placez-le derrière un proxy en HTTPS qui contrôle qui entre, ou limitez-le avec un pare-feu aux personnes et aux machines qui doivent l'utiliser.
 

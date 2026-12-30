@@ -13,14 +13,16 @@ An execution is one time that a workflow works, from its first step to its last.
 
 ## What you need
 
-- A workflow with at least one step, published. See [Create a workflow](/docs/workflows/create-a-workflow/).
+- A workflow with at least one step. You can run it without publishing: see [Start a workflow with a chat, a form or a call](/docs/workflows/start-a-workflow-with-a-chat-a-form-or-a-call/#test-without-publishing). See [Create a workflow](/docs/workflows/create-a-workflow/).
 - If the workflow has an AI step: a model connection that works. See [Connect an AI model](/docs/guides/connect-a-model/).
 
 ## Start an execution
 
 1. Open **Studio** > **Agents & Workflows** and open the workflow.
-2. In the switch at the top, select **Execution**. If the workflow has changes that are not published, the Studio first says **Publish before leaving the editor**: select **Publish**. When the workflow can run, you read **Ready to run** at the top right.
-3. In the bar above the canvas, select the first button, **Run**.
+2. In the switch at the top, select **Execution**. When the workflow can run, you read **Ready to run** at the top right.
+3. In the bar above the canvas, select the first button, the arrow **Execute**. With one start, it goes straight to what that start asks: a message, a form or test data. With several triggers, a list opens under the button: choose the one to start from. The Chat panel then asks for what is needed. See [Start a workflow with a chat, a form or a call](/docs/workflows/start-a-workflow-with-a-chat-a-form-or-a-call/).
+
+With changes that are not published, the arrow runs the version you are editing, marked **TEST**.
 
 The same bar has **Pause**, **Resume** and **Stop run**. **Pause** shows while the execution runs, and **Resume** only once you paused it: it undoes your pause. An execution that waits for a person is not paused: you answer it, there is no **Resume** to select.
 
@@ -74,7 +76,9 @@ To read the workflow over a period, not one execution, select **Observation** in
 
 ## Good to know
 
-Executions start when a person starts them, or on a schedule on the hosted plans.
+After an execution, **Execute again** sends the same input and **Change the input** opens it again.
+
+Executions start when a person starts them, or on their own with a trigger on the hosted plans: a schedule, a webhook or an event from an application. See [Start an agent, a team or a workflow on its own](/docs/workflows/start-on-its-own-with-triggers/).
 
 ## Next step
 

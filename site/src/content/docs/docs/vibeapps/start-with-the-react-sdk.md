@@ -44,7 +44,7 @@ In the folder `agentivity_sdk_showcase_solutions`, create a file named `.env.loc
 VITE_AGENTIVITY_BASE_URL=http://localhost:5005
 ```
 
-The portal runs on its own port, and the server accepts calls from any page by default. So you can give the address of Agentivity directly, with nothing else to set.
+The portal runs on its own port, and a server without sign-in refuses the pages of other origins by default. Start the server with the address of the portal, for example `Cors__AllowedOrigins__0=http://localhost:5173` (the address the portal shows when it starts). See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
 
 This is for developing, on your machine or on a network you trust. Before you put an application online, limit the pages that may call the server. See [Before you put a VibeApp online](/docs/vibeapps/before-you-put-it-online/).
 
@@ -99,10 +99,14 @@ The SDK needs React 18 or later.
 
 An application that starts a given agent, team or workflow needs its ID. Open it in the Studio, copy the ID at the top of the **Info** panel (or **Copy ID** in the menu of its line in **Studio** > **Agents & Workflows**), and paste it where your application names what to start. The ID does not change when you rename it or move it to another folder. See [The ID of what the app starts](/docs/vibeapps/connect-a-vibeapp-to-a-hosted-workspace/#the-id-of-what-the-app-starts).
 
+## Show the public chat of a workflow
+
+The chat of a **Chat trigger** that is on the web is also one HTML element of the SDK, `<agentivity-chat>`, for a page that is not built with React. Its attributes are `workflow`, `node`, `base-url`, `visitor-url`, `name`, `welcome`, `suggestions`, `files`, `logo`, `accent`, `theme`, `storage-key` and `closable`. Most pages use the bubble or the page that Agentivity gives: see [Put a chat on a site](/docs/workflows/put-a-chat-on-a-site/).
+
 ## If it does not work
 
 - **The welcome screen is empty.** No entity carries the tag the portal looks for. Check `solutionTags` and the tags in the Studio.
-- **The browser console shows blocked calls.** The server was started with the setting `Cors__AllowedOrigins`, and the address of the portal is not in its list. Add it, or remove the setting while you develop. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
+- **The browser console shows blocked calls.** The address of the portal is not in the setting `Cors__AllowedOrigins` of the server, or the setting is missing. Add the address, with its port, exactly as the browser shows it. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
 - **`npm install` fails in the portal.** The folder `agentivity_sdk_react` is not next to it, or it was not built.
 
 ## Next step

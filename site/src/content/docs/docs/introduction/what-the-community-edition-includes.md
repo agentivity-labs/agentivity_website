@@ -43,7 +43,7 @@ The four showcase solutions are offered as Templates. They are downloaded from t
 
 If you do not want to install anything, a hosted workspace has sign-in, people, roles, spaces and an area of Administration, with the plan you choose. See [Start a hosted workspace](/docs/hosted/start-a-hosted-workspace/) and [Plans and their limits](/docs/hosted/plans-and-limits/).
 
-For the other editions and what each one is for, see [pricing and editions](/pricing).
+For the other editions and what each one is for, see [pricing and editions](/pricing/).
 
 ## What the licence allows
 

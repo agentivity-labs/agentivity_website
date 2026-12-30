@@ -42,9 +42,9 @@ This is what makes a VibeApp different from a chat window. The application does 
 
 ## Which pages may call the server
 
-By default, the server accepts calls from any web page. An application served from another port, another machine or another domain works with no setting. Calls that do not come from a browser (a script, a mobile application, another server) have always been accepted.
+By default, a server without sign-in refuses the web pages of other origins, with an error 403 (`origin_not_allowed`), since the image 0.1.189. An application served from another port, another machine or another domain must be named with the setting `Cors__AllowedOrigins__0`, then `__1`, `__2`. Calls that do not come from a browser (a script, a mobile application, another server) are accepted. A server with sign-in works differently: pages of any origin may call it without credentials, unless `Cors__AllowedOrigins` narrows it.
 
-This is made to be easy while you build. It is not secure, because there is no login. For a real production, limit the pages that may call the server to the address of your application, with the setting `Cors__AllowedOrigins`. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
+There is no login on a server without sign-in, so name only the address of your application. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
 
 The Studio is not concerned: the server delivers it itself.
 

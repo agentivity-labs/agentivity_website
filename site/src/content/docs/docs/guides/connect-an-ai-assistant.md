@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/guides/connect-an-ai-assistant.md. Do not edit here: edit the source and publish again. -->
 
-An AI assistant can use your agents, teams and workflows as tools. You ask the assistant for something in its own window, and it asks Agentivity to run the right solution and brings the answer back. Agentivity does this over MCP, the protocol that assistants use to connect to tools.
+An AI assistant can use your agents, teams and workflows as tools. You ask the assistant for something in its own window, and it asks Agentivity to run the right solution and brings the answer back. Agentivity does this over [MCP, the protocol](/academy/mcp-explained/) that assistants use to connect to tools.
 
 ## What Agentivity offers
 

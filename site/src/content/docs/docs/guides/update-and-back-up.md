@@ -76,7 +76,7 @@ To bring a backup back, on the same machine or on another one:
 3. Start Agentivity with the usual command.
 
    ```bash
-   docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
+   docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
    ```
 
 If the volume already holds data, the files of the backup replace the files that have the same name. To start clean, remove the volume first with `docker volume rm agentivity-data`. This deletes what it holds.
@@ -99,7 +99,7 @@ If the volume already holds data, the files of the backup replace the files that
 4. Start Agentivity with the usual command.
 
    ```bash
-   docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
+   docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
    ```
 
 **How to know it worked:** open the Studio. Your agents, teams and workflows are in their lists.

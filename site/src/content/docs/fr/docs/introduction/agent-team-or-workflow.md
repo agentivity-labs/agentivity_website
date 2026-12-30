@@ -52,7 +52,7 @@ Vous n'avez pas à choisir seul. [Winston](/fr/docs/getting-started/build-your-f
 
 - Les agents, les équipes et les workflows sont dans **Studio** > **Agents & Workflows**.
 
-Pour voir les trois briques dans des exemples réels, lisez les [cas d'usage](/fr/use-cases) et [comment ça marche](/fr/how-it-works).
+Pour voir les trois briques dans des exemples réels, lisez les [cas d'usage](/fr/solutions/) et [comment ça marche](/fr/how-it-works/).
 
 ## Étape suivante
 

@@ -19,7 +19,7 @@ Agentivity propose quatre solutions de démonstration. Vous en importez une en q
 |---|---|---|
 | **Invoice Clerk** | Lire les factures fournisseurs que vous déposez, classer chacune et vérifier ses montants. | Un agent et une Data Table. |
 | **CV Screening** | Comparer un CV à une fiche de poste et proposer la suite à lui donner. | Un workflow. |
-| **Shopping Lab** | Comparer un produit dans plusieurs magasins et rédiger une recommandation. | Une équipe de neuf agents qui travaillent l'un après l'autre, et cinq Data Tables. |
+| **Shopping Lab** | Comparer un produit dans plusieurs magasins et rédiger une recommandation. | Une équipe de neuf agents qui se passent le travail, et cinq Data Tables. |
 | **Trip Agency** | Organiser un voyage complet : vol, hôtel, voiture, restaurants, transports. Les réservations sont simulées. | Une équipe de treize agents dirigée par un manager, et six Data Tables. |
 
 Les quatre exemples utilisent les trois briques : un agent, un workflow, deux équipes.
@@ -49,5 +49,5 @@ Vous n'avez pas besoin d'un grand projet pour commencer.
 
 ## Pour aller plus loin
 
-- Les [cas d'usage](/fr/use-cases) sur le site, avec des enregistrements des démonstrations.
+- Les [cas d'usage](/fr/solutions/) sur le site, avec des enregistrements des démonstrations.
 - [Trois façons d'utiliser Agentivity](/fr/docs/introduction/how-you-use-it/).

@@ -1,6 +1,6 @@
 ---
 title: "Construire un cockpit pour un département"
-description: "Un cockpit est la page de départ d'un département dans Desk by Agentivity. Créez-le dans le Studio, parcourez le designer, publiez-le et choisissez ses responsables."
+description: "Un cockpit est la page de départ d'un département dans Desk by Agentivity. Créez-le dans le Studio, publiez-le et choisissez ses responsables."
 sidebar:
   order: 10
 editUrl: false

@@ -72,7 +72,7 @@ In the Community edition, copy the Docker volume into a file. A hosted workspace
 
 ### Where are the terms of the hosted plans?
 
-The [Terms of Sale](/legal/terms-of-sale) cover the trial, payment, changing plan, cancelling and what happens after a plan ends. The [Data Processing Agreement](/legal/dpa) covers the data in your workspace.
+The [Terms of Sale](/legal/terms-of-sale/) cover the trial, payment, changing plan, cancelling and what happens after a plan ends. The [Data Processing Agreement](/legal/dpa/) covers the data in your workspace.
 
 ## Editions
 
@@ -86,7 +86,7 @@ Keeping earlier versions of your work and going back to one, plugins, and accoun
 
 ### Is there a hosted edition, with nothing to install?
 
-Yes: Personal, Pro and Business, with a 14-day trial. See [Plans and their limits](/docs/hosted/plans-and-limits/) and [pricing](/pricing).
+Yes: Personal, Pro and Business, with a 14-day trial. See [Plans and their limits](/docs/hosted/plans-and-limits/) and [pricing](/pricing/).
 
 ### What is planned?
 

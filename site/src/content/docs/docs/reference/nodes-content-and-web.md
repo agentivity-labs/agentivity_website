@@ -274,7 +274,7 @@ Calls a web API: GET, POST, PUT, PATCH, DELETE or HEAD, with parameters, headers
 
 **When to use it.** To use a service that has a web API but no step of its own in the catalog: create or read a record, send data to another tool, call a webhook. Only public addresses can be called, never the local machine or a private network. To read a web page as text, use Scrape Web Page instead.
 
-**Example.** method: POST, url: https://api.example.com/orders, body: {"customer": "form.email"}
+**Example.** method: POST, url: `https://api.example.com/orders`, body: {"customer": "form.email"}
 
 **Effects.** reads outside, changes something outside.
 
@@ -283,7 +283,7 @@ Calls a web API: GET, POST, PUT, PATCH, DELETE or HEAD, with parameters, headers
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
 | `method` | Choice | no | `GET` | The HTTP method. Choices: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`. |
-| `url` | Text | yes |  | The address to call, in full (https://…). |
+| `url` | Text | yes |  | The address to call, in full (`https://…`). |
 | `query` | Structured | no |  | Parameters added to the address, as a JSON object: {"page": "2"}. |
 | `headers` | Structured | no |  | Headers sent with the call, as a JSON object: {"Accept": "application/json"}. Put a key in an HTTP API connection rather than here. |
 | `body` | Text | no |  | What is sent with POST, PUT, PATCH or DELETE — usually JSON. |
@@ -562,7 +562,7 @@ Step · in the catalogue: SEO · type `seo.sitemap.analyze`
 
 Parses XML sitemap and extracts page information for SEO analysis.
 
-**When to use it.** To list the pages of a website from its XML sitemap (such as https://example.com/sitemap.xml), optionally with each page's title and description, as the start of an SEO workflow. Give its pages to Sitemap Structure.
+**When to use it.** To list the pages of a website from its XML sitemap (such as `https://example.com/sitemap.xml`), optionally with each page's title and description, as the start of an SEO workflow. Give its pages to Sitemap Structure.
 
 **Effects.** reads outside.
 
@@ -570,7 +570,7 @@ Parses XML sitemap and extracts page information for SEO analysis.
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `sitemap_url` | Text | yes |  | Sitemap XML URL (e.g., https://example.com/sitemap.xml). |
+| `sitemap_url` | Text | yes |  | Sitemap XML URL (e.g., `https://example.com/sitemap.xml`). |
 | `fetch_content` | Boolean | no | `false` | Fetch page content (title, H1, meta description, excerpt). |
 | `max_pages` | Number | no | `0` | Maximum pages to analyze (0 = all). |
 

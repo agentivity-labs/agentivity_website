@@ -23,20 +23,22 @@ Agentivity does not record who did what.
 
 ## Who can reach the server
 
-The start command of the install page has `-p 5005:5005`. It opens port 5005 of your machine to every network the machine is connected to.
+The start command of the install page has `-p 127.0.0.1:5005:5005`: port 5005 is reachable from your machine only. Written `-p 5005:5005`, without the address in front, it opens the port to every network the machine is connected to, and the Community edition has no sign-in to stop anyone.
+
+With the open form:
 
 - **On your own computer, at home or behind an office firewall**: people on the same network can reach it, with the address of your machine.
 - **On a server with a public address**: the whole internet can reach it, unless a firewall stops it.
 
 ## Keep it to your own machine
 
-If only you use Agentivity, from the machine where it runs, make the port reachable from that machine only. Use this start command instead of the usual one:
+If only you use Agentivity, from the machine where it runs, this is the command to use, the one of the install page:
 
 ```bash
 docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
 ```
 
-The Studio then opens at `http://localhost:5005` on that machine, and nowhere else.
+The Studio then opens at `http://localhost:5005` on that machine, and nowhere else. Only if other machines must reach it, replace `-p 127.0.0.1:5005:5005` with `-p 5005:5005`, and follow the advice below.
 
 ## Share it with a team
 
@@ -49,15 +51,15 @@ When several people must reach the Studio:
 
 ## Limit the web pages that may call it
 
-By default, the server accepts calls from any web page. That is made to be easy while you build. It means that any website opened by a person who can reach your server could call it in the background.
+By default, a server without sign-in lets only its own pages call it. A web page of another origin gets an error 403 (`origin_not_allowed`): this is the case since the image 0.1.189. A website opened by a person who can reach your server cannot call it in the background.
 
-If other people reach your server, start it with the addresses of your own applications only:
+To let your own applications in, start the server with their addresses:
 
 ```text
 -e Cors__AllowedOrigins__0=https://app.mydomain.com
 ```
 
-Add `__1`, `__2` for more addresses. This does not replace the protections above: it stops other websites, not scripts. The Studio is not concerned, since the server delivers it itself. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
+Add `__1`, `__2` for more addresses. Do not write `*`: it lets any page in again. This does not replace the protections above: it stops other websites, not scripts. The Studio is not concerned, since the server delivers it itself. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
 
 ## Do not
 

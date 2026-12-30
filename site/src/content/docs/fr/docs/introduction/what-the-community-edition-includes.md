@@ -43,7 +43,7 @@ Les quatre Solutions de démonstration sont proposées sous forme de Templates. 
 
 Si vous ne voulez rien installer, un espace de travail hébergé comprend la connexion, les personnes, les rôles, les Spaces et une zone Administration, avec le plan que vous choisissez.
 
-Pour les autres éditions et ce à quoi chacune sert, voyez [tarifs et éditions](/fr/pricing).
+Pour les autres éditions et ce à quoi chacune sert, voyez [tarifs et éditions](/fr/pricing/).
 
 ## Ce que permet la licence
 

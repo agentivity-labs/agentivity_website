@@ -53,7 +53,7 @@ Open the menu of a conversation (**More**):
 | **Close** | The work is over. You can still read it, but you cannot write in it any more. |
 | **Delete** | Deletes the conversation, what was said and what it produced, after you confirm. This cannot be undone. |
 
-Only the person who started a conversation can delete it. To keep one out of sight without losing it, **Archive** it.
+Only the person who started a conversation can delete it. To keep one out of sight without losing it, **Archive** it. This is your own choice. A conversation that nobody touches for a long time is also archived, then erased, by the rule of the workspace: see [The archive of conversations](/docs/administration/archive/).
 
 ## Archive and restore
 

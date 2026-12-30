@@ -499,7 +499,7 @@ Lists your Calendly event types and meetings, reads their invitees, cancels a me
 
 **When to use it.** To send someone a link to book a meeting, or to read and cancel meetings, from a workflow. To start something when a meeting is booked or canceled, use Calendly's triggers.
 
-**Example.** operation: scheduling_link.create, event_type: https://api.calendly.com/event_types/<id>
+**Example.** operation: scheduling_link.create, event_type: `https://api.calendly.com/event_types/`<id>
 
 **Effects.** reads outside, changes something outside.
 
@@ -515,7 +515,7 @@ Lists your Calendly event types and meetings, reads their invitees, cancels a me
 | `min_start_time` | Text | no |  | Only those starting from this moment: ISO 8601 in UTC, 2026-11-12T00:00:00Z. |
 | `max_start_time` | Text | no |  | Only those starting before this moment: ISO 8601 in UTC. |
 | `invitee_email` | Text | no |  | Only those with this invitee's email address. |
-| `event_id` | Text | no |  | The meeting: its ID, or its address (https://api.calendly.com/scheduled_events/…). |
+| `event_id` | Text | no |  | The meeting: its ID, or its address (`https://api.calendly.com/scheduled_events/…`). |
 | `reason` | Text | no |  | Why, as the invitees will read it. |
 | `event_type` | Text | no |  | The event type: its address (uri), from List event types. |
 | `return_all` | Boolean | no | `false` | Read every page, up to what the service can give. |
@@ -878,7 +878,7 @@ Creates Google Docs documents, reads their text, adds text at their end and repl
 
 **When to use it.** To write a report or a letter into a Google document from a workflow, or to read one. Give the document by its address; the connection's Google account must be able to open it.
 
-**Example.** operation: document.replace, document: https://docs.google.com/document/d/…, find: client, replace_with: Acme
+**Example.** operation: document.replace, document: `https://docs.google.com/document/d/…`, find: client, replace_with: Acme
 
 **Effects.** reads outside, changes something outside.
 
@@ -891,7 +891,7 @@ Creates Google Docs documents, reads their text, adds text at their end and repl
 | `operation` | Choice | yes | `document.create` | What the step does. Choices: `document.create`, `document.read`, `document.append`, `document.replace`. |
 | `title` | Text | no |  | The document's title. |
 | `text` | Text | no |  | The document's text. |
-| `document` | Text | no |  | The document: its address (https://docs.google.com/document/d/…) or its ID. |
+| `document` | Text | no |  | The document: its address (`https://docs.google.com/document/d/…`) or its ID. |
 | `find` | Text | no |  | The text to find, for example name. |
 | `replace_with` | Text | no |  | The new text; when empty, the text found is deleted. |
 | `match_case` | Boolean | no | `true` | Match upper and lower case. |
@@ -918,7 +918,7 @@ Creates Google Slides presentations, adds slides with a title and text, reads th
 
 **When to use it.** To build a presentation from a workflow, or to fill a template presentation with a customer's details. Give the presentation by its address; the connection's Google account must be able to open it.
 
-**Example.** operation: slide.add, presentation: https://docs.google.com/presentation/d/…, slide_title: Results, body: Sales up 12%
+**Example.** operation: slide.add, presentation: `https://docs.google.com/presentation/d/…`, slide_title: Results, body: Sales up 12%
 
 **Effects.** reads outside, changes something outside.
 
@@ -930,7 +930,7 @@ Creates Google Slides presentations, adds slides with a title and text, reads th
 | `resource` | Choice | no | `presentation` | What the step works on. Choices: `presentation`, `slide`. |
 | `operation` | Choice | yes | `presentation.create` | What the step does. Choices: `presentation.create`, `presentation.read`, `presentation.replace`, `slide.add`. |
 | `title` | Text | no |  | The presentation's title. |
-| `presentation` | Text | no |  | The presentation: its address (https://docs.google.com/presentation/d/…) or its ID. |
+| `presentation` | Text | no |  | The presentation: its address (`https://docs.google.com/presentation/d/…`) or its ID. |
 | `find` | Text | no |  | The text to find, for example name. |
 | `replace_with` | Text | no |  | The new text; when empty, the text found is deleted. |
 | `match_case` | Boolean | no | `true` | Match upper and lower case. |
@@ -1213,7 +1213,7 @@ Uploads files to Google Drive, creates folders, and lists, reads as text, shares
 
 **When to use it.** To keep the files a workflow makes in Google Drive and share them. It sees only the files this connection made or that were opened with Agentivity, never the rest of the Drive.
 
-**Example.** operation: file.upload, name: report.html, text: <h1>Report</h1>…, convert: true
+**Example.** operation: file.upload, name: report.html, text: `<h1>Report</h1>`…, convert: true
 
 **Effects.** reads outside, changes something outside.
 
@@ -1231,7 +1231,7 @@ Uploads files to Google Drive, creates folders, and lists, reads as text, shares
 | `convert` | Boolean | no |  | Make it a Google file: Word, HTML and text become Docs, Excel and CSV become Sheets, PowerPoint becomes Slides. |
 | `folder` | Text | no |  | The folder: its address or its ID, a folder this connection made; the top of the Drive when empty. |
 | `name_contains` | Text | no |  | Only the files whose name contains these words. |
-| `file` | Text | no |  | The file: its address (https://drive.google.com/file/d/…) or its ID. Only a file this connection made, or one opened with Agentivity. |
+| `file` | Text | no |  | The file: its address (`https://drive.google.com/file/d/…`) or its ID. Only a file this connection made, or one opened with Agentivity. |
 | `email` | Text | no |  | The person's email address; leave empty to share with anyone who has the link. |
 | `role` | Choice | no | `reader` | What they may do. Choices: `reader`, `commenter`, `writer`. |
 | `notify` | Boolean | no | `true` | Google sends the person an email. |
@@ -1265,7 +1265,7 @@ Creates Google Forms with their questions, reads them, and reads the answers peo
 
 **When to use it.** To create a form from a workflow and send its address, or to read the answers people sent. Give the form by the address of its editor.
 
-**Example.** operation: response.list, form: https://docs.google.com/forms/d/…/edit, since: 2026-11-12T08:00:00Z
+**Example.** operation: response.list, form: `https://docs.google.com/forms/d/…/edit`, since: 2026-11-12T08:00:00Z
 
 **Effects.** reads outside, changes something outside.
 
@@ -1279,7 +1279,7 @@ Creates Google Forms with their questions, reads them, and reads the answers peo
 | `title` | Text | no |  | The form's title. |
 | `description` | Text | no |  | The text under the title. |
 | `questions` | Structured | no |  | The questions, as JSON: [{"title": "Your name", "kind": "text", "required": true}, {"title": "Size", "kind": "choice", "options": ["S", "M", "L"]}]. Kinds: text, paragraph, choice, checkboxes, dropdown. |
-| `form` | Text | no |  | The form: the address of its editor (https://docs.google.com/forms/d/…/edit) or its ID. |
+| `form` | Text | no |  | The form: the address of its editor (`https://docs.google.com/forms/d/…/edit`) or its ID. |
 | `since` | Text | no |  | Only the answers sent after this moment: 2026-11-12T08:00:00Z. |
 | `return_all` | Boolean | no | `false` | Read every page, up to what the service can give. |
 | `limit` | Number | no | `50` | The most items read. |
@@ -2003,7 +2003,7 @@ Reads the rows of a Google Sheets sheet as records, adds rows, and updates or cl
 
 **When to use it.** To read a table kept in Google Sheets from a workflow, or to write results into one. Give the spreadsheet by its address; the connection's Google account must be able to open it.
 
-**Example.** operation: rows.append, spreadsheet: https://docs.google.com/spreadsheets/d/…, range: Leads, rows: [{"Name": "Anna", "Email": "anna@acme.co"}]
+**Example.** operation: rows.append, spreadsheet: `https://docs.google.com/spreadsheets/d/…`, range: Leads, rows: [{"Name": "Anna", "Email": "anna@acme.co"}]
 
 **Effects.** reads outside, changes something outside.
 
@@ -2014,7 +2014,7 @@ Reads the rows of a Google Sheets sheet as records, adds rows, and updates or cl
 | `credentials` | Credentials | yes |  | The Google Sheets connection. Connection of type `google`. |
 | `resource` | Choice | no | `rows` | What the step works on. Choices: `rows`, `cells`, `spreadsheet`. |
 | `operation` | Choice | yes | `rows.read` | What the step does. Choices: `rows.read`, `rows.append`, `cells.update`, `cells.clear`, `spreadsheet.get`. |
-| `spreadsheet` | Text | no |  | The spreadsheet: its address (https://docs.google.com/spreadsheets/d/…) or its ID. |
+| `spreadsheet` | Text | no |  | The spreadsheet: its address (`https://docs.google.com/spreadsheets/d/…`) or its ID. |
 | `range` | Text | no |  | The sheet, or a range of it in A1 notation: Sheet1, or Sheet1!A1:D20. |
 | `header` | Boolean | no | `true` | The first row names the columns. |
 | `rows` | Structured | no |  | The rows: records by column name ([{"Name": "Anna", "Score": 42}]) or JSON rows ([["Anna", 42]]). |

@@ -46,7 +46,7 @@ The bar below the switch has four readings: **Groups**, **Errors**, **Tokens** a
 - A step or a member with no value has made no call to a model in the period.
 - The corner at the bottom left gives the total, in tokens and calls for example, with the period.
 
-At the top right, choose the period: **7 days**, **14 days** or **30 days**. A period longer than the history of your plan shows what is kept: see [How long the history is kept](/docs/hosted/plans-and-limits/#how-long-the-history-is-kept).
+At the top right, choose the period: **7 days**, **14 days** or **30 days**. The figures stay after a conversation is erased, so a long period still counts them. See [How long the history is kept](/docs/hosted/plans-and-limits/#how-long-the-history-is-kept).
 
 ![The reading Tokens of the team Shopping Lab: the period 30 days selected at the top right, a figure under each member that made calls, the highest in the strongest blue, and the total in the corner at the bottom left](images/observation-tokens.png)
 

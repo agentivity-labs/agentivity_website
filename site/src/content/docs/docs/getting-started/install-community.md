@@ -21,12 +21,12 @@ This page gets Agentivity running on your own machine or server. It takes a few 
 Run this command in a terminal:
 
 ```bash
-docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
 ```
 
 What the command does:
 
-- `-p 5005:5005` makes Agentivity reachable on port 5005 of your machine. If that port is already used, change the first number, for example `-p 8080:5005`, and open port 8080 instead.
+- `-p 127.0.0.1:5005:5005` makes Agentivity reachable on port 5005 of your machine, from your machine only. The Community edition has no sign-in, so anyone who can reach the port can use it: this form keeps other computers out. If that port is already used, change the first number after the address, for example `-p 127.0.0.1:8080:5005`, and open port 8080 instead. To let other machines reach it on purpose, read [Keep your server private](/docs/guides/keep-your-server-private/) first.
 - `-v agentivity-data:/app/_data` keeps your data in a Docker volume named `agentivity-data`, so it survives a restart or an update.
 - `--name agentivity` gives the container a name, so you can stop and start it easily.
 
@@ -46,21 +46,21 @@ The Studio opens with a short welcome guide. This is where you build your agents
 
 Agentivity has no sign-in, no password and no token yet. Anyone who can reach the server can use it. Sign-in will come with the cloud versions.
 
-**To try it and to develop, there is nothing to set.** By default, the server accepts calls from any web page: a VibeApp or a sample served from another port, another machine or another domain works at once. Calls that do not come from a browser (a script, a mobile application, another server) have always been accepted.
+**By default, the server lets only its own pages call it.** The Studio is delivered by the server, so it works at once. A web page from another origin, such as a VibeApp or a sample served from another port, another machine or another domain, is refused by the server (an error 403, `origin_not_allowed`). This is the case since the image 0.1.189. Calls that do not come from a browser (a script, a mobile application, another server) are accepted, as before.
 
-This is easy, and it is not secure. Do it on your own machine, or on a network you trust.
+There is still no sign-in: anyone who can reach the server can use it. Do it on your own machine, or on a network you trust.
 
-**For a real production, do two things.**
+**To let a VibeApp call the server, and for a real production, do two things.**
 
-1. **Limit the pages that may call the server to those of your VibeApp.** Give their addresses when you start the container, one setting for each address:
+1. **Name the pages that may call the server, those of your VibeApp.** Give their addresses when you start the container, one setting for each address. To try a VibeApp on your machine, name its local address, for example `http://localhost:5173`:
 
    ```bash
-   docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data \
+   docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data \
      -e Cors__AllowedOrigins__0=https://app.mydomain.com \
      agentivitylabs/agentivity
    ```
 
-   For another address, add `Cors__AllowedOrigins__1`, then `__2`, and so on. Without this setting, any website opened by a visitor who can reach your server can call it in the background.
+   For another address, add `Cors__AllowedOrigins__1`, then `__2`, and so on. Without this setting, a VibeApp served elsewhere is refused. Do not write `*`: it lets any page in again, and the server writes a warning in its log.
 
 2. **Do not expose the server without protection**, since it has no sign-in. Put it behind a proxy in HTTPS that controls who gets in, or limit it with a firewall to the people and machines that must use it.
 

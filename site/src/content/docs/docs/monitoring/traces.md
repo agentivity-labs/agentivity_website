@@ -20,6 +20,7 @@ In the side bar, under **Monitoring**, select **Traces**. Choose the period and,
 - **Filter** by the tags of what ran.
 - **State**: **All**, **Failed**, **Waiting**, **Running**, **Completed**, **Stopped**.
 - **Longer than**: **Any**, **10 s**, **1 min**, **5 min**, **30 min**.
+- **Hide tests**: leaves out the executions made from the editor with changes that are not published. They carry the badge **TEST**: see [Start a workflow with a chat, a form or a call](/docs/workflows/start-a-workflow-with-a-chat-a-form-or-a-call/#test-without-publishing).
 
 Above the list, how the executions spread by duration, from less than a second to more than 30 minutes; the failed ones in red.
 
@@ -27,6 +28,7 @@ Above the list, how the executions spread by duration, from less than a second t
 |---|---|
 | **Started** | When it began. The list starts with the latest. |
 | **What ran** | The agent, team or workflow, and who or what started it. |
+| **From** | Where it comes from: the Desk, the Studio, an App, the API… |
 | **State** | Completed, failed, waiting, running, closed or stopped. |
 | **Duration** | How long it took. |
 | **In models** | The time spent waiting for the models. |

@@ -22,6 +22,12 @@ A workspace can refuse to start a new execution, and always says why. The messag
 | "This conversation is still working, or waits for an answer." | A turn is going on, or a question waits for its answer. Nothing starts, and the chat keeps your text. | Send it once the turn has ended, stop the turn, or answer the question. |
 | "The Pro edition does not include" something | The plan does not have a feature that was asked for. | Choose a plan that has it: see [Plans and their limits](/docs/hosted/plans-and-limits/). |
 
+Other reasons come from the workflow itself:
+
+- **A required field is missing.** A form or a call that does not give a required field is refused before it starts: give the field.
+- **A trigger is linked to no step.** It starts nothing, and says so in its history.
+- **A form or a chat on the web says it is closed.** Its trigger is paused: resume it in **Monitoring** › **Triggers**. See [Put a form on the web](/docs/workflows/put-a-form-on-the-web/) and [Put a chat on a site](/docs/workflows/put-a-chat-on-a-site/).
+
 The edition and the figures in the messages above are examples. The message names your own.
 
 ## Good to know

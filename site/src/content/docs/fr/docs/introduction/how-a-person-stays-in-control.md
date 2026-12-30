@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/fr/introduction/how-a-person-stays-in-control.md. Do not edit here: edit the source and publish again. -->
 
-Une équipe IA fait le travail répétitif. Les décisions restent les vôtres. Cette page liste les moments où Agentivity s'arrête et laisse une personne décider.
+Une équipe IA fait le travail répétitif. Les décisions restent les vôtres. Cette page liste les moments où Agentivity s'arrête et [laisse une personne décider](/fr/blog/human-in-the-loop-ai/).
 
 ## Quand vous construisez
 

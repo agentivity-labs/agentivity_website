@@ -60,7 +60,7 @@ An execution uses the AI model many times: the manager and each specialist that 
 
 ## As an application
 
-Trip Planner is an application built on this team. Its source is published as an example for developers. See [One app for one job, or one portal for all](/docs/vibeapps/one-app-or-one-portal/), and watch it on the [use cases](/use-cases) page.
+Trip Planner is an application built on this team. Its source is published as an example for developers. See [One app for one job, or one portal for all](/docs/vibeapps/one-app-or-one-portal/), and watch it on the [use cases](/solutions/) page.
 
 ## Make it yours
 

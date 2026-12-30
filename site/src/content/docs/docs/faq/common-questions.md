@@ -53,7 +53,7 @@ A computer or a server that runs Docker, and an account with an AI model provide
 
 ### Is there a trial of a hosted workspace?
 
-Yes. It lasts 14 days, needs no card, and has every feature of the plan you choose, with up to 200 executions. See [Start a hosted workspace](/docs/hosted/start-a-hosted-workspace/). The prices are on [the pricing page](/pricing). AI usage is billed by your provider.
+Yes. It lasts 14 days, needs no card, and has every feature of the plan you choose, with up to 200 executions. See [Start a hosted workspace](/docs/hosted/start-a-hosted-workspace/). The prices are on [the pricing page](/pricing/). AI usage is billed by your provider.
 
 ### Why did my execution not start?
 
@@ -83,7 +83,7 @@ With the Community edition, on the machine where you installed Agentivity, in on
 
 ### Is what I write sent to Agentivity?
 
-With the Community edition, no. Everything you build stays on your server: agents, teams, workflows, tables and credentials are not sent to Agentivity. The image sends no telemetry, unless you give it the address of a collector of your own. With a hosted workspace, your content is stored in your workspace and processed only to provide the service, as your processor: see the [Data Processing Agreement](/legal/dpa). See [Telemetry](/docs/reference/configuration/).
+With the Community edition, no. Everything you build stays on your server: agents, teams, workflows, tables and credentials are not sent to Agentivity. The image sends no telemetry, unless you give it the address of a collector of your own. With a hosted workspace, your content is stored in your workspace and processed only to provide the service, as your processor: see the [Data Processing Agreement](/legal/dpa/). See [Telemetry](/docs/reference/configuration/).
 
 ### What goes to the AI model provider?
 

@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/agents/choose-the-model.md. Do not edit here: edit the source and publish again. -->
 
-Each agent runs on an AI model. The model is a node, linked to the first diamond of the agent. This page shows how to choose it and how to change it.
+Each agent runs on [an AI model](/academy/what-is-an-llm/). The model is a node, linked to the first diamond of the agent. This page shows how to choose it and how to change it.
 
 ## What you need
 

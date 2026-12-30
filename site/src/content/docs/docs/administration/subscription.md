@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/administration/subscription.md. Do not edit here: edit the source and publish again. -->
 
-**Subscription** is the pane of a hosted workspace where you manage the plan, its payment and its invoices. It is in the group **Billing** of [Administration](/docs/administration/what-administration-is/), and shows to the people who have the right to manage billing: the owner and the administrators. Stripe takes the payment: Agentivity never sees your card. Prices are not given in this documentation: see [pricing](/pricing).
+**Subscription** is the pane of a hosted workspace where you manage the plan, its payment and its invoices. It is in the group **Billing** of [Administration](/docs/administration/what-administration-is/), and shows to the people who have the right to manage billing: the owner and the administrators. Stripe takes the payment: Agentivity never sees your card. Prices are not given in this documentation: see [pricing](/pricing/).
 
 ## Your plan
 

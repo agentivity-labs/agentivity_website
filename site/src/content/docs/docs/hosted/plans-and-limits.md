@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/hosted/plans-and-limits.md. Do not edit here: edit the source and publish again. -->
 
-A hosted workspace has a plan. This page says what each plan includes and where its limits are. It gives no price: see [pricing](/pricing). A plan is chosen at sign-up for the trial, and kept or changed in [Subscription](/docs/administration/subscription/).
+A hosted workspace has a plan. This page says what each plan includes and where its limits are. It gives no price: see [pricing](/pricing/). A plan is chosen at sign-up for the trial, and kept or changed in [Subscription](/docs/administration/subscription/).
 
 ## The three plans
 
@@ -24,7 +24,8 @@ A hosted workspace has a plan. This page says what each plan includes and where 
 | Disk | 2 GB | 10 GB | 50 GB |
 | API keys | 5 | 20 | 100 |
 | Backups kept | 7 days | 14 days | 30 days |
-| History kept | 7 days | 14 days | 30 days |
+| Conversations archived after | 15 days | 15 days | 30 days |
+| Conversations erased after | 45 days | 45 days | 60 days |
 | Support | E-mail | Priority e-mail | Priority e-mail and a kick-off video call |
 | Several spaces | no | yes | yes |
 | Permissions (groups of people) | no | no | yes |
@@ -34,7 +35,7 @@ A hosted workspace has a plan. This page says what each plan includes and where 
 
 [Observation](/docs/studio/observation/), the tab that reads a team or a workflow over a period, comes with the Pro, Business and Enterprise plans.
 
-Every plan includes sign-in with roles, API keys, API keys that give your Solutions to the users of a website or a mobile app, and the connection of AI assistants. A larger plan is available on request: see [pricing](/pricing). On a hosted workspace, the kinds of Knowledge Base source that read the server itself (Files and SQLite) are not offered.
+Every plan includes sign-in with roles, API keys, API keys that give your Solutions to the users of a website or a mobile app, and the connection of AI assistants. A larger plan is available on request: see [pricing](/pricing/). On a hosted workspace, the kinds of Knowledge Base source that read the server itself (Files and SQLite) are not offered.
 
 ## What each limit means
 
@@ -62,14 +63,16 @@ The storage of your workspace is backed up every day, and the backups are kept f
 
 ## How long the history is kept
 
-The history is what the workspace keeps of its past work: the calls to models, the executions, and the images, audio and uploaded files. Older items are removed by themselves. The time depends on the contract:
+A conversation that nobody touches goes to an archive, then it is erased, with its messages, its answers and its files. Both delays count from the last activity of the conversation, and the days depend on the contract:
 
-| Contract | History kept |
-|---|---|
-| Personal | 7 days |
-| Pro | 14 days |
-| Business | 30 days |
-| Enterprise | No limit |
+| Contract | Archived after | Erased after |
+|---|---|---|
+| Personal | 15 days | 45 days |
+| Pro | 15 days | 45 days |
+| Business | 30 days | 60 days |
+| Enterprise | 30 days | 60 days, or up to 90 days when the workspace sets it |
+
+The figures of Monitoring are kept after the erasing. The calls to models are kept for 365 days. A conversation that moves again comes back from the archive by itself. See [The archive of conversations](/docs/administration/archive/).
 
 The history is not the same thing as the backups, and it does not touch what you built: agents, teams, workflows, Data Tables and Knowledge Bases stay.
 

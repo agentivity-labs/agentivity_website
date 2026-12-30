@@ -35,7 +35,7 @@ One workflow, **CV Screening**, with thirty-four elements.
 5. **It scores the fit on six axes.** One **LLM Prompt** step gives a score from 0 to 100 on each axis. Another notes career facts, such as the seniority.
 6. **It computes one score.** A **JavaScript** step makes a weighted average of the six axes. The weights come from what the job description says matters.
 7. **It chooses the path with two fixed thresholds.** Two **If** steps: 75 or more is a shortlist, less than 50 is a rejection, and between the two the case goes to a recruiter.
-8. **A recruiter reviews the cases in between.** A **Form Interaction** step shows the score, the reasons, the skills found and missing, and waits for the decision.
+8. **A recruiter reviews the cases in between.** A **Human Interaction** step, with the gesture **Form**, shows the score, the reasons, the skills found and missing, and waits for the decision.
 9. **It writes the report.** One **AI Agent** step per outcome writes the report in the chat.
 
 ## What to look at

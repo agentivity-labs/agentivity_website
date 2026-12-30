@@ -23,20 +23,22 @@ Agentivity n'enregistre pas qui a fait quoi.
 
 ## Qui peut joindre le serveur
 
-La commande de démarrage de la page d'installation contient `-p 5005:5005`. Elle ouvre le port 5005 de votre machine à tous les réseaux auxquels la machine est connectée.
+La commande de démarrage de la page d'installation contient `-p 127.0.0.1:5005:5005` : le port 5005 n'est joignable que depuis votre machine. Écrite `-p 5005:5005`, sans l'adresse devant, elle ouvre le port à tous les réseaux auxquels la machine est connectée, et l'édition Community n'a pas de connexion pour arrêter qui que ce soit.
+
+Avec la forme ouverte :
 
 - **Sur votre propre ordinateur, chez vous ou derrière le pare-feu d'un bureau** : les personnes du même réseau peuvent le joindre, avec l'adresse de votre machine.
 - **Sur un serveur avec une adresse publique** : tout Internet peut le joindre, sauf si un pare-feu l'en empêche.
 
 ## Le garder sur votre seule machine
 
-Si vous êtes seul à utiliser Agentivity, depuis la machine où il tourne, rendez le port joignable depuis cette machine uniquement. Utilisez cette commande de démarrage à la place de la commande habituelle :
+Si vous êtes seul à utiliser Agentivity, depuis la machine où il tourne, voici la commande à utiliser, celle de la page d'installation :
 
 ```bash
 docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivitylabs/agentivity
 ```
 
-Le Studio s'ouvre alors à l'adresse `http://localhost:5005` sur cette machine, et nulle part ailleurs.
+Le Studio s'ouvre alors à l'adresse `http://localhost:5005` sur cette machine, et nulle part ailleurs. Seulement si d'autres machines doivent le joindre, remplacez `-p 127.0.0.1:5005:5005` par `-p 5005:5005`, et suivez les conseils ci-dessous.
 
 ## Le partager avec une équipe
 
@@ -49,9 +51,9 @@ Quand plusieurs personnes doivent accéder au Studio :
 
 ## Limiter les pages web qui peuvent l'appeler
 
-Par défaut, le serveur accepte les appels de n'importe quelle page web. C'est fait pour être simple pendant que vous construisez. Cela veut dire que n'importe quel site web ouvert par une personne qui peut joindre votre serveur pourrait l'appeler en arrière-plan.
+Par défaut, un serveur sans connexion ne laisse l'appeler que ses propres pages. Une page web d'une autre origine reçoit une erreur 403 (`origin_not_allowed`) : c'est le cas depuis l'image 0.1.189. Un site web ouvert par une personne qui peut joindre votre serveur ne peut pas l'appeler en arrière-plan.
 
-Si d'autres personnes peuvent joindre votre serveur, démarrez-le avec les adresses de vos propres applications uniquement :
+Pour laisser entrer vos propres applications, démarrez le serveur avec leurs adresses :
 
 ```text
 -e Cors__AllowedOrigins__0=https://app.mydomain.com

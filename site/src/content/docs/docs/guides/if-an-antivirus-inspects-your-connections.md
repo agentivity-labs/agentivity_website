@@ -50,7 +50,7 @@ Remove the container, and start it again with the certificate. Your data stays i
 
 ```bash
 docker rm -f agentivity
-docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data -v C:\certs\antivirus.crt:/certs/antivirus.crt:ro -e SSL_CERT_FILE=/certs/antivirus.crt agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data -v C:\certs\antivirus.crt:/certs/antivirus.crt:ro -e SSL_CERT_FILE=/certs/antivirus.crt agentivitylabs/agentivity
 ```
 
 What the two new parts do:
@@ -93,7 +93,7 @@ Build it and start it:
 
 ```bash
 docker build -t agentivity-with-certificate .
-docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data agentivity-with-certificate
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data agentivity-with-certificate
 ```
 
 The image is yours: when a new version of Agentivity comes out, build it again from the new one.

@@ -1,5 +1,5 @@
 ---
-title: "Use Google Sheets, Calendar, Docs and the other Google steps"
+title: "Use Google Sheets, Calendar, Docs and other steps"
 description: "Read and write Google Sheets, Calendar, Docs, Drive, Slides, Forms, Contacts and Tasks from a workflow or as tools of an agent, with one Google connection."
 sidebar:
   order: 10

@@ -21,6 +21,8 @@ The Studio is the visual editor of Agentivity. It runs in your browser. This pag
 
 At the top of the menu, the logo and two small arrows (**«**) fold the menu into a column of icons. Select **»**, or the logo of the folded menu, to open it again. **Ctrl+B** (**Cmd+B** on a Mac) does the same. The Studio remembers your choice.
 
+The groups **Studio**, **Resources**, **Desk** and **Monitoring** fold with the arrow on their right, and the Studio remembers which are folded. The page that is open stays shown under a folded group.
+
 Under the logo, the **Space** switcher says which space you work in: see [People, groups, roles and spaces](/docs/administration/people-groups-roles-spaces/). It is there in every edition: the Community edition has one space, **General**.
 
 | Entry | What you do there |
@@ -69,7 +71,7 @@ Under it, the ways to make something by hand: **New agent**, **New team**, **New
 Two columns:
 
 - **Most used**: the agents, teams and workflows executed most over the last 30 days, with their executions and the time they saved. Select one to open it.
-- **Needs you**: the five most pressing, one line each, with **Answer** or **Open**. The executions of one same agent, team or workflow make one line, with how many wait for you, failed or are running. **See all** opens the full list, with the filters **All**, **Questions**, **Failed** and **Running**.
+- **Needs you**: the five most pressing, one line each, with **Answer** or **Open**. Only what waits for you: a question asked to you by name, or waiting in an execution of yours or of nobody. A question for a visitor, a Desk user or an App does not count. The executions of one same agent, team or workflow make one line, with how many wait for you, failed or are running. **See all** opens the full list, with the filters **All**, **Questions**, **Failed** and **Running**.
 
 Of what failed, the home keeps the last seven days. Older failures are found in **Executions**.
 

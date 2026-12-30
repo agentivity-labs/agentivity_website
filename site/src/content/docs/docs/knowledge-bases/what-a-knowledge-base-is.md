@@ -16,7 +16,7 @@ A Knowledge Base is a set of your own texts that your agents can search. It read
 An AI model does not know your company. A Knowledge Base is how you give it what it must know: your policies, your guides, your articles, the pages of your site.
 
 - **The agent does not read everything.** It asks, and it receives only the few passages that fit.
-- **It finds by meaning, not by exact words.** A question about "sending a laptop back" finds the passage titled "Returns".
+- **It finds by meaning, not by exact words.** A question about "sending a laptop back" finds the passage titled "Returns". This method is called [RAG](/academy/what-is-rag/) (retrieval-augmented generation).
 - **It stays up to date.** The base reads its source again, as often as you choose. See [Keep a Knowledge Base up to date](/docs/knowledge-bases/keep-a-knowledge-base-up-to-date/).
 - **It needs no account.** The search runs on your server, with a small local model. Agentivity downloads that model the first time it starts, so the machine needs an internet connection for that.
 

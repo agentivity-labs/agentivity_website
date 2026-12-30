@@ -47,7 +47,7 @@ To take the change, the workspace starts again, which takes a few seconds. **Tur
 
 ![The Audit journal pane, with its search and its filters](images/audit-journal.jpg)
 
-The **Audit journal** says who came in and what changed: sign-ins, people, roles, spaces, keys and credentials. Each entry is kept 365 days. It comes with the Business plan.
+The **Audit journal** says who came in and what changed: sign-ins, people, roles, spaces, keys and credentials, and the restores, the erasings and the changes of days of the [archive](/docs/administration/archive/). Each entry is kept 365 days. It comes with the Business plan.
 
 You can search the entries, and filter them by **What happened** and by **When**: the last 24 hours, 7 days, 30 days, or all that is kept. An entry says what happened, who did it and when, for example **Owner created** or **Signed in**.
 

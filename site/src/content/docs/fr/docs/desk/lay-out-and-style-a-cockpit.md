@@ -1,6 +1,6 @@
 ---
 title: "Mettre en page et styler un cockpit"
-description: "Réglez la largeur de chaque bloc, vérifiez la page sur ordinateur et sur téléphone, choisissez un style en un clic, et ajustez le fond, les cartes et les images."
+description: "Réglez la largeur de chaque bloc, vérifiez la page sur ordinateur et sur téléphone, choisissez un style, et ajustez le fond et les cartes."
 sidebar:
   order: 12
 editUrl: false

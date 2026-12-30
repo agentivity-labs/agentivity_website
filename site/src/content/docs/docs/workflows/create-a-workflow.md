@@ -131,7 +131,7 @@ If you leave the editor with changes that are not saved, the Studio asks what to
 
 ## The buttons under the canvas
 
-At the bottom left of the canvas, the first button brings the whole drawing into view. The next two zoom in and out.
+At the bottom left of the canvas, the first button brings the whole drawing into view. The next two zoom in and out. The fit never zooms in past 100 %, so a small drawing is not magnified.
 
 ## Next step
 

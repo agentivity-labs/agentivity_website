@@ -76,3 +76,5 @@ It is a structure to explore, not to run. Its agents have no tools, and it is no
 ## Next step
 
 [The Observation tab](/docs/studio/observation/), for the card of a member and the periods.
+
+[What is an agentic operating system?](https://www.agentivity.io/blog/what-is-an-agentic-operating-system/), to see how all the parts fit together.

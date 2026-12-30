@@ -9,7 +9,7 @@ lastUpdated: false
 
 <!-- GENERATED from agentivity_docs/en/introduction/how-a-person-stays-in-control.md. Do not edit here: edit the source and publish again. -->
 
-An AI team does the repetitive work. The decisions stay with you. This page lists the places where Agentivity stops and lets a person decide.
+An AI team does the repetitive work. The decisions stay with you. This page lists the places where Agentivity stops and [lets a person decide](/blog/human-in-the-loop-ai/).
 
 ## When you build
 

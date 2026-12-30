@@ -19,7 +19,7 @@ Agentivity offers four showcase solutions. You import one in a few clicks and yo
 |---|---|---|
 | **Invoice Clerk** | Read the supplier invoices you upload, file each one and check its figures. | One agent and one data table. |
 | **CV Screening** | Compare a CV with a job description and propose what to do with it. | One workflow. |
-| **Shopping Lab** | Compare a product across stores and write a recommendation. | One team of nine agents that work one after another, and five data tables. |
+| **Shopping Lab** | Compare a product across stores and write a recommendation. | One team of nine agents that hand the work over to each other, and five data tables. |
 | **Trip Agency** | Plan a full trip: flight, hotel, car, dining, transport. The bookings are simulated. | One team of thirteen agents led by a manager, and six data tables. |
 
 The four examples use the three building blocks: one agent, one workflow, two teams.
@@ -49,5 +49,5 @@ You do not need a large project to begin.
 
 ## See more
 
-- The [use cases](/use-cases) on the website, with recordings of the showcases.
+- The [use cases](/solutions/) on the website, with recordings of the showcases.
 - [Three ways to use Agentivity](/docs/introduction/how-you-use-it/).

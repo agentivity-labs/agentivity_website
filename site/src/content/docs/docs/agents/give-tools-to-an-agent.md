@@ -24,7 +24,7 @@ These tools work without an account at another service. They are in the **Nodes 
 | **AI Agent Date & Time Tool** | Know the current date and time. |
 | **AI Agent Calculator Tool** | Compute an arithmetic expression. |
 | **AI Agent Weather Tool** | Get the current weather of a place. |
-| **AI Agent HTTP Request Tool** | Call a web API or read a web page. It reads by default, and may send data when you allow it on the node. |
+| **AI Agent HTTP Request Tool** | Call a web API or read a web page. With an HTTP API connection, it may write only a path under the address of the connection. It reads by default, and may send data when you allow it on the node. |
 | **AI Agent Web Scraper Tool (Direct)** | Read a web page and get its text in a clean form. |
 | **AI Agent Read Document Tool** | Read a document that the person uploaded in the chat: PDF, Word or plain text. |
 | **AI Agent Data Table Tool** | Read and fill a Data Table of your workspace. |
@@ -37,7 +37,7 @@ These tools work without an account at another service. They are in the **Nodes 
 | Tool | What it needs |
 |---|---|
 | **AI Agent Web Search Tool (SearXNG)** | The address of a SearXNG search service, as credentials. |
-| **MCP Server** | The address of an MCP server. MCP is a standard way to give tools to AI agents. |
+| **MCP Server** | The address of an MCP server. [MCP is a standard way](/academy/mcp-explained/) to give tools to AI agents. |
 | **Google Sheets**, **Calendar**, **Docs**, **Drive**, **Slides**, **Forms**, **Contacts** and **Tasks** | A Google connection, made by signing in with Google. See [Connect a Google account](/docs/guides/connect-google/) and [Use the Google steps](/docs/workflows/use-google-sheets-and-google-calendar/). |
 
 Many online applications come as a tool too: Resend, GitHub, Trello, Asana, Calendly and others. See [Use an application in a workflow or as a tool](/docs/workflows/use-an-application/).

@@ -1,6 +1,6 @@
 ---
 title: "Les blocs d'un cockpit"
-description: "Tous les blocs que vous pouvez mettre sur un cockpit du Desk, ce qu'ils montrent et à quoi ils servent : demander, attendre, chiffres, nouvelles, liens, boutons."
+description: "Tous les blocs d'un cockpit du Desk, ce qu'ils montrent et à quoi ils servent : demander, attendre, chiffres, nouvelles, liens, boutons."
 sidebar:
   order: 11
 editUrl: false

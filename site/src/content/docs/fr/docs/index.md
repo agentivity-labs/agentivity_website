@@ -89,7 +89,7 @@ Dans cette section aussi : [comment une personne garde la main](/fr/docs/introdu
 
 - [Les quatre démonstrations et ce que chacune enseigne](/fr/docs/showcases/the-four-showcases/)
 - [Invoice Clerk](/fr/docs/showcases/invoice-clerk/) : un agent avec des outils et une table
-- [Shopping Lab](/fr/docs/showcases/shopping-lab/) : neuf agents l'un après l'autre
+- [Shopping Lab](/fr/docs/showcases/shopping-lab/) : neuf agents qui se passent le travail
 - [Trip Agency](/fr/docs/showcases/trip-manager-team/) : un manager et ses spécialistes
 - [CV Screening](/fr/docs/showcases/cv-screening/) : un workflow avec des étapes d'IA
 
@@ -127,5 +127,5 @@ Dans cette section aussi : [comment une personne garde la main](/fr/docs/introdu
 ## Bon à savoir
 
 - Ces pages décrivent ce qu'Agentivity fait aujourd'hui. Ce qui est prévu est indiqué comme prévu.
-- Pour des exemples de ce que les gens construisent, voyez les [cas d'usage](/fr/use-cases).
-- Pour voir comment fonctionne le Studio avant de l'installer, lisez [comment ça marche](/fr/how-it-works).
+- Pour des exemples de ce que les gens construisent, voyez les [cas d'usage](/fr/solutions/).
+- Pour voir comment fonctionne le Studio avant de l'installer, lisez [comment ça marche](/fr/how-it-works/).

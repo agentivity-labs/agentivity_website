@@ -18,7 +18,7 @@ Connections to AI models and other services are not here. You manage them in the
 A setting is given when the container is created, with `-e`. Its name is the group, two underscores, then the setting.
 
 ```bash
-docker run -d --name agentivity -p 5005:5005 \n  -v agentivity-data:/app/_data \n  -e UploadCache__MaxFileSizeMb=25 \n  agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 \n  -v agentivity-data:/app/_data \n  -e UploadCache__MaxFileSizeMb=25 \n  agentivitylabs/agentivity
 ```
 
 To change a setting on a server that already runs, remove the container and create it again with the new `-e`. Your data stays in the volume. See [Update Agentivity and back up your data](/docs/guides/update-and-back-up/).
@@ -42,7 +42,7 @@ The image sends nothing to a telemetry service. The settings of the image hold n
 To send the logs, the traces and the measures of the server to your own collector, give its address:
 
 ```bash
-docker run -d --name agentivity -p 5005:5005   -v agentivity-data:/app/_data   -e OpenTelemetry__Endpoint=https://collector.mycompany.com   agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005   -v agentivity-data:/app/_data   -e OpenTelemetry__Endpoint=https://collector.mycompany.com   agentivitylabs/agentivity
 ```
 
 The collector must accept the OpenTelemetry protocol (OTLP). If it asks for a key, add it as `OpenTelemetry__Headers__Authorization`. `OpenTelemetry__Protocol` is `HttpProtobuf` by default; the other value is `Grpc`. The logs of a server can contain parts of what your executions handle: send them only to a place you control.
@@ -61,10 +61,10 @@ By default, a web page served from any address may call the server. Calls that d
 
 | Setting | Default | What it is |
 |---|---|---|
-| `Cors__AllowedOrigins__0`, `__1`, `__2`… | none: any page | The addresses of the pages that may call the server, one setting for each. With no setting, or with `*` among them, any page may. |
+| `Cors__AllowedOrigins__0`, `__1`, `__2`… | none: only its own pages | The addresses of the pages that may call a server without sign-in, one setting for each. With no setting, the pages of other origins are refused (403). With `*` among them, any page may, and the server writes a warning. With sign-in, pages of any origin may call without credentials unless this narrows it. |
 
 ```bash
-docker run -d --name agentivity -p 5005:5005 \n  -v agentivity-data:/app/_data \n  -e Cors__AllowedOrigins__0=https://app.mydomain.com \n  agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 \n  -v agentivity-data:/app/_data \n  -e Cors__AllowedOrigins__0=https://app.mydomain.com \n  agentivitylabs/agentivity
 ```
 
 An address is written as the page shows it: the scheme, the name and the port if there is one, with nothing after. This is not a sign-in: there is none. See [Who can call the API](/docs/getting-started/install-community/#who-can-call-the-api).
@@ -79,17 +79,15 @@ An address is written as the page shows it: the scheme, the name and the port if
 
 ## How long the execution history is kept
 
-The server removes old runs by itself.
+The server archives, then erases, the conversations nobody touches. Both delays count from the last activity.
 
 | Setting | Default | What it is |
 |---|---|---|
-| `WorkflowRunRetention__KeepCompletedDays` | `7` | Days a completed run is kept. |
-| `WorkflowRunRetention__KeepFailedDays` | `30` | Days a failed run is kept. |
-| `WorkflowRunRetention__KeepCancelledDays` | `3` | Days a cancelled run is kept. |
+| `WorkflowRunRetention__ArchiveAfterDays` | `15` | Days without activity after which a conversation goes to the archive. |
+| `WorkflowRunRetention__EraseAfterDays` | `45` | Days without activity after which it is erased, with its messages, its answers and its files. |
 | `WorkflowRunRetention__MaxRunsToKeep` | `1000` | The largest number of runs kept. |
-| `WorkflowRunRetention__CleanupIntervalMinutes` | `60` | How often the old runs are removed. |
 
-The server keeps every finished execution for the longest of the three numbers of days, so 30 days by default. It keeps the calls to models 365 days. On a hosted workspace, the plan says how long all of this is kept, and also the pictures, the sounds and the uploaded files: see [Plans and their limits](/docs/hosted/plans-and-limits/#how-long-the-history-is-kept).
+These are the days of an installation without a licence. On a hosted workspace, the plan says how long: see [Plans and their limits](/docs/hosted/plans-and-limits/#how-long-the-history-is-kept) and [The archive of conversations](/docs/administration/archive/). The server keeps the calls to models 365 days.
 
 ## Pictures and sounds made by the executions
 
@@ -118,7 +116,7 @@ This setting is available in every edition, Community included. On Agentivity Cl
 
 - **Switching a workspace that already has files.** The files on the disk are copied into the bucket at the next start. The folder on the disk is kept aside for 30 days, then removed.
 - **When the store cannot be reached.** A request that needs a file answers `503` with `file_store_unavailable`, which names the bucket and the address.
-- **Retention does not change.** Files are removed after the days of the history of the plan. See [How long the execution history is kept](#how-long-the-execution-history-is-kept).
+- **Retention does not change.** Files are erased with their conversation, after the days of the plan. See [How long the execution history is kept](#how-long-the-execution-history-is-kept).
 
 This setting was tried against an S3-compatible server (SeaweedFS): the signatures, the takeover of the files of an existing workspace and the errors were checked. It has not been tried against every provider: try it on a copy of your data first.
 

@@ -30,6 +30,7 @@ lastUpdated: false
 | **Activity** | **Usage** | What the workspace uses of its plan. See [Usage, monitoring and the audit journal](/docs/administration/usage-monitoring-and-audit-journal/). |
 | | **Monitoring** | Send traces, metrics and logs to your own tool. |
 | | **Audit journal** | Who came in and what changed. |
+| | **Archive** | The conversations that nobody touches go to the archive, then are erased. See [The archive of conversations](/docs/administration/archive/). |
 | **Billing** | **Subscription** | Your plan, its payment and its invoices. Hosted workspaces only. See [Subscription](/docs/administration/subscription/). |
 
 Your own **Profile** is not in this list. It is under your name, at the bottom of the left menu. See [Your account](/docs/administration/your-account-and-api-keys/).

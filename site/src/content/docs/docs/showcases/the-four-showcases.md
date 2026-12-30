@@ -18,11 +18,11 @@ A showcase is a finished solution that you can import and open. It is the fastes
 | Showcase | What it does | How it is built |
 |---|---|---|
 | [Invoice Clerk](/docs/showcases/invoice-clerk/) | Reads the supplier invoices you upload, files each one, checks its figures and charts the totals. | One agent with three tools, and one data table. |
-| [Shopping Lab](/docs/showcases/shopping-lab/) | Compares a product across two stores and writes a report with the best picks. | A team of nine agents that work one after another, and five data tables. |
+| [Shopping Lab](/docs/showcases/shopping-lab/) | Compares a product across two stores and writes a report with the best picks. | A team of nine agents that hand the work over to each other, and five data tables. |
 | [Trip Agency](/docs/showcases/trip-manager-team/) | Plans a full trip with the traveller. The bookings and the payment are simulated. | A team of thirteen agents led by a manager, and six data tables. |
 | [CV Screening](/docs/showcases/cv-screening/) | Compares a CV with a job description and proposes what to do with it. | One workflow with thirty-four elements. |
 
-Together they cover the three building blocks: one agent, two teams with two different patterns, one workflow.
+Together they cover the three building blocks: one agent, two teams with two different patterns (Handoff and Manager-led), one workflow.
 
 ## Which one to open first
 
@@ -30,7 +30,7 @@ Together they cover the three building blocks: one agent, two teams with two dif
 |---|---|
 | What one well-equipped agent can do | **Invoice Clerk** |
 | How to give tools and a table to an agent | **Invoice Clerk** |
-| How a chain of specialists works | **Shopping Lab** |
+| How specialists hand the work over to each other | **Shopping Lab** |
 | How agents pass work through tables | **Shopping Lab** |
 | How a manager sends work to specialists | **Trip Agency** |
 | How a person decides during the work | **Trip Agency** |

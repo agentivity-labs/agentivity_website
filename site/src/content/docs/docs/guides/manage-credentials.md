@@ -29,7 +29,7 @@ Every credential is in one list, grouped by what it is for: **AI models**, **Ema
 | Status | It means |
 |---|---|
 | **Never used** | No agent, team or workflow has used it yet. |
-| **Used Xd ago** | The last time it was used, in days. |
+| **Used Xd ago** | The last time it was used, in days (or minutes, or hours). It is recorded when an execution uses the credential, and the window of the credential says **Last used**. |
 | **To finish** | The connection is not complete. |
 | **Sign in again** | The access was lost: sign in again. |
 
@@ -62,9 +62,10 @@ If the workspace has no credential yet, the screen says **Connect your first AI 
    | **SMTP Email** and **Email Inbox (IMAP)** | **1 Your provider**: Gmail, Outlook, iCloud or Other. It fills the server, the port and the security for you. **2 Sign in**: only the e-mail address and the password. For Gmail, Outlook and iCloud, the window says that an app password is needed and gives a **Make one** link. **Other** asks for the server. The connection is tried as you type and shows what the server answered. |
    | **Services with a guide** (Slack and others) | **1 Get what is needed**: the button **How to get it** opens the guide, step by step. **2 Fill it in**. |
    | **Services with a key page** (Tavily, Firecrawl, SerpApi, Recraft, Pinecone) | The same three steps as the AI providers: an account, a key, paste it. |
+   | **HTTP API** | Its own window: see [Connect any web API](#connect-any-web-api) below. |
    | **The other services** | One step, **Fill it in**, with only the fields that are required. |
 
-4. Under **Advanced**, in every window, you find the **Name**, the **Description** and the optional or technical fields: the server, the port, the base URL, a signing secret. Give the connection a **Name** that you will recognise, for example `Claude for reminders`, if the proposed one does not suit you.
+4. At the top of every window, give the connection a **Name** that you will recognise, for example `Claude for reminders`, if the proposed one does not suit you, and a **Description** if you want one. Under **Advanced** you find the optional or technical fields: the server, the port, the base URL, a signing secret.
 5. Select **Connect**. The button reads **Save changes** when you edit a connection, and **Save anyway** when a check failed and you want to save all the same.
 
 For a connection to an AI model, the model is chosen in the step where you paste the key. The list shows the models that your key can use: the Studio asks the provider for it as soon as you have typed the key, at no cost, and nothing is saved by this call. If the list could not be loaded, type the exact ID that your provider gives. The **Base URL** is under **Advanced**, already filled in with the official address of the provider: change it only to go through your own proxy, or if the provider moves its API. Without a model, the Studio refuses to save, and names the missing field. See [Connect an AI model](/docs/guides/connect-a-model/) for the details.
@@ -120,3 +121,23 @@ To ask which models a key can use, call `POST /api/v1/credentials/models` with `
 ## Next step
 
 [Share your work as a Template](/docs/guides/share-a-template/).
+
+## Connect any web API
+
+For a service that has no connection of its own, **New credentials** > **HTTP API** has its own window.
+
+- **Name** and **Description**.
+- **Base address**: the address of the API. The secrets are sent only there: a call to another address is refused, and a redirect that leaves it is followed without them.
+- **How the API knows it is you**:
+
+  | Choice | What you give |
+  |---|---|
+  | **API key or token** | The name of the header, and what goes **in front of it**: **Nothing**, **Bearer** or **Token**. Paste the key alone. |
+  | **API key in the address** | The name of the parameter. |
+  | **User name and password** | Basic sign-in. |
+  | **Several headers** | Up to four. |
+  | **No sign-in** | Nothing is sent. |
+
+- On the right, the call as it will be sent, with the secrets as dots, and **Send a test call** (a GET or a HEAD, made from the server) that says what to check when the API refuses.
+
+The HTTP Request step and the HTTP Request tool of an agent may then write only a path under the address of the connection, such as `/articles`. A connection made before, with one header, keeps working; editing it asks for the base address.

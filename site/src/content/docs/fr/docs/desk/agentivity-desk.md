@@ -1,5 +1,5 @@
 ---
-title: "Desk by Agentivity : utiliser ce que vous avez construit"
+title: "Desk by Agentivity : utiliser vos équipes IA"
 description: "Ce qu'est Desk by Agentivity, à qui il sert, ce qu'il change pour vos collègues, et le plan des pages qui expliquent comment le mettre en place et l'utiliser."
 sidebar:
   order: 1

@@ -11,13 +11,14 @@ lastUpdated: false
 
 A **trigger** starts an agent, a team or a workflow without anyone opening the Studio. It starts it in the name of the person who set it up, with their rights. Triggers are in the hosted plans.
 
-A trigger is a **node of the graph**, the first one on the left, drawn before what it starts. You add it on the canvas of the workflow, the agent or the team, like any other node. There are three kinds:
+A trigger is a **node of the graph**, the first one on the left, drawn before what it starts. You add it on the canvas of the workflow, the agent or the team, like any other node. There are several kindss:
 
 | Node | It starts |
 |---|---|
 | **Schedule trigger** | At the times you choose: a schedule. |
 | **Webhook trigger** | Each time another service calls the address of its webhook. |
 | **One node by application** (Telegram trigger, Slack trigger and the others) | Each time an application tells Agentivity that something happened: a payment, a form answered, a call booked. |
+| **Chat trigger**, **Form trigger**, **When called** (workflows only) | With a message, with a form, or when another workflow, an agent, MCP, the API or an application calls it. See [Start a workflow with a chat, a form or a call](/docs/workflows/start-a-workflow-with-a-chat-a-form-or-a-call/). |
 
 Each execution counts toward your monthly executions. See [Plans and their limits](/docs/hosted/plans-and-limits/).
 

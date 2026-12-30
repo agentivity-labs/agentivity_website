@@ -21,7 +21,7 @@ A traveller wants a long weekend in Lisbon for two, with a budget.
 
 **In a VibeApp**, the traveller writes one sentence: Lisbon for two, these dates, this budget. A manager hands each part to the right specialist: flights, hotel, transport on the spot, dinner, activities, insurance, travel documents, the budget. The traveller sees a few flights and chooses. Then a few hotels, already within what is left of the budget. Dinner is proposed to fit what remains. The team stops and asks each time a choice belongs to the traveller.
 
-This is Trip Planner, one of the Agentivity showcases. You can watch a real recording on the [use cases](/use-cases) page. In this demo, the flights, the hotels and the payment are simulated.
+This is Trip Planner, one of the Agentivity showcases. You can watch a real recording on the [use cases](/solutions/) page. In this demo, the flights, the hotels and the payment are simulated.
 
 ## What changes for the person
 

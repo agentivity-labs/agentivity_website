@@ -1,5 +1,5 @@
 ---
-title: "Give a solution the data your app knows (VibeApp Context)"
+title: "Give a solution the data your app knows"
 description: "The fields an application hands to what it runs, beside the messages: read them, fix a tool argument, try without the app, and send them from the SDK."
 sidebar:
   order: 9

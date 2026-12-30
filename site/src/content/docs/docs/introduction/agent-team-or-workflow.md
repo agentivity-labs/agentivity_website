@@ -52,7 +52,7 @@ You do not have to choose alone. [Winston](/docs/getting-started/build-your-firs
 
 Agents, teams and workflows are together in **Studio** > **Agents & Workflows**.
 
-To see the three blocks in real examples, read the [use cases](/use-cases) and [how it works](/how-it-works).
+To see the three blocks in real examples, read the [use cases](/solutions/) and [how it works](/how-it-works/).
 
 ## Next step
 

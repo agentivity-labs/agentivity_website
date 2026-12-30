@@ -63,7 +63,7 @@ The **Nodes catalog** sorts the steps by category.
 
 ## How a workflow starts
 
-A workflow starts when a person starts it in the Studio, or when an application asks for it. On the hosted plans, it can also start on a schedule. It does not start on an event in another app.
+A workflow starts when a person starts it in the Studio, or when an application asks for it. On the hosted plans, it can also start on its own: on a schedule, when another service calls its web address (a webhook), or when an application sends an event, such as a payment or a form answered. See [Start an agent, a team or a workflow on its own](/docs/workflows/start-on-its-own-with-triggers/).
 
 ## Next step
 

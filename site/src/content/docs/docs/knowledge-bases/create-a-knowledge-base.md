@@ -94,7 +94,7 @@ Two routes help an application build the list. `POST /api/v1/knowledge-bases/doc
 The path is a path on the machine where Agentivity runs, inside its container, not a path on your own computer. To give the container a folder of yours, add a mount to the start command. Mount it outside `/app`, for example at `/kb`:
 
 ```bash
-docker run -d --name agentivity -p 5005:5005 -v agentivity-data:/app/_data -v C:\guides:/kb:ro agentivitylabs/agentivity
+docker run -d --name agentivity -p 127.0.0.1:5005:5005 -v agentivity-data:/app/_data -v C:\guides:/kb:ro agentivitylabs/agentivity
 ```
 
 Then give `/kb` as the **Path**. The end `:ro` makes the folder read-only for the container.

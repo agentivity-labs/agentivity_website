@@ -287,7 +287,7 @@ An image provider that speaks the OpenAI images API (OpenAI, Recraft…), its mo
 
 | Name | Type | Required | Default | What it is |
 |---|---|---|---|---|
-| `credentials` | Credentials | yes |  | The provider's connection: its key, and its base URL for a provider other than OpenAI (Recraft: https://external.api.recraft.ai/v1). Connection of type `openai_image`. |
+| `credentials` | Credentials | yes |  | The provider's connection: its key, and its base URL for a provider other than OpenAI (Recraft: `https://external.api.recraft.ai/v1`). Connection of type `openai_image`. |
 | `model` | Text | no | `gpt-image-1.5` | The model to draw with: gpt-image-1.5 at OpenAI; at another provider, one of its own (Recraft: recraftv3), or empty for its default. |
 | `quality` | Choice | no | `medium` | Image quality. Choices: `low`, `medium`, `high`. |
 | `style` | Choice | no | `none` | Look of the image, said to the model with the description. Choices: `none`, `vivid`, `natural`. |
