@@ -9649,163 +9649,384 @@
   },
   "assistant_page": {
     "meta": {
-      "title": "AI Agent Creator: Describe It, Get a Draft | Agentivity",
-      "description": "An AI agent creator you talk to: say what you need, it asks, shows a plan, then builds a draft you can change and save. Included in every plan."
+      "title": "AI Agent Creator: Say It, Winston Builds It | Agentivity",
+      "description": "Winston is an AI agent creator you talk to. Say what you want done: he asks, shows you the design of the whole team, then builds it. You publish."
     },
     "hero": {
-      "eyebrow": "The Assistant",
-      "h1": "Describe it.",
-      "h1_accent": "The Assistant builds it.",
-      "sub": "The Assistant is an AI agent creator you talk to. You say what you need, in your own words. The Assistant asks what it needs to know, shows a plan, then builds a draft you can look at, change and save. No technical knowledge needed.",
-      "cta_secondary": "See how it works",
-      "note": "Included in every plan.",
-      "alt": "The Assistant in the Agentivity Studio: a conversation in the middle, and on the right the team it has just built, a researcher, a writer, a reviewer and a translator",
-      "caption": "A team built by the Assistant, drawn on the right as it is built."
+      "h1": "Say what you want done.",
+      "h1_accent": "Winston builds the team.",
+      "sub": "Winston is your AI agent creator. Describe the work in your own words, and he builds the agents, the teams and the automations that do it.",
+      "cta": "Tell Winston",
+      "cta_href": "/start/?plan=pro",
+      "secondary": "See what he can create",
+      "secondary_href": "#create",
+      "name": "Assistant"
     },
-    "asks": {
-      "eyebrow": "What you can ask",
-      "h2": "Create it. Change it.",
-      "h2_accent": "Challenge it.",
-      "sub": "Three things, in the same conversation. Each clip below is the Studio itself, played faster.",
-      "recorded": "Recorded from the product, played faster.",
+    "scene": {
+      "alt": "A person asks Winston for a team in the chat. He builds it piece by piece: the website form that starts the work, a Request Manager, Pricing with the price list, a Reply Writer with the table of requests, and the person who approves each reply.",
+      "role": "Your AI builder",
+      "hint": "Tell Winston what you need…",
+      "ask": "Create a team that replies to the requests from our website. It uses our price list, and I approve before anything is sent.",
+      "plan": "I suggest three agents, your price list and a table for the requests. One agent leads, one finds the price, one writes. You approve each reply.",
+      "go": "Go ahead",
+      "working": "I am building your team.",
+      "ready": "Your team is ready.",
+      "publish": "Publish",
+      "steps": [
+        [
+          "starts",
+          "Website form",
+          "Start",
+          "Connecting the form"
+        ],
+        [
+          "manager",
+          "Request Manager",
+          "Agent",
+          "Creating Request Manager"
+        ],
+        [
+          "pricing",
+          "Pricing",
+          "Agent",
+          "Creating Pricing"
+        ],
+        [
+          "prices",
+          "Price list",
+          "Table",
+          "Connecting the price list"
+        ],
+        [
+          "writer",
+          "Reply Writer",
+          "Agent",
+          "Creating Reply Writer"
+        ],
+        [
+          "you",
+          "Your approval",
+          "Before sending",
+          "Adding your approval"
+        ],
+        [
+          "requests",
+          "Requests",
+          "Table",
+          "Adding the request table"
+        ]
+      ],
+      "live": "Published",
+      "names": {
+        "checker": "Checker"
+      },
+      "reply": {
+        "title": "Reply ready",
+        "body": "Two oak tables: price found",
+        "button": "Send it",
+        "sent": "Sent"
+      },
+      "design": {
+        "label": "Plan · Website requests",
+        "starts_label": "What starts the work",
+        "starts": "A new request from the website form",
+        "team_label": "Team · Website requests",
+        "owners": [
+          {
+            "key": "manager",
+            "name": "Request Manager",
+            "kind": "Orchestrates",
+            "body": "Takes each request and follows it to the end."
+          },
+          {
+            "key": "pricing",
+            "name": "Pricing",
+            "kind": "Agent",
+            "body": "Finds the price of what is asked.",
+            "facts": [
+              [
+                "Reads",
+                "Price list"
+              ],
+              [
+                "Asks",
+                "You, when a price is missing"
+              ]
+            ]
+          },
+          {
+            "key": "writer",
+            "name": "Reply Writer",
+            "kind": "Agent",
+            "body": "Writes the reply, and sends it after your yes.",
+            "facts": [
+              [
+                "Asks",
+                "You, before each reply goes"
+              ],
+              [
+                "Changes",
+                "Requests"
+              ]
+            ]
+          }
+        ],
+        "requirements_label": "Your requirements",
+        "requirements": [
+          {
+            "line": "Reply to the requests from our website",
+            "answer": "Each request from the form starts the work."
+          },
+          {
+            "line": "Use our price list",
+            "answer": "Pricing reads it, and asks you when a price is missing."
+          },
+          {
+            "line": "I approve before it goes",
+            "answer": "Nothing is sent without your yes."
+          }
+        ],
+        "options": [
+          "Go ahead",
+          "Change something"
+        ]
+      },
+      "hello": "Hello! What would you like to create?",
+      "draft": "Draft",
+      "title": "Website requests",
+      "you": "You"
+    },
+    "create": {
+      "eyebrow": "What Winston can create",
+      "h2": "An agent, a team, an automation.",
+      "h2_accent": "He suggests what fits.",
+      "sub": "You do not have to choose. Say what you want done, and he suggests one of the three.",
       "you_say": "You say",
       "items": [
         {
-          "title": "Create",
-          "say": "A team of three that prepares, every week, a one-page note on what our competitors published: a researcher, a writer and a reviewer.",
-          "lead": "One sentence is enough to start. The Assistant asks only what it needs to know, and shows its plan before it builds anything.",
-          "beats": [
-            "You describe what you need",
-            "It asks a question, with choices to pick from",
-            "It shows a plan in plain words: go ahead, or change something",
-            "It builds a draft and draws it as it goes"
-          ],
-          "clip": "assistant-create",
-          "alt": "A recording of the Assistant: a sentence is typed, a question with choices is answered, a plan is approved, and a team of three appears on the right"
+          "title": "An agent",
+          "body": "One job, done well. It has its own instructions, and it works with your information and your applications.",
+          "ask": "Send me a summary of my day every morning.",
+          "names": {
+            "clock": "Every morning",
+            "agent": "Morning Summary",
+            "calendar": "Calendar",
+            "slack": "Slack",
+            "you": "You"
+          }
         },
         {
-          "title": "Modify",
-          "say": "Add a translator at the end, who produces the French version of the approved note.",
-          "lead": "Ask for a change in the same words, from the main sidebar or from the editor of what you built. The Assistant adds the member, connects it, checks the result and tells you what changed.",
-          "beats": [
-            "Add a member to a team",
-            "Make the instructions clearer and more precise",
-            "Add something to what you already have"
-          ],
-          "clip": "assistant-change",
-          "alt": "A recording of the Assistant: a sentence asks for a translator, the Assistant creates it and a fourth member appears at the end of the team"
+          "title": "A team",
+          "body": "Several agents, each with a job. A manager hands out the work and puts the results together.",
+          "ask": "Prepare our sales proposals, from the first question to the final text.",
+          "names": {
+            "start": "Request",
+            "lead": "Proposal Manager",
+            "you": "You approve",
+            "search": "Research",
+            "price": "Pricing",
+            "write": "Writer"
+          }
         },
         {
-          "title": "Challenge",
-          "say": "Challenge this team: what could go wrong, and what would you change?",
-          "lead": "Ask for a second opinion. You get what could go wrong, and what it would change, before anything runs.",
-          "beats": [
-            "What could go wrong, point by point",
-            "What it would change for each one",
-            "Your choice: rebuild with some of it, all of it, or none"
-          ],
-          "clip": "assistant-challenge",
-          "alt": "A recording of the Assistant: it answers with seven things that could go wrong in the team, then the six changes it would make"
+          "title": "An automation",
+          "body": "The same steps, in the same order, every time. It waits for your yes where you want it.",
+          "ask": "When someone asks for leave, check their balance. More than five days: ask me first.",
+          "names": {
+            "form": "Leave request",
+            "check": "Checks the balance",
+            "rule": "Over 5 days?",
+            "you": "You approve",
+            "ok": "Approved",
+            "table": "Leave table"
+          },
+          "yes": "Yes",
+          "no": "No"
         }
       ]
     },
-    "hand": {
-      "eyebrow": "Not instead of the Studio",
-      "h2": "Then take it",
-      "h2_accent": "by hand.",
-      "lead": "What the Assistant builds is an ordinary team, agent or workflow in your workspace. Open it in the Studio and adjust it the way you always could. Or skip the Assistant and build from nothing: both stay available.",
-      "steps": [
-        "You save: you see what is added, and choose where it goes",
-        "It lands in your workspace like anything you built yourself",
-        "Open it in the editor to change it, publish it, run it"
-      ],
-      "clip": "assistant-hand",
-      "alt": "A recording of the Studio: what the Assistant drafted is saved to the workspace, then the team opens in the editor, with its four members on the canvas",
-      "caption": "Saving what the Assistant drafted, then opening it in the editor. The sparkle button opens the Assistant on this team.",
-      "link": "See how to build by hand"
-    },
-    "control": {
-      "eyebrow": "Your call",
-      "h2": "It proposes.",
-      "h2_accent": "You decide.",
-      "points": [
+    "dept": {
+      "eyebrow": "Several levels",
+      "h2": "A whole department.",
+      "h2_accent": "Teams inside a team.",
+      "sub": "One team can lead several others, each with its own job. And when a job always follows the same steps, a team can hand it to an automation.",
+      "ask": "Build our customer service: the questions, the orders and the returns.",
+      "lead": {
+        "name": "Customer Service",
+        "kind": "Leads the three teams"
+      },
+      "alt": "Customer Service leads three teams: Questions, Orders and Returns. Each has its agents, and Returns has its own automation, the refund.",
+      "teams": [
         {
-          "title": "A plan before anything is built",
-          "body": "It shows what it intends to build, in plain words, and waits for your go-ahead."
+          "name": "Questions",
+          "kind": "Team",
+          "members": [
+            {
+              "name": "Answers",
+              "icon": "chat"
+            },
+            {
+              "name": "Products",
+              "icon": "book"
+            }
+          ]
         },
         {
-          "title": "A draft, not a change",
-          "body": "Nothing is saved until you save. Until then, nothing in your workspace moves."
+          "name": "Orders",
+          "kind": "Team",
+          "members": [
+            {
+              "name": "Tracking",
+              "icon": "box"
+            },
+            {
+              "name": "Delivery",
+              "icon": "truck"
+            }
+          ]
         },
         {
-          "title": "Checked before you save",
-          "body": "It checks what it built. An error stops the save; a warning is for you to weigh."
-        },
-        {
-          "title": "Your keys stay yours",
-          "body": "It sees the name of your model connection, never its secrets."
+          "name": "Returns",
+          "kind": "Team and its automation",
+          "members": [
+            {
+              "name": "Requests",
+              "icon": "back"
+            },
+            {
+              "name": "Exchanges",
+              "icon": "swap"
+            },
+            {
+              "name": "Refund",
+              "icon": "bolt",
+              "auto": "Automation"
+            }
+          ]
         }
       ]
     },
-    "know": {
-      "eyebrow": "Worth knowing",
-      "h2": "What to expect,",
-      "h2_accent": "honestly.",
+    "kit": {
+      "eyebrow": "Everything around it",
+      "h2": "Not just the agents.",
+      "h2_accent": "All they need to work.",
+      "sub": "Agents need information, a signal to start and a link to your applications. Winston prepares these too, in the same conversation.",
+      "items": [
+        [
+          "table",
+          "The tables they work in",
+          "Requests, prices, follow-up: he creates them with the right columns."
+        ],
+        [
+          "clock",
+          "The time they start",
+          "Every hour, every morning, every Monday: you say when."
+        ],
+        [
+          "form",
+          "The forms on your website",
+          "When someone fills one in, the work starts with their answers."
+        ],
+        [
+          "apps",
+          "The steps in your applications",
+          "He uses the connections you have made, and asks when one is missing."
+        ],
+        [
+          "pen",
+          "Their instructions",
+          "Each agent has its role written in plain words. You can read it and change it."
+        ],
+        [
+          "shield",
+          "The moments you decide",
+          "Before a message goes, before a refund: where you ask for it, the work waits for your yes."
+        ]
+      ]
+    },
+    "how": {
+      "eyebrow": "How he works",
+      "h2": "You see the plan first.",
+      "h2_accent": "Then he builds.",
+      "sub": "A team is not built before you agree to its plan. And nothing is in use before you publish.",
+      "items": [
+        [
+          "He asks what is missing",
+          "Who decides, where the prices are, what happens when one is not in the list."
+        ],
+        [
+          "He shows you the plan",
+          "Who does what, what each one reads and changes. Is something wrong? Say it in one sentence."
+        ],
+        [
+          "He builds, then checks",
+          "A separate review compares the result with what you asked for."
+        ],
+        [
+          "You publish",
+          "The team starts to work for you. Later, change it by hand in the Studio, or ask Winston again."
+        ]
+      ]
+    },
+    "existing": {
+      "h2": "Already have a team?",
+      "h2_accent": "Ask Winston to make it better.",
+      "sub": "In the Studio, right-click what you want to change, and Winston opens with it. Then you talk.",
       "items": [
         {
-          "title": "It drafts, you review.",
-          "body": "A first version is rarely the last. Read the plan, look at the result and try it on a real case, as you would with a new colleague's work."
+          "title": "Explain with Winston",
+          "body": "You built it months ago, or a colleague did. He tells you what it does."
         },
         {
-          "title": "It tells you what is missing.",
-          "body": "In the example above it reminded us to provide the competitors' website addresses. That part is yours."
+          "title": "Improve with Winston",
+          "body": "“Add someone who checks the reply before me.” He adds the member and links it to the others."
         },
         {
-          "title": "It corrects itself, in the open.",
-          "body": "When it gets a step wrong, you see it, and you see the fix."
-        },
-        {
-          "title": "It uses your AI model.",
-          "body": "It works through the model connection you set up, so what you write goes to that provider, under its terms, and its usage is billed to you by that provider."
+          "title": "Improve its instructions",
+          "body": "An agent does not quite do what you want? He makes its instructions clearer."
         }
-      ]
+      ],
+      "ask": "Or ask him: “What could go wrong with this team?”",
+      "eyebrow": "Your existing teams",
+      "demo": {
+        "title": "Website requests",
+        "explain": "This team replies to the requests from your website. Pricing finds the price, Reply Writer writes, and you approve before it goes.",
+        "ask": "Add someone who checks the reply before me.",
+        "done": "I added Checker, after Reply Writer. It will read each reply before you. Publish when you are ready.",
+        "label": "Instructions · Reply Writer",
+        "before": "Write a good reply to the customer.",
+        "after": [
+          "Reply in the customer’s language, in ten lines at most.",
+          "Give the price, and say what happens next.",
+          "If the price is missing, ask before you write."
+        ]
+      }
     },
     "faq": {
-      "eyebrow": "Questions people ask",
-      "h2": "Before",
-      "h2_accent": "you try it.",
       "items": [
         {
-          "q": "Is the Assistant in every plan?",
-          "a": "Yes. It is in the Studio, in every plan. It needs a connection to an AI model, which you set up once."
+          "q": "Do I need to know how to code?",
+          "a": "No. You describe the work, and he answers in the same words. You do not need to know what an agent or an automation is made of."
         },
         {
-          "q": "Do I need to know how to code, or what a workflow is?",
-          "a": "No. You describe what you need in your own words, and the Assistant answers in the words of your work, not technical ones."
+          "q": "Is the first version the right one?",
+          "a": "Rarely. Winston does not run the team for you: try it on a real case, then tell him what to change."
         },
         {
-          "q": "Can I use it on something I already built?",
-          "a": "Yes. The Assistant is in the main sidebar and in the agent, team and workflow editors: open one of yours and launch the Assistant to improve it, or start from the Assistant and pick the one to work on. It opens in a new conversation, and nothing changes until you save."
+          "q": "Can he see my passwords and keys?",
+          "a": "No. He sees the name of a connection, never its secrets."
         },
         {
-          "q": "Does it replace building by hand?",
-          "a": "No. The Studio is unchanged. The Assistant is the fast way to a first version, to a change, or to a second opinion. Anyone who prefers to draw it themselves still can."
-        },
-        {
-          "q": "Which AI model does it use?",
-          "a": "The connection you choose: OpenAI, Anthropic, Gemini, DeepSeek, xAI or AWS Bedrock. You also choose which model the agents it builds will run on, and you can change it later."
-        },
-        {
-          "q": "Is what I write sent to Agentivity?",
-          "a": "What you write stays in your own workspace, stored in the European Union. To answer, it goes only to the AI model provider you connected."
+          "q": "Which AI model does he use?",
+          "a": "One you have connected, and you choose it. What you write goes to that provider, which bills you for the use."
         }
       ]
     },
     "cta": {
-      "h2": "Describe it.",
-      "h2_accent": "The Assistant drafts your team.",
-      "sub": "Start with a 14-day trial, no card. The Assistant is part of every plan.",
-      "trial": "Build your first team"
+      "h2": "What should we build?",
+      "h2_accent": "One sentence is enough.",
+      "sub": "Tell Winston about one job you would like to hand over.",
+      "label": "Tell Winston"
     }
   },
   "agents_page": {

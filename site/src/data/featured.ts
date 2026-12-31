@@ -929,7 +929,7 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   },
   {
     name: 'Toolfio',
-    html: `<a href="https://toolfio.com/item/agentivity" target="_blank" rel="noopener"><img src="/media/badges/toolfio.png" alt="Featured on Toolfio" width="200" height="54" /></a>`,
+    html: `<a href="https://toolfio.com/item/agentivity" target="_blank" rel="noopener"><img src="https://toolfio.com/toolfio-light-badge.png" alt="Featured on Toolfio" width="200" height="54" /></a>`,
   },
   {
     name: 'Awesome Tools',
@@ -938,18 +938,18 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   {
     name: 'Softgin',
     html: `<a target="_blank" href="https://softgin.com">
-  <img src="/media/badges/softgin.svg" alt="Softgin" height="40" />
+  <img src="https://softgin.com/badge-listed-light.svg" alt="Softgin" height="40" />
 </a>`,
   },
   {
     name: 'ProductFame',
     html: `<a href="https://productfame.com/" target="_blank" rel="noopener noreferrer">
-  <img src="/media/badges/productfame.svg" alt="Featured on ProductFame" width="245" height="54" />
+  <img src="https://productfame.com/badges/featured-light.svg" alt="Featured on ProductFame" width="245" height="54" />
 </a>`,
   },
   {
     name: 'PickApps',
-    html: `<a href="https://pickapps.org/" rel="nofollow"><img src="/media/badges/pickapps.svg" width="158" height="46" alt="PickApps"></a>`,
+    html: `<a href="https://pickapps.org/" rel="nofollow"><img src="https://pickapps.org/wa04/pickapps-pk-badge.7b606cffaf.svg" width="158" height="46" alt="PickApps"></a>`,
   },
   {
     name: 'OnlinesTool',
@@ -982,19 +982,19 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   {
     name: 'Looking For Tools',
     html: `<a href="https://lookingfortools.com/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
-  <img src="/media/badges/looking-for-tools.svg" alt="Featured on Looking For Tools" style="height:44px;width:auto"/>
+  <img src="https://lookingfortools.com/lookingfortools/images/badges/featured-on-light.svg" alt="Featured on Looking For Tools" style="height:44px;width:auto"/>
 </a>`,
   },
   {
     name: 'Find Top Tools',
     html: `<a href="https://findtop.tools/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
-  <img src="/media/badges/find-top-tools.svg" alt="Featured on Find Top Tools" style="height:44px;width:auto"/>
+  <img src="https://findtop.tools/findtoptools/images/badges/featured-on-light.svg" alt="Featured on Find Top Tools" style="height:44px;width:auto"/>
 </a>`,
   },
   {
     name: "There's A Tool For",
     html: `<a href="https://theresatoolfor.com/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
-  <img src="/media/badges/there-s-a-tool-for.svg" alt="Featured on There's A Tool For" style="height:44px;width:auto"/>
+  <img src="https://theresatoolfor.com/theresatoolfor/images/badges/featured-on-light.svg" alt="Featured on There's A Tool For" style="height:44px;width:auto"/>
 </a>`,
   },
   {

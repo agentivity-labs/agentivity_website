@@ -1,251 +1,226 @@
 ---
-// The Assistant page, shared by /assistant and /fr/assistant. Texts come from the "assistant_page" block of the translation files.
-// The page follows what someone does with the Assistant: create, modify, challenge, take it by hand, and what stays in their control.
+// The Assistant page of the Product menu (/assistant and /fr/assistant), in the language of the Agents page. In the product he is Winston, the AI builder.
+// The opening is one working window: a person asks Winston for a team in the chat, and he builds it piece by piece beside it. Then what he can
+// create (an agent, a team, an automation), a whole department on several levels, all that comes with it, how he works with you, and what to ask
+// on a team that exists already. The drawings are made by lib/agent-drawing.ts, wide and for a phone.
 import Base from '../layouts/Base.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import VideoAutoplay from './VideoAutoplay.astro';
-import GitHubIcon from './GitHubIcon.astro';
 import StartFree from './StartFree.astro';
 import TrialNote from './TrialNote.astro';
-import type { Lang } from '../i18n/utils';
-import { useTranslations } from '../i18n/utils';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { brandLogos } from '../data/brand-logos';
+import { DEFS, ICONS, PHOTO, draw, levels, type Drawing, type Point } from '../lib/agent-drawing';
+import '../styles/scroll-player.css';
+import '../styles/assistant.css';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const p = t.assistant_page;
-const prefix = lang === 'fr' ? '/fr' : '';
+const t = useTranslations(lang) as any;
+const p = t.assistant_page, all = t.product_pages, prefix = lang === 'fr' ? '/fr' : '';
+const tight = (text: string) => text.replace(/ ([?!:;»$€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})/g, '$1\u00a0$2');
+const s = p.scene, d = s.design;
 
+// The team of the opening, on a wide screen and on a phone.
+const step = Object.fromEntries(s.steps.map(([key, name]: string[]) => [key, name]));
+const team = (w: number, h: number, font: number, k: number, at: Record<string, Point>): Drawing => ({ w, h, font, nodes: [
+  { key: 'starts', at: at.starts, kind: 'round', r: 40 * k, icon: 'form', label: step.starts },
+  { key: 'manager', at: at.manager, r: 66 * k, icon: 'star', label: step.manager, above: true },
+  { key: 'pricing', at: at.pricing, r: 50 * k, icon: 'tag', label: step.pricing },
+  { key: 'prices', at: at.prices, kind: 'round', r: 36 * k, icon: 'table', label: step.prices },
+  { key: 'writer', at: at.writer, r: 50 * k, icon: 'pen', label: step.writer },
+  { key: 'you', at: at.you, kind: 'photo', r: 42 * k, label: s.you },
+  { key: 'requests', at: at.requests, kind: 'round', r: 36 * k, icon: 'table', label: step.requests },
+], links: [['starts', 'manager'], ['manager', 'pricing'], ['pricing', 'prices'], ['manager', 'writer'], ['writer', 'you'], ['you', 'requests']] });
+const hero = {
+  wide: team(760, 640, 19, 1, { starts: [130, 150], manager: [390, 150], pricing: [240, 335], prices: [240, 520], writer: [470, 335], you: [660, 335], requests: [660, 520] }),
+  phone: team(360, 640, 16, .72, { starts: [78, 92], manager: [214, 92], pricing: [92, 250], prices: [92, 400], writer: [262, 250], you: [262, 400], requests: [262, 530] }),
+};
+
+// What he can create: three drawings, each on a wide screen and on a phone.
+const [one, many, flow] = p.create.items.map((item: any) => item.names);
+const lineup: { wide: Drawing; phone: Drawing }[] = [
+  (['wide', 'phone'] as const).map((size): Drawing => { const at: Record<string, Point> = size === 'wide' ? { clock: [220, 270], agent: [560, 270], calendar: [390, 530], slack: [730, 530], you: [930, 270] } : { clock: [100, 190], agent: [290, 190], calendar: [170, 450], slack: [400, 450], you: [460, 190] }; const k = size === 'wide' ? 1 : .74; return { w: size === 'wide' ? 1120 : 560, h: size === 'wide' ? 700 : 600, font: size === 'wide' ? 28 : 24, nodes: [
+    { key: 'clock', at: at.clock, kind: 'round', r: 56 * k, icon: 'clock', label: one.clock }, { key: 'agent', at: at.agent, r: 96 * k, icon: 'sun', label: one.agent, above: true }, { key: 'calendar', at: at.calendar, kind: 'round', r: 56 * k, logo: brandLogos.googlecalendar, label: one.calendar }, { key: 'slack', at: at.slack, kind: 'round', r: 56 * k, logo: brandLogos.slack, label: one.slack }, { key: 'you', at: at.you, kind: 'photo', r: 56 * k, label: one.you },
+  ], links: [['clock', 'agent'], ['agent', 'calendar'], ['agent', 'slack'], ['agent', 'you']] }; }),
+  (['wide', 'phone'] as const).map((size): Drawing => { const wide = size === 'wide', k = wide ? 1 : .74, at: Record<string, Point> = wide ? { start: [200, 200], lead: [560, 200], you: [920, 200], search: [250, 490], price: [560, 490], write: [870, 490] } : { start: [80, 180], lead: [280, 180], you: [480, 180], search: [96, 440], price: [280, 440], write: [464, 440] }; return { w: wide ? 1120 : 560, h: wide ? 700 : 600, font: wide ? 28 : 24, nodes: [
+    { key: 'start', at: at.start, kind: 'round', r: 54 * k, icon: 'chat', label: many.start }, { key: 'lead', at: at.lead, r: 92 * k, icon: 'star', label: many.lead, above: true }, { key: 'search', at: at.search, r: 70 * k, icon: 'search', label: many.search }, { key: 'price', at: at.price, r: 70 * k, icon: 'tag', label: many.price }, { key: 'write', at: at.write, r: 70 * k, icon: 'pen', label: many.write }, { key: 'you', at: at.you, kind: 'photo', r: 54 * k, label: many.you },
+  ], links: [['start', 'lead'], ['lead', 'search'], ['lead', 'price'], ['lead', 'write'], ['lead', 'you']] }; }),
+  (['wide', 'phone'] as const).map((size): Drawing => { const wide = size === 'wide', k = wide ? 1 : .8, item = p.create.items[2], at: Record<string, Point> = wide ? { form: [130, 330], check: [360, 330], rule: [600, 330], you: [820, 180], ok: [820, 480], table: [1000, 330] } : { form: [130, 100], check: [410, 100], rule: [280, 280], you: [120, 530], ok: [440, 530], table: [280, 700] }; return { w: wide ? 1120 : 560, h: wide ? 700 : 810, font: wide ? 25 : 23, nodes: [
+    { key: 'form', at: at.form, kind: 'round', r: 52 * k, icon: 'form', label: flow.form }, { key: 'check', at: at.check, r: 66 * k, icon: 'search', label: flow.check }, { key: 'rule', at: at.rule, kind: 'diamond', r: 66 * k, icon: 'split', label: flow.rule, above: wide }, { key: 'you', at: at.you, kind: 'photo', r: 52 * k, label: flow.you, above: wide }, { key: 'ok', at: at.ok, kind: 'round', r: 52 * k, icon: 'check', label: flow.ok }, { key: 'table', at: at.table, kind: 'round', r: 52 * k, icon: 'table', label: flow.table, above: wide ? false : undefined },
+  ], links: [['form', 'check'], ['check', 'rule'], ['rule', 'you', item.yes], ['rule', 'ok', item.no], ['you', 'table'], ['ok', 'table']] }; }),
+].map(([wide, phone]) => ({ wide, phone }));
+
+const kinds: Record<string, string> = { manager: 'star', pricing: 'tag', writer: 'pen', checker: 'check' };
+const icon = (name: string) => ICONS[name];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: p.faq.items.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
 };
 ---
 <Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} cover="assistant" look="editorial">
 
 <SiteHeader lang={lang} />
 
-<main class="ed-page">
+<main class="ed-page as-page">
+  <svg class="as-defs" width="0" height="0" aria-hidden="true" set:html={DEFS} />
 
-  <!-- Hero: the sentence, then the Assistant itself -->
+  <!-- Hero: a person asks, and Winston builds the team -->
   <section class="ed-wrap as-hero">
-    <p class="ed-eyebrow">{p.hero.eyebrow}</p>
-    <h1>{p.hero.h1} <em class="ed-mark">{p.hero.h1_accent}</em></h1>
-    <p class="as-hero-sub">{p.hero.sub}</p>
-    <div class="as-hero-cta">
-      <a class="ed-btn ed-btn--navy" href={prefix + '/start/'}>{t.start_cta.label}</a>
-      <a class="ed-btn ed-btn--line" href={prefix + '/how-it-works/'}>{p.hero.cta_secondary}</a>
+    <p class="as-crumb"><a href={prefix + '/how-it-works/'}>{all.crumb}</a> · {p.hero.name}</p>
+    <h1>{p.hero.h1} <em><span class="ed-mark">{p.hero.h1_accent}</span></em></h1>
+    <p class="as-hero-sub">{tight(p.hero.sub)}</p>
+    <div class="as-actions">
+      <a class="ed-btn ed-btn--navy" href={p.hero.cta_href}>{p.hero.cta}</a>
+      <a class="ed-btn ed-btn--line" href={p.hero.secondary_href}>{p.hero.secondary}</a>
     </div>
     <TrialNote lang={lang} />
-    <p class="as-hero-note">{p.hero.note}</p>
-    <figure class="ed-shot as-hero-shot">
-      <div class="ed-shot-frame ed-shot-frame--lift">
-        <img src="/media/assistant-change.jpg" alt={p.hero.alt} width="1418" height="770" />
+    <div class="as-window" data-ask={tight(s.ask)} data-draft={s.draft} data-live={s.live}>
+      <div class="as-canvas" role="img" aria-label={s.alt}>
+        <Fragment set:html={draw(hero.wide, 'wide') + draw(hero.phone, 'phone')} />
+        <p class="as-bar"><strong>{s.title}</strong><span>{s.live}</span></p>
+        <div class="as-ask"><strong>{s.reply.title}</strong><span>{tight(s.reply.body)}</span><b><i>{s.reply.button}</i><i>{s.reply.sent}</i></b></div>
       </div>
-      <figcaption>{p.hero.caption}</figcaption>
-    </figure>
-  </section>
-
-  <!-- Create, modify, challenge: one recording each -->
-  <section class="ed-wrap as-asks-head" id="asks">
-    <header class="ed-sec-head">
-      <p class="ed-eyebrow">{p.asks.eyebrow}</p>
-      <h2 class="ed-h2">{p.asks.h2} <em>{p.asks.h2_accent}</em></h2>
-      <p class="ed-sec-sub">{p.asks.sub}</p>
-    </header>
-  </section>
-
-  {p.asks.items.map((item, i) => (
-    <section class:list={[{ 'ed-band--mist': i % 2 === 1 }]} id={'ask-' + (i + 1)}>
-      <div class="ed-wrap as-ask">
-        <header class="as-ask-head">
-          <span class="as-n" aria-hidden="true">{i + 1}</span>
-          <div class="as-ask-intro">
-            <h3 class="ed-h2 ed-h2--md">{item.title}</h3>
-            <p class="ed-sec-sub">{item.lead}</p>
-            <blockquote class="as-say">
-              <span class="as-say-label">{p.asks.you_say}</span>
-              <p lang="en">{item.say}</p>
-            </blockquote>
-          </div>
-          <ol class="as-beats">
-            {item.beats.map((beat: string) => <li>{beat}</li>)}
-          </ol>
-        </header>
-        <figure class="ed-shot">
-          <div class="ed-shot-frame ed-shot-frame--lift">
-            <video muted loop playsinline controls preload="none" poster={'/media/' + item.clip + '.jpg'} width="1418" height="770" aria-label={item.alt} data-autoplay>
-              <source src={'/media/' + item.clip + '.mp4'} type="video/mp4" />
-            </video>
-          </div>
-          <figcaption>{p.asks.recorded}{p.asks.says_note ? ' ' + p.asks.says_note : ''}</figcaption>
-        </figure>
+      <div class="as-chat">
+        <header><i><svg viewBox="0 0 24 24" set:html={icon('star')} /></i><p><strong>Winston</strong><span>{s.role}</span></p></header>
+        <div class="as-log">
+          <div class="is-hello"><p>{tight(s.hello)}</p></div>
+          <div class="is-me"><p>{tight(s.ask)}</p></div>
+          <div class="is-plan"><p>{tight(s.plan)}</p><b>{s.go}</b></div>
+          <div class="is-work"><p>{s.working}</p><ul>{s.steps.map(([key, name, kind, doing]: string[]) => <li data-key={key} data-doing={doing}><strong>{name}</strong><span>{kind}</span></li>)}</ul></div>
+          <div class="is-ready"><p>{s.ready}</p><b><i>{s.publish}</i><i>{s.live}</i></b></div>
+        </div>
+        <div class="as-think" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="as-box" aria-hidden="true"><span>{s.hint}</span><i>↑</i></div>
       </div>
-    </section>
-  ))}
-
-  <!-- Then by hand -->
-  <section class:list={[{ 'ed-band--mist': p.asks.items.length % 2 === 0 }]} id="by-hand">
-    <div class="ed-wrap as-ask">
-      <header class="as-ask-head">
-        <span class="as-n as-n--yellow" aria-hidden="true">✦</span>
-        <div class="as-ask-intro">
-          <p class="ed-eyebrow">{p.hand.eyebrow}</p>
-          <h2 class="ed-h2 ed-h2--md">{p.hand.h2} <em>{p.hand.h2_accent}</em></h2>
-          <p class="ed-sec-sub">{p.hand.lead}</p>
-          <a class="as-link" href={prefix + '/how-it-works/#by-hand'}>{p.hand.link} →</a>
-        </div>
-        <ol class="as-beats">
-          {p.hand.steps.map((step: string) => <li>{step}</li>)}
-        </ol>
-      </header>
-      <figure class="ed-shot">
-        <div class="ed-shot-frame ed-shot-frame--lift">
-          <video muted loop playsinline controls preload="none" poster="/media/assistant-hand.jpg" width="1418" height="770" aria-label={p.hand.alt} data-autoplay>
-            <source src="/media/assistant-hand.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <figcaption>{p.hand.caption}</figcaption>
-      </figure>
+      <div class="as-pointer is-him" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7.500-7 2.300-2.800 7z" /></svg><span>Winston</span></div>
+      <div class="as-pointer is-her" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7.500-7 2.300-2.800 7z" /></svg><span>{s.you}</span></div>
     </div>
   </section>
 
-  <!-- What stays in the user's hands -->
-  <section class="ed-band--navy" id="control">
+  <!-- What he can create: an agent, a team, an automation -->
+  <section class="ed-band--mist" id="create">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <p class="ed-eyebrow as-on-navy-eyebrow">{p.control.eyebrow}</p>
-        <h2 class="ed-h2">{p.control.h2} <em>{p.control.h2_accent}</em></h2>
+        <p class="ed-eyebrow">{p.create.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{p.create.h2} <em>{p.create.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{tight(p.create.sub)}</p>
       </header>
-      <ul class="as-control">
-        {p.control.points.map((point: any) => (
+      <ul class="as-kinds sp-list">
+        {p.create.items.map((item: any, i: number) => (
           <li>
-            <strong>{point.title}</strong>
-            <span>{point.body}</span>
+            <h3>{item.title}</h3>
+            <p><span>{tight(item.body)}</span><span class="as-say"><small>{p.create.you_say}</small>{tight(item.ask)}</span></p>
+            <figure class="ed-shot"><div class="ed-shot-frame ed-shot-frame--lift" set:html={draw(lineup[i].wide, 'wide') + draw(lineup[i].phone, 'phone')} /></figure>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- Honest limits -->
-  <section class="ed-wrap ed-sec" id="know">
+  <!-- A whole department, on several levels -->
+  <section class="ed-band--navy as-dept" id="levels">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.dept.eyebrow}</p>
+        <h2 class="ed-h2">{p.dept.h2} <em>{p.dept.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{tight(p.dept.sub)}</p>
+        <p class="as-say"><small>{p.create.you_say}</small>{tight(p.dept.ask)}</p>
+      </header>
+      <figure class="as-dept-fig" role="img" aria-label={p.dept.alt} set:html={levels(p.dept.lead, p.dept.teams, false) + levels(p.dept.lead, p.dept.teams, true)} />
+    </div>
+  </section>
+
+  <!-- All that comes with the agents -->
+  <section class="ed-wrap ed-sec" id="kit">
     <header class="ed-sec-head">
-      <p class="ed-eyebrow">{p.know.eyebrow}</p>
-      <h2 class="ed-h2">{p.know.h2} <em>{p.know.h2_accent}</em></h2>
+      <p class="ed-eyebrow">{p.kit.eyebrow}</p>
+      <h2 class="ed-h2">{p.kit.h2} <em>{p.kit.h2_accent}</em></h2>
+      <p class="ed-sec-sub">{tight(p.kit.sub)}</p>
     </header>
-    <dl class="as-know">
-      {p.know.items.map((item: any) => (
-        <div>
-          <dt>{item.title}</dt>
-          <dd>{item.body}</dd>
+    <ul class="as-kit">{p.kit.items.map(([sign, title, body]: string[]) => <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon(sign)} /><strong>{title}</strong><span>{tight(body)}</span></li>)}</ul>
+  </section>
+
+  <!-- How he works, with the plan he shows before he builds -->
+  <section class="as-how" id="how">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{p.how.eyebrow}</p>
+        <h2 class="ed-h2">{p.how.h2} <em>{p.how.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{tight(p.how.sub)}</p>
+      </header>
+      <div class="as-how-in">
+        <ol>{p.how.items.map(([title, body]: string[]) => <li><h3>{title}</h3><p>{tight(body)}</p></li>)}</ol>
+        <figure class="as-plan">
+          <figcaption>{d.label}</figcaption>
+          <h4>{d.starts_label}</h4>
+          <p class="as-start"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon('form')} />{d.starts}</p>
+          <h4>{d.team_label}</h4>
+          <div class="as-owners">
+            {d.owners.map((o: any) => (
+              <div>
+                <p><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon(kinds[o.key])} /></i><strong>{o.name}</strong><small>{o.kind}</small></p>
+                <p>{o.body}</p>
+                {(o.facts ?? []).map(([k, v]: [string, string]) => <p class="as-fact"><b>{k}</b> {v}</p>)}
+              </div>
+            ))}
+          </div>
+          <h4>{d.requirements_label}</h4>
+          <ul>{d.requirements.map((r: any) => <li><strong>{r.line}</strong><span>{r.answer}</span></li>)}</ul>
+          <p class="as-options"><b>{d.options[0]}</b><span>{d.options[1]}</span></p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- A team that exists already -->
+  <section class="ed-wrap ed-sec as-old" id="existing">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{p.existing.eyebrow}</p>
+      <h2 class="ed-h2">{p.existing.h2} <em>{p.existing.h2_accent}</em></h2>
+      <p class="ed-sec-sub">{tight(p.existing.sub)}</p>
+    </header>
+    <div class="as-old-in">
+      <div>
+        <div class="as-asks">{p.existing.items.map((item: any, i: number) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><strong>{item.title}</strong><span>{tight(item.body)}</span></button>)}</div>
+        <p class="as-close">{tight(p.existing.ask)}</p>
+      </div>
+      <div class="as-studio" data-show="0" aria-hidden="true">
+        <p class="as-studio-title">{p.existing.demo.title}</p>
+        <div class="as-line">
+          {['manager', 'pricing', 'writer', 'checker', 'you'].map((k) => <span class={`is-${k}`}>{k === 'you' ? <i><img src={PHOTO} alt="" width="256" height="256" loading="lazy" /></i> : <i><svg viewBox="0 0 24 24" set:html={icon(kinds[k])} /></i>}<b>{k === 'you' ? s.you : k === 'checker' ? s.names.checker : step[k]}</b></span>)}
         </div>
-      ))}
-    </dl>
+        <div class="as-talk">
+          <div><p class="is-winston">{tight(p.existing.demo.explain)}</p></div>
+          <div><p class="is-you">{p.existing.demo.ask}</p><p class="is-winston">{p.existing.demo.done}</p></div>
+          <div class="as-diff"><small>{p.existing.demo.label}</small><del>{p.existing.demo.before}</del>{p.existing.demo.after.map((line: string) => <ins>{line}</ins>)}</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Questions -->
   <section class="ed-band--mist" id="faq">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <p class="ed-eyebrow">{p.faq.eyebrow}</p>
-        <h2 class="ed-h2">{p.faq.h2} <em>{p.faq.h2_accent}</em></h2>
+        <p class="ed-eyebrow">{all.faq_eyebrow}</p>
+        <h2 class="ed-h2">{all.faq_h2} <em>{all.faq_h2_accent}</em></h2>
       </header>
-      <div class="as-faq">
-        {p.faq.items.map((item) => (
-          <details>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
+      <div class="as-faq">{p.faq.items.map((item: { q: string; a: string }) => <details><summary>{tight(item.q)}</summary><p>{tight(item.a)}</p></details>)}</div>
     </div>
   </section>
 
-  <!-- Final call -->
   <section class="ed-band--yellow" id="cta">
     <div class="ed-wrap ed-final">
-      <h2>{p.cta.h2} <em>{p.cta.h2_accent}</em></h2>
-      <p class="ed-final-sub">{p.cta.sub}</p>
-      <StartFree lang={lang} label={p.cta.trial} />
+      <h2>{tight(p.cta.h2)} <em>{p.cta.h2_accent}</em></h2>
+      <p class="ed-final-sub">{tight(p.cta.sub)}</p>
+      <StartFree lang={lang} label={p.cta.label} />
     </div>
   </section>
 
 </main>
 
 <SiteFooter lang={lang} />
-
-<VideoAutoplay />
-
+<script>import '../scripts/assistant-scene.ts';</script>
 </Base>
-
-<style>
-/* ---------- hero ---------- */
-.as-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding-block: clamp(56px, 8vw, 96px) clamp(48px, 6vw, 80px); }
-.as-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 7.4vw, 112px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
-.as-hero-sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
-.as-hero-cta { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; justify-content: center; }
-.as-hero-note { font-size: 15.5px; color: var(--ed-ink-3); margin-top: -8px; }
-.as-hero-shot { width: 100%; margin-top: 18px; text-align: left; }
-.as-hero-shot img { display: block; width: 100%; height: auto; }
-
-/* ---------- create / modify / challenge ---------- */
-.as-asks-head { padding-block: clamp(40px, 5vw, 64px) clamp(8px, 2vw, 16px); }
-.as-ask { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); padding-block: clamp(48px, 6vw, 80px); }
-.as-ask-head { display: grid; grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px clamp(20px, 3vw, 40px); align-items: start; }
-.as-n { width: clamp(52px, 5vw, 72px); height: clamp(52px, 5vw, 72px); border-radius: 999px; background: var(--ed-navy); color: #fff; display: grid; place-items: center; font-family: var(--ed-serif); font-size: clamp(30px, 3vw, 42px); line-height: 1; }
-.as-n--yellow { background: var(--ed-yellow); color: var(--ed-ink); }
-.as-ask-intro { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.as-say { margin: 6px 0 0; padding: 14px 18px; border-left: 5px solid var(--ed-yellow); background: var(--ed-mist); border-radius: 0 14px 14px 0; display: flex; flex-direction: column; gap: 4px; }
-.as-say-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); }
-.as-say p { font-size: 18px; line-height: 1.45; font-weight: 600; color: var(--ed-ink); }
-.ed-band--mist .as-say { background: #fff; }
-
-.as-beats { counter-reset: beat; display: flex; flex-direction: column; }
-.as-beats li { counter-increment: beat; display: flex; gap: 14px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--ed-line-2); font-weight: 600; }
-.as-beats li:last-child { border-bottom: 1px solid var(--ed-line-2); }
-.as-beats li::before { content: counter(beat); flex: none; font-family: var(--ed-serif); font-size: 24px; line-height: 1; color: var(--ed-ink-3); min-width: 1ch; }
-.as-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; border-bottom: 1.5px solid currentColor; }
-.as-link:hover { opacity: .7; }
-.as-ask video { display: block; width: 100%; height: auto; aspect-ratio: 1418 / 770; background: #F4F4F4; }
-
-/* ---------- what stays in the user's hands ---------- */
-.as-on-navy-eyebrow { color: var(--ed-yellow); }
-.as-control { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
-.as-control li { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; border-radius: 4px; border: 1px solid var(--ed-navy-line); background: var(--ed-navy-2); color: var(--ed-on-navy-2); }
-.as-control strong { font-size: 19px; line-height: 1.25; color: #fff; }
-.as-control span { font-size: 16.5px; line-height: 1.5; }
-
-/* ---------- honest limits ---------- */
-.as-know { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0 clamp(24px, 4vw, 56px); border-top: 2px solid var(--ed-ink); }
-.as-know > div { padding-block: 22px; border-bottom: 1px solid var(--ed-line-2); }
-.as-know dt { font-family: var(--ed-serif); font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; color: var(--ed-ink); padding-bottom: 8px; }
-.as-know dd { margin: 0; color: var(--ed-ink-2); max-width: 36em; }
-
-/* ---------- questions ---------- */
-.as-faq { max-width: 900px; border-top: 2px solid var(--ed-ink); }
-.as-faq details { border-bottom: 1px solid var(--ed-line-2); }
-.as-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 21px; font-weight: 700; color: var(--ed-ink); }
-.as-faq summary::-webkit-details-marker { display: none; }
-.as-faq summary::after { content: "+"; flex: none; font-family: var(--ed-serif); font-size: 34px; line-height: 1; font-weight: 400; }
-.as-faq details[open] summary::after { content: "–"; }
-.as-faq details p { padding-bottom: 22px; max-width: 46em; color: var(--ed-ink-2); }
-
-/* ---------- final call ---------- */
-
-#cta, #asks, #by-hand, #control, #know, #faq, #ask-1, #ask-2, #ask-3 { scroll-margin-top: 78px; }
-
-@media (max-width: 900px) {
-  .as-ask-head { grid-template-columns: auto minmax(0, 1fr); }
-  .as-beats { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  .as-faq summary { font-size: 19px; }
-}
-</style>
