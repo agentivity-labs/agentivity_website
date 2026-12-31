@@ -1,0 +1,1580 @@
+{
+ "process": {
+  "title": "Marketing Factory",
+  "company": "Une agence de 15 personnes",
+  "lanes": [
+   {
+    "id": "client",
+    "label": "Client",
+    "sub": "Une boutique en ligne",
+    "kind": "outside",
+    "rows": 1
+   },
+   {
+    "id": "agence",
+    "label": "Gestion du client",
+    "sub": "Brief, plan, rapport",
+    "kind": "dept",
+    "rows": 1
+   },
+   {
+    "id": "crea",
+    "label": "Création",
+    "sub": "L’idée commune",
+    "kind": "dept",
+    "rows": 1
+   },
+   {
+    "id": "web",
+    "label": "Page web",
+    "sub": "Construite par le développeur",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/wordpress.svg"
+   },
+   {
+    "id": "soc",
+    "label": "Posts",
+    "sub": "Instagram, Facebook, LinkedIn",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/instagram.svg"
+   },
+   {
+    "id": "vid",
+    "label": "Vidéo courte",
+    "sub": "Reels, TikTok, Shorts",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/tiktok.svg"
+   },
+   {
+    "id": "ads",
+    "label": "Publicité",
+    "sub": "Google, Instagram, Facebook",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/meta.svg"
+   },
+   {
+    "id": "mail",
+    "label": "E-mail",
+    "sub": "Envoyé aux clients de la boutique",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/outlook.svg"
+   }
+  ],
+  "systemsLabel": "Les applications",
+  "systemsSub": "Agentivity y lit et y écrit",
+  "people": [
+   {
+    "id": "client",
+    "name": "Client",
+    "role": "",
+    "color": "#6B7790",
+    "photo": "faces/face18.jpg",
+    "outside": true
+   },
+   {
+    "id": "am",
+    "name": "Chef de projet",
+    "role": "",
+    "color": "#2FBFB0",
+    "photo": "faces/face06.jpg"
+   },
+   {
+    "id": "dir",
+    "name": "Directrice client",
+    "role": "",
+    "color": "#E0A21B",
+    "photo": "faces/face15.jpg"
+   },
+   {
+    "id": "cre",
+    "name": "Responsable créatif",
+    "role": "",
+    "color": "#8B6BF2",
+    "photo": "faces/face13.jpg"
+   },
+   {
+    "id": "red",
+    "name": "Rédactrice",
+    "role": "",
+    "color": "#22A06B",
+    "photo": "faces/face21.jpg"
+   },
+   {
+    "id": "gra",
+    "name": "Graphiste",
+    "role": "",
+    "color": "#C8465C",
+    "photo": "faces/face17.jpg"
+   },
+   {
+    "id": "vid",
+    "name": "Vidéaste",
+    "role": "",
+    "color": "#5B6B8C",
+    "photo": "faces/face22.jpg"
+   },
+   {
+    "id": "ads",
+    "name": "Resp. publicité",
+    "role": "",
+    "color": "#FF7F50",
+    "photo": "faces/face08.jpg"
+   },
+   {
+    "id": "soc",
+    "name": "Social manager",
+    "role": "",
+    "color": "#E0A21B",
+    "photo": "faces/face07.jpg"
+   },
+   {
+    "id": "mail",
+    "name": "Spécialiste e-mail",
+    "role": "",
+    "color": "#2FBFB0",
+    "photo": "faces/face04.jpg"
+   },
+   {
+    "id": "dev",
+    "name": "Développeur web",
+    "role": "",
+    "color": "#8B6BF2",
+    "photo": "faces/face19.jpg"
+   },
+   {
+    "id": "ana",
+    "name": "Analyste",
+    "role": "",
+    "color": "#22A06B",
+    "photo": "faces/face09.jpg"
+   }
+  ],
+  "systems": [
+   {
+    "id": "cal",
+    "label": "Agenda de publication",
+    "sub": "",
+    "logo": "logos/calendar.svg"
+   },
+   {
+    "id": "recraft",
+    "label": "Images",
+    "sub": "",
+    "logo": "logos/recraft.svg"
+   },
+   {
+    "id": "wordpress",
+    "label": "Site web",
+    "sub": "",
+    "logo": "logos/wordpress.svg"
+   },
+   {
+    "id": "meta",
+    "label": "Instagram, Facebook",
+    "sub": "",
+    "logo": "logos/meta.svg"
+   },
+   {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "sub": "",
+    "logo": "logos/linkedin.svg"
+   },
+   {
+    "id": "tiktok",
+    "label": "TikTok",
+    "sub": "",
+    "logo": "logos/tiktok.svg"
+   },
+   {
+    "id": "analytics",
+    "label": "Statistiques",
+    "sub": "",
+    "logo": "logos/analytics.svg"
+   }
+  ],
+  "phases": [
+   {
+    "label": "Brief",
+    "from": 0,
+    "to": 2
+   },
+   {
+    "label": "Plan et accord",
+    "from": 3,
+    "to": 7
+   },
+   {
+    "label": "Idée commune",
+    "from": 8,
+    "to": 12
+   },
+   {
+    "label": "Produire et contrôler",
+    "from": 13,
+    "to": 19
+   },
+   {
+    "label": "Publier et suivre",
+    "from": 20,
+    "to": 22
+   },
+   {
+    "label": "Rapport",
+    "from": 23,
+    "to": 27
+   }
+  ],
+  "nodes": [
+   {
+    "id": "b0",
+    "col": 0,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Demande une campagne",
+    "say": "Le client veut vendre un produit ou une collection. Il écrit à l’agence.",
+    "start": true,
+    "input": "Un besoin",
+    "output": "Une demande",
+    "who": "client"
+   },
+   {
+    "id": "b1",
+    "col": 1,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Complète le brief, montre ce qui manque",
+    "say": "Agentivity met la demande au propre : but, offre, public, budget, stock, dates. Il montre ce qui manque.",
+    "input": "La demande",
+    "output": "Un brief presque complet"
+   },
+   {
+    "id": "b2",
+    "col": 2,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Complète et confirme le brief",
+    "say": "Le chef de projet pose les dernières questions au client et confirme le brief.",
+    "input": "Le brief",
+    "output": "Un brief complet",
+    "who": "am"
+   },
+   {
+    "id": "b3",
+    "col": 3,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Étudie le public et les anciens résultats",
+    "say": "Agentivity regarde le public, les concurrents et ce qui a marché avant pour ce client.",
+    "input": "Le brief, les anciennes campagnes",
+    "output": "Une étude courte"
+   },
+   {
+    "id": "b4",
+    "col": 4,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Propose le plan et l’agenda",
+    "say": "Il prépare le plan : le message, les canaux, le partage du budget et la liste des pièces avec leur date.",
+    "input": "Le brief, l’étude",
+    "output": "Un plan de campagne et un agenda"
+   },
+   {
+    "id": "b5",
+    "col": 5,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige et choisit le plan",
+    "say": "La directrice client corrige le plan et décide ce qui sera présenté.",
+    "input": "Le plan proposé",
+    "output": "Le plan à présenter",
+    "who": "dir"
+   },
+   {
+    "id": "b6",
+    "col": 6,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Lit le plan et donne son accord",
+    "say": "Le client donne son accord une seule fois, sur le plan, le budget et les limites. Ensuite, on ne revient vers lui que si quelque chose sort de ce cadre. Il répond au chef de projet, qui enregistre son accord dans Agentivity.",
+    "input": "Le plan",
+    "output": "Son accord",
+    "who": "client"
+   },
+   {
+    "id": "b7",
+    "col": 7,
+    "lane": "client",
+    "row": 0,
+    "kind": "gate",
+    "text": "D’accord ?",
+    "say": "Si non, le plan est corrigé. Si oui, la création démarre."
+   },
+   {
+    "id": "b8",
+    "col": 8,
+    "lane": "crea",
+    "row": 0,
+    "kind": "agent",
+    "text": "Propose trois idées",
+    "say": "Agentivity propose trois idées de campagne, avec une phrase et une image pour chacune.",
+    "input": "Le plan validé",
+    "output": "Trois idées"
+   },
+   {
+    "id": "b9",
+    "col": 9,
+    "lane": "crea",
+    "row": 0,
+    "kind": "person",
+    "text": "Choisit l’idée et la travaille",
+    "say": "Le responsable créatif choisit, mélange ou jette. L’idée vient de lui autant que des propositions.",
+    "input": "Trois idées",
+    "output": "Une idée",
+    "who": "cre"
+   },
+   {
+    "id": "b10",
+    "col": 10,
+    "lane": "crea",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prépare le texte et l’image principaux",
+    "say": "Agentivity prépare le texte principal et l’image principale. Toutes les autres pièces en partiront.",
+    "input": "L’idée, la charte du client",
+    "output": "Un texte et une image principaux"
+   },
+   {
+    "id": "b11",
+    "col": 11,
+    "lane": "crea",
+    "row": 0,
+    "kind": "person",
+    "text": "Finissent le texte et l’image à deux",
+    "say": "La rédactrice et la graphiste finissent ensemble le texte et l’image. Ils ne changent plus après.",
+    "input": "Le texte et l’image principaux",
+    "output": "Le texte et l’image finis",
+    "who": [
+     "red",
+     "gra"
+    ]
+   },
+   {
+    "id": "b12",
+    "col": 12,
+    "lane": "crea",
+    "row": 0,
+    "kind": "gate",
+    "text": "Tous les canaux",
+    "say": "Le texte et l’image partent vers chaque canal. Les cinq chaînes avancent en même temps.",
+    "symbol": "+"
+   },
+   {
+    "id": "web0",
+    "col": 13,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit la page",
+    "say": "Le texte de la page de la campagne.",
+    "input": "Le texte et l’image principaux",
+    "output": "Texte de la page"
+   },
+   {
+    "id": "web1",
+    "col": 14,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige le texte",
+    "say": "La rédactrice corrige le texte. C’est la même personne pour tous les canaux.",
+    "input": "Le texte proposé",
+    "output": "Le texte final",
+    "who": "red"
+   },
+   {
+    "id": "web2",
+    "col": 15,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prépare les images à faire",
+    "say": "Agentivity donne à la graphiste la liste des images de la page, avec leur taille.",
+    "input": "L’image principale, le texte final",
+    "output": "Liste des images de la page"
+   },
+   {
+    "id": "web3",
+    "col": 16,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Crée les images avec l’IA",
+    "say": "La graphiste ouvre la campagne, décrit l’image, lance l’IA, compare et garde la meilleure version. C’est la même personne pour tous les canaux.",
+    "input": "Le texte final, les images à faire",
+    "output": "Images finales",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "web4",
+    "col": 17,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Construit la page et le suivi",
+    "say": "Le développeur construit la page et ce qui permet de compter les visites et les ventes.",
+    "input": "Texte et images",
+    "output": "Page à tester",
+    "who": "dev",
+    "chips": [
+     "wordpress"
+    ]
+   },
+   {
+    "id": "web5",
+    "col": 18,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Contrôle les règles, puis le ton",
+    "say": "D’abord des règles strictes, sans IA : prix, dates, tailles, liens. Ensuite seulement, un agent relit le ton et le respect du plan.",
+    "input": "La pièce finie",
+    "output": "Conforme, ou la liste des erreurs"
+   },
+   {
+    "id": "web6",
+    "col": 19,
+    "lane": "web",
+    "row": 0,
+    "kind": "gate",
+    "text": "Conforme ?",
+    "say": "Si non, la pièce repart au début de sa chaîne avec la raison."
+   },
+   {
+    "id": "web7",
+    "col": 20,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Met la page en ligne",
+    "say": "La page est en ligne avant les publicités, sinon elles ne mènent nulle part.",
+    "input": "Page conforme",
+    "output": "Page en ligne",
+    "who": "dev",
+    "chips": [
+     "wordpress"
+    ]
+   },
+   {
+    "id": "web8",
+    "col": 21,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lit les visites et les ventes",
+    "say": "Chaque jour, les chiffres de la page.",
+    "input": "Statistiques",
+    "output": "Chiffres de la page",
+    "chips": [
+     "analytics"
+    ]
+   },
+   {
+    "id": "soc0",
+    "col": 13,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit un post par réseau",
+    "say": "Un texte différent pour Instagram, Facebook et LinkedIn.",
+    "input": "Le texte et l’image principaux",
+    "output": "Trois textes par sujet"
+   },
+   {
+    "id": "soc1",
+    "col": 14,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige le texte",
+    "say": "La rédactrice corrige le texte. C’est la même personne pour tous les canaux.",
+    "input": "Le texte proposé",
+    "output": "Le texte final",
+    "who": "red"
+   },
+   {
+    "id": "soc2",
+    "col": 15,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prépare les images à faire",
+    "say": "Agentivity donne à la graphiste la liste des images, avec la taille de chaque réseau.",
+    "input": "L’image principale, le texte final",
+    "output": "Une image à faire par réseau"
+   },
+   {
+    "id": "soc3",
+    "col": 16,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Crée les images avec l’IA",
+    "say": "La graphiste ouvre la campagne, décrit l’image, lance l’IA, compare et garde la meilleure version. C’est la même personne pour tous les canaux.",
+    "input": "Le texte final, les images à faire",
+    "output": "Images finales",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "soc4",
+    "col": 17,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Contrôle les règles, puis le ton",
+    "say": "D’abord des règles strictes, sans IA : prix, dates, tailles, liens. Ensuite seulement, un agent relit le ton et le respect du plan.",
+    "input": "La pièce finie",
+    "output": "Conforme, ou la liste des erreurs"
+   },
+   {
+    "id": "soc5",
+    "col": 18,
+    "lane": "soc",
+    "row": 0,
+    "kind": "gate",
+    "text": "Conforme ?",
+    "say": "Si non, la pièce repart au début de sa chaîne avec la raison."
+   },
+   {
+    "id": "soc6",
+    "col": 19,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Valide les posts",
+    "say": "Le social manager voit chaque post complet, avec son texte, son image et sa date. Il le valide ou le renvoie.",
+    "input": "Posts conformes",
+    "output": "Posts validés, avec leur date",
+    "who": "soc",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "soc7",
+    "col": 20,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Publie à la date prévue",
+    "say": "Une automation publie. Personne ne doit y penser.",
+    "input": "L’agenda",
+    "output": "Posts en ligne",
+    "chips": [
+     "meta",
+     "linkedin"
+    ]
+   },
+   {
+    "id": "soc8",
+    "col": 21,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Trie les commentaires",
+    "say": "Les questions simples reçoivent une réponse préparée, les cas délicats sont mis de côté.",
+    "input": "Les commentaires",
+    "output": "Réponses préparées",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "soc9",
+    "col": 22,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Répond aux gens",
+    "say": "Le social manager répond, et prévient le chef de projet si besoin.",
+    "input": "Réponses préparées",
+    "output": "Réponses envoyées",
+    "who": "soc"
+   },
+   {
+    "id": "vid0",
+    "col": 13,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit le script",
+    "say": "Une vidéo de quinze secondes, avec la liste des plans à filmer.",
+    "input": "Le texte et l’image principaux",
+    "output": "Script et plans"
+   },
+   {
+    "id": "vid1",
+    "col": 14,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige le texte",
+    "say": "La rédactrice corrige le texte. C’est la même personne pour tous les canaux.",
+    "input": "Le texte proposé",
+    "output": "Le texte final",
+    "who": "red"
+   },
+   {
+    "id": "vid2",
+    "col": 15,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Filme et monte",
+    "say": "Le vidéaste filme et monte dans ses propres outils.",
+    "input": "Le script",
+    "output": "Vidéo montée",
+    "who": "vid"
+   },
+   {
+    "id": "vid3",
+    "col": 16,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit les sous-titres et les titres",
+    "say": "À partir du son de la vidéo.",
+    "input": "La vidéo",
+    "output": "Sous-titres, titres"
+   },
+   {
+    "id": "vid4",
+    "col": 17,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Finit les versions courtes",
+    "say": "Une version pour chaque réseau.",
+    "input": "Vidéo, sous-titres",
+    "output": "Vidéos finales",
+    "who": "vid"
+   },
+   {
+    "id": "vid5",
+    "col": 18,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Contrôle les règles, puis le ton",
+    "say": "D’abord des règles strictes, sans IA : prix, dates, tailles, liens. Ensuite seulement, un agent relit le ton et le respect du plan.",
+    "input": "La pièce finie",
+    "output": "Conforme, ou la liste des erreurs"
+   },
+   {
+    "id": "vid6",
+    "col": 19,
+    "lane": "vid",
+    "row": 0,
+    "kind": "gate",
+    "text": "Conforme ?",
+    "say": "Si non, la pièce repart au début de sa chaîne avec la raison."
+   },
+   {
+    "id": "vid7",
+    "col": 20,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Valide les vidéos",
+    "say": "Le social manager voit la vidéo finie, avec son titre, ses sous-titres et sa date. Il la valide ou la renvoie.",
+    "input": "Vidéos conformes",
+    "output": "Vidéos validées, avec leur date",
+    "who": "soc",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "vid8",
+    "col": 21,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Publie à la date prévue",
+    "say": "Une automation publie sur chaque réseau.",
+    "input": "L’agenda",
+    "output": "Vidéos en ligne",
+    "chips": [
+     "meta",
+     "tiktok"
+    ]
+   },
+   {
+    "id": "vid9",
+    "col": 22,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lit la durée regardée",
+    "say": "On voit à quel moment les gens s’en vont.",
+    "input": "Statistiques",
+    "output": "Chiffres des vidéos"
+   },
+   {
+    "id": "ads0",
+    "col": 13,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit les titres et les textes",
+    "say": "Plusieurs versions courtes, pour les comparer.",
+    "input": "Le texte et l’image principaux",
+    "output": "Textes des annonces"
+   },
+   {
+    "id": "ads1",
+    "col": 14,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige le texte",
+    "say": "La rédactrice corrige le texte. C’est la même personne pour tous les canaux.",
+    "input": "Le texte proposé",
+    "output": "Le texte final",
+    "who": "red"
+   },
+   {
+    "id": "ads2",
+    "col": 15,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prépare les images à faire",
+    "say": "Agentivity donne à la graphiste la liste des images, une par emplacement.",
+    "input": "L’image principale, le texte final",
+    "output": "Liste des images des annonces"
+   },
+   {
+    "id": "ads3",
+    "col": 16,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Crée les images avec l’IA",
+    "say": "La graphiste ouvre la campagne, décrit l’image, lance l’IA, compare et garde la meilleure version. C’est la même personne pour tous les canaux.",
+    "input": "Le texte final, les images à faire",
+    "output": "Images finales",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "ads4",
+    "col": 17,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Prépare les annonces, en pause",
+    "say": "Le responsable publicité règle le public et le budget. Rien n’est encore dépensé.",
+    "input": "Textes et images",
+    "output": "Annonces en pause",
+    "who": "ads",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "ads5",
+    "col": 18,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Contrôle les règles, puis le ton",
+    "say": "D’abord des règles strictes, sans IA : prix, dates, tailles, liens. Ensuite seulement, un agent relit le ton et le respect du plan.",
+    "input": "La pièce finie",
+    "output": "Conforme, ou la liste des erreurs"
+   },
+   {
+    "id": "ads6",
+    "col": 19,
+    "lane": "ads",
+    "row": 0,
+    "kind": "gate",
+    "text": "Conforme ?",
+    "say": "Si non, la pièce repart au début de sa chaîne avec la raison."
+   },
+   {
+    "id": "ads7",
+    "col": 20,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Lance les annonces",
+    "say": "Une personne lance, dans le budget accepté par le client.",
+    "input": "Annonces conformes",
+    "output": "Annonces en ligne",
+    "who": "ads",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "ads8",
+    "col": 21,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lit les résultats chaque matin",
+    "say": "Il propose ce qu’il faut garder, arrêter ou refaire.",
+    "input": "Statistiques",
+    "output": "Propositions",
+    "chips": [
+     "analytics"
+    ]
+   },
+   {
+    "id": "ads9",
+    "col": 22,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Ajuste, dans le budget accepté",
+    "say": "Il décide sur assez de chiffres, pas après une seule mauvaise journée.",
+    "input": "Propositions",
+    "output": "Annonces ajustées",
+    "who": "ads"
+   },
+   {
+    "id": "mail0",
+    "col": 13,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit l’objet et le texte",
+    "say": "Un e-mail court, avec un seul lien.",
+    "input": "Le texte et l’image principaux",
+    "output": "Texte de l’e-mail"
+   },
+   {
+    "id": "mail1",
+    "col": 14,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrige le texte",
+    "say": "La rédactrice corrige le texte. C’est la même personne pour tous les canaux.",
+    "input": "Le texte proposé",
+    "output": "Le texte final",
+    "who": "red"
+   },
+   {
+    "id": "mail2",
+    "col": 15,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prépare les images à faire",
+    "say": "Agentivity donne à la graphiste la taille et le texte de la bannière.",
+    "input": "L’image principale, le texte final",
+    "output": "La bannière à faire"
+   },
+   {
+    "id": "mail3",
+    "col": 16,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Crée les images avec l’IA",
+    "say": "La graphiste ouvre la campagne, décrit l’image, lance l’IA, compare et garde la meilleure version. C’est la même personne pour tous les canaux.",
+    "input": "Le texte final, les images à faire",
+    "output": "Bannière finale",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "mail4",
+    "col": 17,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Monte l’e-mail et l’envoie en test",
+    "say": "L’e-mail de test arrive chez la spécialiste.",
+    "input": "Texte et bannière",
+    "output": "E-mail de test"
+   },
+   {
+    "id": "mail5",
+    "col": 18,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Contrôle les règles, puis le ton",
+    "say": "D’abord des règles strictes, sans IA : prix, dates, tailles, liens. Ensuite seulement, un agent relit le ton et le respect du plan.",
+    "input": "La pièce finie",
+    "output": "Conforme, ou la liste des erreurs"
+   },
+   {
+    "id": "mail6",
+    "col": 19,
+    "lane": "mail",
+    "row": 0,
+    "kind": "gate",
+    "text": "Conforme ?",
+    "say": "Si non, la pièce repart au début de sa chaîne avec la raison."
+   },
+   {
+    "id": "mail7",
+    "col": 20,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Valide la liste et l’e-mail de test",
+    "say": "Un e-mail envoyé ne se rattrape pas : une personne valide toujours.",
+    "input": "E-mail de test",
+    "output": "E-mail validé",
+    "who": "mail"
+   },
+   {
+    "id": "mail8",
+    "col": 21,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Envoie à la date prévue",
+    "say": "Une automation envoie l’e-mail.",
+    "input": "L’agenda",
+    "output": "E-mail envoyé",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "mail9",
+    "col": 22,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lit les ouvertures et les clics",
+    "say": "Deux jours après l’envoi.",
+    "input": "Statistiques",
+    "output": "Chiffres de l’e-mail"
+   },
+   {
+    "id": "r0",
+    "col": 23,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Réunit les chiffres de tous les canaux",
+    "say": "Un seul tableau pour toute la campagne.",
+    "input": "Chiffres des cinq canaux",
+    "output": "Un tableau"
+   },
+   {
+    "id": "r1",
+    "col": 24,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Explique ce qui a marché, ou non",
+    "say": "L’analyste donne un sens aux chiffres.",
+    "input": "Le tableau",
+    "output": "Trois leçons",
+    "who": "ana"
+   },
+   {
+    "id": "r2",
+    "col": 25,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Écrit le rapport",
+    "say": "Le rapport reprend le but du brief et répond : atteint ou non.",
+    "input": "Tableau, leçons",
+    "output": "Un rapport"
+   },
+   {
+    "id": "r3",
+    "col": 26,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Relit et présente le rapport",
+    "say": "Le chef de projet le présente au client.",
+    "input": "Le rapport",
+    "output": "Le rapport présenté",
+    "who": "am"
+   },
+   {
+    "id": "r4",
+    "col": 27,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Reçoit le rapport",
+    "say": "Les leçons servent au brief de la campagne suivante.",
+    "input": "Le rapport",
+    "output": "Le prochain brief",
+    "who": "client"
+   }
+  ],
+  "edges": [
+   [
+    "b0",
+    "b1"
+   ],
+   [
+    "b1",
+    "b2"
+   ],
+   [
+    "b2",
+    "b3"
+   ],
+   [
+    "b3",
+    "b4"
+   ],
+   [
+    "b4",
+    "b5"
+   ],
+   [
+    "b5",
+    "b6"
+   ],
+   [
+    "b6",
+    "b7"
+   ],
+   [
+    "b8",
+    "b9"
+   ],
+   [
+    "b9",
+    "b10"
+   ],
+   [
+    "b10",
+    "b11"
+   ],
+   [
+    "b11",
+    "b12"
+   ],
+   [
+    "b7",
+    "b8",
+    "oui"
+   ],
+   [
+    "b7",
+    "b4",
+    "non",
+    "back"
+   ],
+   [
+    "web0",
+    "web1"
+   ],
+   [
+    "web1",
+    "web2"
+   ],
+   [
+    "web2",
+    "web3"
+   ],
+   [
+    "web3",
+    "web4"
+   ],
+   [
+    "web4",
+    "web5"
+   ],
+   [
+    "web5",
+    "web6"
+   ],
+   [
+    "web6",
+    "web0",
+    "non",
+    "back"
+   ],
+   [
+    "web6",
+    "web7",
+    "oui"
+   ],
+   [
+    "web7",
+    "web8",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "web0"
+   ],
+   [
+    "soc0",
+    "soc1"
+   ],
+   [
+    "soc1",
+    "soc2"
+   ],
+   [
+    "soc2",
+    "soc3"
+   ],
+   [
+    "soc3",
+    "soc4"
+   ],
+   [
+    "soc4",
+    "soc5"
+   ],
+   [
+    "soc5",
+    "soc0",
+    "non",
+    "back"
+   ],
+   [
+    "soc5",
+    "soc6",
+    "oui"
+   ],
+   [
+    "soc6",
+    "soc7",
+    "",
+    "wait"
+   ],
+   [
+    "soc7",
+    "soc8"
+   ],
+   [
+    "soc8",
+    "soc9"
+   ],
+   [
+    "b12",
+    "soc0"
+   ],
+   [
+    "vid0",
+    "vid1"
+   ],
+   [
+    "vid1",
+    "vid2"
+   ],
+   [
+    "vid2",
+    "vid3"
+   ],
+   [
+    "vid3",
+    "vid4"
+   ],
+   [
+    "vid4",
+    "vid5"
+   ],
+   [
+    "vid5",
+    "vid6"
+   ],
+   [
+    "vid6",
+    "vid0",
+    "non",
+    "back"
+   ],
+   [
+    "vid6",
+    "vid7",
+    "oui"
+   ],
+   [
+    "vid7",
+    "vid8",
+    "",
+    "wait"
+   ],
+   [
+    "vid8",
+    "vid9",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "vid0"
+   ],
+   [
+    "ads0",
+    "ads1"
+   ],
+   [
+    "ads1",
+    "ads2"
+   ],
+   [
+    "ads2",
+    "ads3"
+   ],
+   [
+    "ads3",
+    "ads4"
+   ],
+   [
+    "ads4",
+    "ads5"
+   ],
+   [
+    "ads5",
+    "ads6"
+   ],
+   [
+    "ads6",
+    "ads0",
+    "non",
+    "back"
+   ],
+   [
+    "ads6",
+    "ads7",
+    "oui"
+   ],
+   [
+    "ads7",
+    "ads8",
+    "",
+    "wait"
+   ],
+   [
+    "ads8",
+    "ads9"
+   ],
+   [
+    "b12",
+    "ads0"
+   ],
+   [
+    "mail0",
+    "mail1"
+   ],
+   [
+    "mail1",
+    "mail2"
+   ],
+   [
+    "mail2",
+    "mail3"
+   ],
+   [
+    "mail3",
+    "mail4"
+   ],
+   [
+    "mail4",
+    "mail5"
+   ],
+   [
+    "mail5",
+    "mail6"
+   ],
+   [
+    "mail6",
+    "mail0",
+    "non",
+    "back"
+   ],
+   [
+    "mail6",
+    "mail7",
+    "oui"
+   ],
+   [
+    "mail7",
+    "mail8",
+    "",
+    "wait"
+   ],
+   [
+    "mail8",
+    "mail9",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "mail0"
+   ],
+   [
+    "r0",
+    "r1"
+   ],
+   [
+    "r1",
+    "r2"
+   ],
+   [
+    "r2",
+    "r3"
+   ],
+   [
+    "r3",
+    "r4"
+   ],
+   [
+    "web8",
+    "r0"
+   ],
+   [
+    "soc9",
+    "r0"
+   ],
+   [
+    "vid9",
+    "r0"
+   ],
+   [
+    "ads9",
+    "r0"
+   ],
+   [
+    "mail9",
+    "r0"
+   ]
+  ],
+  "tour": [
+   "b0",
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "b7",
+   "b8",
+   "b9",
+   "b10",
+   "b11",
+   "b12",
+   "web0",
+   "soc0",
+   "vid0",
+   "ads0",
+   "mail0",
+   "web1",
+   "soc1",
+   "vid1",
+   "ads1",
+   "mail1",
+   "web2",
+   "soc2",
+   "vid2",
+   "ads2",
+   "mail2",
+   "web3",
+   "soc3",
+   "vid3",
+   "ads3",
+   "mail3",
+   "web4",
+   "soc4",
+   "vid4",
+   "ads4",
+   "mail4",
+   "web5",
+   "soc5",
+   "vid5",
+   "ads5",
+   "mail5",
+   "web6",
+   "soc6",
+   "vid6",
+   "ads6",
+   "mail6",
+   "web7",
+   "soc7",
+   "vid7",
+   "ads7",
+   "mail7",
+   "web8",
+   "soc8",
+   "vid8",
+   "ads8",
+   "mail8",
+   "soc9",
+   "vid9",
+   "ads9",
+   "mail9",
+   "r0",
+   "r1",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "run": [
+   "b0",
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "b7",
+   "b8",
+   "b9",
+   "b10",
+   "b11",
+   "b12",
+   [
+    "web0",
+    "soc0",
+    "vid0",
+    "ads0",
+    "mail0"
+   ],
+   [
+    "web1",
+    "soc1",
+    "vid1",
+    "ads1",
+    "mail1"
+   ],
+   [
+    "web2",
+    "soc2",
+    "vid2",
+    "ads2",
+    "mail2"
+   ],
+   [
+    "web3",
+    "soc3",
+    "vid3",
+    "ads3",
+    "mail3"
+   ],
+   [
+    "web4",
+    "soc4",
+    "vid4",
+    "ads4",
+    "mail4"
+   ],
+   [
+    "web5",
+    "soc5",
+    "vid5",
+    "ads5",
+    "mail5"
+   ],
+   [
+    "web6",
+    "soc6",
+    "vid6",
+    "ads6",
+    "mail6"
+   ],
+   [
+    "web7",
+    "soc7",
+    "vid7",
+    "ads7",
+    "mail7"
+   ],
+   [
+    "web8",
+    "soc8",
+    "vid8",
+    "ads8",
+    "mail8"
+   ],
+   [
+    "soc9",
+    "vid9",
+    "ads9",
+    "mail9"
+   ],
+   "r0",
+   "r1",
+   "r2",
+   "r3",
+   "r4"
+  ]
+ },
+ "labels": {
+  "play": "Lancer le processus",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "again": "Relancer",
+  "whole": "Tout le processus",
+  "hint": "Glissez ou faites défiler de côté. Cliquez sur une étape.",
+  "left": "Vers la gauche",
+  "right": "Vers la droite",
+  "stage": "Étape",
+  "desk": "App",
+  "inDesk": "dans l’application",
+  "together": "ensemble, dans l’application",
+  "and": "et",
+  "agentivity": "Agentivity",
+  "decision": "Une décision",
+  "outcome": "Résultat",
+  "step": "Étape",
+  "of": "sur",
+  "steps": "étapes",
+  "prev": "Étape précédente",
+  "next": "Étape suivante",
+  "close": "Fermer",
+  "start": "Commence par un message",
+  "wait": "Le temps passe",
+  "message": "Un message",
+  "systems": "Vos applications",
+  "systemsSub": "Où Agentivity lit et écrit",
+  "dockHint": "Cliquez sur l’une d’elles pour voir où elle sert.",
+  "reads": "lit",
+  "writes": "écrit",
+  "sameTime": "En même temps :",
+  "empty": "Appuyez sur <b>Lancer le processus</b> pour le voir tourner, ou cliquez sur une étape pour lire ce qui se passe, qui le fait et dans quelle application.",
+  "legendPerson": "Une personne décide, dans l’application de l’agence",
+  "legendAgent": "Agentivity fait le travail entre deux décisions",
+  "legendOutside": "Quelqu’un hors de l’entreprise",
+  "legendDecision": "Une décision",
+  "legendApps": "Agentivity lit ou écrit dans votre application",
+  "input": "Reçoit",
+  "output": "Produit"
+ }
+}

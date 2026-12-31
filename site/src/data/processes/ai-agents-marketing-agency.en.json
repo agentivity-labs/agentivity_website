@@ -1,0 +1,1580 @@
+{
+ "process": {
+  "title": "Marketing Factory",
+  "company": "An agency of 15 people",
+  "lanes": [
+   {
+    "id": "client",
+    "label": "Client",
+    "sub": "An online shop",
+    "kind": "outside",
+    "rows": 1
+   },
+   {
+    "id": "agence",
+    "label": "Client management",
+    "sub": "Brief, plan, report",
+    "kind": "dept",
+    "rows": 1
+   },
+   {
+    "id": "crea",
+    "label": "Creative work",
+    "sub": "The shared idea",
+    "kind": "dept",
+    "rows": 1
+   },
+   {
+    "id": "web",
+    "label": "Web page",
+    "sub": "Built by the developer",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/wordpress.svg"
+   },
+   {
+    "id": "soc",
+    "label": "Posts",
+    "sub": "Instagram, Facebook, LinkedIn",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/instagram.svg"
+   },
+   {
+    "id": "vid",
+    "label": "Short video",
+    "sub": "Reels, TikTok, Shorts",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/tiktok.svg"
+   },
+   {
+    "id": "ads",
+    "label": "Ads",
+    "sub": "Google, Instagram, Facebook",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/meta.svg"
+   },
+   {
+    "id": "mail",
+    "label": "Email",
+    "sub": "Sent to the shop’s customers",
+    "kind": "dept",
+    "rows": 1,
+    "logo": "logos/outlook.svg"
+   }
+  ],
+  "systemsLabel": "The applications",
+  "systemsSub": "Agentivity reads and writes there",
+  "people": [
+   {
+    "id": "client",
+    "name": "Client",
+    "role": "",
+    "color": "#6B7790",
+    "photo": "faces/face18.jpg",
+    "outside": true
+   },
+   {
+    "id": "am",
+    "name": "Account manager",
+    "role": "",
+    "color": "#2FBFB0",
+    "photo": "faces/face06.jpg"
+   },
+   {
+    "id": "dir",
+    "name": "Client director",
+    "role": "",
+    "color": "#E0A21B",
+    "photo": "faces/face15.jpg"
+   },
+   {
+    "id": "cre",
+    "name": "Creative lead",
+    "role": "",
+    "color": "#8B6BF2",
+    "photo": "faces/face13.jpg"
+   },
+   {
+    "id": "red",
+    "name": "Writer",
+    "role": "",
+    "color": "#22A06B",
+    "photo": "faces/face21.jpg"
+   },
+   {
+    "id": "gra",
+    "name": "Designer",
+    "role": "",
+    "color": "#C8465C",
+    "photo": "faces/face17.jpg"
+   },
+   {
+    "id": "vid",
+    "name": "Videographer",
+    "role": "",
+    "color": "#5B6B8C",
+    "photo": "faces/face22.jpg"
+   },
+   {
+    "id": "ads",
+    "name": "Ads manager",
+    "role": "",
+    "color": "#FF7F50",
+    "photo": "faces/face08.jpg"
+   },
+   {
+    "id": "soc",
+    "name": "Social manager",
+    "role": "",
+    "color": "#E0A21B",
+    "photo": "faces/face07.jpg"
+   },
+   {
+    "id": "mail",
+    "name": "Email specialist",
+    "role": "",
+    "color": "#2FBFB0",
+    "photo": "faces/face04.jpg"
+   },
+   {
+    "id": "dev",
+    "name": "Web developer",
+    "role": "",
+    "color": "#8B6BF2",
+    "photo": "faces/face19.jpg"
+   },
+   {
+    "id": "ana",
+    "name": "Analyst",
+    "role": "",
+    "color": "#22A06B",
+    "photo": "faces/face09.jpg"
+   }
+  ],
+  "systems": [
+   {
+    "id": "cal",
+    "label": "Publication calendar",
+    "sub": "",
+    "logo": "logos/calendar.svg"
+   },
+   {
+    "id": "recraft",
+    "label": "Images",
+    "sub": "",
+    "logo": "logos/recraft.svg"
+   },
+   {
+    "id": "wordpress",
+    "label": "Website",
+    "sub": "",
+    "logo": "logos/wordpress.svg"
+   },
+   {
+    "id": "meta",
+    "label": "Instagram, Facebook",
+    "sub": "",
+    "logo": "logos/meta.svg"
+   },
+   {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "sub": "",
+    "logo": "logos/linkedin.svg"
+   },
+   {
+    "id": "tiktok",
+    "label": "TikTok",
+    "sub": "",
+    "logo": "logos/tiktok.svg"
+   },
+   {
+    "id": "analytics",
+    "label": "Statistics",
+    "sub": "",
+    "logo": "logos/analytics.svg"
+   }
+  ],
+  "phases": [
+   {
+    "label": "Brief",
+    "from": 0,
+    "to": 2
+   },
+   {
+    "label": "Plan and approval",
+    "from": 3,
+    "to": 7
+   },
+   {
+    "label": "Shared idea",
+    "from": 8,
+    "to": 12
+   },
+   {
+    "label": "Make and check",
+    "from": 13,
+    "to": 19
+   },
+   {
+    "label": "Publish and follow up",
+    "from": 20,
+    "to": 22
+   },
+   {
+    "label": "Report",
+    "from": 23,
+    "to": 27
+   }
+  ],
+  "nodes": [
+   {
+    "id": "b0",
+    "col": 0,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Asks for a campaign",
+    "say": "The client wants to sell a product or a collection, and writes to the agency.",
+    "start": true,
+    "input": "A need",
+    "output": "A request",
+    "who": "client"
+   },
+   {
+    "id": "b1",
+    "col": 1,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Fills in the brief, shows what is missing",
+    "say": "Agentivity puts the request in order: goal, offer, audience, budget, stock, dates. It shows what is missing.",
+    "input": "The request",
+    "output": "A brief that is almost complete"
+   },
+   {
+    "id": "b2",
+    "col": 2,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Completes and confirms the brief",
+    "say": "The account manager asks the client the remaining questions and confirms the brief.",
+    "input": "The brief",
+    "output": "A complete brief",
+    "who": "am"
+   },
+   {
+    "id": "b3",
+    "col": 3,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Studies the audience and past results",
+    "say": "Agentivity looks at the audience, the competitors and what worked before for this client.",
+    "input": "The brief, the past campaigns",
+    "output": "A short study"
+   },
+   {
+    "id": "b4",
+    "col": 4,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Proposes the plan and the calendar",
+    "say": "It prepares the plan: the message, the channels, how the budget is shared, and the list of pieces with their dates.",
+    "input": "The brief, the study",
+    "output": "A campaign plan and a calendar"
+   },
+   {
+    "id": "b5",
+    "col": 5,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects and chooses the plan",
+    "say": "The client director corrects the plan and decides what the client will see.",
+    "input": "The proposed plan",
+    "output": "The plan to present",
+    "who": "dir"
+   },
+   {
+    "id": "b6",
+    "col": 6,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Reads the plan and says yes",
+    "say": "The client says yes once, to the plan, the budget and the limits. After that, the agency only goes back to the client if something falls outside them. The client answers the account manager, who records the yes in Agentivity.",
+    "input": "The plan",
+    "output": "The client’s yes",
+    "who": "client"
+   },
+   {
+    "id": "b7",
+    "col": 7,
+    "lane": "client",
+    "row": 0,
+    "kind": "gate",
+    "text": "Agreed?",
+    "say": "If no, the plan is corrected. If yes, the creative work starts."
+   },
+   {
+    "id": "b8",
+    "col": 8,
+    "lane": "crea",
+    "row": 0,
+    "kind": "agent",
+    "text": "Proposes three ideas",
+    "say": "Agentivity proposes three campaign ideas, with one sentence and one picture for each.",
+    "input": "The approved plan",
+    "output": "Three ideas"
+   },
+   {
+    "id": "b9",
+    "col": 9,
+    "lane": "crea",
+    "row": 0,
+    "kind": "person",
+    "text": "Chooses the idea and works on it",
+    "say": "The creative lead chooses one, mixes them or drops them all. The idea comes from the creative lead as much as from the proposals.",
+    "input": "Three ideas",
+    "output": "One idea",
+    "who": "cre"
+   },
+   {
+    "id": "b10",
+    "col": 10,
+    "lane": "crea",
+    "row": 0,
+    "kind": "agent",
+    "text": "Prepares the main text and picture",
+    "say": "Agentivity prepares the main text and the main picture. All the other pieces will start from them.",
+    "input": "The idea, the client’s brand rules",
+    "output": "A main text and a main picture"
+   },
+   {
+    "id": "b11",
+    "col": 11,
+    "lane": "crea",
+    "row": 0,
+    "kind": "person",
+    "text": "Finish both together",
+    "say": "The writer and the designer finish the main text and the main picture together. After that, they don’t change.",
+    "input": "The main text and picture",
+    "output": "The finished text and picture",
+    "who": [
+     "red",
+     "gra"
+    ]
+   },
+   {
+    "id": "b12",
+    "col": 12,
+    "lane": "crea",
+    "row": 0,
+    "kind": "gate",
+    "text": "All the channels",
+    "say": "The main text and picture go to every channel. The five channels move forward at the same time.",
+    "symbol": "+"
+   },
+   {
+    "id": "web0",
+    "col": 13,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the page",
+    "say": "The text of the campaign page.",
+    "input": "The main text and picture",
+    "output": "Text of the page"
+   },
+   {
+    "id": "web1",
+    "col": 14,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects the text",
+    "say": "The writer corrects the text. It is the same person for every channel.",
+    "input": "The proposed text",
+    "output": "The final text",
+    "who": "red"
+   },
+   {
+    "id": "web2",
+    "col": 15,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lists the images to make",
+    "say": "Agentivity gives the designer the list of images for the page, with their sizes.",
+    "input": "The main picture, the final text",
+    "output": "List of images for the page"
+   },
+   {
+    "id": "web3",
+    "col": 16,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Creates the images with AI",
+    "say": "The designer opens the campaign, describes the image, starts the AI, compares the results and keeps the best version. It is the same person for every channel.",
+    "input": "The final text, the images to make",
+    "output": "Final images",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "web4",
+    "col": 17,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Builds the page and the tracking",
+    "say": "The developer builds the page, and what is needed to count visits and sales.",
+    "input": "Text and images",
+    "output": "Page to test",
+    "who": "dev",
+    "chips": [
+     "wordpress"
+    ]
+   },
+   {
+    "id": "web5",
+    "col": 18,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Checks the rules, then the tone",
+    "say": "First, strict rules without AI: prices, dates, sizes, links. Only then does an agent check the tone and compare the piece with the plan.",
+    "input": "The finished piece",
+    "output": "Passed, or a list of errors"
+   },
+   {
+    "id": "web6",
+    "col": 19,
+    "lane": "web",
+    "row": 0,
+    "kind": "gate",
+    "text": "Passed?",
+    "say": "If no, the piece goes back to the beginning, with the reason."
+   },
+   {
+    "id": "web7",
+    "col": 20,
+    "lane": "web",
+    "row": 0,
+    "kind": "person",
+    "text": "Puts the page online",
+    "say": "The page is online before the ads, or the ads lead nowhere.",
+    "input": "Checked page",
+    "output": "Page online",
+    "who": "dev",
+    "chips": [
+     "wordpress"
+    ]
+   },
+   {
+    "id": "web8",
+    "col": 21,
+    "lane": "web",
+    "row": 0,
+    "kind": "agent",
+    "text": "Reads the visits and the sales",
+    "say": "The figures of the page, every day.",
+    "input": "Statistics",
+    "output": "Figures of the page",
+    "chips": [
+     "analytics"
+    ]
+   },
+   {
+    "id": "soc0",
+    "col": 13,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes one post per network",
+    "say": "A different text for Instagram, Facebook and LinkedIn.",
+    "input": "The main text and picture",
+    "output": "Three texts per topic"
+   },
+   {
+    "id": "soc1",
+    "col": 14,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects the text",
+    "say": "The writer corrects the text. It is the same person for every channel.",
+    "input": "The proposed text",
+    "output": "The final text",
+    "who": "red"
+   },
+   {
+    "id": "soc2",
+    "col": 15,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lists the images to make",
+    "say": "Agentivity gives the designer the list of images, with the size for each network.",
+    "input": "The main picture, the final text",
+    "output": "One image to make per network"
+   },
+   {
+    "id": "soc3",
+    "col": 16,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Creates the images with AI",
+    "say": "The designer opens the campaign, describes the image, starts the AI, compares the results and keeps the best version. It is the same person for every channel.",
+    "input": "The final text, the images to make",
+    "output": "Final images",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "soc4",
+    "col": 17,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Checks the rules, then the tone",
+    "say": "First, strict rules without AI: prices, dates, sizes, links. Only then does an agent check the tone and compare the piece with the plan.",
+    "input": "The finished piece",
+    "output": "Passed, or a list of errors"
+   },
+   {
+    "id": "soc5",
+    "col": 18,
+    "lane": "soc",
+    "row": 0,
+    "kind": "gate",
+    "text": "Passed?",
+    "say": "If no, the piece goes back to the beginning, with the reason."
+   },
+   {
+    "id": "soc6",
+    "col": 19,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Approves the posts",
+    "say": "The social manager sees each complete post, with its text, image and date, then approves it or sends it back.",
+    "input": "Checked posts",
+    "output": "Approved posts, with their dates",
+    "who": "soc",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "soc7",
+    "col": 20,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Publishes on the planned date",
+    "say": "An automation publishes. Nobody has to think about it.",
+    "input": "The calendar",
+    "output": "Posts online",
+    "chips": [
+     "meta",
+     "linkedin"
+    ]
+   },
+   {
+    "id": "soc8",
+    "col": 21,
+    "lane": "soc",
+    "row": 0,
+    "kind": "agent",
+    "text": "Sorts the comments",
+    "say": "Simple questions get a prepared answer. Sensitive cases are put aside.",
+    "input": "The comments",
+    "output": "Prepared answers",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "soc9",
+    "col": 22,
+    "lane": "soc",
+    "row": 0,
+    "kind": "person",
+    "text": "Answers people",
+    "say": "The social manager answers, and tells the account manager when needed.",
+    "input": "Prepared answers",
+    "output": "Answers sent",
+    "who": "soc"
+   },
+   {
+    "id": "vid0",
+    "col": 13,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the script",
+    "say": "A fifteen-second video, with the list of shots to film.",
+    "input": "The main text and picture",
+    "output": "Script and shots"
+   },
+   {
+    "id": "vid1",
+    "col": 14,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects the text",
+    "say": "The writer corrects the text. It is the same person for every channel.",
+    "input": "The proposed text",
+    "output": "The final text",
+    "who": "red"
+   },
+   {
+    "id": "vid2",
+    "col": 15,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Films and edits",
+    "say": "The videographer films and edits in their own tools.",
+    "input": "The script",
+    "output": "Edited video",
+    "who": "vid"
+   },
+   {
+    "id": "vid3",
+    "col": 16,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the subtitles and titles",
+    "say": "From the sound of the video.",
+    "input": "The video",
+    "output": "Subtitles, titles"
+   },
+   {
+    "id": "vid4",
+    "col": 17,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Finishes the short versions",
+    "say": "One version for each network.",
+    "input": "Video, subtitles",
+    "output": "Final videos",
+    "who": "vid"
+   },
+   {
+    "id": "vid5",
+    "col": 18,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Checks the rules, then the tone",
+    "say": "First, strict rules without AI: prices, dates, sizes, links. Only then does an agent check the tone and compare the piece with the plan.",
+    "input": "The finished piece",
+    "output": "Passed, or a list of errors"
+   },
+   {
+    "id": "vid6",
+    "col": 19,
+    "lane": "vid",
+    "row": 0,
+    "kind": "gate",
+    "text": "Passed?",
+    "say": "If no, the piece goes back to the beginning, with the reason."
+   },
+   {
+    "id": "vid7",
+    "col": 20,
+    "lane": "vid",
+    "row": 0,
+    "kind": "person",
+    "text": "Approves the videos",
+    "say": "The social manager sees the finished video, with its title, subtitles and date, then approves it or sends it back.",
+    "input": "Checked videos",
+    "output": "Approved videos, with their dates",
+    "who": "soc",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "vid8",
+    "col": 21,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Publishes on the planned date",
+    "say": "An automation publishes on each network.",
+    "input": "The calendar",
+    "output": "Videos online",
+    "chips": [
+     "meta",
+     "tiktok"
+    ]
+   },
+   {
+    "id": "vid9",
+    "col": 22,
+    "lane": "vid",
+    "row": 0,
+    "kind": "agent",
+    "text": "Reads how long people watch",
+    "say": "You can see when people stop watching.",
+    "input": "Statistics",
+    "output": "Figures of the videos"
+   },
+   {
+    "id": "ads0",
+    "col": 13,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the headlines and texts",
+    "say": "Several short versions, to compare them.",
+    "input": "The main text and picture",
+    "output": "Texts of the ads"
+   },
+   {
+    "id": "ads1",
+    "col": 14,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects the text",
+    "say": "The writer corrects the text. It is the same person for every channel.",
+    "input": "The proposed text",
+    "output": "The final text",
+    "who": "red"
+   },
+   {
+    "id": "ads2",
+    "col": 15,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lists the images to make",
+    "say": "Agentivity gives the designer the list of images, one for each placement.",
+    "input": "The main picture, the final text",
+    "output": "List of images for the ads"
+   },
+   {
+    "id": "ads3",
+    "col": 16,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Creates the images with AI",
+    "say": "The designer opens the campaign, describes the image, starts the AI, compares the results and keeps the best version. It is the same person for every channel.",
+    "input": "The final text, the images to make",
+    "output": "Final images",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "ads4",
+    "col": 17,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Prepares the ads, on pause",
+    "say": "The ads manager sets the audience and the budget. Nothing is spent yet.",
+    "input": "Texts and images",
+    "output": "Ads on pause",
+    "who": "ads",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "ads5",
+    "col": 18,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Checks the rules, then the tone",
+    "say": "First, strict rules without AI: prices, dates, sizes, links. Only then does an agent check the tone and compare the piece with the plan.",
+    "input": "The finished piece",
+    "output": "Passed, or a list of errors"
+   },
+   {
+    "id": "ads6",
+    "col": 19,
+    "lane": "ads",
+    "row": 0,
+    "kind": "gate",
+    "text": "Passed?",
+    "say": "If no, the piece goes back to the beginning, with the reason."
+   },
+   {
+    "id": "ads7",
+    "col": 20,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Starts the ads",
+    "say": "A person starts them, within the budget agreed with the client.",
+    "input": "Checked ads",
+    "output": "Ads online",
+    "who": "ads",
+    "chips": [
+     "meta"
+    ]
+   },
+   {
+    "id": "ads8",
+    "col": 21,
+    "lane": "ads",
+    "row": 0,
+    "kind": "agent",
+    "text": "Reads the results every morning",
+    "say": "It proposes what to keep, stop or do again.",
+    "input": "Statistics",
+    "output": "Proposals",
+    "chips": [
+     "analytics"
+    ]
+   },
+   {
+    "id": "ads9",
+    "col": 22,
+    "lane": "ads",
+    "row": 0,
+    "kind": "person",
+    "text": "Adjusts the ads, within the agreed budget",
+    "say": "The ads manager waits for enough figures, and doesn’t decide after one bad day.",
+    "input": "Proposals",
+    "output": "Adjusted ads",
+    "who": "ads"
+   },
+   {
+    "id": "mail0",
+    "col": 13,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the subject and the text",
+    "say": "A short email, with one link only.",
+    "input": "The main text and picture",
+    "output": "Text of the email"
+   },
+   {
+    "id": "mail1",
+    "col": 14,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Corrects the text",
+    "say": "The writer corrects the text. It is the same person for every channel.",
+    "input": "The proposed text",
+    "output": "The final text",
+    "who": "red"
+   },
+   {
+    "id": "mail2",
+    "col": 15,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Lists the images to make",
+    "say": "Agentivity gives the designer the size and the text of the banner.",
+    "input": "The main picture, the final text",
+    "output": "The banner to make"
+   },
+   {
+    "id": "mail3",
+    "col": 16,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Creates the images with AI",
+    "say": "The designer opens the campaign, describes the image, starts the AI, compares the results and keeps the best version. It is the same person for every channel.",
+    "input": "The final text, the images to make",
+    "output": "Final banner",
+    "who": "gra",
+    "chips": [
+     "recraft"
+    ]
+   },
+   {
+    "id": "mail4",
+    "col": 17,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Builds the email and sends a test",
+    "say": "The email specialist receives the test email.",
+    "input": "Text and banner",
+    "output": "Test email"
+   },
+   {
+    "id": "mail5",
+    "col": 18,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Checks the rules, then the tone",
+    "say": "First, strict rules without AI: prices, dates, sizes, links. Only then does an agent check the tone and compare the piece with the plan.",
+    "input": "The finished piece",
+    "output": "Passed, or a list of errors"
+   },
+   {
+    "id": "mail6",
+    "col": 19,
+    "lane": "mail",
+    "row": 0,
+    "kind": "gate",
+    "text": "Passed?",
+    "say": "If no, the piece goes back to the beginning, with the reason."
+   },
+   {
+    "id": "mail7",
+    "col": 20,
+    "lane": "mail",
+    "row": 0,
+    "kind": "person",
+    "text": "Approves the list and the test email",
+    "say": "You can’t take back an email once it is sent, so a person always approves it.",
+    "input": "Test email",
+    "output": "Approved email",
+    "who": "mail"
+   },
+   {
+    "id": "mail8",
+    "col": 21,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Sends it on the planned date",
+    "say": "An automation sends the email.",
+    "input": "The calendar",
+    "output": "Email sent",
+    "chips": [
+     "cal"
+    ]
+   },
+   {
+    "id": "mail9",
+    "col": 22,
+    "lane": "mail",
+    "row": 0,
+    "kind": "agent",
+    "text": "Reads the opens and the clicks",
+    "say": "Two days after it is sent.",
+    "input": "Statistics",
+    "output": "Figures of the email"
+   },
+   {
+    "id": "r0",
+    "col": 23,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Collects the figures of all channels",
+    "say": "One table for the whole campaign.",
+    "input": "Figures of the five channels",
+    "output": "One table"
+   },
+   {
+    "id": "r1",
+    "col": 24,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Explains what worked and what didn’t",
+    "say": "The analyst explains what the figures mean.",
+    "input": "The table",
+    "output": "Three lessons",
+    "who": "ana"
+   },
+   {
+    "id": "r2",
+    "col": 25,
+    "lane": "agence",
+    "row": 0,
+    "kind": "agent",
+    "text": "Writes the report",
+    "say": "The report goes back to the goal in the brief and says if it was reached.",
+    "input": "Table, lessons",
+    "output": "A report"
+   },
+   {
+    "id": "r3",
+    "col": 26,
+    "lane": "agence",
+    "row": 0,
+    "kind": "person",
+    "text": "Checks and presents the report",
+    "say": "The account manager presents it to the client.",
+    "input": "The report",
+    "output": "The report, presented",
+    "who": "am"
+   },
+   {
+    "id": "r4",
+    "col": 27,
+    "lane": "client",
+    "row": 0,
+    "kind": "outside",
+    "text": "Receives the report",
+    "say": "The lessons go into the brief of the next campaign.",
+    "input": "The report",
+    "output": "The next brief",
+    "who": "client"
+   }
+  ],
+  "edges": [
+   [
+    "b0",
+    "b1"
+   ],
+   [
+    "b1",
+    "b2"
+   ],
+   [
+    "b2",
+    "b3"
+   ],
+   [
+    "b3",
+    "b4"
+   ],
+   [
+    "b4",
+    "b5"
+   ],
+   [
+    "b5",
+    "b6"
+   ],
+   [
+    "b6",
+    "b7"
+   ],
+   [
+    "b8",
+    "b9"
+   ],
+   [
+    "b9",
+    "b10"
+   ],
+   [
+    "b10",
+    "b11"
+   ],
+   [
+    "b11",
+    "b12"
+   ],
+   [
+    "b7",
+    "b8",
+    "yes"
+   ],
+   [
+    "b7",
+    "b4",
+    "no",
+    "back"
+   ],
+   [
+    "web0",
+    "web1"
+   ],
+   [
+    "web1",
+    "web2"
+   ],
+   [
+    "web2",
+    "web3"
+   ],
+   [
+    "web3",
+    "web4"
+   ],
+   [
+    "web4",
+    "web5"
+   ],
+   [
+    "web5",
+    "web6"
+   ],
+   [
+    "web6",
+    "web0",
+    "no",
+    "back"
+   ],
+   [
+    "web6",
+    "web7",
+    "yes"
+   ],
+   [
+    "web7",
+    "web8",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "web0"
+   ],
+   [
+    "soc0",
+    "soc1"
+   ],
+   [
+    "soc1",
+    "soc2"
+   ],
+   [
+    "soc2",
+    "soc3"
+   ],
+   [
+    "soc3",
+    "soc4"
+   ],
+   [
+    "soc4",
+    "soc5"
+   ],
+   [
+    "soc5",
+    "soc0",
+    "no",
+    "back"
+   ],
+   [
+    "soc5",
+    "soc6",
+    "yes"
+   ],
+   [
+    "soc6",
+    "soc7",
+    "",
+    "wait"
+   ],
+   [
+    "soc7",
+    "soc8"
+   ],
+   [
+    "soc8",
+    "soc9"
+   ],
+   [
+    "b12",
+    "soc0"
+   ],
+   [
+    "vid0",
+    "vid1"
+   ],
+   [
+    "vid1",
+    "vid2"
+   ],
+   [
+    "vid2",
+    "vid3"
+   ],
+   [
+    "vid3",
+    "vid4"
+   ],
+   [
+    "vid4",
+    "vid5"
+   ],
+   [
+    "vid5",
+    "vid6"
+   ],
+   [
+    "vid6",
+    "vid0",
+    "no",
+    "back"
+   ],
+   [
+    "vid6",
+    "vid7",
+    "yes"
+   ],
+   [
+    "vid7",
+    "vid8",
+    "",
+    "wait"
+   ],
+   [
+    "vid8",
+    "vid9",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "vid0"
+   ],
+   [
+    "ads0",
+    "ads1"
+   ],
+   [
+    "ads1",
+    "ads2"
+   ],
+   [
+    "ads2",
+    "ads3"
+   ],
+   [
+    "ads3",
+    "ads4"
+   ],
+   [
+    "ads4",
+    "ads5"
+   ],
+   [
+    "ads5",
+    "ads6"
+   ],
+   [
+    "ads6",
+    "ads0",
+    "no",
+    "back"
+   ],
+   [
+    "ads6",
+    "ads7",
+    "yes"
+   ],
+   [
+    "ads7",
+    "ads8",
+    "",
+    "wait"
+   ],
+   [
+    "ads8",
+    "ads9"
+   ],
+   [
+    "b12",
+    "ads0"
+   ],
+   [
+    "mail0",
+    "mail1"
+   ],
+   [
+    "mail1",
+    "mail2"
+   ],
+   [
+    "mail2",
+    "mail3"
+   ],
+   [
+    "mail3",
+    "mail4"
+   ],
+   [
+    "mail4",
+    "mail5"
+   ],
+   [
+    "mail5",
+    "mail6"
+   ],
+   [
+    "mail6",
+    "mail0",
+    "no",
+    "back"
+   ],
+   [
+    "mail6",
+    "mail7",
+    "yes"
+   ],
+   [
+    "mail7",
+    "mail8",
+    "",
+    "wait"
+   ],
+   [
+    "mail8",
+    "mail9",
+    "",
+    "wait"
+   ],
+   [
+    "b12",
+    "mail0"
+   ],
+   [
+    "r0",
+    "r1"
+   ],
+   [
+    "r1",
+    "r2"
+   ],
+   [
+    "r2",
+    "r3"
+   ],
+   [
+    "r3",
+    "r4"
+   ],
+   [
+    "web8",
+    "r0"
+   ],
+   [
+    "soc9",
+    "r0"
+   ],
+   [
+    "vid9",
+    "r0"
+   ],
+   [
+    "ads9",
+    "r0"
+   ],
+   [
+    "mail9",
+    "r0"
+   ]
+  ],
+  "tour": [
+   "b0",
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "b7",
+   "b8",
+   "b9",
+   "b10",
+   "b11",
+   "b12",
+   "web0",
+   "soc0",
+   "vid0",
+   "ads0",
+   "mail0",
+   "web1",
+   "soc1",
+   "vid1",
+   "ads1",
+   "mail1",
+   "web2",
+   "soc2",
+   "vid2",
+   "ads2",
+   "mail2",
+   "web3",
+   "soc3",
+   "vid3",
+   "ads3",
+   "mail3",
+   "web4",
+   "soc4",
+   "vid4",
+   "ads4",
+   "mail4",
+   "web5",
+   "soc5",
+   "vid5",
+   "ads5",
+   "mail5",
+   "web6",
+   "soc6",
+   "vid6",
+   "ads6",
+   "mail6",
+   "web7",
+   "soc7",
+   "vid7",
+   "ads7",
+   "mail7",
+   "web8",
+   "soc8",
+   "vid8",
+   "ads8",
+   "mail8",
+   "soc9",
+   "vid9",
+   "ads9",
+   "mail9",
+   "r0",
+   "r1",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "run": [
+   "b0",
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "b7",
+   "b8",
+   "b9",
+   "b10",
+   "b11",
+   "b12",
+   [
+    "web0",
+    "soc0",
+    "vid0",
+    "ads0",
+    "mail0"
+   ],
+   [
+    "web1",
+    "soc1",
+    "vid1",
+    "ads1",
+    "mail1"
+   ],
+   [
+    "web2",
+    "soc2",
+    "vid2",
+    "ads2",
+    "mail2"
+   ],
+   [
+    "web3",
+    "soc3",
+    "vid3",
+    "ads3",
+    "mail3"
+   ],
+   [
+    "web4",
+    "soc4",
+    "vid4",
+    "ads4",
+    "mail4"
+   ],
+   [
+    "web5",
+    "soc5",
+    "vid5",
+    "ads5",
+    "mail5"
+   ],
+   [
+    "web6",
+    "soc6",
+    "vid6",
+    "ads6",
+    "mail6"
+   ],
+   [
+    "web7",
+    "soc7",
+    "vid7",
+    "ads7",
+    "mail7"
+   ],
+   [
+    "web8",
+    "soc8",
+    "vid8",
+    "ads8",
+    "mail8"
+   ],
+   [
+    "soc9",
+    "vid9",
+    "ads9",
+    "mail9"
+   ],
+   "r0",
+   "r1",
+   "r2",
+   "r3",
+   "r4"
+  ]
+ },
+ "labels": {
+  "play": "Run the process",
+  "pause": "Pause",
+  "resume": "Resume",
+  "again": "Run again",
+  "whole": "The whole process",
+  "hint": "Drag or scroll sideways. Click a step.",
+  "left": "To the left",
+  "right": "To the right",
+  "stage": "Step",
+  "desk": "App",
+  "inDesk": "in the application",
+  "together": "together, in the application",
+  "and": "and",
+  "agentivity": "Agentivity",
+  "decision": "A decision",
+  "outcome": "Outcome",
+  "step": "Step",
+  "of": "of",
+  "steps": "steps",
+  "prev": "Previous step",
+  "next": "Next step",
+  "close": "Close",
+  "start": "Starts with a message",
+  "wait": "Time passes",
+  "message": "A message",
+  "systems": "Your applications",
+  "systemsSub": "Where Agentivity reads and writes",
+  "dockHint": "Click one to see where it is used.",
+  "reads": "reads",
+  "writes": "writes",
+  "sameTime": "At the same time:",
+  "empty": "Press <b>Run the process</b> to see it work, or click a step to read what happens, who does it and in which application.",
+  "legendPerson": "A person decides, in the agency’s application",
+  "legendAgent": "Agentivity does the work between two decisions",
+  "legendOutside": "Someone outside the company",
+  "legendDecision": "A decision",
+  "legendApps": "Agentivity reads or writes in your application",
+  "input": "Receives",
+  "output": "Produces"
+ }
+}

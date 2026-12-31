@@ -260,6 +260,11 @@ const schema = extra.length === 0 ? posting : [posting, ...extra];
 .bp-prose :global(video) { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--ed-line-2); background: var(--ed-mist); }
 .bp-prose :global(figcaption) { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ed-ink-3); }
 
+/* A figure as wide as the page, over the side column while it passes: <figure class="bp-wide"> */
+@media (min-width: 901px) { .bp-prose :global(.bp-wide) { position: relative; z-index: 2; width: calc(100% + clamp(32px, 5vw, 80px) + 300px); padding-block: 24px; background: #fff; } }
+.bp-prose :global(.bp-wide p) { margin: 0; }
+.bp-prose :global(.bp-wide .apc-stages) { flex-direction: row; gap: 0; margin: 0; padding: 0; list-style: none; }
+
 /* A phone-format clip, in a phone frame: <figure class="bp-phone"> */
 .bp-prose :global(.bp-phone) { text-align: center; }
 .bp-prose :global(.bp-phone video) { max-width: 340px; margin: 0 auto; border: 10px solid var(--ed-ink); border-radius: 36px; background: #000; box-shadow: 0 20px 50px -20px rgba(16, 26, 46, .45); }

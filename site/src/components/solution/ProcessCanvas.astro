@@ -8,17 +8,21 @@ import { join } from 'node:path';
 import type { Lang } from '../../i18n/utils';
 import { solutionStrings } from './strings';
 
-interface Props { process: any; lang: Lang; id?: string }
-const { process: data, lang, id = 'process' } = Astro.props;
-const labels = solutionStrings(lang).canvas;
+// `labels` replaces some of the usual words of the map. `jobs`: people are named by their job only, so the names are longer
+// and take a smaller type; two people who work together have theirs above the step, beside the faces. Their role is empty: the
+// library still writes the separator before it, so it is taken out here (the library itself is a copy, never edited here).
+interface Props { process: any; lang: Lang; id?: string; labels?: Record<string, string>; jobs?: boolean }
+const { process: data, lang, id = 'process', jobs = false } = Astro.props;
+const labels = { ...solutionStrings(lang).canvas, ...Astro.props.labels };
 // The site's package is an ES module, so the file loads as one and its library lands on globalThis, not module.exports.
 createRequire(import.meta.url)(join(process.cwd(), 'public', 'agentivity-process-canvas.js'));
 const library = (globalThis as any).AgentivityProcess;
-const outline: string = library.outline(data, { labels });
+const drawn: string = library.outline(data, { labels });
+const outline = jobs ? drawn.replace(/, +(?=<\/b>)/g, '').replace(/, {2}/g, ' ') : drawn;
 // Logos and faces live under /media/process/ (logos/…, faces/…), as the process data names them.
 const options = { base: '/media/process/', labels };
 ---
-<div class="pc">
+<div class:list={['pc', jobs && 'pc--jobs']}>
   <div class="pc-legend" data-process-legend></div>
   <div class="pc-map" id={id} data-process set:html={outline} />
   <script type="application/json" data-process-data set:html={JSON.stringify({ data, options }).replace(/</g, String.fromCharCode(92) + 'u003c')} />
@@ -37,6 +41,17 @@ const options = { base: '/media/process/', labels };
       lib.legend(box.querySelector('[data-process-legend]'), options);
       map.innerHTML = '';
       (map as any).processApi = lib.render(map, data, options);
+      if (box.classList.contains('pc--jobs')) {
+        const tidy = () => {
+          map.querySelectorAll<HTMLElement>('.apc-who, .apc-meta').forEach((el) => {
+            const text = el.textContent!, clean = text.replace(/ · (?=\s*(·|$))/g, '').trimEnd();
+            if (clean !== text) el.textContent = clean;
+          });
+          map.querySelectorAll<HTMLElement>('[title$=", "]').forEach((el) => { el.title = el.title.slice(0, -2); });
+        };
+        tidy();
+        new MutationObserver(tidy).observe(map, { childList: true, subtree: true });
+      }
       map.dispatchEvent(new CustomEvent('process:ready', { bubbles: true }));
     });
   };
@@ -50,4 +65,13 @@ const options = { base: '/media/process/', labels };
 .pc-map :global(.apc-outline h3) { font-family: var(--ed-serif); font-weight: 400; font-size: 24px; margin: 0 0 6px; }
 .pc-map :global(.apc-outline ol) { list-style: decimal; padding-left: 22px; display: grid; gap: 4px; color: var(--ed-ink-2); }
 .pc-map :global(.apc-outline small) { color: var(--ed-ink-3); }
+.pc--jobs .pc-map :global(.apc-task .apc-who) { right: 14px; font-size: 11px; letter-spacing: 0; text-transform: none; }
+.pc--jobs .pc-map :global(.apc-stage b) { font-size: 18px; white-space: normal; }
+.pc--jobs .pc-map :global(.apc-two .apc-duo .apc-ph) { --s: 30px; }
+.pc--jobs .pc-map :global(.apc-two .apc-who) { top: -20px; left: 61px; right: auto; overflow: visible; }
+.pc--jobs .pc-map :global(.apc-two .apc-num) { top: 5px; }
+@media (max-width: 600px) {
+  .pc--jobs .pc-map :global(.apc-cap) { flex-wrap: wrap; }
+  .pc--jobs .pc-map :global(.apc-cap .apc-body) { flex: 1 0 100%; }
+}
 </style>
