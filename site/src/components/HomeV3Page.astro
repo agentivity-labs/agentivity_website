@@ -11,6 +11,7 @@ import TrialNote from './TrialNote.astro';
 import VideoAutoplay from './VideoAutoplay.astro';
 import WorkflowLoop from './WorkflowLoop.astro';
 import TeamLoop from './TeamLoop.astro';
+import HomeDeskConcept from './HomeDeskConcept.astro';
 import plans from '../data/plans.json';
 import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
 import { connections, nameOf } from '../data/connections';
@@ -30,7 +31,7 @@ const company = steps[steps.length - 1];
 const phoneCrops: Record<string, { src: string; width: number; height: number }> = {
   '/media/home/studio-agent-helper.jpg': { src: '/media/home/studio-agent-helper-mobile.jpg', width: 720, height: 380 },
   '/media/studio-team.jpg': { src: '/media/studio-team-mobile.jpg', width: 720, height: 514 },
-  '/media/home/northmoor-customer-care.webp': { src: '/media/home/northmoor-customer-care-mobile.webp', width: 720, height: 762 },
+  '/media/home/trip-agency-team.webp': { src: '/media/home/trip-agency-team-mobile.webp', width: 720, height: 514 },
   '/media/home/northmoor-observation.webp': { src: '/media/home/northmoor-observation-mobile.webp', width: 720, height: 668 },
 };
 const phoneCrop = (src: string) => phoneCrops[src];
@@ -198,12 +199,14 @@ const schema = [
         </li>
       ))}
     </ul>
-    <div class="h3-under">
-      <div class="h3-act">
-        <a class="ed-btn ed-btn--navy" href={h.trial.href}>{h.trial.label}</a>
-        <TrialNote lang={lang} />
-      </div>
-      <a class="ed-link" href={h.solutions.all.href}>{h.solutions.all.label}</a>
+    <ul class="h3-exits">
+      {h.solutions.doors.map((door: any) => (
+        <li><a href={door.href}><strong>{door.title}</strong><span>{door.body}</span><i aria-hidden="true">→</i></a></li>
+      ))}
+    </ul>
+    <div class="h3-act h3-act--center h3-under">
+      <a class="ed-link" href={h.trial.href}>{h.trial.label}</a>
+      <TrialNote lang={lang} />
     </div>
   </section>
 
@@ -239,29 +242,43 @@ const schema = [
     </div>
   </section>
 
-  <!-- 5. The whole AI company at work, large, on a dark background -->
-  <section class="ed-band--navy h3-observation" id="observation">
+  <!-- 5. Monitoring: its dashboards and what they are good for, then the map and the organization, on a dark background -->
+  <section class="ed-band--navy h3-monitoring" id="monitoring">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <p class="ed-eyebrow">{h.observation.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md">{h.observation.title}</h2>
-        <p class="h3-body">{h.observation.body}</p>
+        <p class="ed-eyebrow">{h.monitoring.eyebrow}</p>
+        <h2 class="ed-h2 ed-h2--md">{h.monitoring.title} <em>{h.monitoring.title_accent}</em></h2>
+        <p class="h3-body">{h.monitoring.body}</p>
       </header>
-      <figure class="h3-shot">
-        <div class="ed-shot-frame"><img src="/media/home/northmoor-observation.webp" alt={h.observation.alt} width="1400" height="900" loading="lazy" /></div>
-        <figcaption>{h.observation.caption}</figcaption>
-      </figure>
-      <p class="h3-line">{h.observation.line}</p>
-      <p class="h3-links"><a class="ed-link h3-link-navy" href={h.observation.link.href}>{h.observation.link.label}</a></p>
+      <ul class="h3-watch">
+        {h.monitoring.cards.map((card: any) => (
+          <li>
+            <p class="h3-watch-name">{card.name}</p>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            {card.video
+              ? <video muted loop playsinline preload="none" poster={card.poster} width="1600" height="868" aria-label={card.alt} data-autoplay><source src={card.video} type="video/mp4" /></video>
+              : <img src={card.image} alt={card.alt} width="1600" height="868" loading="lazy" />}
+          </li>
+        ))}
+      </ul>
+      <div class="h3-watch-end">
+        <a class="ed-link h3-link-navy" href={h.monitoring.link.href}>{h.monitoring.link.label}</a>
+        <p>{h.monitoring.line}</p>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Everyone works with the same AI teams, on one Desk: what the company gains, the real product, then the AI bill -->
+  <!-- 6. The Desk: what it is, drawn, then the real product, what the company gains, and the AI bill -->
   <section class="ed-wrap ed-sec" id="desk">
+    <header class="ed-sec-head">
+      <p class="ed-eyebrow">{h.desk.eyebrow}</p>
+      <h2 class="ed-h2 ed-h2--md">{h.desk.title} <em>{h.desk.title_accent}</em></h2>
+      <p class="ed-sec-sub">{h.desk.intro}</p>
+    </header>
+    <HomeDeskConcept c={h.desk.concept} />
     <div class="h3-desk-top">
       <div>
-        <p class="ed-eyebrow">{h.desk.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md">{h.desk.title}</h2>
         <p class="h3-desk-body">{h.desk.body}</p>
         <p class="h3-desk-plan">{h.desk.plan}</p>
       </div>
@@ -555,7 +572,7 @@ const schema = [
 
 <style>
 .h3-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: clamp(40px, 5vw, 72px) clamp(48px, 6vw, 88px); text-align: center; }
-.h3-hero h1 { font-family: var(--ed-serif); font-size: clamp(46px, 6.6vw, 100px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.h3-hero h1 { font-family: var(--ed-serif); font-size: clamp(40px, 4.7vw, 70px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
 .h3-hero h1 em { display: block; }
 .h3-lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: var(--ed-ink-2); max-width: 36em; }
 /* A link written into the text: underlined, in the colour of the text. */
@@ -610,7 +627,14 @@ const schema = [
 .h3-card-points span { font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--ed-ink); background: var(--ed-mist); border-radius: 999px; padding: 5px 10px; }
 .h3-card-meta { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ed-ink-3); }
 .h3-more { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--ed-ink); }
-.h3-under { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 36px; }
+.h3-exits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.h3-exits a { position: relative; display: block; height: 100%; padding: 28px 84px 28px 30px; border-radius: 8px; background: var(--ed-navy); color: var(--ed-on-navy); font-size: 17px; line-height: 1.5; transition: background .15s ease; }
+.h3-exits li:first-child a { background: #1D5BD8; color: #fff; }
+.h3-exits strong { display: block; margin-bottom: 6px; font-size: clamp(23px, 2vw, 28px); line-height: 1.2; color: #fff; }
+.h3-exits i { position: absolute; top: 50%; right: 30px; font-style: normal; font-size: 32px; line-height: 1; color: #fff; transform: translateY(-50%); transition: transform .15s ease; }
+.h3-exits a:hover i { transform: translate(6px, -50%); }
+@media (max-width: 760px) { .h3-exits { grid-template-columns: minmax(0, 1fr); } .h3-exits a { padding: 22px 64px 22px 22px; } .h3-exits i { right: 22px; } }
+.h3-under { margin-top: 28px; }
 
 .h3-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 52px) clamp(24px, 3vw, 40px); }
 .h3-views li { display: flex; flex-direction: column; gap: 8px; font-size: 16.5px; line-height: 1.5; color: var(--ed-ink-2); }
@@ -634,10 +658,17 @@ const schema = [
 .h3-view-frame--shot img { width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 640px) { .h3-view-frame--wf { aspect-ratio: 600 / 1010; } .h3-view-frame--team { aspect-ratio: 600 / 1292; } }
 
-.h3-observation .ed-eyebrow { color: var(--ed-yellow); }
+.h3-monitoring .ed-eyebrow { color: var(--ed-yellow); }
 .h3-body { font-size: 20px; line-height: 1.5; color: var(--ed-on-navy); max-width: 34em; }
-.h3-observation .h3-shot figcaption { color: var(--ed-on-navy); }
-.h3-line { margin-top: 24px; font-weight: 700; color: #fff; }
+.h3-monitoring .h3-shot figcaption { color: var(--ed-on-navy); }
+.h3-watch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.h3-watch li { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--ed-navy-line); border-radius: 10px; background: rgba(255, 255, 255, .045); font-size: 17px; line-height: 1.5; color: var(--ed-on-navy); }
+.h3-watch-name { font-size: 16px; font-weight: 700; color: var(--sig); }
+.h3-watch h3 { margin: 4px 0 8px; font-size: clamp(23px, 2vw, 28px); line-height: 1.2; font-weight: 700; color: #fff; }
+.h3-watch video, .h3-watch img { display: block; width: 100%; height: auto; margin-top: auto; border-radius: 6px; }
+.h3-watch li > p:not(.h3-watch-name) { margin-bottom: 22px; }
+.h3-watch-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; font-size: 16.5px; color: var(--ed-on-navy); }
+@media (max-width: 900px) { .h3-watch { grid-template-columns: minmax(0, 1fr); } .h3-watch li { padding: 20px; } }
 .h3-link-navy { color: #fff; }
 
 .h3-desk-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(28px, 4vw, 56px); align-items: center; }

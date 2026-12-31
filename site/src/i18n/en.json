@@ -12934,7 +12934,7 @@
       "play_text": "Watch the film · 1:26"
     },
     "ladder": {
-      "eyebrow": "For a one-person bakery, or a company of 500 people.",
+      "eyebrow": "For one person, or a company of 500 people.",
       "title": "Start with one helper.",
       "title_accent": "Grow to an AI company.",
       "sub": "Start with one AI agent, and grow when you are ready.",
@@ -12942,7 +12942,7 @@
         {
           "tag": "On your own",
           "title": "One helper",
-          "body": "Sam runs a bakery and pastes in the day's orders. An AI helper answers the simple questions and makes the list of what to bake.",
+          "body": "An AI helper reads the day's orders, answers the simple questions and makes the list of what to prepare.",
           "caption": "An AI helper in the Studio.",
           "image": "/media/home/studio-agent-helper.jpg",
           "width": 1418,
@@ -12959,12 +12959,12 @@
         },
         {
           "tag": "Company",
-          "title": "A team in every department",
-          "body": "Customer care, finance, marketing, people: each department gets its own AI team, next to its people.",
-          "caption": "The customer care department of Northmoor: a head and its experts.",
-          "image": "/media/home/northmoor-customer-care.webp",
-          "width": 1800,
-          "height": 1125
+          "title": "A large team",
+          "body": "One manager, and twelve specialists behind it: flights, hotels, visas, insurance, payments. Each one does its own job, on the same request.",
+          "caption": "The team of a travel agency: a manager and twelve specialists, in groups.",
+          "image": "/media/home/trip-agency-team.webp",
+          "width": 1600,
+          "height": 869
         },
         {
           "tag": "Where it goes",
@@ -13036,45 +13036,6 @@
           "image": "/media/home/cards/trip-agency.webp"
         },
         {
-          "name": "CV Screener",
-          "gain": "Every CV read the same way.",
-          "body": "Each CV is scored against the job on six points, each with its evidence. Fixed thresholds choose the route, and doubtful cases wait for a recruiter.",
-          "points": [
-            "Evidence for every score",
-            "Same rules for all",
-            "Recruiter on doubtful cases"
-          ],
-          "meta": "HR · a workflow",
-          "href": "/solutions/cv-screener/",
-          "image": "/media/home/cards/cv-screener.webp"
-        },
-        {
-          "name": "Shopping Lab",
-          "gain": "Buy the right one, with a team of 9 AI agents.",
-          "body": "Say what you want to buy. Nine AI agents read the stores, match the same product, read the reviews and score each one.",
-          "points": [
-            "Nine AI agents",
-            "Every store read",
-            "The shopper decides"
-          ],
-          "meta": "Shopping · a VibeApp, 9 AI agents",
-          "href": "/apps/shopping-lab/",
-          "image": "/media/home/cards/shopping-lab.webp"
-        },
-        {
-          "name": "Contract Checker",
-          "gain": "Your playbook, applied to every contract.",
-          "body": "Every clause that departs from your rules is quoted, red lines first, with the change to ask. Legal decides.",
-          "points": [
-            "Your own playbook",
-            "Red lines first",
-            "Legal decides"
-          ],
-          "meta": "Finance · one agent",
-          "href": "/solutions/contract-checker/",
-          "image": "/media/contract-checker-decision.webp"
-        },
-        {
           "name": "Momentum",
           "gain": "Five AI coaches. One plan that follows your week.",
           "body": "Say what changed, and your training and meals adapt, with every exercise shown in 3D. A demo, not medical advice.",
@@ -13101,11 +13062,19 @@
           "image": "/media/home/cards/market-copilot.webp"
         }
       ],
-      "all": {
-        "label": "See all solutions",
-        "href": "/solutions/"
-      },
-      "title_accent": "Ready on day one, yours to change."
+      "title_accent": "Ready on day one, yours to change.",
+      "doors": [
+        {
+          "title": "See all solutions",
+          "body": "Sales, finance, HR, support, marketing: find the one that looks like your work.",
+          "href": "/solutions/"
+        },
+        {
+          "title": "Explore Synergi",
+          "body": "Teams, agents and automations ready to install, then to make your own.",
+          "href": "https://synergi.agentivity.io"
+        }
+      ]
     },
     "build": {
       "eyebrow": "How you build it",
@@ -13396,21 +13365,200 @@
         "href": "/how-it-works/"
       }
     },
-    "observation": {
-      "eyebrow": "Observation",
-      "title": "See your whole AI company at work.",
-      "body": "Each department, who works in it, and how many tokens each one uses, on one screen.",
-      "line": "In Pro and Business, and in their 14-day trial.",
+    "monitoring": {
+      "eyebrow": "Monitoring",
+      "title": "Your agents work without you.",
+      "title_accent": "You always know where they stand.",
+      "body": "A failure, a slow step, usage that climbs: an alert tells you before anyone complains.",
+      "cards": [
+        {
+          "name": "Dashboards",
+          "title": "What your agents use",
+          "body": "The calls, the tokens and the models, with a limit you set.",
+          "alt": "A Monitoring dashboard: the calls to the AI models, the tokens used and the share of each model over seven days",
+          "video": "/media/monitoring/mo-dashboard.mp4",
+          "poster": "/media/monitoring/mo-dashboard-poster.webp"
+        },
+        {
+          "name": "Traces",
+          "title": "Where the time goes, and what blocks",
+          "body": "Each execution, step by step, down to the one at fault.",
+          "alt": "A trace in Monitoring: each agent and each call to a model, with the time it took",
+          "image": "/media/monitoring/mo-trace.webp"
+        },
+        {
+          "name": "Map",
+          "title": "Who uses the most",
+          "body": "All your agents on one screen. The redder, the more they use.",
+          "alt": "The Monitoring map: each agent is a hexagon, grouped by team and coloured by the tokens it uses",
+          "image": "/media/home/monitoring-map.webp"
+        },
+        {
+          "name": "Organization",
+          "title": "Who works with whom",
+          "body": "From the whole company down to one agent.",
+          "alt": "The organization in Monitoring: the teams, their agents and the links between them",
+          "image": "/media/home/monitoring-organization.webp"
+        }
+      ],
+      "line": "In the Business and Enterprise plans.",
       "link": {
-        "label": "How to read your AI company",
-        "href": "/blog/ai-company-observation/"
-      },
-      "caption": "Northmoor Coffee Roasters, an example company built in the product: a chief executive, six departments, 34 agents.",
-      "alt": "Northmoor Coffee Roasters in Observation: the chief executive, six departments and their teams of agents, on one screen"
+        "label": "See Monitoring",
+        "href": "/monitoring/"
+      }
     },
     "desk": {
       "eyebrow": "The Desk",
-      "title": "Everyone works with the same AI teams, on one Desk.",
+      "title": "The Desk connects your people",
+      "title_accent": "to your AI agents.",
+      "intro": "It is the agentic portal of your company. Everyone asks for work there, follows it, answers the agents' questions and approves the result.",
+      "concept": {
+        "alt": "The Desk between the people and those who do the work: four requests leave a person, go through the Desk to a team of agents, an automation or an agent, and come back with a question or a result to approve",
+        "people": "Your people",
+        "desk": "The Desk",
+        "workers": "Your teams, your automations, your agents",
+        "kinds": {
+          "team": "AI team",
+          "automation": "Automation",
+          "agent": "AI agent"
+        },
+        "asked": "Asked",
+        "working": "In progress",
+        "done": "Done",
+        "free": "Available",
+        "waits": "Waits for {who}",
+        "handed": "Work handed in",
+        "rows": [
+          {
+            "person": "Nora",
+            "job": "Sales",
+            "face": "face02.jpg",
+            "ask": "A quote for 40 laptops",
+            "turn": "What discount, Nora?",
+            "kind": "team",
+            "name": "Quote team",
+            "doing": [
+              "Looks up the prices",
+              "Checks the stock",
+              "Writes the quote"
+            ],
+            "members": [
+              {
+                "label": "Manager",
+                "portrait": "visor"
+              },
+              {
+                "label": "Prices",
+                "portrait": "gear"
+              },
+              {
+                "label": "Stock",
+                "portrait": "cube"
+              },
+              {
+                "label": "Writing",
+                "portrait": "ribbon"
+              }
+            ]
+          },
+          {
+            "person": "Lea",
+            "job": "Marketing",
+            "face": "face04.jpg",
+            "ask": "The winter collection poster",
+            "turn": "For Lea to approve",
+            "kind": "team",
+            "name": "Creative team",
+            "doing": [
+              "Picks an idea",
+              "Makes the image",
+              "Writes the headline"
+            ],
+            "members": [
+              {
+                "label": "Manager",
+                "portrait": "scout"
+              },
+              {
+                "label": "Ideas",
+                "portrait": "comet"
+              },
+              {
+                "label": "Image",
+                "portrait": "frame"
+              },
+              {
+                "label": "Copy",
+                "portrait": "layers"
+              }
+            ]
+          },
+          {
+            "person": "Maya",
+            "job": "HR",
+            "face": "face07.jpg",
+            "ask": "Sort the 60 CVs received",
+            "turn": "3 cases to decide",
+            "kind": "automation",
+            "name": "CV sorting",
+            "doing": [
+              "Reads the 60 CVs",
+              "Scores each CV",
+              "Ranks the CVs"
+            ],
+            "members": [
+              {
+                "label": "Read",
+                "icon": "read"
+              },
+              {
+                "label": "Score",
+                "icon": "score"
+              },
+              {
+                "label": "Rank",
+                "icon": "sort"
+              },
+              {
+                "label": "Reply",
+                "icon": "send"
+              }
+            ]
+          },
+          {
+            "person": "Frank",
+            "job": "Finance",
+            "face": "face20.jpg",
+            "ask": "Check a supplier's contract",
+            "turn": "For Frank to approve",
+            "kind": "agent",
+            "name": "Contracts",
+            "doing": [
+              "Reads the contract",
+              "Compares with your rules",
+              "Lists the gaps"
+            ],
+            "members": [
+              {
+                "label": "Agent",
+                "portrait": "sentinel"
+              },
+              {
+                "label": "Contract",
+                "icon": "read"
+              },
+              {
+                "label": "Your rules",
+                "icon": "rules"
+              },
+              {
+                "label": "Report",
+                "icon": "report"
+              }
+            ]
+          }
+        ]
+      },
       "body": "Today, each person uses their own AI assistant, and the same task is done in as many ways as there are people. On the Desk, everyone uses the same AI teams, set up once for your company's tasks. People ask in plain words or pick a ready request, with nothing to build.",
       "plan": "The Desk is included in Pro and Business, and in their 14-day trial.",
       "shot_caption": "One place for the whole company. Here, the Service Desk: its AI teams, ready requests and the queue as it stands.",

@@ -1,0 +1,172 @@
+---
+// What the Desk is, drawn: the people of the company on one side, those who do the work on the other (a team of agents, an
+// automation, an agent alone), the Desk between them. A request leaves a person, goes through the Desk, the workers light up
+// one after the other as they do their part, ask or hand in, and the person has the last word.
+// Without the script, or for people who asked for less motion, the four requests stay each at a different moment.
+interface Row {
+  person: string; job: string; face: string; ask: string; turn: string;
+  kind: 'team' | 'automation' | 'agent'; name: string; doing: string[];
+  members: { label: string; portrait?: string; icon?: string }[];
+}
+interface Props { c: { alt: string; people: string; desk: string; workers: string; kinds: Record<string, string>; asked: string; working: string; done: string; free: string; waits: string; handed: string; rows: Row[] } }
+const { c } = Astro.props;
+const icons: Record<string, string> = {
+  read: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  score: 'M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z',
+  sort: 'M5 6h14M5 12h9M5 18h5',
+  send: 'M4 12l16-8-5 16-4-6zM11 14l9-10',
+  rules: 'M5 5c3-1 5-1 7 1 2-2 4-2 7-1v13c-3-1-5-1-7 1-2-2-4-2-7-1zM12 6v13',
+  report: 'M6 4h12v16H6zM9 9l1.5 1.5L13 8M9 15h6',
+};
+// The moment each request is at before the script starts: a question, at work, at work, done.
+const first = [6, 4, 5, 9];
+const stepAt = (t: number) => (t < 1 ? 0 : t < 3 ? 1 : t < 6 ? 2 : t < 8 ? 3 : 4);
+const status = (row: Row) => ['', c.asked, c.working, row.turn, c.done];
+const notes = (row: Row) => [c.free, c.free, '', c.waits.replace('{who}', row.person), c.handed];
+---
+<div class="dc" role="img" aria-label={c.alt}>
+  <div class="dc-head" aria-hidden="true"><span>{c.people}</span><b>{c.desk}</b><span>{c.workers}</span></div>
+  <div class="dc-body" aria-hidden="true">
+    {c.rows.map((row, i) => {
+      const step = stepAt(first[i]);
+      const at = step === 2 ? first[i] - 3 : -1;
+      return (
+        <div class="dc-row" data-step={step} data-at={at} data-status={JSON.stringify(status(row))} data-notes={JSON.stringify(notes(row))} data-doing={JSON.stringify(row.doing)}>
+          <div class="dc-who"><img src={`/media/process/faces/${row.face}`} alt="" width="58" height="58" /><span><strong>{row.person}</strong>{row.job}</span></div>
+          <i class="dc-line dc-line--in"></i>
+          <div class="dc-card"><small>{c.desk}</small><strong>{row.ask}</strong><span class="dc-status">{status(row)[step]}</span></div>
+          <i class="dc-line dc-line--out"></i>
+          <div class="dc-work">
+            <div class="dc-name"><small>{c.kinds[row.kind]}</small><strong>{row.name}</strong><span class="dc-doing">{step === 2 ? row.doing[at] : notes(row)[step]}</span></div>
+            <ul class={`dc-do dc-do--${row.kind}`}>
+              {row.members.map((member, m) => (
+                <li class={member.portrait ? 'dc-agent' : 'dc-tool'} data-on={at >= 0 && (row.kind === 'automation' ? m : m - 1) === at ? '' : undefined}>
+                  {member.portrait
+                    ? <span><img src={`/media/home/desk-agent-${member.portrait}.webp`} alt="" width="60" height="68" /></span>
+                    : <span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[member.icon!]} /></svg></span>}
+                  {member.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  // One beat a second: asked, three beats at work (a worker lights up at each), a question or a result to approve, done.
+  // The requests follow one another two beats apart; then all start again.
+  const root = document.querySelector<HTMLElement>('.dc');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = [...root.querySelectorAll<HTMLElement>('.dc-row')].map((el) => ({
+      el, status: JSON.parse(el.dataset.status!), notes: JSON.parse(el.dataset.notes!), doing: JSON.parse(el.dataset.doing!),
+      label: el.querySelector('.dc-status')!, note: el.querySelector('.dc-doing')!, items: [...el.querySelectorAll('.dc-do li')],
+      shift: el.querySelector('.dc-do--automation') ? 0 : 1,
+    }));
+    let tick = 5;
+    const show = () => rows.forEach((row, i) => {
+      const t = tick - i * 2;
+      const step = t < 1 ? 0 : t < 3 ? 1 : t < 6 ? 2 : t < 8 ? 3 : 4;
+      const at = step === 2 ? t - 3 : -1;
+      if (row.el.dataset.step !== String(step)) row.el.dataset.step = String(step);
+      if (step) row.label.textContent = row.status[step];
+      row.note.textContent = step === 2 ? row.doing[at] : row.notes[step];
+      row.items.forEach((item, m) => item.toggleAttribute('data-on', at >= 0 && m - row.shift === at));
+    });
+    let timer = 0;
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) { show(); timer = window.setInterval(() => { tick = (tick + 1) % 18; show(); }, 1150); }
+    }, { threshold: 0.2 }).observe(root);
+  }
+</script>
+
+<style>
+.dc { --ask: #E0A100; --ok: #2BB673; margin-bottom: clamp(40px, 5vw, 64px); }
+.dc-head, .dc-row { display: grid; grid-template-columns: 138px 34px minmax(0, 37fr) 34px minmax(0, 55fr); align-items: center; }
+.dc-head { font-size: 17px; font-weight: 700; color: var(--ed-ink); }
+.dc-head span:last-child { grid-column: 5; }
+.dc-head b { grid-column: 3; padding: 16px 24px 12px; border-radius: 10px 10px 0 0; background: var(--ed-navy); color: #fff; font-size: 24px; text-align: center; }
+.dc-row { min-height: 146px; }
+.dc-who { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.3; color: var(--ed-ink-2); }
+.dc-who strong { display: block; font-size: 17px; color: var(--ed-ink); }
+.dc-who img { flex: none; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top; }
+.dc-card { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 0 24px; background: var(--ed-navy); color: #fff; font-size: 18.5px; line-height: 1.35; box-shadow: inset 0 1px 0 var(--ed-navy-line); }
+.dc-card small { display: none; }
+.dc-row:last-child .dc-card { border-radius: 0 0 10px 10px; }
+.dc-status { min-height: 34px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: 15px; line-height: 22px; font-weight: 700; }
+.dc-card strong, .dc-status { transition: opacity .35s ease, background .35s ease, color .35s ease; }
+.dc-row[data-step="0"] .dc-card strong, .dc-row[data-step="0"] .dc-status { opacity: 0; }
+.dc-row[data-step="2"] .dc-status { background: var(--sig); }
+.dc-row[data-step="3"] .dc-status { background: #FFD166; color: #0B0C0F; }
+.dc-row[data-step="4"] .dc-status { background: var(--ok); }
+
+.dc-work { display: grid; grid-template-columns: 158px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 126px; padding: 12px 18px; border: 2px solid transparent; border-radius: 10px; background: var(--ed-mist); transition: border-color .35s ease, background .35s ease; }
+.dc-row[data-step="2"] .dc-work { border-color: var(--sig); background: #fff; }
+.dc-row[data-step="3"] .dc-work { border-color: var(--ask); }
+.dc-name { font-size: 15px; line-height: 1.3; color: var(--ed-ink-2); }
+.dc-name small { display: block; font-size: 13px; font-weight: 700; color: var(--sig-deep, #1D5BD8); }
+.dc-name strong { display: block; margin: 2px 0 5px; font-size: 18px; line-height: 1.2; color: var(--ed-ink); }
+.dc-doing { display: block; min-height: 40px; }
+.dc-row[data-step="2"] .dc-doing { font-weight: 700; color: var(--ed-ink); }
+.dc-do { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.dc-do li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13.5px; line-height: 1.2; font-weight: 600; color: var(--ed-ink-2); text-align: center; }
+/* The links between them, behind: a plain line in a team and to the tools of an agent, an arrow between the steps of an automation. */
+.dc-do li + li::before { content: ""; position: absolute; z-index: 0; top: 36px; right: 50%; width: 100%; height: 2px; background: var(--ed-line-2); }
+.dc-do li > span { position: relative; z-index: 1; display: grid; place-items: center; height: 74px; transition: transform .3s ease; }
+/* An agent is a hexagon, as in the Studio: the outer one is its outline, blue at work, green when done. */
+.dc-agent > span, .dc-agent img { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.dc-agent > span { width: 66px; background: transparent; transition: transform .3s ease, background .3s ease; }
+.dc-agent img { display: block; width: 60px; height: 68px; object-fit: cover; }
+.dc-tool > span::before { content: ""; position: absolute; z-index: -1; width: 50px; height: 50px; border: 2px solid var(--ed-line-2); border-radius: 10px; background: #fff; transition: background .3s ease, border-color .3s ease; }
+.dc-tool > span { width: 50px; color: var(--ed-ink-2); }
+.dc-do--agent .dc-tool > span::before { border-radius: 50%; }
+.dc-do--agent li + li::before { height: 0; border-top: 2px dashed var(--ed-line-2); background: none; }
+.dc-do--automation li + li::after { content: ""; position: absolute; top: 32px; left: calc(-1 * min(12px, 10%)); width: 8px; height: 8px; border: solid var(--ed-ink-3); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.dc-do li[data-on] { color: var(--ed-ink); }
+.dc-do li[data-on] > span { transform: scale(1.14); }
+.dc-row[data-step="2"] .dc-agent[data-on] > span, .dc-row[data-step="2"] .dc-agent:first-child > span { background: var(--sig); }
+.dc-do .dc-tool[data-on] > span { color: #fff; }
+.dc-do .dc-tool[data-on] > span::before { border-color: var(--sig); background: var(--sig); }
+.dc-row[data-step="4"] .dc-agent > span { background: var(--ok); }
+.dc-row[data-step="4"] .dc-tool > span { color: #17804D; }
+.dc-row[data-step="4"] .dc-tool > span::before { border-color: var(--ok); }
+
+.dc-line { position: relative; height: 2px; background: var(--ed-line-2); }
+.dc-line::after { content: ""; position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--sig); opacity: 0; }
+.dc-row[data-step="1"] .dc-line--in, .dc-row[data-step="2"] .dc-line--out { background: var(--sig); }
+.dc-row[data-step="3"] .dc-line { background: var(--ask); }
+.dc-row[data-step="4"] .dc-line { background: var(--ok); }
+.dc-row[data-step="3"] .dc-line::after { background: var(--ask); }
+.dc-row[data-step="4"] .dc-line::after { background: var(--ok); }
+@media (prefers-reduced-motion: no-preference) {
+  .dc-row[data-step="1"] .dc-line--in::after, .dc-row[data-step="2"] .dc-line--out::after { animation: dc-go .8s ease-in-out both; }
+  .dc-row[data-step="3"] .dc-line--out::after { animation: dc-go .6s ease-in-out reverse both; }
+  .dc-row[data-step="3"] .dc-line--in::after { animation: dc-go .6s .5s ease-in-out reverse both; }
+  .dc-row[data-step="4"] .dc-line--in::after { animation: dc-go .8s ease-in-out both; }
+}
+@keyframes dc-go { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+
+/* Narrow screens: each request reads from top to bottom, the person and the Desk side by side, those who work under them. */
+@media (max-width: 1040px) {
+  .dc-head { display: none; }
+  .dc-body { display: grid; gap: 28px; }
+  .dc-row { grid-template-columns: 74px 14px minmax(0, 1fr); min-height: 0; }
+  .dc-who { flex-direction: column; gap: 5px; font-size: 13px; text-align: center; }
+  .dc-who strong { font-size: 14.5px; }
+  .dc-who img { width: 52px; height: 52px; }
+  .dc-card { gap: 8px; padding: 14px 18px 16px; border-radius: 10px; }
+  .dc-card small { display: block; font-size: 13px; font-weight: 700; color: var(--ed-on-navy); }
+  .dc-row:last-child .dc-card { border-radius: 10px; }
+  .dc-line--out { grid-column: 3; justify-self: center; width: 2px; height: 20px; }
+  .dc-line--out::after { display: none; }
+  .dc-work { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .dc-work { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 10px 16px; }
+  .dc-name { padding-inline: 6px; }
+  .dc-doing { min-height: 20px; }
+}
+</style>

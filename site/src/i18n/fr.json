@@ -11303,7 +11303,7 @@
       "play_text": "Voir le film · 1:26"
     },
     "ladder": {
-      "eyebrow": "Pour un boulanger seul, ou pour une entreprise de 500 personnes.",
+      "eyebrow": "Pour une personne seule, ou pour une entreprise de 500 personnes.",
       "title": "Commencez par un assistant.",
       "title_accent": "Allez jusqu'à une entreprise IA.",
       "sub": "Commencez par un agent IA, et grandissez quand vous le voulez.",
@@ -11311,7 +11311,7 @@
         {
           "tag": "Indépendant",
           "title": "Un assistant",
-          "body": "Sam tient une boulangerie et colle les commandes du jour. Un assistant IA répond aux questions simples et fait la liste de ce qu'il faut préparer.",
+          "body": "Un assistant IA lit les commandes du jour, répond aux questions simples et fait la liste de ce qu'il faut préparer.",
           "caption": "Un assistant IA dans le Studio.",
           "image": "/media/home/studio-agent-helper.jpg",
           "width": 1418,
@@ -11328,12 +11328,12 @@
         },
         {
           "tag": "Entreprise",
-          "title": "Une équipe par département",
-          "body": "Service client, finance, marketing, ressources humaines : chaque département a sa propre équipe IA, à côté de ses collaborateurs.",
-          "caption": "Le département service client de Northmoor : un responsable et ses experts.",
-          "image": "/media/home/northmoor-customer-care.webp",
-          "width": 1800,
-          "height": 1125
+          "title": "Une grande équipe",
+          "body": "Un seul manager, et douze spécialistes derrière lui : vols, hôtels, visas, assurances, paiements. Chacun fait son métier, sur la même demande.",
+          "caption": "L'équipe d'une agence de voyage : un manager et douze spécialistes, rangés en groupes.",
+          "image": "/media/home/trip-agency-team.webp",
+          "width": 1600,
+          "height": 869
         },
         {
           "tag": "La suite",
@@ -11405,45 +11405,6 @@
           "image": "/media/home/cards/trip-agency.webp"
         },
         {
-          "name": "CV Screener",
-          "gain": "Chaque CV lu de la même façon.",
-          "body": "Chaque CV est noté par rapport au poste sur six points, chacun avec sa preuve. Des seuils fixes choisissent la suite, et les cas douteux attendent un recruteur.",
-          "points": [
-            "Une preuve par note",
-            "Mêmes règles pour tous",
-            "Recruteur en cas de doute"
-          ],
-          "meta": "RH · un workflow",
-          "href": "/fr/solutions/cv-screener/",
-          "image": "/media/home/cards/cv-screener.webp"
-        },
-        {
-          "name": "Shopping Lab",
-          "gain": "Achetez le bon, avec une équipe de 9 agents IA.",
-          "body": "Dites ce que vous voulez acheter. Neuf agents IA lisent les magasins, retrouvent le même produit, lisent les avis et notent chacun.",
-          "points": [
-            "Neuf agents IA",
-            "Chaque magasin lu",
-            "L'acheteur décide"
-          ],
-          "meta": "Achats · une VibeApp, 9 agents IA",
-          "href": "/apps/shopping-lab/",
-          "image": "/media/home/cards/shopping-lab.webp"
-        },
-        {
-          "name": "Contract Checker",
-          "gain": "Vos règles, appliquées à chaque contrat.",
-          "body": "Chaque clause qui s'écarte de vos règles est citée, lignes rouges d'abord, avec la modification à demander. Le juridique décide.",
-          "points": [
-            "Vos propres règles",
-            "Lignes rouges d'abord",
-            "Le juridique décide"
-          ],
-          "meta": "Finance · un agent",
-          "href": "/fr/solutions/contract-checker/",
-          "image": "/media/contract-checker-decision.webp"
-        },
-        {
           "name": "Momentum",
           "gain": "Cinq coachs IA. Un plan qui suit votre semaine.",
           "body": "Dites ce qui a changé, et vos entraînements et vos repas s'adaptent, avec chaque exercice montré en 3D. Une démonstration, pas un avis médical.",
@@ -11470,11 +11431,19 @@
           "image": "/media/home/cards/market-copilot.webp"
         }
       ],
-      "all": {
-        "label": "Voir toutes les solutions",
-        "href": "/fr/solutions/"
-      },
-      "title_accent": "Prêtes dès le premier jour, à vous de les adapter."
+      "title_accent": "Prêtes dès le premier jour, à vous de les adapter.",
+      "doors": [
+        {
+          "title": "Voir toutes les solutions",
+          "body": "Ventes, finance, RH, support, marketing : trouvez celle qui ressemble à votre travail.",
+          "href": "/fr/solutions/"
+        },
+        {
+          "title": "Explorer Synergi",
+          "body": "Des équipes, des agents et des automatisations prêts à installer, puis à adapter.",
+          "href": "https://synergi.agentivity.io"
+        }
+      ]
     },
     "build": {
       "eyebrow": "Comment vous le construisez",
@@ -11765,21 +11734,200 @@
         "href": "/fr/how-it-works/"
       }
     },
-    "observation": {
-      "eyebrow": "Observation",
-      "title": "Voyez toute votre entreprise IA au travail.",
-      "body": "Chaque département, qui y travaille, et combien de tokens chacun consomme, sur un seul écran.",
-      "line": "Dans Pro et Business, et dans leur essai de 14 jours.",
+    "monitoring": {
+      "eyebrow": "Monitoring",
+      "title": "Vos agents travaillent sans vous.",
+      "title_accent": "Vous savez toujours où ils en sont.",
+      "body": "Une panne, une lenteur, une consommation qui grimpe : une alerte vous prévient avant que quelqu'un s'en plaigne.",
+      "cards": [
+        {
+          "name": "Tableaux de bord",
+          "title": "Ce que vos agents consomment",
+          "body": "Les appels, les tokens et les modèles, avec une limite que vous fixez.",
+          "alt": "Un tableau de bord du Monitoring : les appels aux modèles d'IA, les tokens utilisés et la part de chaque modèle sur sept jours",
+          "video": "/media/monitoring/mo-dashboard.mp4",
+          "poster": "/media/monitoring/mo-dashboard-poster.webp"
+        },
+        {
+          "name": "Traces",
+          "title": "Où le temps passe, et ce qui bloque",
+          "body": "Chaque exécution, étape par étape, jusqu'à celle qui pose problème.",
+          "alt": "Une trace dans le Monitoring : chaque agent et chaque appel à un modèle, avec sa durée",
+          "image": "/media/monitoring/mo-trace.webp"
+        },
+        {
+          "name": "Carte",
+          "title": "Qui consomme le plus",
+          "body": "Tous vos agents sur un seul écran. Plus c'est rouge, plus ça consomme.",
+          "alt": "La carte du Monitoring : chaque agent est un hexagone, rangé par équipe et coloré selon les tokens qu'il consomme",
+          "image": "/media/home/monitoring-map.webp"
+        },
+        {
+          "name": "Organisation",
+          "title": "Qui travaille avec qui",
+          "body": "De toute l'entreprise jusqu'à un seul agent.",
+          "alt": "L'organisation dans le Monitoring : les équipes, leurs agents et les liens entre eux",
+          "image": "/media/home/monitoring-organization.webp"
+        }
+      ],
+      "line": "Dans les offres Business et Enterprise.",
       "link": {
-        "label": "Comment lire votre entreprise IA",
-        "href": "/fr/blog/ai-company-observation/"
-      },
-      "caption": "Northmoor Coffee Roasters, une entreprise d'exemple construite dans le produit : un directeur général, six départements, 34 agents.",
-      "alt": "Northmoor Coffee Roasters dans Observation : le directeur général, six départements et leurs équipes d'agents, sur un seul écran"
+        "label": "Voir le Monitoring",
+        "href": "/fr/monitoring/"
+      }
     },
     "desk": {
       "eyebrow": "Le Desk",
-      "title": "Tout le monde travaille avec les mêmes équipes IA, sur un seul Desk.",
+      "title": "Le Desk relie vos collaborateurs",
+      "title_accent": "à vos agents IA.",
+      "intro": "C'est le portail agentique de votre entreprise. Chacun y demande un travail, le suit, répond aux questions des agents et valide le résultat.",
+      "concept": {
+        "alt": "Le Desk entre les collaborateurs et ceux qui font le travail : quatre demandes partent d'une personne, passent par le Desk jusqu'à une équipe d'agents, une automatisation ou un agent, et reviennent avec une question ou un résultat à valider",
+        "people": "Vos collaborateurs",
+        "desk": "Le Desk",
+        "workers": "Vos équipes, vos automatisations, vos agents",
+        "kinds": {
+          "team": "Équipe IA",
+          "automation": "Automatisation",
+          "agent": "Agent IA"
+        },
+        "asked": "Demandé",
+        "working": "En cours",
+        "done": "Fait",
+        "free": "Disponible",
+        "waits": "Attend {who}",
+        "handed": "Travail rendu",
+        "rows": [
+          {
+            "person": "Nora",
+            "job": "Ventes",
+            "face": "face02.jpg",
+            "ask": "Un devis pour 40 ordinateurs",
+            "turn": "Quelle remise, Nora ?",
+            "kind": "team",
+            "name": "Équipe devis",
+            "doing": [
+              "Cherche les prix",
+              "Vérifie le stock",
+              "Écrit le devis"
+            ],
+            "members": [
+              {
+                "label": "Manager",
+                "portrait": "visor"
+              },
+              {
+                "label": "Prix",
+                "portrait": "gear"
+              },
+              {
+                "label": "Stock",
+                "portrait": "cube"
+              },
+              {
+                "label": "Rédaction",
+                "portrait": "ribbon"
+              }
+            ]
+          },
+          {
+            "person": "Léa",
+            "job": "Marketing",
+            "face": "face04.jpg",
+            "ask": "L'affiche de la collection d'hiver",
+            "turn": "À valider par Léa",
+            "kind": "team",
+            "name": "Équipe création",
+            "doing": [
+              "Choisit une idée",
+              "Crée l'image",
+              "Écrit l'accroche"
+            ],
+            "members": [
+              {
+                "label": "Manager",
+                "portrait": "scout"
+              },
+              {
+                "label": "Idées",
+                "portrait": "comet"
+              },
+              {
+                "label": "Image",
+                "portrait": "frame"
+              },
+              {
+                "label": "Texte",
+                "portrait": "layers"
+              }
+            ]
+          },
+          {
+            "person": "Maya",
+            "job": "RH",
+            "face": "face07.jpg",
+            "ask": "Trier les 60 CV reçus",
+            "turn": "3 cas à trancher",
+            "kind": "automation",
+            "name": "Tri des CV",
+            "doing": [
+              "Lit les 60 CV",
+              "Note chaque CV",
+              "Classe les CV"
+            ],
+            "members": [
+              {
+                "label": "Lire",
+                "icon": "read"
+              },
+              {
+                "label": "Noter",
+                "icon": "score"
+              },
+              {
+                "label": "Classer",
+                "icon": "sort"
+              },
+              {
+                "label": "Répondre",
+                "icon": "send"
+              }
+            ]
+          },
+          {
+            "person": "Frank",
+            "job": "Finance",
+            "face": "face20.jpg",
+            "ask": "Vérifier le contrat d'un fournisseur",
+            "turn": "À valider par Frank",
+            "kind": "agent",
+            "name": "Contrats",
+            "doing": [
+              "Lit le contrat",
+              "Compare à vos règles",
+              "Liste les écarts"
+            ],
+            "members": [
+              {
+                "label": "Agent",
+                "portrait": "sentinel"
+              },
+              {
+                "label": "Contrat",
+                "icon": "read"
+              },
+              {
+                "label": "Vos règles",
+                "icon": "rules"
+              },
+              {
+                "label": "Rapport",
+                "icon": "report"
+              }
+            ]
+          }
+        ]
+      },
       "body": "Aujourd'hui, chacun utilise son propre assistant IA, et une même tâche se fait d'autant de façons qu'il y a de personnes. Sur le Desk, tout le monde utilise les mêmes équipes IA, configurées une fois pour les tâches de votre entreprise. On demande avec ses mots ou on choisit une demande toute prête, sans rien construire.",
       "plan": "Le Desk est compris dans Pro et Business, et dans leur essai de 14 jours.",
       "shot_caption": "Un seul espace pour toute l'entreprise. Ici, le Service Desk : ses équipes IA, ses demandes toutes prêtes et la file telle qu'elle est.",
