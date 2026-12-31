@@ -10818,7 +10818,6 @@
   },
   "product_pages": {
     "crumb": "Product",
-    "start": "Build your first team",
     "faq_eyebrow": "Questions",
     "faq_h2": "What people",
     "faq_h2_accent": "ask us.",
@@ -10826,163 +10825,6 @@
       "h2": "Your next hire",
       "h2_accent": "is an AI team.",
       "sub": "Try it in the cloud: nothing to install."
-    },
-    "vibeapps": {
-      "meta": {
-        "title": "VibeApps: Apps That Adapt, With an AI Team Behind | Agentivity",
-        "description": "A VibeApp adapts to the person who uses it. Behind it, a team of AI specialists does the work and asks for each decision that is theirs."
-      },
-      "hero": {
-        "name": "VibeApps",
-        "h1": "Set the goal.",
-        "h1_accent": "The VibeApp handles the rest.",
-        "sub": "An application that adapts to the person who uses it. Behind it, a team of AI specialists does the work.",
-        "secondary": {
-          "label": "See the use cases",
-          "href": "/solutions/"
-        },
-        "media": {
-          "kind": "video",
-          "src": "/media/trip-planner.mp4",
-          "poster": "/media/trip-planner.jpg",
-          "width": 1024,
-          "height": 768,
-          "alt": "A recording of the Trip Planner app: a traveller asks for a trip to Lisbon, a manager hands the work to specialists, and the app asks the traveller to approve the flight and choose the hotel, then takes the payment and shows the recap of the bookings",
-          "caption": "Trip Planner, a VibeApp built with Agentivity. Recorded from the product, played faster."
-        }
-      },
-      "blocks": [
-        {
-          "type": "cards",
-          "id": "two-ways",
-          "tone": "mist",
-          "eyebrow": "The same request, two ways",
-          "h2": "You explain, it adapts:",
-          "h2_accent": "the right skills, at the right moment.",
-          "items": [
-            {
-              "tag": "A classic app",
-              "title": "The traveller adapts to the app",
-              "body": "They open the flights screen and fill in the dates, then the hotels screen, and fill them in again. They add up the prices themselves. If their case is unusual, there is no screen for it."
-            },
-            {
-              "tag": "A VibeApp",
-              "title": "The app adapts to the traveller",
-              "body": "They write one sentence: Lisbon for two, these dates, this budget. A manager hands each part to the right specialist. The team stops and asks each time a choice belongs to the traveller."
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "id": "person",
-          "eyebrow": "What changes for the person",
-          "h2": "Closer to someone",
-          "h2_accent": "who knows the job.",
-          "steps": [
-            "They say what they want, in their own words",
-            "They see only what their request needs",
-            "Each choice shapes what comes next: a cheaper hotel leaves more for dinner",
-            "They stay in charge: the app asks each time a decision is theirs",
-            "They receive finished work, not a list of things to do next"
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "three-ways",
-          "tone": "mist",
-          "eyebrow": "Three ways to get one",
-          "h2": "In a portal, in your own app,",
-          "h2_accent": "or in the apps you already use.",
-          "sub": "In all three, the team itself needs no developer.",
-          "items": [
-            {
-              "title": "The ready-made portal",
-              "body": "Publish a team, and it appears in a portal under your brand. Nobody develops: a developer installs the portal once."
-            },
-            {
-              "title": "A VibeApp of your own",
-              "body": "An application made for one job, connected to your team. Many screens are ready-made: forms, tables, choices, cards."
-            },
-            {
-              "title": "Inside an app you already use",
-              "body": "Your existing application calls the team for the cases that need it, and keeps the screens that work."
-            }
-          ]
-        },
-        {
-          "type": "shots",
-          "id": "portal",
-          "eyebrow": "The portal",
-          "h2": "Publish a team,",
-          "h2_accent": "no app to build.",
-          "items": [
-            {
-              "media": {
-                "kind": "video",
-                "src": "/media/shopping-lab.mp4",
-                "poster": "/media/shopping-lab.jpg",
-                "width": 1024,
-                "height": 768,
-                "alt": "The Shopping Lab demo in the portal: a shopper asks for headphones, confirms the brief, then nine specialists work in turn, and the report shows the best pick and each product sheet"
-              },
-              "title": "Shopping Lab, in the portal",
-              "body": "A shopper asks for headphones. Nine specialists work in turn, and a report appears with product cards and photos."
-            },
-            {
-              "media": {
-                "kind": "image",
-                "src": "/media/product/portal-chat.jpg",
-                "width": 1600,
-                "height": 904,
-                "alt": "The portal after a solution is chosen: the conversation on the left, and the Shopping Lab team drawn with its members on the right"
-              },
-              "title": "The conversation, and the team",
-              "body": "A person picks a solution and writes a request. The conversation is on the left, and the team is drawn on the right."
-            }
-          ]
-        },
-        {
-          "type": "band",
-          "id": "behind",
-          "eyebrow": "What is true behind it",
-          "h2": "Your need evolves,",
-          "h2_accent": "it moves forward with you.",
-          "points": [
-            {
-              "title": "People stay in charge",
-              "body": "The team proposes. The app stops and asks each time a choice belongs to the person."
-            },
-            {
-              "title": "Change the work, not the app",
-              "body": "The team is built and changed in the Studio, in plain words. The application stays the same."
-            },
-            {
-              "title": "Your own AI model key",
-              "body": "The team runs with your own key from your AI model provider."
-            }
-          ]
-        }
-      ],
-      "faq": {
-        "items": [
-          {
-            "q": "Do I need a developer?",
-            "a": "Not for the team: it is built in the Studio. The portal is ready-made, and a developer installs it once. An application of your own needs a developer and the SDK."
-          },
-          {
-            "q": "Can a VibeApp have classic screens too?",
-            "a": "Yes. A list of past requests, a profile page: most real VibeApps mix ordinary screens and a team."
-          },
-          {
-            "q": "Is a classic app sometimes better?",
-            "a": "Yes. When everyone needs the same thing, a form is right."
-          },
-          {
-            "q": "What does each request cost?",
-            "a": "Each request uses an AI model, and your provider bills you for it, with your own key."
-          }
-        ]
-      }
     }
   },
   "start_page": {
@@ -12004,6 +11846,716 @@
       "sub": "Put it in a base and ask it a question. Then give it to your first agent. The next ones will use it too.",
       "cta": "Create your first base",
       "cta_href": "/start/"
+    }
+  },
+  "vibeapps_page": {
+    "meta": {
+      "title": "VibeApps: Apps That Adapt, With an AI Team Behind | Agentivity",
+      "description": "A VibeApp adapts to the person who uses it. Behind it, a team of AI specialists does the work and asks for each decision that is theirs."
+    },
+    "hero": {
+      "h1": "Set the goal.",
+      "h1_accent": "The VibeApp handles the rest.",
+      "sub": "You say what you need, in your own words. A team of AI specialists does the work, and the app shows you only what matters for your request.",
+      "cta": "See the VibeApps",
+      "cta_href": "#apps",
+      "secondary": "Make your own",
+      "secondary_href": "#make",
+      "choose": "Show"
+    },
+    "more": {
+      "h2": "Fewer clicks for you.",
+      "h2_accent": "More work done.",
+      "sub": "The same trip to Seville, prepared two ways.",
+      "simple": {
+        "label": "In a simple app",
+        "steps": [
+          "Search for a flight: the cities, the dates, the travellers",
+          "Search for a hotel: the same dates, again",
+          "Search for a restaurant: one more time",
+          "Add up the prices yourself",
+          "One date changes? Start again"
+        ]
+      },
+      "vibe": {
+        "label": "In a VibeApp",
+        "steps": [
+          "Say it in one sentence",
+          "Answer what is missing",
+          "Choose among a few flights and hotels"
+        ],
+        "result": "The trip is prepared, within the budget. You confirm, or you change it."
+      },
+      "items": [
+        {
+          "title": "No menu to learn",
+          "body": "You do not look for the right screen. You say what you want, even when your case is not an ordinary one."
+        },
+        {
+          "title": "Work checked before you see it",
+          "body": "Several specialists work at the same time, and one can check the others. In Momentum, the Safety Coach reads every plan again for injuries and allergies."
+        },
+        {
+          "title": "A result, with its reasons",
+          "body": "A simple app keeps what you type. Here you get a finished result, and you see why. In Shopping Lab, each score is explained line by line."
+        }
+      ],
+      "image": "/media/apps/shopping-lab/screens/product.webp",
+      "image_alt": "Shopping Lab: headphones with a score of 91, and under it the five reasons for this score"
+    },
+    "chat": {
+      "h2": "The AI shows you.",
+      "h2_accent": "You answer with a touch.",
+      "sub": "When the agent needs your decision, it builds the right screen, inside the conversation. You answer, it carries on.",
+      "placeholder": "Write a message",
+      "online": "Agent online",
+      "building": "Building the screen",
+      "note": "See the code of real VibeApps on GitHub",
+      "items": [
+        {
+          "key": "fleet",
+          "tone": "#0E7FB8",
+          "role": "Logistics",
+          "app": "Rounds",
+          "chip": "A closed bridge, three deliveries",
+          "ask": "Central Bridge is closed. What about Leo?",
+          "steps": [
+            "Position of Leo’s truck",
+            "Live traffic",
+            "Times promised to customers"
+          ],
+          "say": "Leo is stuck, but there are two ways round. Which one does he take?",
+          "doing": "Sending Leo the route",
+          "answers": [
+            [
+              "South Bridge",
+              "Leo has the new route. The three customers have been told.",
+              "Round saved",
+              "3 deliveries on time"
+            ],
+            [
+              "New Bridge",
+              "Leo has the new route. Two customers have their new time.",
+              "Round changed",
+              "1 delivery on time, 2 moved"
+            ]
+          ],
+          "t": {
+            "photo": 22,
+            "who": "Leo Tran",
+            "load": "Truck 12, 3 deliveries",
+            "state": [
+              "Stuck",
+              "On the road"
+            ],
+            "closed": "Bridge closed",
+            "stops": [
+              "2:10 pm",
+              "2:30 pm",
+              "2:50 pm"
+            ],
+            "ways": [
+              [
+                "South Bridge",
+                "All on time"
+              ],
+              [
+                "New Bridge",
+                "2 late"
+              ]
+            ]
+          },
+          "dark": true,
+          "rest": 5200
+        },
+        {
+          "key": "machine",
+          "tone": "#E07A10",
+          "role": "Maintenance",
+          "app": "Workshop",
+          "chip": "A breakdown to avoid",
+          "ask": "Line 3 is making a strange noise",
+          "steps": [
+            "Sensors over the last 24 h",
+            "History of the machine",
+            "Production schedule"
+          ],
+          "say": "The bearing is wearing out: it will fail tomorrow around 11 am. When do we change it?",
+          "doing": "Booking the part and the technician",
+          "answers": [
+            [
+              "Tonight, 10:00 pm",
+              "Karim has been told and the part is set aside in the store.",
+              "Repair confirmed",
+              "Line 3, tonight, 10:00 pm"
+            ],
+            [
+              "Tomorrow, 6:00 am",
+              "Karim has been told. The morning team will start on line 2.",
+              "Repair confirmed",
+              "Line 3, tomorrow, 6:00 am"
+            ]
+          ],
+          "t": {
+            "name": "Conveyor, line 3",
+            "what": "Bearing vibration",
+            "live": "Live",
+            "trend": "+38% in 24 h",
+            "limit": "Failure level",
+            "hours": [
+              "Yesterday",
+              "Last night",
+              "Now",
+              "Tomorrow"
+            ],
+            "slots": [
+              [
+                "Tonight, 10:00 pm",
+                "Line already stopped",
+                "€0 lost"
+              ],
+              [
+                "Tomorrow, 6:00 am",
+                "2 h stopped",
+                "€3,400 lost"
+              ]
+            ]
+          },
+          "dark": true
+        },
+        {
+          "key": "discount",
+          "tone": "#0A66D8",
+          "role": "Sales",
+          "app": "Deals",
+          "chip": "A discount to approve",
+          "ask": "Claire needs my answer on Varenne",
+          "steps": [
+            "Claire’s request",
+            "Margin on the deal",
+            "Similar sales"
+          ],
+          "say": "At 12%, you fall below your minimum margin. At 8%, it is still a good deal.",
+          "doing": "Updating the quote",
+          "answers": [
+            [
+              "Give 12%",
+              "The quote is updated and Claire has been told. The exception is noted.",
+              "Quote sent to Atelier Varenne",
+              "€73,920, valid for 15 days"
+            ],
+            [
+              "Offer 8%",
+              "The quote is updated and Claire has been told.",
+              "Quote sent to Atelier Varenne",
+              "€77,280, valid for 15 days"
+            ],
+            [
+              "No discount",
+              "Claire has been told, with three arguments to defend the price.",
+              "Quote unchanged",
+              "€84,000, valid for 15 days",
+              "Answering Claire"
+            ]
+          ],
+          "t": {
+            "photo": 4,
+            "who": "Claire Morel",
+            "role": "Sales",
+            "deal": "€84,000",
+            "client": "Atelier Varenne",
+            "quote": "“They sign tomorrow if we do 12%.”",
+            "chart": "Margin by discount",
+            "rule": "Minimum 22%",
+            "options": [
+              [
+                "12%",
+                "20.5%"
+              ],
+              [
+                "8%",
+                "23.9%"
+              ],
+              [
+                "0%",
+                "30%"
+              ]
+            ],
+            "tip": "7 out of 10 similar sales were signed at 8%."
+          }
+        },
+        {
+          "key": "interview",
+          "tone": "#7C3AED",
+          "role": "Recruitment",
+          "app": "Talent",
+          "chip": "An interview to book",
+          "ask": "Book Sarah’s final interview",
+          "steps": [
+            "Calendars of Paul, Nora and Hugo",
+            "Sarah’s availability",
+            "Meeting room"
+          ],
+          "say": "Two times suit everyone on Thursday. Which one?",
+          "doing": "Sending the invitations",
+          "answers": [
+            [
+              "10:30 am",
+              "Sarah and the three interviewers have the invitation and the file.",
+              "Interview confirmed",
+              "Thursday 14 January, 10:30 am, room 2"
+            ],
+            [
+              "1:00 pm",
+              "Sarah and the three interviewers have the invitation and the file.",
+              "Interview confirmed",
+              "Thursday 14 January, 1:00 pm, room 2"
+            ]
+          ],
+          "t": {
+            "photo": 18,
+            "name": "Sarah Lind",
+            "role": "Project manager",
+            "stage": "Finalist",
+            "facts": [
+              "8 years",
+              "Fluent French",
+              "Free in March"
+            ],
+            "day": "Thursday 14 January",
+            "hour": "{h}:00",
+            "team": [
+              [
+                "Paul",
+                12
+              ],
+              [
+                "Nora",
+                9
+              ],
+              [
+                "Hugo",
+                10
+              ]
+            ],
+            "slots": [
+              "10:30, everyone free",
+              "13:00, everyone free"
+            ]
+          }
+        },
+        {
+          "key": "stock",
+          "tone": "#A3224A",
+          "role": "Purchasing",
+          "app": "Cellar",
+          "chip": "An order to place",
+          "ask": "Do we have enough red for the weekend?",
+          "steps": [
+            "Stock counted this morning",
+            "Weekend bookings",
+            "Supplier’s delivery time"
+          ],
+          "say": "Yes, but nothing left on Monday. I suggest ordering 36 bottles.",
+          "doing": "Ordering from the supplier",
+          "answers": [
+            [
+              "Order {n} bottles",
+              "The supplier has confirmed. The stock is up to date.",
+              "{n} bottles ordered",
+              "Delivery on Monday, 9:00 am"
+            ]
+          ],
+          "t": {
+            "name": "Côtes du Rhône 2023",
+            "from": "Domaine des Trois Chênes",
+            "chart": "Bottles left",
+            "out": "Out on Monday",
+            "fixed": "Delivered Monday",
+            "days": [
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun",
+              "Mon",
+              "Tue",
+              "Wed"
+            ],
+            "order": "Order",
+            "covers": "Covers {n} days",
+            "slide": "Slide to order"
+          }
+        },
+        {
+          "key": "post",
+          "tone": "#111827",
+          "role": "Marketing",
+          "app": "Posts",
+          "chip": "A post to publish",
+          "ask": "Announce the new dish tonight",
+          "steps": [
+            "Tonight’s menu",
+            "Photos of the week",
+            "Best time to post"
+          ],
+          "say": "The post is ready. Which photo do you keep?",
+          "doing": "Scheduling the post",
+          "answers": [
+            [
+              "This one, post at 6:30 pm",
+              "The post is scheduled. I will answer the questions about allergens.",
+              "Post scheduled",
+              "Today, 6:30 pm"
+            ],
+            [
+              "This one, post at 6:30 pm",
+              "The post is scheduled. I will answer the questions about allergens.",
+              "Post scheduled",
+              "Today, 6:30 pm"
+            ],
+            [
+              "This one, post at 6:30 pm",
+              "The post is scheduled. I will answer the questions about allergens.",
+              "Post scheduled",
+              "Today, 6:30 pm"
+            ]
+          ],
+          "t": {
+            "name": "Maison Varenne",
+            "place": "Restaurant, Lyon",
+            "photo": "Photo",
+            "score": [
+              "Whole plate",
+              "Close-up",
+              "Detail"
+            ],
+            "why": [
+              "Shows the full dish",
+              "Your followers’ favourite",
+              "Puts the vegetables first"
+            ],
+            "text": "Glazed salmon, seasoned rice and crisp vegetables. On the menu from tonight.",
+            "act": "Post at 6:30 pm"
+          }
+        },
+        {
+          "key": "contract",
+          "tone": "#0F766E",
+          "role": "Legal",
+          "app": "Contracts",
+          "chip": "A clause to negotiate",
+          "ask": "Nordal sent the contract back, is it fine?",
+          "steps": [
+            "Version 3 against version 2",
+            "Your signing rules",
+            "Contracts already signed"
+          ],
+          "say": "One point is a problem: your liability no longer has a limit. Here is what I suggest.",
+          "doing": "Preparing version 4",
+          "answers": [
+            [
+              "I accept your version",
+              "Version 4 is on its way to Nordal, with the reason for the change.",
+              "Contract sent",
+              "Version 4, waiting for Nordal"
+            ],
+            [
+              "Keep their text",
+              "Noted. This is outside your rules: I am asking management to agree.",
+              "Approval requested",
+              "Management, answer due tomorrow",
+              "Asking management"
+            ]
+          ],
+          "t": {
+            "title": "Supply contract",
+            "ref": "Nordal, version 3",
+            "risk": "High risk",
+            "article": "8.2 Liability",
+            "before": "The Client’s liability is",
+            "del": "unlimited",
+            "ins": "limited to the amount paid over the last twelve months",
+            "after": "for any damage related to the contract.",
+            "why": "The same limit as in your last four contracts.",
+            "acts": [
+              "Accept",
+              "Keep their text"
+            ]
+          }
+        },
+        {
+          "key": "invoice",
+          "tone": "#4B5BE8",
+          "role": "Finance",
+          "app": "Accounts",
+          "chip": "An invoice that does not match",
+          "ask": "Can we pay the Nordal invoice?",
+          "steps": [
+            "Invoice NE-2291",
+            "Order 1184",
+            "Delivery note of 6 January"
+          ],
+          "say": "Not all of it. Nordal bills 40 pallets, you received 32.",
+          "doing": "Updating the payment",
+          "answers": [
+            [
+              "Pay €11,200, dispute the rest",
+              "Done. Nordal has the credit request, with the delivery note.",
+              "Transfer of €11,200 scheduled",
+              "Tonight, 6:00 pm"
+            ],
+            [
+              "Pay it all",
+              "Done. I noted the €1,280 gap in the Nordal file.",
+              "Transfer of €12,480 scheduled",
+              "Tonight, 6:00 pm"
+            ]
+          ],
+          "t": {
+            "who": "Nordal Packaging",
+            "ref": "Invoice NE-2291",
+            "total": "€12,480",
+            "due": "Due tonight",
+            "cols": [
+              "Received",
+              "Billed"
+            ],
+            "rows": [
+              [
+                "Pallets",
+                "32",
+                "40"
+              ],
+              [
+                "Boxes",
+                "800",
+                "800"
+              ],
+              [
+                "Transport",
+                "€480",
+                "€480"
+              ]
+            ],
+            "gap": [
+              "Gap",
+              "8 pallets at €160",
+              "+€1,280"
+            ],
+            "acts": [
+              "Pay €11,200, dispute the rest",
+              "Pay it all"
+            ]
+          }
+        }
+      ]
+    },
+    "apps": {
+      "h2": "At work, for yourself, for the public:",
+      "h2_accent": "VibeApps to discover.",
+      "sub": "Each one does one job, with its own team.",
+      "groups": [
+        {
+          "label": "In a company",
+          "items": [
+            {
+              "key": "trip-agency",
+              "name": "Trip Agency",
+              "title": "A client's trip, from one sentence",
+              "say": "4 days in Seville for Léa and her partner: flights, a boutique hotel, a tapas dinner.",
+              "body": "A travel adviser writes the request as the client said it. The team comes back with a few choices, and files the trip as it goes.",
+              "note": "A demonstration: flights, hotels and payments are simulated.",
+              "link": {
+                "label": "See Trip Agency",
+                "href": "/apps/trip-agency/"
+              }
+            },
+            {
+              "key": "the-cube",
+              "name": "theCube",
+              "title": "An answer from your data, with its proof",
+              "say": "Compare revenue growth across our regions.",
+              "body": "The team reads your tables and builds the analysis. You can open the query behind the figures.",
+              "note": "Comes with sample data.",
+              "link": {
+                "label": "See theCube",
+                "href": "/apps/the-cube/"
+              }
+            }
+          ]
+        },
+        {
+          "label": "For yourself",
+          "items": [
+            {
+              "key": "momentum",
+              "name": "Momentum",
+              "title": "Training and meals that follow your week",
+              "say": "Only 20 minutes today.",
+              "body": "Five coaches build your plan with you, and every exercise is shown in 3D.",
+              "note": "A demonstration: it does not replace medical advice.",
+              "link": {
+                "label": "See Momentum",
+                "href": "/apps/momentum/"
+              }
+            },
+            {
+              "key": "market-copilot",
+              "name": "Market Copilot",
+              "title": "A price chart, explained in plain words",
+              "say": "What does this chart say?",
+              "body": "The team reads the chart of a cryptocurrency and gives its reasons. You learn how an analysis is built.",
+              "note": "A concept to learn from: not financial advice, and it places no order.",
+              "link": {
+                "label": "See Market Copilot",
+                "href": "/apps/market-copilot/"
+              }
+            }
+          ]
+        },
+        {
+          "label": "For the public",
+          "items": [
+            {
+              "key": "shopping-lab",
+              "name": "Shopping Lab",
+              "title": "The right product, and the reason why",
+              "say": "Quiet headphones under $250.",
+              "body": "The team asks what is missing, compares the stores and reads the reviews. The shopper gets its pick, and the others side by side.",
+              "note": "On these screens, stores and products are invented.",
+              "link": {
+                "label": "See Shopping Lab",
+                "href": "/apps/shopping-lab/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "adapts": {
+      "h2": "You explain, it adapts:",
+      "h2_accent": "the right skills, at the right moment.",
+      "sub": "In a simple app, the screens are decided in advance, the same for everyone. We asked theCube three questions, and each one got its own screen.",
+      "items": [
+        {
+          "question": "Compare churn rates across customer segments.",
+          "body": "One drawing compares your groups of customers. You see which one leaves the most.",
+          "image": "/media/apps/the-cube/screens/analyze.webp",
+          "image_alt": "theCube answers a question about the customers who leave: key figures, then a radar that compares the groups of customers"
+        },
+        {
+          "question": "Detect any anomalies in support ticket volume.",
+          "body": "A warning comes first, then the busiest days. You see when it went wrong.",
+          "image": "/media/apps/the-cube/screens/anomaly.webp",
+          "image_alt": "theCube answers a question about support tickets: a warning on three unusual days, then a heatmap of the tickets by category and day of the week"
+        },
+        {
+          "question": "How is our marketing spend split across campaigns?",
+          "body": "The campaigns are stacked month by month. You see where the money goes.",
+          "image": "/media/apps/the-cube/screens/marketing.webp",
+          "image_alt": "theCube answers a question about marketing: the total spend, then stacked bars that split it by campaign, month by month"
+        }
+      ],
+      "close": "Nobody drew these screens in advance. For each question, the team chose what to measure and how to show it.",
+      "note": "Real screens of theCube, with sample data from an invented company."
+    },
+    "evolves": {
+      "h2": "Your need evolves,",
+      "h2_accent": "it moves forward with you.",
+      "sub": "A week never goes as planned. In Momentum, you say what changed, and the coaches change the plan.",
+      "you": "You say",
+      "app": "Momentum proposes",
+      "items": [
+        {
+          "moment": "At the gym",
+          "say": "The lat pulldown is taken.",
+          "does": "Two other exercises for the same muscles, each shown in 3D. The rest of your session stays the same."
+        },
+        {
+          "moment": "The next morning",
+          "say": "I've hurt my shoulder.",
+          "does": "A plan without upper-body work, and the advice to see a doctor."
+        },
+        {
+          "moment": "Before the weekend",
+          "say": "Friends are coming on Saturday. They're vegetarian.",
+          "does": "A vegetarian dinner on Saturday. The other meals of the week do not move."
+        }
+      ],
+      "approve": "Approve",
+      "refuse": "Not this",
+      "close": "One sentence, and you approve. You do not start your plan again."
+    },
+    "make": {
+      "h2": "Make your VibeApp:",
+      "h2_accent": "start from what already works.",
+      "sub": "You build the team of AI specialists in the Studio, in plain words. For the app, you have four ways to start.",
+      "items": [
+        {
+          "title": "From one of ours",
+          "body": "On our marketplace, Synergi, you find the code of our VibeApps, under the MIT licence, and their teams as Templates. Take one, and change what you like.",
+          "link": {
+            "label": "Open the VibeApps on Synergi",
+            "href": "https://synergi.agentivity.io/vibeapps"
+          }
+        },
+        {
+          "title": "With our SDK, React or Flutter",
+          "body": "The conversation, the charts, the forms and the cards to approve are ready. Your developers put them in your app, and add their own.",
+          "link": {
+            "label": "See what the React SDK gives",
+            "href": "/docs/vibeapps/what-the-react-sdk-offers/"
+          },
+          "link2": {
+            "label": "Open the Flutter SDK",
+            "href": "https://pub.dev/packages/agentivity_sdk"
+          }
+        },
+        {
+          "title": "With the ready-made portal",
+          "body": "A developer installs it once, with your brand. After that, each team you mark as a solution appears in it.",
+          "link": {
+            "label": "See how the portal works",
+            "href": "/docs/vibeapps/show-a-solution-in-the-portal/"
+          }
+        },
+        {
+          "title": "In the app you already have",
+          "body": "Your screens stay. The team takes the requests that they do not cover.",
+          "link": {
+            "label": "See how to connect it",
+            "href": "/docs/vibeapps/run-a-solution-from-your-app/"
+          }
+        }
+      ]
+    },
+    "faq": {
+      "h2": "Before you make yours",
+      "items": [
+        {
+          "q": "When is a simple app better?",
+          "a": "When everybody needs exactly the same thing. For one short form that never changes, keep the form. A VibeApp can also mix the two: ordinary screens for what is fixed, and the team for the rest."
+        },
+        {
+          "q": "Do I need a developer?",
+          "a": "Not for the team. For the app, yes: to install the portal, to adapt the code, or to connect an app you already have."
+        },
+        {
+          "q": "Can I use your VibeApps as they are?",
+          "a": "Yes, to try them. You need an Agentivity workspace, your own key from an AI model provider, and someone who can install the code. For real work, you connect your own data and tools."
+        },
+        {
+          "q": "Does it decide for me?",
+          "a": "The team proposes, and the app stops when the choice is yours. You set these moments when you build the team."
+        }
+      ]
+    },
+    "end": {
+      "h2": "What would you like",
+      "h2_accent": "to stop doing by hand?",
+      "sub": "Start with that.",
+      "cta": "Make your VibeApp",
+      "cta_href": "/start/?plan=pro"
     }
   },
   "marketplace_page": {

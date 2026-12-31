@@ -1,0 +1,454 @@
+---
+// The VibeApps page of the Product menu (/vibeapps and /fr/vibeapps), rebuilt on 2026-12-31.
+// The hero: one sentence is written, and the app that answers it comes to the front, one after the other. Then what a VibeApp gives more
+// than a simple app (one trip, two ways, side by side), our apps by use, theCube (three questions, three screens), Momentum (a week
+// that changes) and where to start.
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import VibeAppsChat from './VibeAppsChat.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const p = (useTranslations(lang) as any).vibeapps_page;
+const tight = (text: string) => text.replace(/ ([?!:;»$€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})/g, '$1\u00a0$2');
+
+const A = '/media/apps';
+const apps = Object.fromEntries(p.apps.groups.flatMap((group: any) => group.items.map((item: any) => [item.key, item])));
+// The apps of the hero, each on the screen that shows it best; the page shows another one further down.
+const stage = [
+  { key: 'trip-agency', image: `${A}/trip-agency/screens/ask.webp`, w: 1600, h: 1062 },
+  { key: 'shopping-lab', image: `${A}/shopping-lab/screens/results.webp`, w: 750, h: 1624 },
+  { key: 'the-cube', image: `${A}/the-cube/screens/regions.webp`, w: 1600, h: 1000 },
+  { key: 'momentum', image: `${A}/momentum/home.webp`, w: 780, h: 1688 },
+  { key: 'market-copilot', image: `${A}/market-copilot/screens/copilot.webp`, w: 1600, h: 1000 },
+];
+const shots: Record<string, { image: string; w: number; h: number }> = {
+  'trip-agency': { image: `${A}/trip-agency/screens/agency-trip-file.webp`, w: 1600, h: 1062 },
+  'the-cube': { image: `${A}/the-cube/screens/sql.webp`, w: 1600, h: 1000 },
+  momentum: { image: `${A}/momentum/exercise-3d.webp`, w: 780, h: 1688 },
+  'market-copilot': { image: `${A}/market-copilot/screens/start-here.webp`, w: 1600, h: 872 },
+  'shopping-lab': { image: `${A}/shopping-lab/screens/compare.webp`, w: 750, h: 1624 },
+};
+// How many fields each step of the simple app asks for, drawn beside it.
+const fields = [3, 3, 3, 1, 3];
+const code = `import { AgentivityProvider, ArtifactsThemeProvider } from '@agentivity-labs/sdk-react';
+
+<AgentivityProvider baseUrl="https://your-workspace">
+  <ArtifactsThemeProvider theme={yourBrand}>
+    <YourScreens />
+  </ArtifactsThemeProvider>
+</AgentivityProvider>`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
+---
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} cover="vibeapps" look="editorial">
+
+<SiteHeader lang={lang} />
+
+<main class="ed-page">
+
+  <!-- 1. One sentence, and the app that answers it comes to the front -->
+  <section class="va-hero" id="top">
+    <div class="ed-wrap va-hero-in">
+      <h1>{p.hero.h1} <em>{p.hero.h1_accent}</em></h1>
+      <p class="va-sub">{tight(p.hero.sub)}</p>
+      <p class="va-ctas"><a class="ed-btn ed-btn--yellow" href={p.hero.cta_href}>{p.hero.cta}</a><a class="ed-link va-on-dark" href={p.hero.secondary_href}>{p.hero.secondary}</a></p>
+      <p class="va-ask" aria-hidden="true"><span>{tight(apps[stage[0].key].say)}</span><i>↑</i></p>
+    </div>
+    <div class="va-stage">
+      {stage.map((app, i) => (
+        <button type="button" class:list={['va-app', { 'va-app--phone': app.h > app.w }]} data-pos={i} data-say={tight(apps[app.key].say)} aria-label={`${p.hero.choose} ${apps[app.key].name}`}>
+          <img src={app.image} alt="" width={app.w} height={app.h} loading={i ? 'lazy' : 'eager'} />
+          <strong>{apps[app.key].name}</strong>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- 2. What it gives more than a simple app -->
+  <section class="ed-wrap ed-sec" id="why">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">{p.more.h2} <em>{p.more.h2_accent}</em></h2>
+      <p class="ed-sec-sub">{p.more.sub}</p>
+    </header>
+    <div class="va-race" data-tick="99">
+      <article class="va-way va-way--simple">
+        <h3>{p.more.simple.label}</h3>
+        <ol>{p.more.simple.steps.map((step: string, i: number) => <li data-at={(i + 1) * 2}><span>{tight(step)}</span><i aria-hidden="true">{Array.from({ length: fields[i] }, () => <b></b>)}</i></li>)}</ol>
+      </article>
+      <article class="va-way va-way--vibe">
+        <h3>{p.more.vibe.label}</h3>
+        <ol>{p.more.vibe.steps.map((step: string, i: number) => <li data-at={i + 1}><span>{tight(step)}</span></li>)}</ol>
+        <p class="va-result" data-at="4">{tight(p.more.vibe.result)}</p>
+      </article>
+    </div>
+    <div class="va-gains">
+      <div>{p.more.items.slice(0, 2).map((item: any) => <article><h3>{item.title}</h3><p>{tight(item.body)}</p></article>)}</div>
+      <article class="va-reason">
+        <div><h3>{p.more.items[2].title}</h3><p>{tight(p.more.items[2].body)}</p></div>
+        <img src={p.more.image} alt={p.more.image_alt} width="750" height="1624" loading="lazy" />
+      </article>
+    </div>
+  </section>
+
+  <!-- The agent builds each screen inside the conversation -->
+  <section class="va-chat" id="chat">
+    <div class="ed-wrap ed-sec">
+      <VibeAppsChat p={p.chat} tight={tight} />
+    </div>
+  </section>
+
+  <!-- 3. Our apps, by use -->
+  <section class="va-five" id="apps">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">{tight(p.apps.h2)} <em>{p.apps.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.apps.sub}</p>
+      </header>
+      {p.apps.groups.map((group: any) => (
+        <div class="va-use">
+          <h3>{group.label}</h3>
+          <ul>
+            {group.items.map((app: any) => (
+              <li class={`va-card va-card--${app.key}`}>
+                <a href={app.link.href} aria-label={app.link.label}>
+                  <span class="va-shot"><img src={shots[app.key].image} alt="" width={shots[app.key].w} height={shots[app.key].h} loading="lazy" /></span>
+                  <span class="va-words">
+                    <strong>{app.name}</strong>
+                    <em>{app.title}</em>
+                    <q>{tight(app.say)}</q>
+                    <span>{tight(app.body)}</span>
+                    <small>{tight(app.note)}</small>
+                    <b>{app.link.label} →</b>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. theCube: three questions, three screens -->
+  <section class="ed-wrap ed-sec" id="adapts">
+    <header class="ed-sec-head">
+      <h2 class="ed-h2 ed-h2--md">{tight(p.adapts.h2)} <em>{p.adapts.h2_accent}</em></h2>
+      <p class="ed-sec-sub">{tight(p.adapts.sub)}</p>
+    </header>
+    <ol class="va-asks">
+      {p.adapts.items.map((item: any, i: number) => (
+        <li class:list={[{ 'is-on': i === 0 }]}>
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><strong>{tight(item.question)}</strong><span>{tight(item.body)}</span></button>
+          <img src={item.image} alt={item.image_alt} width="1600" height="1000" loading="lazy" />
+        </li>
+      ))}
+    </ol>
+    <p class="va-close">{tight(p.adapts.close)}</p>
+    <p class="va-note">{p.adapts.note}</p>
+  </section>
+
+  <!-- 5. Momentum: a week that changes -->
+  <section class="va-week" id="evolves">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">{p.evolves.h2} <em>{p.evolves.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.evolves.sub}</p>
+      </header>
+      <div class="va-week-in">
+        <ol>
+          {p.evolves.items.map((item: any) => (
+            <li>
+              <h3>{item.moment}</h3>
+              <div>
+                <p class="va-say"><span class="va-hide">{p.evolves.you} : </span>{tight(item.say)}</p>
+                <div class="va-does"><strong>{p.evolves.app}</strong><p>{tight(item.does)}</p><span aria-hidden="true"><b>{p.evolves.approve}</b><i>{p.evolves.refuse}</i></span></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="va-food"><img src={`${A}/momentum/food-week.webp`} alt={p.evolves.items[2].does} width="780" height="1688" loading="lazy" /></div>
+      </div>
+      <p class="va-close">{p.evolves.close}</p>
+    </div>
+  </section>
+
+  <!-- 6. Where to start -->
+  <section class="va-make" id="make">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <h2 class="ed-h2 ed-h2--md">{tight(p.make.h2)} <em>{p.make.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.make.sub}</p>
+      </header>
+      <ul>
+        {p.make.items.map((item: any, i: number) => (
+          <li>
+            <div><h3>{item.title}</h3><p>{tight(item.body)}</p><p class="va-links"><a class="ed-link" href={item.link.href}>{item.link.label}</a>{item.link2 && <a class="ed-link" href={item.link2.href}>{item.link2.label}</a>}</p></div>
+            {i === 0 && <div class="va-pile" aria-hidden="true">{stage.map((app) => <img src={app.image} alt="" width={app.w} height={app.h} loading="lazy" />)}</div>}
+            {i === 1 && <pre aria-hidden="true"><code>{code}</code></pre>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Questions -->
+  <section class="va-faq" id="faq">
+    <div class="ed-wrap">
+      <h2 class="ed-h2 ed-h2--md">{p.faq.h2}</h2>
+      <div>{p.faq.items.map((item: { q: string; a: string }) => <details><summary>{tight(item.q)}</summary><p>{tight(item.a)}</p></details>)}</div>
+    </div>
+  </section>
+
+  <!-- 8. One job to begin with -->
+  <section class="va-end" id="cta">
+    <div class="ed-wrap">
+      <h2>{p.end.h2} <em>{tight(p.end.h2_accent)}</em></h2>
+      <p>{p.end.sub}</p>
+      <a class="ed-btn ed-btn--yellow" href={p.end.cta_href}>{p.end.cta}</a>
+    </div>
+  </section>
+
+</main>
+
+<SiteFooter lang={lang} />
+
+</Base>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** Runs `step` every `every` ms while `root` is on screen, and starts it at once when it comes into view. */
+  const whileSeen = (root: Element, every: number, step: () => void) => {
+    let timer = 0;
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) timer = window.setInterval(step, every);
+    }, { threshold: 0.25 }).observe(root);
+  };
+
+  // The hero: a sentence is typed, its app comes to the front. A click on an app brings it there, and stops the parade.
+  const stage = document.querySelector('.va-stage')!;
+  const apps = [...stage.querySelectorAll<HTMLButtonElement>('.va-app')];
+  const ask = document.querySelector('.va-ask span')!;
+  let front = 0, typing = 0, held = false;
+  const bring = (index: number) => {
+    front = index;
+    apps.forEach((app, i) => { app.dataset.pos = String((i - index + apps.length) % apps.length); });
+  };
+  const write = (index: number) => {
+    clearInterval(typing);
+    const say = apps[index].dataset.say!;
+    if (calm) { ask.textContent = say; bring(index); return; }
+    let length = 0;
+    typing = window.setInterval(() => {
+      length += 2; ask.textContent = say.slice(0, length);
+      if (length >= say.length) { clearInterval(typing); bring(index); }
+    }, 36);
+  };
+  apps.forEach((app, i) => app.addEventListener('click', () => { held = true; if (i !== front) write(i); }));
+  if (!calm) whileSeen(stage, 5600, () => { if (!held) write((front + 1) % apps.length); });
+
+  // Two ways to prepare one trip, started together: one is finished while the other is still filling in fields.
+  const race = document.querySelector<HTMLElement>('.va-race')!;
+  const marks = [...race.querySelectorAll<HTMLElement>('[data-at]')];
+  let tick = 0;
+  const run = () => {
+    tick = (tick + 1) % 15;
+    marks.forEach((mark) => {
+      const at = Number(mark.dataset.at), last = mark.closest('.va-way--simple') ? 2 : 1;
+      mark.classList.toggle('is-done', tick >= at + (last === 2 ? 1 : 0));
+      mark.classList.toggle('is-now', tick < at + last - 1 && tick >= at - 1);
+    });
+  };
+  if (calm) marks.forEach((mark) => mark.classList.add('is-done'));
+  else { run(); whileSeen(race, 950, run); }
+
+  // theCube: one question, one screen; they follow one another until the visitor picks one.
+  const asks = [...document.querySelectorAll<HTMLElement>('.va-asks li')];
+  let chosen = false;
+  const answer = (item: HTMLElement) => asks.forEach((other) => {
+    other.classList.toggle('is-on', other === item);
+    other.querySelector('button')!.setAttribute('aria-pressed', String(other === item));
+  });
+  asks.forEach((item) => item.querySelector('button')!.addEventListener('click', () => { chosen = true; answer(item); }));
+  if (!calm) whileSeen(asks[0].parentElement!, 4200, () => { if (!chosen) answer(asks[(asks.findIndex((item) => item.classList.contains('is-on')) + 1) % asks.length]); });
+</script>
+
+<style>
+.va-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.va-close { margin-top: 32px; max-width: 34em; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; font-weight: 700; }
+.va-note { margin-top: 10px; font-size: 15px; color: var(--ed-ink-3); }
+
+.va-hero { overflow: hidden; padding-top: clamp(40px, 4.6vw, 68px); background: radial-gradient(1000px 640px at 50% 78%, #24489A 0%, rgba(15, 17, 20, 0) 72%), var(--ed-navy); color: #fff; }
+.va-hero-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.va-hero h1 { font-size: clamp(42px, 5.6vw, 82px); line-height: 1; letter-spacing: -.02em; }
+.va-hero h1 em { display: block; font-style: normal; }
+:global(html body.ed) .va-hero h1 em { color: var(--sig); }
+.va-sub { margin-top: 20px; max-width: 37em; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--ed-on-navy); }
+.va-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 26px; }
+.va-on-dark { color: #fff; }
+.va-ask { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 760px); min-height: 64px; margin-top: 34px; padding: 10px 10px 10px 26px; border-radius: 34px; background: #fff; color: var(--ed-ink); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.3; font-weight: 600; text-align: left; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
+.va-ask i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sig-ink); color: #fff; font-style: normal; font-size: 22px; }
+.va-stage { --big: min(760px, 78vw); --phone: min(262px, 60vw); position: relative; height: calc(var(--big) * .664 + 110px); margin-top: 34px; perspective: 1800px; }
+.va-app { position: absolute; top: 0; left: 50%; width: var(--big); padding: 0; border: 0; background: none; color: #fff; cursor: pointer; transform: translateX(calc(-50% + var(--x, 0px))) scale(var(--s, 1)) rotateY(var(--r, 0deg)); transform-origin: 50% 40%; transition: transform .8s cubic-bezier(.3, .7, .2, 1), opacity .8s ease, filter .8s ease; }
+.va-app--phone { width: var(--phone); }
+.va-app img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 50px 90px -30px rgba(0, 0, 0, .85); }
+.va-app--phone img { height: calc(var(--big) * .664 + 20px); object-fit: cover; object-position: top; border-radius: 28px; box-shadow: 0 0 0 7px #05070B, 0 0 0 8px rgba(255, 255, 255, .22), 0 50px 90px -30px rgba(0, 0, 0, .85); }
+.va-app strong { display: block; margin-top: 20px; font-size: 19px; opacity: 0; transition: opacity .4s ease; }
+.va-app[data-pos="0"] { z-index: 5; }
+.va-app[data-pos="0"] strong { opacity: 1; }
+.va-app[data-pos="1"], .va-app[data-pos="4"] { --s: .74; z-index: 3; filter: brightness(.62); }
+.va-app[data-pos="2"], .va-app[data-pos="3"] { --s: .58; z-index: 1; filter: brightness(.4); }
+.va-app[data-pos="1"] { --x: min(490px, 36vw); --r: -20deg; }
+.va-app[data-pos="4"] { --x: max(-490px, -36vw); --r: 20deg; }
+.va-app[data-pos="2"] { --x: min(740px, 54vw); --r: -28deg; }
+.va-app[data-pos="3"] { --x: max(-740px, -54vw); --r: 28deg; }
+.va-app:not([data-pos="0"]):hover { filter: brightness(.85); }
+
+.va-race { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.va-way { padding: clamp(22px, 2.6vw, 36px); border-radius: 12px; background: var(--ed-mist); }
+.va-way h3 { margin-bottom: 14px; font-size: 24px; }
+.va-way li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-top: 1px solid var(--ed-line-2); font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--ed-ink-3); transition: color .3s ease; }
+.va-way li span { position: relative; padding-left: 28px; }
+.va-way li span::before { content: ""; position: absolute; top: 5px; left: 0; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; transition: background .3s ease; }
+.va-way li.is-done, .va-way li.is-now { color: var(--ed-ink); }
+.va-way li.is-done span::before { background: currentColor; }
+.va-way li i { flex: none; display: flex; gap: 5px; }
+.va-way li b { width: 34px; height: 18px; border: 1.500px solid var(--ed-line-2); border-radius: 4px; background: #fff; transition: background .4s ease; }
+.va-way li.is-done b { background: #C4C8D0; }
+.va-way li.is-now b { animation: va-field .9s ease-in-out infinite alternate; }
+@keyframes va-field { to { background: #C4C8D0; } }
+.va-way--vibe { display: flex; flex-direction: column; background: var(--ed-navy); color: #fff; }
+.va-way--vibe li { border-color: var(--ed-navy-line); color: var(--ed-on-navy-2); font-size: 20px; }
+.va-way--vibe li.is-done, .va-way--vibe li.is-now { color: #fff; }
+.va-way--vibe li.is-done span::before { background: var(--sig); border-color: var(--sig); }
+.va-result { margin-top: auto; padding: 22px 24px; border-radius: 10px; background: #1B1F27; color: var(--ed-on-navy-2); font-size: 20px; line-height: 1.4; font-weight: 700; transition: background .5s ease, color .5s ease; }
+.va-result.is-done { background: #1D5BD8; color: #fff; }
+.va-gains { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: 24px; }
+.va-gains > div { display: grid; gap: 24px; }
+.va-gains article { padding: clamp(22px, 2.6vw, 36px); border: 1px solid var(--ed-line-2); border-radius: 12px; }
+.va-gains h3 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; }
+.va-gains p { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ed-ink-2); }
+.va-gains .va-reason { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 32px; padding-bottom: 0; overflow: hidden; border: 0; background: #EEECFC; }
+.va-reason img { display: block; width: 100%; height: 100%; max-height: 460px; object-fit: cover; object-position: 0 34%; border-radius: 22px 22px 0 0; box-shadow: 0 0 0 6px #14131F, 0 30px 60px -30px rgba(30, 20, 90, .6); }
+
+.va-five { background: var(--ed-mist); }
+.va-use + .va-use { margin-top: 44px; }
+.va-use > h3 { margin-bottom: 16px; font-size: 24px; }
+.va-use ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.va-card a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; background: var(--bg); color: var(--fg, var(--ed-ink)); transition: box-shadow .2s ease; }
+.va-card a:hover { box-shadow: 0 30px 50px -34px rgba(16, 26, 46, .7); }
+.va-shot { display: block; padding: 28px 28px 0; }
+.va-shot img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgba(20, 30, 50, .12); }
+.va-words { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 10px; padding: 26px 28px 28px; font-size: 17px; line-height: 1.5; }
+.va-words strong { font-size: 32px; line-height: 1.1; font-weight: 500; }
+.va-words em { font-size: 19px; font-style: normal; font-weight: 700; line-height: 1.35; }
+.va-words q { margin-block: 4px; padding: 11px 18px; border-radius: 18px 18px 18px 4px; background: var(--say, #fff); font-size: 16.500px; line-height: 1.4; font-weight: 600; quotes: none; }
+.va-words small { font-size: 14px; line-height: 1.4; opacity: .78; }
+.va-words b { margin-top: auto; padding-top: 6px; }
+.va-card--trip-agency { --bg: #D9ECF7; }
+.va-card--the-cube { --bg: #FBE6DE; }
+.va-card--momentum { --bg: #191433; --fg: #F3F2F8; --say: #6A4DF0; }
+.va-card--market-copilot { --bg: #251A12; --fg: #F6F1EC; --say: #A84F20; }
+.va-card--shopping-lab { --bg: #E4E0FB; }
+.va-use li:only-child { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .va-card--momentum a { flex-direction: row; }
+  .va-card--momentum .va-shot { flex: 0 0 52%; padding: 28px 0 28px 28px; }
+  .va-card--momentum .va-shot img { border-radius: 20px; }
+  .va-card--shopping-lab a { flex-direction: row-reverse; }
+  .va-card--shopping-lab .va-shot { flex: 0 0 48%; padding: 36px 60px 0; }
+  .va-card--shopping-lab .va-shot img { max-width: 340px; height: 440px; margin-inline: auto; object-fit: cover; object-position: top; border-radius: 24px 24px 0 0; box-shadow: 0 0 0 7px #14131F; }
+  .va-card--shopping-lab .va-words { justify-content: center; padding: 40px 28px 40px 44px; }
+  .va-card--shopping-lab .va-words b { margin-top: 0; }
+}
+
+
+.va-chat { overflow: hidden; background: var(--ed-navy); color: #fff; }
+
+.va-asks { position: relative; min-height: 560px; }
+.va-asks button { display: block; width: 330px; padding: 20px 22px; border: 2px solid transparent; border-radius: 12px; background: var(--ed-mist); color: var(--ed-ink-2); font: inherit; font-size: 16.500px; line-height: 1.45; text-align: left; cursor: pointer; }
+.va-asks li + li { margin-top: 14px; }
+.va-asks strong { display: block; font-size: 19px; line-height: 1.3; color: var(--ed-ink); }
+.va-asks button span { display: block; margin-top: 8px; }
+.va-asks button:hover { border-color: var(--ed-line-2); }
+.va-asks .is-on button { border-color: var(--sig-ink); background: #fff; }
+.va-asks img { position: absolute; top: 0; right: 0; width: calc(100% - 362px); height: auto; border: 1px solid var(--ed-line-2); border-radius: 10px; opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease; }
+.va-asks .is-on img { opacity: 1; transform: none; }
+
+.va-week { background: radial-gradient(900px 600px at 84% 60%, #3A2690 0%, rgba(14, 13, 20, 0) 70%), #0E0D14; color: #fff; }
+.va-week .ed-sec-sub, .va-week .va-close { color: #C9C7D8; }
+.va-week .va-close { color: #fff; }
+:global(html body.ed) .va-week h2 em { color: #A28CFF; }
+.va-week-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 6vw, 88px); align-items: center; }
+/* The dinner of Saturday, the one the coaches have changed. */
+.va-food { position: relative; }
+.va-food::after { content: ""; position: absolute; top: 49.4%; right: 3.4%; left: 3.4%; height: 20.2%; border: 3px solid #A28CFF; border-radius: 20px; box-shadow: 0 0 40px rgba(162, 140, 255, .55); }
+.va-food img { display: block; width: 100%; height: auto; border-radius: 34px; box-shadow: 0 0 0 8px #05050A, 0 0 0 9px #4A4760, 0 60px 90px -40px #000; }
+.va-week li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding-block: 26px; border-top: 1px solid #2C2B39; }
+.va-week h3 { padding-top: 9px; font-size: 18px; line-height: 1.3; }
+.va-say { width: fit-content; margin-left: auto; padding: 11px 18px; border-radius: 18px 18px 4px 18px; background: #6A4DF0; font-size: 18px; line-height: 1.4; font-weight: 600; }
+.va-does { max-width: 480px; margin-top: 12px; padding: 16px 20px 18px; border-radius: 4px 18px 18px 18px; background: #1F1D2C; font-size: 17px; line-height: 1.45; color: #DAD8E6; }
+.va-does strong { font-size: 15px; color: #B9A8FF; }
+.va-does > span { display: flex; gap: 10px; margin-top: 14px; font-size: 15px; font-weight: 700; }
+.va-does b, .va-does i { padding: 7px 16px; border-radius: 999px; font-style: normal; }
+.va-does b { background: #fff; color: #0E0D14; }
+.va-does i { box-shadow: inset 0 0 0 1.500px #55516C; }
+
+.va-make { background: var(--ed-mist); }
+.va-make ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.va-make li { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; overflow: hidden; padding: clamp(22px, 2.6vw, 36px); border-radius: 12px; background: #fff; }
+.va-make h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; }
+.va-make li p { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ed-ink-2); }
+.va-make .va-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-size: 16.500px; }
+.va-pile { display: flex; gap: 10px; height: 215px; margin-bottom: calc(-1 * clamp(22px, 2.6vw, 36px)); }
+.va-pile img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
+.va-make pre { overflow: hidden; margin: 0; padding: 18px 20px; border-radius: 10px; background: var(--ed-navy); color: #D7E3FF; font-family: var(--ed-mono); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.va-faq { padding-block: clamp(72px, 8vw, 112px); }
+.va-faq .ed-wrap { max-width: 940px; }
+.va-faq h2 { margin-bottom: 24px; }
+.va-faq details { border-top: 1px solid var(--ed-line-2); }
+.va-faq summary { display: flex; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.va-faq summary::-webkit-details-marker { display: none; }
+.va-faq summary::after { content: "+"; color: var(--sig-ink); font-weight: 500; }
+.va-faq details[open] summary::after { content: "−"; }
+.va-faq details p { padding-bottom: 24px; max-width: 42em; font-size: 18px; line-height: 1.5; color: var(--ed-ink-2); }
+
+.va-end { padding-block: clamp(72px, 9vw, 136px); background: radial-gradient(700px 420px at 50% 120%, #1F4FA8 0%, rgba(15, 17, 20, 0) 74%), var(--ed-navy); color: #fff; text-align: center; }
+.va-end h2 { font-size: clamp(40px, 5.600vw, 84px); line-height: 1; }
+:global(html body.ed) .va-end h2 em { color: var(--sig); }
+.va-end p { margin-top: 20px; font-size: 20px; color: var(--ed-on-navy); }
+.va-end a { margin-top: 28px; }
+
+@media (max-width: 900px) {
+  .va-race, .va-gains, .va-use ul, .va-make ul { grid-template-columns: minmax(0, 1fr); }
+  .va-way--vibe { order: -1; }
+  .va-result { margin-top: 18px; }
+  .va-asks { min-height: 0; }
+  .va-asks li + li { margin-top: 28px; }
+  .va-asks button { width: 100%; border-color: transparent !important; background: var(--ed-mist) !important; cursor: default; }
+  .va-asks img { position: static; width: 100%; margin-top: 12px; opacity: 1; transform: none; }
+  .va-week-in { grid-template-columns: minmax(0, 1fr); }
+  .va-food { max-width: 290px; margin-inline: auto; }
+  .va-card--momentum .va-shot img, .va-card--shopping-lab .va-shot img { max-width: 280px; height: 380px; margin-inline: auto; object-fit: cover; object-position: top; border-radius: 22px 22px 0 0; }
+}
+@media (max-width: 640px) {
+  .va-stage { height: calc(var(--big) * .664 + 170px); }
+  .va-app--phone { width: 44vw; }
+  .va-app--phone img { height: calc(var(--big) * .664 + 80px); border-radius: 20px; }
+  .va-shot { padding: 18px 18px 0; }
+  .va-words { padding: 22px 20px 24px; }
+  .va-reason { grid-template-columns: minmax(0, 1fr) !important; }
+  .va-reason img { max-width: 240px; height: 330px; margin-inline: auto; }
+  .va-week li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .va-way li b { width: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .va-app, .va-asks img { transition: none; } }
+</style>
