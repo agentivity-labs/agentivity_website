@@ -11224,333 +11224,372 @@
     "note": "{trial_days}-day trial · no card · AI usage billed by your provider"
   },
 "desk_page": {
-    "_comment": "Desk by Agentivity (/desk), English only (KB-0147). Text v6, 2026-11-18: the raison d'etre and the six gains of the strategy (KB-0250, KB-0252, _strategy/04-pitchs.md), images of the cockpits of agl. No price, seat number or tier on this page: the detail stays on /pricing. No gain figure: the pilots will measure them.",
-    "meta": {
-      "title": "AI Workspace: One Desk for Your Best AI Teams | Agentivity",
-      "description": "One AI workspace for the whole company: your proven AI teams in one place, set to your rules, used in plain words. In Pro and Business, 14-day trial."
-    },
-    "trial": {
-      "label": "Start your trial",
-      "href": "/start/?plan=pro"
-    },
-    "hero": {
-      "eyebrow": "Desk by Agentivity",
-      "h1": "Your best way of doing the work, used by everyone.",
-      "sub": "The Desk is your company's AI workspace: your AI teams in one place, built once, tested on real cases and set to your rules. Your people ask in plain words and get the work back, done the company's way, instead of each of them building their own AI.",
-      "kicker": "From AI you put up with to AI you steer.",
-      "article": "Why one Desk for everyone? Read the article",
-      "article_href": "/blog/shared-ai-toolbox-for-the-company/",
-      "image_alt": "The Service Desk on the Desk: the AI teams that run it, a field to say what is happening, ready requests to start or work a ticket, the queue as it stands, and who to call.",
-      "caption": "One place for the whole company. Here, the Service Desk: its AI teams, ready requests and the queue as it stands."
-    },
-    "problem": {
-      "eyebrow": "The problem",
-      "h2": "Everyone at work has their own AI. Does your company?",
-      "body": [
-        "Your people already use AI to write emails, summarise documents and answer customers. Each of them found their own way, with their own prompts and habits. Each of them gains time, but the company ends up with as many ways of doing the same task as it has people, and it cannot see any of them.",
-        "Picture one refund request in one week. On Monday, one person's assistant offers a voucher first, as the company wants. On Wednesday, another person's assistant has never heard of the voucher rule and accepts the refund. On Friday, a new team member uses a colleague's old prompt. Three answers to the same request, and nobody chose this."
+  "meta": {
+    "title": "Desk, Your Company’s AI Portal | Agentivity",
+    "description": "Desk is your company’s AI portal. Each person starts the agents and solutions made for their job, follows the work and shares it with colleagues."
+  },
+  "hero": {
+    "name": "Desk",
+    "h1": "Desk, your company’s AI portal.",
+    "h1_accent": "To each their cockpit.",
+    "sub": "Your people sign in, start the agents and solutions made for their job, follow the work and share it with their colleagues.",
+    "cta": "Open your Desk",
+    "cta_href": "/start/?plan=pro",
+    "secondary": "Look inside a Desk",
+    "secondary_href": "#portal"
+  },
+  "platform": {
+    "desks": [
+      [
+        "Sales",
+        "Quotes",
+        "Follow-ups"
       ],
-      "cards": [
-        {
-          "title": "Consistency",
-          "body": "The same question gets different answers, depending on who handled it. When a rule changes, it reaches some assistants and not others."
-        },
-        {
-          "title": "Control",
-          "body": "Nobody else can see what was asked, or what was sent on. Company and client information sometimes ends up in personal accounts."
-        },
-        {
-          "title": "Know-how",
-          "body": "The best prompts hold how your company works. They live in personal accounts, and they leave when the person leaves."
-        }
+      [
+        "Marketing",
+        "Campaigns",
+        "Posts"
       ],
-      "line": "Banning personal AI rarely works: people use it because it saves them real effort. It works better to give them something more useful, AI that already knows how your company works."
+      [
+        "Finance",
+        "Invoices",
+        "Expenses"
+      ]
+    ],
+    "platform": "Agentivity, your company’s platform",
+    "base": [
+      "Rules",
+      "Data",
+      "Tools",
+      "Systems"
+    ],
+    "alt": "Three people, from sales, marketing and finance. Each one has a Desk, with the agents made for their job. Every Desk is linked to one platform, below, where the agents are, with the company’s rules, data, tools and systems."
+  },
+  "steps": [
+    [
+      "The agents are on the platform",
+      "They work with the company’s rules, data, tools and systems."
+    ],
+    [
+      "You choose who can use what",
+      "Sales has its agents, finance has its own. You give the rights."
+    ],
+    [
+      "Each person finds them on their Desk",
+      "They sign in and start what they need. They have nothing to build."
+    ]
+  ],
+  "two": {
+    "eyebrow": "One Desk, many jobs",
+    "h2": "The same Desk.",
+    "h2_accent": "A cockpit for each department.",
+    "sub": "Four real screens. Each department has its own starting page, with its agents and its figures.",
+    "screens": [
+      [
+        "Sales",
+        "Prepare a quote, follow the margins, ask for approval.",
+        "The Desk open on the quotes cockpit: the field to ask, the quotes of the last 30 days, the average margin and the quotes waiting for approval."
+      ],
+      [
+        "Marketing",
+        "Write a post, make a visual, follow what is published.",
+        "The Desk open on the marketing cockpit: the agents, the campaign calendar, the posts and their reach week by week."
+      ],
+      [
+        "Legal",
+        "Check a contract, ask about a clause, follow the suppliers.",
+        "The Desk open on the contracts cockpit: the agent that checks them, the points to review and the value of the contracts by supplier."
+      ],
+      [
+        "IT support",
+        "Report an incident, request access, follow the tickets.",
+        "The Desk open on the IT support cockpit: the requests to start, the open tickets and the people to call."
+      ]
+    ]
+  },
+  "portal": {
+    "eyebrow": "Inside a Desk",
+    "h2": "On a Desk, each thing has its place.",
+    "h2_accent": "Start, answer, find, steer.",
+    "conversations": "Conversations",
+    "tabs": [
+      [
+        "ask",
+        "Agents and solutions",
+        "What you can start. Say what you need, and the work gets done."
+      ],
+      [
+        "wait",
+        "Waiting for you",
+        "The questions and approvals to deal with, in one list."
+      ],
+      [
+        "result",
+        "Conversations",
+        "Each piece of work has its own, with the request, the exchanges and the result."
+      ],
+      [
+        "cockpit",
+        "Cockpits",
+        "The starting page of a department, with its agents, its figures and its data."
+      ]
+    ],
+    "ready": [
+      "Prepare tomorrow’s meeting",
+      "Summarise this report",
+      "Reply to this complaint"
+    ],
+    "waiting": [
+      [
+        "Send this reply to the customer?",
+        "Approve"
+      ],
+      [
+        "Which date for the meeting?",
+        "Answer"
+      ],
+      [
+        "Publish this campaign?",
+        "Approve"
+      ],
+      [
+        "What budget for this quote?",
+        "Answer"
+      ]
+    ],
+    "result": {
+      "label": "Result",
+      "tabs": [
+        "Summary",
+        "Figures",
+        "Images"
+      ],
+      "download": "Download"
     },
-    "answer": {
-      "eyebrow": "The answer",
-      "h2": "One Desk, set up once, used by everyone.",
-      "body": "The company sets up its AI teams once, for its own tasks, processes and rules. Everyone uses them from the same Desk, with nothing to build and no prompt to write.",
-      "columns": [
-        "Each person with their own AI",
-        "Everyone on one Desk"
+    "cockpit": {
+      "agents": [
+        "Campaigns",
+        "Posts",
+        "Visuals"
       ],
-      "rows": [
+      "start": [
+        "Write a post",
+        "Make a visual",
+        "Prepare an e-mail"
+      ],
+      "figures": [
         [
-          "Each person writes their own prompts.",
-          "Set up once, used by everyone."
+          "Published this month",
+          "12"
         ],
         [
-          "The same task is done in many different ways.",
-          "The same task, done the same way."
+          "To publish",
+          "7"
         ],
         [
-          "Good ideas stay with one person, and leave with them.",
-          "Every improvement reaches everyone, and stays in the company."
-        ],
-        [
-          "Work stays in personal accounts.",
-          "Work stays in your company's space."
-        ],
-        [
-          "Everyone pays again for the same setup work.",
-          "Less AI spend: nobody redoes the setup for each request."
-        ],
-        [
-          "Each person picks a model out of habit.",
-          "The right model for each task, chosen once."
-        ],
-        [
-          "Nobody can say who approved what.",
-          "Sensitive steps wait for a person, and each request keeps its history."
+          "To approve",
+          "2"
         ]
-      ]
-    },
-    "people": {
-      "eyebrow": "On the Desk",
-      "h2": "As simple as asking a colleague",
-      "body": "Your people have nothing to build and no prompt to write. They pick the AI team they need and ask in plain words. The AI team does the work the company's way and brings it back to them.",
-      "steps": [
-        {
-          "title": "Ask in plain words.",
-          "body": "Type the request, or pick the AI team with @. They can also dictate it, if transcription is set up."
-        },
-        {
-          "title": "Or pick a ready request.",
-          "body": "The requests people make most are ready to start in one click."
-        },
-        {
-          "title": "Get the work back.",
-          "body": "A reply, a report, an image: the result appears next to the conversation, ready to check and use."
-        },
-        {
-          "title": "Approve when it matters.",
-          "body": "When an AI team needs a check or a sign-off, the request waits in \"Waiting for you\". People keep the decisions."
-        }
       ],
-      "line": "Their conversations stay, with search. They share one with a colleague when they choose, to read only or to reply too.",
-      "result_alt": "The Desk: a conversation with the Media Content Creator team, the request for an image, and the image it made, shown again in the result panel on the right.",
-      "result_caption": "A colleague asks the content team for an image. The result appears next to the conversation."
-    },
-    "gains": {
-      "eyebrow": "In detail",
-      "h2": "Your company's AI, working the company's way.",
-      "time": {
-        "h3": "Work starts in one click, and gets done faster.",
-        "body": [
-          "Using AI well today means writing a prompt, choosing a tool, pasting the document, then correcting the answer and trying again. On the Desk, that work is already done: the people who build your AI teams set them up and test them on real cases before publishing them.",
-          "Your people pick what they need, ask in plain words, and keep the decision."
-        ],
-        "image": "/media/desk/cockpit-marketing.webp",
-        "width": 2000,
-        "height": 1100,
-        "image_alt": "The Marketing page on the Desk: its three AI teams, a field to say what it is about, three ready requests (write a post, make a visual, follow up a lead), what goes out this month, and the questions waiting for the person.",
-        "caption": "Say what it is about, or start a ready request: Marketing, on the Desk."
-      },
-      "best": {
-        "h3": "Your best performer's method, in everyone's hands.",
-        "body": [
-          "The process lives in the AI team, not in each person's prompt. Monday, Wednesday and Friday get the same answer. When a rule changes, it changes in one place, and new people work your way from their first day.",
-          "When someone finds a better way, the AI team is improved once, and everyone uses the improved one from their next request. When a person leaves, their way of working with AI does not leave with them."
-        ],
-        "image": "/media/desk/cockpit-contracts.webp",
-        "width": 2000,
-        "height": 1100,
-        "image_alt": "The Contracts page on the Desk: supplier contracts checked against the company's own Contract Playbook, the reviews of the month, the red lines raised lately, and contract value by supplier and risk.",
-        "caption": "Every supplier contract is read against the same playbook, whoever sends it."
-      },
-      "flow": {
-        "h3": "Faster teamwork: the hand-offs run themselves.",
-        "body": [
-          "A request starts with one person and moves along your process: one prepares, another checks, a third approves. The AI team asks the right person at each step, and what waits for someone lands in their \"Waiting for you\".",
-          "A conversation can be shared with a colleague, to read or to reply. Nobody chases a file by email to know where it stands."
-        ],
-        "image": "/media/desk/desk-decision.webp",
-        "width": 1600,
-        "height": 1000,
-        "image_alt": "A contract waiting on the Desk for a person's decision: the flags of the review against the company's playbook, then the choice to approve it as is, ask for changes or not sign, and Waiting for you in the sidebar.",
-        "caption": "The contract review waits for a person: approve as is, ask for changes, or do not sign."
-      },
-      "spend": {
-        "h3": "Cut AI costs up to 40x on everyday tasks.",
-        "body": [
-          "The model is no longer chosen out of habit, by each person. Whoever builds an AI team picks the right model for each step, once: a small one for simple work, a large one where reasoning is needed.",
-          "At the providers' public prices, a small model can cost up to 40 times less than a large one, and most everyday tasks do not need the largest. You connect your own model account and pay the provider's price, with no margin from us."
-        ],
-        "bill": {
-          "h3": "A smaller AI bill for the tasks you share.",
-          "body": "When each person does a task in their own chat, they write the prompt, paste the document, then correct the answer and try again. Where AI is billed by use, the company pays for all of that text. A shared agent does the same task in a few fixed steps. Its instructions stay the same, so the model keeps them ready, and reading them again costs much less.",
-          "figures": [
-            [
-              "10 people",
-              "15% to 43%"
-            ],
-            [
-              "20 people",
-              "29% to 55%"
-            ],
-            [
-              "50 people",
-              "36% to 61%"
-            ],
-            [
-              "500 people",
-              "39% to 63%"
-            ]
-          ],
-          "line": "By our estimate, this is how much the usage part of the AI bill for that task falls when people share it through one agent instead of each using their own chat.",
-          "small": "Below about ten people, the agent runs too rarely to keep its instructions ready, and the saving can disappear. We count only the AI bill: people's time and seats are not counted, and we assume the quality of the work is the same. This is an estimate from simple assumptions, not a measurement.",
-          "link": "How we estimated it",
-          "href": "/blog/shared-ai-toolbox-for-the-company/#what-it-costs-on-the-ai-bill",
-          "chart_alt": "Column chart of the middle of our estimate of the share of the usage AI bill saved on one task when people share one agent instead of each using their own chat or personal agent: between 15% and 43% with 10 people, between 29% and 55% with 20, between 36% and 61% with 50, and between 39% and 63% with 500. An estimate from simple assumptions, not a measurement.",
-          "chart_caption": "Middle 30% of our estimate, from public prices."
-        }
-      },
-      "teams": {
-        "h3": "Grow AI maturity across the company. No team left behind.",
-        "body": [
-          "Each department can have its own page on the Desk, a cockpit: its AI teams, what waits for each person, the news to share, and figures and charts read from your own data. You choose who may change it.",
-          "With the AI work in one place, you see team by team and domain by domain where it already helps, and which teams need a new AI team, training or support. It looks at teams and domains, never at individuals."
-        ],
-        "image": "/media/desk/cockpit-quotes.webp",
-        "width": 2000,
-        "height": 1100,
-        "image_alt": "The Quotes page on the Desk: the amount quoted and the average margin over thirty days, the quotes waiting for approval, quotes by client and outcome, and how quotes ended, all read from the company's own data.",
-        "caption": "Each department has its own cockpit. Here, Quotes, with its figures read from your own data."
-      },
-      "control": {
-        "h3": "End shadow AI: every action traced, every sensitive step approved.",
-        "body": [
-          "Every action of the AI has [a person responsible for it](/blog/human-in-the-loop-ai/). If a client, an auditor or your board asks, you can answer: which process ran, on which data, and who approved it.",
-          "The AI work stays in your company's space, where the people you allow can find it, instead of in personal accounts."
-        ],
-        "items": [
-          {
-            "title": "You choose the AI teams on the Desk.",
-            "body": "An administrator decides which AI teams your people can use. Set it to only what you choose, and nothing else appears there."
-          },
-          {
-            "title": "Access decides who sees what.",
-            "body": "Finance sees Finance's AI teams."
-          },
-          {
-            "title": "Each person has their own Desk.",
-            "body": "Colleagues see only the conversations shared with them. The administrators you allow can read them."
-          },
-          {
-            "title": "You know who started what.",
-            "body": "Every conversation keeps who started it, which AI team did the work, and the approvals."
-          },
-          {
-            "title": "An audit log, on Business.",
-            "body": "Sign-ins, changes to people, roles and keys, and every share are recorded for a year."
-          },
-          {
-            "title": "Hosted in Europe (Frankfurt),",
-            "body": "each company in its own space, apart from every other customer."
-          },
-          {
-            "title": "When someone leaves, the work stays.",
-            "body": "You deactivate them: their access ends at once, and nothing is deleted."
-          }
-        ],
-        "image_alt": "The Desk settings: published to the Desk is set to Only what I choose, so the administrator picks each AI team people can use."
-      }
-    },
-    "seats": {
-      "eyebrow": "Plans",
-      "h2": "For teams and companies, on Pro and Business.",
-      "body": "Included in Pro and Business, and in their 14-day trial, with no card. A Studio seat is for a person who builds and looks after the AI teams; a Desk seat is for a person who uses them, without building.",
-      "link": "See plans and seats",
-      "href": "/pricing/"
-    },
-    "faq": {
-      "h2": "Questions leaders ask",
-      "items": [
-        {
-          "q": "What is shadow AI?",
-          "a": "Shadow AI is the use of AI tools at work outside anything the company has chosen or can see: personal assistant accounts, personal prompts, and sometimes company or client documents pasted into them."
-        },
-        {
-          "q": "We already pay for one AI assistant for everyone. Is that not enough?",
-          "a": "It shares the tool, not the way of working. Each person still writes their own prompts and keeps their own habits, so the same task is done differently by each person. A shared AI team holds the company's process itself, so everyone who uses it works the same way."
-        },
-        {
-          "q": "Should a company ban personal AI assistants?",
-          "a": "A ban rarely holds, because people use AI to get real work done. It works better to give them something more useful: AI teams set up once for the company's own tasks, that follow its processes and rules, and that everyone can use."
-        },
-        {
-          "q": "Is the Desk a way to watch what each employee does?",
-          "a": "No. The point is to see where AI helps, team by team and domain by domain, so that the teams that lag behind get a new AI team, training or support. Each person's conversations stay on their own Desk unless they share them; only the administrators you allow can read them."
-        },
-        {
-          "q": "Does a shared agent use less AI than everyone using their own AI assistant?",
-          "a": "Often, on a task that many people do the same way. Nobody rewrites the prompt, pastes the document again or goes back and forth, and the shared agent reads its fixed instructions from a cache, where they cost much less. Our central estimate is that the usage part of the AI bill for that task falls by 15% to 43% for a team of 10, and by 36% to 61% from about 50 people, after which it hardly grows. Below about ten people, the saving can disappear. People's time and seats are not counted, and we assume the quality is the same. This is an estimate from simple assumptions, not a measurement."
-        },
-        {
-          "q": "Who sets up the AI teams?",
-          "a": "Someone on your team, or a partner you work with. They describe the task in plain words to Agentivity's Assistant, which asks its questions, proposes a plan and builds a draft they check before saving. Then it is published to the Desk for the people who need it."
-        },
-        {
-          "q": "Can my people still make their own AI teams?",
-          "a": "On a Desk seat, no: they use the AI teams the company chose."
-        },
-        {
-          "q": "Where is our data kept, and who can see it?",
-          "a": "Each company has its own space, hosted in Europe (Frankfurt), apart from every other customer. Your conversations, files and data stay in that space. Each request to an AI model goes to the provider you connected, on your own account. For any other data or access question, write to us with {email}."
-        },
-        {
-          "q": "Which AI models does it use, and who pays for them?",
-          "a": "You connect your own AI model account. AI usage is billed to you by your provider."
-        },
-        {
-          "q": "How do we start?",
-          "a": "Start a 14-day trial of Pro or Business, with no card, and connect your AI model account. Set up one task that several people do differently today, publish it to the Desk, and invite the people who do that task. The plans and seats are on the pricing page: {seats_link}"
-        }
-      ],
-      "docs": "How the Desk works, in the docs",
-      "docs_href": "/docs/desk/agentivity-desk/"
-    },
-    "final": {
-      "h2": "Give your company one Desk.",
-      "sub": "Start with one task that several people do differently today: a customer request, [a supplier invoice](/solutions/invoice-clerk/), a job ad, a weekly report. Set it up once, give it to everyone who does it, and see what changes."
-    },
-    "overview": {
-      "eyebrow": "Why a Desk",
-      "h2": "Six things your company gains.",
-      "items": [
-        {
-          "title": "Work starts in one click, and gets done faster.",
-          "body": "No prompt to write, no tool to choose. People start an AI team that is ready, and keep the decision.",
-          "href": "#time"
-        },
-        {
-          "title": "Your best performer's method, in everyone's hands.",
-          "body": "Your best method becomes everyone's method, from a new person's first day.",
-          "href": "#best"
-        },
-        {
-          "title": "Faster teamwork: the hand-offs run themselves.",
-          "body": "Nobody has to know the process by heart or chase anyone. Each step goes straight to whoever it belongs to, to approve, decide or take over, in their \"Waiting for you\" or the channel your team already uses.",
-          "href": "#flow"
-        },
-        {
-          "title": "Cut AI costs up to 40x on everyday tasks.",
-          "body": "The right model for each task, chosen once by whoever builds it.",
-          "href": "#spend"
-        },
-        {
-          "title": "Grow AI maturity across the company. No team left behind.",
-          "body": "Each department has its place, and you see where AI helps and where a team needs support.",
-          "href": "#teams"
-        },
-        {
-          "title": "End shadow AI: every action traced, every sensitive step approved.",
-          "body": "Every action has a person behind it: what ran, on which data, and who approved.",
-          "href": "#control"
-        }
-      ]
+      "chart": "People reached, week by week"
     }
   },
+  "scene": {
+    "welcome": "What do you need today?",
+    "side": {
+      "home": "Home",
+      "waiting": "Waiting for you",
+      "departments": "Cockpits",
+      "items": [
+        "Marketing",
+        "Sales",
+        "Finance",
+        "HR"
+      ]
+    },
+    "to": "Campaigns",
+    "ask": "Prepare the campaign for our new product.",
+    "question": "Where should it go out?",
+    "choices": [
+      "By e-mail",
+      "On LinkedIn",
+      "Both"
+    ],
+    "picked": 2,
+    "working": "Writing the campaign",
+    "checking": "Checking the company’s rules",
+    "approve_title": "Your answer is needed",
+    "approve": "The campaign is ready. Do you approve it?",
+    "approve_yes": "Approve",
+    "approve_no": "Change something",
+    "done": "Your campaign is ready.",
+    "result": {
+      "title": "Result",
+      "name": "New product",
+      "lines": [
+        "One e-mail and one post",
+        "Your brand’s tone",
+        "The company’s rules followed"
+      ],
+      "download": "Download"
+    }
+  },
+  "collab": {
+    "eyebrow": "Orchestration",
+    "h2": "Your colleagues and your agents.",
+    "h2_accent": "One team.",
+    "sub": "Work goes from the agents to the right people, then moves on. Each person steps in when needed, from their Desk.",
+    "relay": {
+      "plate": "The platform",
+      "stops": [
+        {
+          "who": "Sales",
+          "line": "An offer for this client",
+          "act": "Ask",
+          "did": "Asked"
+        },
+        {
+          "agent": "Quotes",
+          "line": "works out the price"
+        },
+        {
+          "who": "Finance",
+          "line": "An 8% discount?",
+          "act": "Accept",
+          "did": "Accepted"
+        },
+        {
+          "agent": "Contracts",
+          "line": "writes the contract"
+        },
+        {
+          "who": "Legal",
+          "line": "Is this clause fine?",
+          "act": "Approve",
+          "did": "Approved"
+        },
+        {
+          "agent": "Sending",
+          "line": "sends the offer"
+        },
+        {
+          "who": "Sales",
+          "line": "The client has the offer",
+          "did": "Done"
+        }
+      ],
+      "alt": "An offer for a client goes from one person to the next. Sales asks for it, the Quotes agent works out the price, finance accepts the discount, the Contracts agent writes the contract, legal approves a clause, the Sending agent sends the offer, and sales sees that it is done. Each person acts from their Desk, each agent from the platform."
+    },
+    "items": [
+      [
+        "split",
+        "Share",
+        "Show the request, the exchanges and the result. You choose who reads and who replies."
+      ],
+      [
+        "mail",
+        "Invite",
+        "Add a colleague with their e-mail. They find the whole conversation on their Desk."
+      ],
+      [
+        "people",
+        "Work together",
+        "Everyone adds their requests in the same place. The agent takes them in and updates the work."
+      ]
+    ],
+    "view": {
+      "title": "New product campaign",
+      "you": "You",
+      "agent": "Campaigns",
+      "sales": "Sales",
+      "legal": "Legal",
+      "finance": "Finance",
+      "says": [
+        [
+          "you",
+          "Prepare the campaign for our new product."
+        ],
+        [
+          "agent",
+          "The campaign is ready: one e-mail and one post."
+        ],
+        [
+          "sales",
+          "Add the launch offer for our clients."
+        ],
+        [
+          "legal",
+          "Say when the offer ends."
+        ],
+        [
+          "agent",
+          "It is now in the e-mail and in the post."
+        ]
+      ],
+      "share": "Share",
+      "field": "A colleague’s e-mail",
+      "invite": "Invite",
+      "with": "In this conversation",
+      "reply": "Reads and replies",
+      "read": "Reads"
+    },
+    "alt": "One conversation, several people. You ask the agent for a campaign, a colleague from sales adds an offer, a colleague from legal asks for a detail, and the agent updates the work. Beside it, the Share panel lets you invite a colleague by e-mail and choose whether they reply or only read.",
+    "together": {
+      "eyebrow": "Collaboration",
+      "h3": "Work together in the same conversation.",
+      "text": "Share work in progress, invite the right colleagues and move forward together, with the agent."
+    }
+  },
+  "contrast": {
+    "eyebrow": "Why one shared platform",
+    "h2": "Everyone has their own AI.",
+    "h2_accent": "Your company needs one too.",
+    "sub": "The AI teams on the Desk answer from the company’s own rules and data, and work in its tools and systems.",
+    "question": "Can I give this customer a discount?",
+    "own": {
+      "label": "Each person’s own AI",
+      "answers": [
+        "“Yes, offer 15%.”",
+        "“No, never.”",
+        "“It depends.”"
+      ],
+      "line": "Three people, three answers."
+    },
+    "desk": {
+      "label": "Your company’s AI, on every Desk",
+      "answers": [
+        "“Up to 5%. Above that, your manager decides.”"
+      ],
+      "line": "One rule, the same for everyone."
+    }
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Do my people need training?",
+        "a": "Not to use the Desk. They write as they would to a colleague, and a short tour shows them around on the first visit. Preparing the AI teams is another job, for the people you choose."
+      },
+      {
+        "q": "Who prepares the AI teams?",
+        "a": "Someone in your company, or a partner. They say what the team must do and try it on real cases before they publish it."
+      },
+      {
+        "q": "Who can read a conversation?",
+        "a": "The person who started it, and the colleagues they share it with. The owner and the administrators of your platform can read it too, and so can anyone you give that right."
+      },
+      {
+        "q": "Where does our data go?",
+        "a": "Your conversations and files are stored in your company’s own space, hosted in Europe. To answer, an AI model must receive the part it needs. That part goes to the AI provider you have connected, on your own account."
+      }
+    ]
+  },
+  "cta": {
+    "h2": "Which job should everyone do the same way?",
+    "h2_accent": "Start with that one.",
+    "sub": "Publish one AI team for the people who do that job. They find it on their Desk, and the next team will join it there.",
+    "label": "Open your Desk"
+  }
+},
   "monitoring_page": {
     "meta": {
       "title": "AI Observability: Agent Monitoring, Tokens, Errors | Agentivity",

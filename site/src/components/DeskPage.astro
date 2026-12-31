@@ -1,371 +1,208 @@
 ---
-// Desk by Agentivity (/desk), for the leader who does not build. English only (KB-0147). Texts come from the "desk_page"
-// block of en.json (v6). The page says at once why the Desk exists, lists the six gains, then the problem, the answer, what a
-// colleague does, each gain in detail beside a real screen of the Desk, the plans and the questions. No price, seat number
-// or tier on this page: the seats link to /pricing.
+// Desk by Agentivity (/desk and /fr/desk), for the people who lead a company, in the language of the Agents and Assistant pages. The story: the
+// company's AI portal, where each person has a Desk linked to the one platform with the agents; the same portal for two jobs; what a Desk holds,
+// each thing in its place; the work shared with colleagues; why the company's AI. Texts: the "desk_page" block. Drawing: lib/agent-drawing.ts.
 import Base from '../layouts/Base.astro';
-import { linkHtml } from '../lib/links';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import TrialNote from './TrialNote.astro';
-import { useTranslations, getLocalePath, type Lang } from '../i18n/utils';
+import StartFree from './StartFree.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { DEFS, ICONS, plateau, platform, relay } from '../lib/agent-drawing';
+import '../styles/assistant.css';
+import '../styles/desk.css';
 
-// English by default; the French pages pass lang="fr" (2026-11-19).
-const lang: Lang = (Astro.props as { lang?: Lang }).lang ?? 'en';
-const t = useTranslations(lang);
-const d = t.desk_page as any;
-const g = d.gains;
-const n2 = (i: number) => String(i).padStart(2, '0');
+interface Props { lang?: Lang; }
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang) as any;
+const p = t.desk_page, all = t.product_pages, prefix = lang === 'fr' ? '/fr' : '';
+const tight = (text: string) => text.replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const s = p.scene, portal = p.portal, icon = (name: string) => ICONS[name];
+const face = (n: number) => `/media/process/faces/face${String(n).padStart(2, '0')}.jpg`;
+const dots = ['#F0683A', '#2E9E6B', '#3F7DF0', '#8A5BE0'];
 
-// The FAQ links to the contact form and to the seats; the schema gets the same answers as plain text.
-const form = { href: getLocalePath(lang, '/services') + '#contact', label: lang === 'fr' ? 'le formulaire de contact' : 'the contact form' };
-const fill = (text: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), text);
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const answerHtml = (text: string) => fill(escape(text), {
-  email: `<a href="${form.href}">${form.label}</a>`,
-  seats_link: `<a href="${d.seats.href}">${escape(d.seats.link)} →</a>`,
-});
-const answerText = (text: string) => fill(text, { email: form.label + ' (' + new URL(form.href, Astro.site).href + ')', seats_link: d.seats.link + ': ' + new URL(d.seats.href, Astro.site).href });
-
-const pageUrl = new URL(getLocalePath(lang, '/desk/'), Astro.site).href;
-const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', name: d.meta.title, description: d.meta.description, url: pageUrl },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: d.faq.items.map((item: any) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: answerText(item.a) } })),
-  },
-];
-
-// The first three gains share one shape: text beside a screen, the sides alternating.
-const shots = [['time', g.time], ['best', g.best], ['flow', g.flow]];
+const signs = [['tag', 'back'], ['bolt', 'chat'], ['file', 'table']], people = [6, 14, 21];
+const drawing = { ...p.platform, desks: p.platform.desks.map(([dept, ...names]: string[], i: number) => ({ dept, face: face(people[i]), agents: names.map((name, k) => ({ name, icon: signs[i][k] })) })) };
+const c = p.collab, faces: Record<string, number> = { you: 9, sales: 6, legal: 18, finance: 21 };
+const cockpits = [['quotes', '#6C4CF0'], ['marketing', '#F0683A'], ['contracts', '#2E9E6B'], ['service-desk', '#2F7BFF']];
+const stops = c.relay.stops.map((one: any, i: number) => one.who ? { ...one, face: face([6, 0, 21, 0, 18, 0, 6][i]) } : { ...one, icon: ['', 'tag', '', 'file', '', 'mail'][i] });
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((item: { q: string; a: string }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
 ---
-<Base title={d.meta.title} description={d.meta.description} lang={lang} schema={schema} cover="desk" look="editorial">
+<Base title={p.meta.title} description={p.meta.description} lang={lang} schema={schema} cover="desk" look="editorial">
 
-<SiteHeader lang={lang} ctaHref={d.trial.href} />
+<SiteHeader lang={lang} />
 
-<main class="desk ed-page">
+<main class="ed-page as-page dk-page">
+  <svg class="as-defs" width="0" height="0" aria-hidden="true" set:html={DEFS} />
 
-  <!-- 1. What it is, and why -->
-  <section class="ed-wrap desk-hero">
-    <div class="desk-hero-copy">
-      <div>
-        <p class="ed-eyebrow">{d.hero.eyebrow}</p>
-        <h1>{d.hero.h1}</h1>
-      </div>
-      <div class="desk-hero-side">
-        <p class="desk-hero-sub">{d.hero.sub}</p>
-        <p class="desk-kicker">{d.hero.kicker}</p>
-        <div class="desk-act">
-          <a class="ed-btn ed-btn--navy" href={d.trial.href}>{d.trial.label}</a>
-          <TrialNote lang={lang} />
-          <a class="ed-link desk-small-link" href={d.hero.article_href}>{d.hero.article} →</a>
-        </div>
-      </div>
+  <!-- Hero: a Desk for each person, one platform behind -->
+  <section class="ed-wrap as-hero">
+    <p class="as-crumb"><a href={prefix + '/how-it-works/'}>{all.crumb}</a> · {p.hero.name}</p>
+    <h1>{p.hero.h1} <em><span class="ed-mark">{p.hero.h1_accent}</span></em></h1>
+    <p class="as-hero-sub">{tight(p.hero.sub)}</p>
+    <div class="as-actions">
+      <a class="ed-btn ed-btn--navy" href={p.hero.cta_href}>{p.hero.cta}</a>
+      <a class="ed-btn ed-btn--line" href={p.hero.secondary_href}>{p.hero.secondary}</a>
     </div>
-    <figure class="desk-shot">
-      <img src="/media/desk/cockpit-service-desk.webp" width="2000" height="1100" alt={d.hero.image_alt} fetchpriority="high" />
-      <figcaption>{d.hero.caption}</figcaption>
-    </figure>
+    <figure class="as-dept-fig dk-open" role="img" aria-label={p.platform.alt} set:html={platform(drawing, false) + platform(drawing, true)} />
+    <ol class="dk-steps">{p.steps.map(([title, body]: string[]) => <li><h2>{title}</h2><p>{tight(body)}</p></li>)}</ol>
   </section>
 
-  <!-- 2. The six gains at a glance, each a link to its detail -->
-  <section class="ed-band--navy">
+  <!-- The same portal for four departments: the real screens -->
+  <section class="ed-band--mist" id="jobs">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <p class="ed-eyebrow desk-on-navy">{d.overview.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md desk-white">{d.overview.h2}</h2>
+        <p class="ed-eyebrow">{p.two.eyebrow}</p>
+        <h2 class="ed-h2">{p.two.h2} <em>{p.two.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{p.two.sub}</p>
+        <div class="dk-chips">{p.two.screens.map(([name]: string[], i: number) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><i style={`background:${cockpits[i][1]}`}></i>{name}</button>)}</div>
       </header>
-      <ol class="desk-six">
-        {d.overview.items.map((item: any, i: number) => (
-          <li><a href={item.href}>
-            <span class="desk-six-n">{n2(i + 1)}</span>
-            <strong>{item.title}</strong>
-            <span>{item.body}</span>
-            <span class="desk-six-go" aria-hidden="true">→</span>
-          </a></li>
-        ))}
-      </ol>
+      <div class="dk-show">
+        <div class="dk-track" tabindex="0" role="region" aria-label={p.two.eyebrow}>{p.two.screens.map(([name, line, alt]: string[], i: number) => <figure class={i === 0 ? 'is-on' : undefined}><img src={`/media/desk/cockpit-${cockpits[i][0]}.webp`} alt={alt} width="2000" height="1100" loading="lazy" /><figcaption><strong>{name}</strong> {line}</figcaption></figure>)}</div>
+      </div>
     </div>
   </section>
 
-  <!-- 3. The problem -->
-  <section class="ed-band--mist">
+  <!-- Inside a Desk: what is started, what waits, the conversations, the cockpits -->
+  <section id="portal">
     <div class="ed-wrap ed-sec">
       <header class="ed-sec-head">
-        <p class="ed-eyebrow">{d.problem.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md">{d.problem.h2}</h2>
+        <p class="ed-eyebrow">{portal.eyebrow}</p>
+        <h2 class="ed-h2">{portal.h2} <em>{portal.h2_accent}</em></h2>
       </header>
-      <div class="desk-problem-body">
-        {d.problem.body.map((para: string) => <p>{para}</p>)}
-      </div>
-      <ul class="desk-cards">
-        {d.problem.cards.map((card: any) => <li><strong>{card.title}</strong><span>{card.body}</span></li>)}
-      </ul>
-      <p class="desk-line">{d.problem.line}</p>
-    </div>
-  </section>
-
-  <!-- 4. The answer: one Desk -->
-  <section class="ed-wrap ed-sec">
-    <header class="ed-sec-head">
-      <p class="ed-eyebrow">{d.answer.eyebrow}</p>
-      <h2 class="ed-h2 ed-h2--md">{d.answer.h2}</h2>
-      <p class="ed-sec-sub">{d.answer.body}</p>
-    </header>
-    <table class="desk-versus">
-      <thead>
-        <tr><th scope="col">{d.answer.columns[0]}</th><th scope="col" class="desk-versus-us">{d.answer.columns[1]}</th></tr>
-      </thead>
-      <tbody>
-        {d.answer.rows.map(([personal, desk]: string[]) => (
-          <tr><td>{personal}</td><td class="desk-versus-us">{desk}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 5. What a colleague does on it -->
-  <section class="ed-band--mist" id="people">
-    <div class="ed-wrap ed-sec">
-      <header class="ed-sec-head">
-        <p class="ed-eyebrow">{d.people.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md">{d.people.h2}</h2>
-        <p class="ed-sec-sub">{d.people.body}</p>
-      </header>
-      <div class="desk-people">
-        <ol class="desk-steps">
-          {d.people.steps.map((step: any, i: number) => (
-            <li><span class="desk-step-n">{i + 1}</span><div><strong>{step.title}</strong><span>{step.body}</span></div></li>
-          ))}
-        </ol>
-        <figure class="ed-shot">
-          <div class="ed-shot-frame ed-shot-frame--lift">
-            <img src="/media/home/home-desk-result.webp" width="1600" height="1342" alt={d.people.result_alt} loading="lazy" />
+      <div class="dk-tabs-big">{portal.tabs.map(([, name, body]: string[], i: number) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><strong>{name}</strong><span>{tight(body)}</span></button>)}</div>
+      <div class="dk-scene" data-view="ask" data-ask={tight(s.ask)}>
+        <div class="dk-app" aria-hidden="true">
+          <div class="dk-side">
+            <p class="dk-brand"><strong>Desk</strong><small>by Agentivity</small></p>
+            <p data-for="ask"><svg viewBox="0 0 24 24" set:html={icon('home')} />{s.side.home}</p>
+            <p data-for="wait"><svg viewBox="0 0 24 24" set:html={icon('bell')} />{s.side.waiting}<b class="dk-badge">{portal.waiting.length}</b></p>
+            <small>{s.side.departments}</small>
+            {s.side.items.map((name: string, i: number) => <p data-for={i === 0 ? 'cockpit' : undefined}><i style={`background:${dots[i]}`}></i>{name}</p>)}
+            <small>{portal.conversations}</small>
+            {[1, 0, 2].map((n, i) => <p data-for={i === 0 ? 'result' : undefined}><svg viewBox="0 0 24 24" set:html={icon('chat')} />{portal.ready[n]}</p>)}
+            <p class="dk-me"><img src={face(9)} alt="" width="256" height="256" />{t.assistant_page.scene.you}</p>
           </div>
-          <figcaption>{d.people.result_caption}</figcaption>
-        </figure>
+          <div class="dk-main" data-view="ask">
+            <div class="dk-home">
+              <h4>{tight(s.welcome)}</h4>
+              <div class="dk-field"><p class="dk-typed"></p><div><span class="dk-to"><i><svg viewBox="0 0 24 24" set:html={icon('star')} /></i>{s.to}</span><b class="dk-send">↑</b></div></div>
+              <div class="dk-ready">{portal.ready.map((line: string, k: number) => <p><svg viewBox="0 0 24 24" set:html={icon(['people', 'file', 'chat'][k])} />{line}</p>)}</div>
+            </div>
+            <div class="dk-conv">
+              <p class="dk-head"><i><svg viewBox="0 0 24 24" set:html={icon('star')} /></i>{s.to}</p>
+              <div class="dk-log">
+                <p class="is-me" data-from="1">{tight(s.ask)}</p>
+                <div class="is-card" data-from="2"><strong>{tight(s.question)}</strong><p class="dk-choices">{s.choices.map((c: string, i: number) => <span class={i === s.picked ? 'is-picked' : undefined}>{c}</span>)}</p></div>
+                <p class="is-state" data-from="3">{s.working}</p>
+                <p class="is-state" data-from="4">{s.checking}</p>
+                <div class="is-card is-approve" data-from="5"><small>{s.approve_title}</small><strong>{tight(s.approve)}</strong><p><b class="dk-yes">{s.approve_yes}</b><span>{s.approve_no}</span></p></div>
+                <p class="is-done" data-from="6">{s.done}</p>
+              </div>
+            </div>
+          </div>
+          <div class="dk-result" data-view="ask">
+            <small>{s.result.title}</small>
+            <div class="dk-paper"><strong>{s.result.name}</strong><i></i><i></i><i></i><ul>{s.result.lines.map((line: string) => <li>{line}</li>)}</ul><i></i><i></i></div>
+            <b>{s.result.download}</b>
+          </div>
+          <div class="dk-main dk-list" data-view="wait">
+            <h4>{s.side.waiting}</h4>
+            {portal.waiting.map(([line, act]: string[], k: number) => <p class="dk-row"><i class="is-hex"><svg viewBox="0 0 24 24" set:html={icon(['chat', 'people', 'pen', 'tag'][k])} /></i><strong>{tight(line)}</strong><b class={k % 2 ? 'is-line' : undefined}>{act}</b></p>)}
+          </div>
+          <div class="dk-main dk-find" data-view="result">
+            <div class="dk-talk"><p class="is-me">{portal.ready[1]}</p><p></p><p></p><p></p></div>
+            <div class="dk-found"><h5>{portal.result.label}</h5><p class="dk-tabs">{portal.result.tabs.map((tab: string, k: number) => <span class={k === 1 ? 'is-current' : undefined}>{tab}</span>)}</p><svg viewBox="0 0 260 130"><path d="M0 129.500H260" stroke="#D5DAE5" />{[52, 74, 60, 92, 84, 118].map((v, k) => <rect x={8 + k * 43} y={129 - v} width="28" height={v} rx="3" fill={k === 5 ? '#1F5FD6' : '#A9C4F6'} />)}</svg><b>{portal.result.download}</b></div>
+          </div>
+          <div class="dk-main dk-pit" data-view="cockpit">
+            <header><h4>{s.side.items[0]}</h4><p>{portal.cockpit.agents.map((name: string, k: number) => <span><i><svg viewBox="0 0 24 24" set:html={icon(['bolt', 'chat', 'image'][k])} /></i>{name}</span>)}</p></header>
+            <ul>{portal.cockpit.start.map((line: string, k: number) => <li><svg viewBox="0 0 24 24" set:html={icon(['pen', 'image', 'mail'][k])} />{line}</li>)}</ul>
+            <div class="dk-figures">{portal.cockpit.figures.map(([name, value]: string[]) => <p>{name}<strong>{value}</strong></p>)}</div>
+            <div class="dk-week"><h5>{portal.cockpit.chart}</h5><svg viewBox="0 0 640 120" preserveAspectRatio="none">{[46, 62, 54, 78, 70, 96, 88, 114].map((v, k) => <rect x={k * 81 + 6} y={120 - v} width="56" height={v} rx="5" fill={k === 7 ? '#1F5FD6' : '#A9C4F6'} />)}</svg></div>
+          </div>
+        </div>
+        <div class="as-pointer is-her" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7.500-7 2.300-2.800 7z" /></svg><span>{t.assistant_page.scene.you}</span></div>
       </div>
-      <p class="desk-line">{d.people.line}</p>
     </div>
   </section>
 
-  <!-- 6. The six gains in detail: text beside a real screen of the Desk -->
-  <section class="ed-wrap ed-sec" id="gains">
-    <header class="ed-sec-head">
-      <p class="ed-eyebrow">{g.eyebrow}</p>
-      <h2 class="ed-h2 ed-h2--md">{g.h2}</h2>
-    </header>
-
-    {shots.map(([id, gain]: any, i: number) => (
-      <article class={'desk-row' + (i % 2 ? ' desk-row--flip' : '')} id={id}>
-        <div class="desk-row-text">
-          <span class="desk-gain-n">{n2(i + 1)}</span>
-          <h3>{gain.h3}</h3>
-          {gain.body.map((para: string) => <p set:html={linkHtml(para)} />)}
-        </div>
-        <figure class="desk-shot">
-          <img src={gain.image} width={gain.width} height={gain.height} alt={gain.image_alt} loading="lazy" />
-          <figcaption>{gain.caption}</figcaption>
-        </figure>
-      </article>
-    ))}
-
-    <article class="desk-row desk-row--flip" id="spend">
-      <div class="desk-row-text">
-        <span class="desk-gain-n">04</span>
-        <h3>{g.spend.h3}</h3>
-        {g.spend.body.map((para: string) => <p>{para}</p>)}
-        <div class="desk-bill">
-          <h4>{g.spend.bill.h3}</h4>
-          <p>{g.spend.bill.body}</p>
-          <p class="desk-bill-line">{g.spend.bill.line}</p>
-          <ul class="desk-figures">
-            {g.spend.bill.figures.map(([who, range]: string[]) => <li><span>{who}</span><strong>{range}</strong></li>)}
-          </ul>
-          <p class="desk-small">{g.spend.bill.small}</p>
-          <a class="ed-link" href={g.spend.bill.href}>{g.spend.bill.link} →</a>
-        </div>
-      </div>
-      <figure class="desk-shot desk-shot--chart">
-        <picture>
-          <source media="(max-width: 640px)" srcset="/media/blog/desk/token-savings-ranges-narrow.svg" width="480" height="600" />
-          <img src="/media/blog/desk/token-savings-ranges.svg" width="960" height="560" alt={g.spend.bill.chart_alt} loading="lazy" />
-        </picture>
-        <figcaption>{g.spend.bill.chart_caption}</figcaption>
-      </figure>
-    </article>
-
-    <article class="desk-row" id="teams">
-      <div class="desk-row-text">
-        <span class="desk-gain-n">05</span>
-        <h3>{g.teams.h3}</h3>
-        {g.teams.body.map((para: string) => <p>{para}</p>)}
-      </div>
-      <figure class="desk-shot">
-        <img src={g.teams.image} width={g.teams.width} height={g.teams.height} alt={g.teams.image_alt} loading="lazy" />
-        <figcaption>{g.teams.caption}</figcaption>
-      </figure>
-    </article>
-
-    <article class="desk-control" id="control">
-      <div class="desk-row-text">
-        <span class="desk-gain-n">06</span>
-        <h3>{g.control.h3}</h3>
-        {g.control.body.map((para: string) => <p set:html={linkHtml(para)} />)}
-      </div>
-      <ul class="desk-access">
-        {g.control.items.map((item: any) => <li><strong>{item.title}</strong> <span>{item.body}</span></li>)}
-      </ul>
-      <figure class="desk-access-shot">
-        <img src="/media/desk/desk-governance.webp" width="1820" height="340" alt={g.control.image_alt} loading="lazy" />
-      </figure>
-    </article>
-  </section>
-
-  <!-- 7. Who it is for, and on which plans -->
-  <section class="ed-band--mist">
+  <!-- With colleagues: one piece of work passed between the people and the agents, then several people in one conversation -->
+  <section class="ed-band--navy" id="together">
     <div class="ed-wrap ed-sec">
-      <header class="ed-sec-head desk-seats">
-        <p class="ed-eyebrow">{d.seats.eyebrow}</p>
-        <h2 class="ed-h2 ed-h2--md">{d.seats.h2}</h2>
-        <p class="ed-sec-sub">{d.seats.body}</p>
-        <a class="ed-link" href={d.seats.href}>{d.seats.link} →</a>
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{c.eyebrow}</p>
+        <h2 class="ed-h2">{c.h2} <em>{c.h2_accent}</em></h2>
+        <p class="ed-sec-sub">{tight(c.sub)}</p>
       </header>
+      <figure class="dk-pass" role="img" aria-label={c.relay.alt} set:html={relay(stops, c.relay.plate, false) + relay(stops, c.relay.plate, true)} />
+      <div class="dk-invite"><p class="ed-eyebrow">{c.together.eyebrow}</p><h3>{c.together.h3}</h3><p>{tight(c.together.text)}</p></div>
+      <figure class="dk-shared" role="img" aria-label={c.alt}>
+        <div class="dk-talkers" aria-hidden="true">
+          <p class="dk-title"><strong>{c.view.title}</strong><span>{['you', 'sales', 'legal', 'finance'].map((who) => <img src={face(faces[who])} alt="" width="256" height="256" loading="lazy" />)}</span></p>
+          {c.view.says.map(([who, line]: string[], i: number) => <div class:list={['dk-say', 'is-' + who]} data-say={i}>{who === 'agent' ? <i><svg viewBox="0 0 24 24" set:html={icon('bolt')} /></i> : <img src={face(faces[who])} alt="" width="256" height="256" loading="lazy" />}<p><small>{c.view[who]}</small>{tight(line)}</p></div>)}
+        </div>
+        <div class="dk-share" aria-hidden="true">
+          <strong>{c.view.share}</strong>
+          <p class="dk-mail"><span>{c.view.field}</span><b>{c.view.invite}</b></p>
+          <small>{c.view.with}</small>
+          {[['sales', c.view.reply], ['legal', c.view.reply], ['finance', c.view.read]].map(([who, right]) => <p class="dk-with"><img src={face(faces[who])} alt="" width="256" height="256" loading="lazy" /><strong>{c.view[who]}</strong><span>{right}</span></p>)}
+        </div>
+      </figure>
+      <ul class="dk-ways">{c.items.map(([sign, title, body]: string[]) => <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon(sign)} /><h3>{title}</h3><p>{tight(body)}</p></li>)}</ul>
     </div>
   </section>
 
-  <!-- 8. Questions -->
-  <section class="ed-wrap ed-sec">
+  <!-- Everyone's own AI, or the company's -->
+  <section class="ed-wrap ed-sec" id="why">
     <header class="ed-sec-head">
-      <h2 class="ed-h2 ed-h2--md">{d.faq.h2}</h2>
+      <p class="ed-eyebrow">{p.contrast.eyebrow}</p>
+      <h2 class="ed-h2">{p.contrast.h2} <em>{p.contrast.h2_accent}</em></h2>
+      <p class="ed-sec-sub">{tight(p.contrast.sub)}</p>
     </header>
-    <div class="desk-faq">
-      {d.faq.items.map((item: any) => (
-        <details>
-          <summary>{item.q}</summary>
-          <p set:html={answerHtml(item.a)} />
-        </details>
-      ))}
+    <p class="dk-question">{tight(p.contrast.question)}</p>
+    <div class="dk-two">
+      <div class="is-own">
+        <h3>{p.contrast.own.label}</h3>
+        <ul>{p.contrast.own.answers.map((answer: string, i: number) => <li><img src={face([13, 17, 1][i])} alt="" width="256" height="256" loading="lazy" /><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon('star')} /></i><span>{tight(answer)}</span></li>)}</ul>
+        <p>{p.contrast.own.line}</p>
+      </div>
+      <div class="is-desk">
+        <h3>{p.contrast.desk.label}</h3>
+        <div class="dk-one">
+          <div>{[13, 17, 1].map((n) => <p><img src={face(n)} alt="" width="256" height="256" loading="lazy" /><b class="dk-mini"><i></i><i></i><i></i></b></p>)}</div>
+          <svg viewBox="0 0 80 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C46 40 34 120 80 120M0 120H80M0 200C46 200 34 120 80 120" /></svg>
+          <Fragment set:html={plateau()} />
+          <span>{tight(p.contrast.desk.answers[0]).replace(/-/g, '\u2011')}</span>
+        </div>
+        <p>{p.contrast.desk.line}</p>
+      </div>
     </div>
-    <a class="ed-link desk-docs" href={d.faq.docs_href}>{d.faq.docs} →</a>
   </section>
 
-  <!-- 9. The last call -->
-  <section class="ed-band--navy">
-    <div class="ed-wrap ed-final desk-final">
-      <h2>{d.final.h2}</h2>
-      <p class="ed-final-sub" set:html={linkHtml(d.final.sub)} />
-      <a class="ed-btn ed-btn--yellow" href={d.trial.href}>{d.trial.label}</a>
-      <TrialNote lang={lang} class="desk-final-note" />
+  <!-- Questions -->
+  <section class="ed-band--mist" id="faq">
+    <div class="ed-wrap ed-sec">
+      <header class="ed-sec-head">
+        <p class="ed-eyebrow">{all.faq_eyebrow}</p>
+        <h2 class="ed-h2">{all.faq_h2} <em>{all.faq_h2_accent}</em></h2>
+      </header>
+      <div class="as-faq">{p.faq.items.map((item: { q: string; a: string }) => <details><summary>{tight(item.q)}</summary><p>{tight(item.a)}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="ed-band--yellow" id="cta">
+    <div class="ed-wrap ed-final">
+      <h2>{tight(p.cta.h2)} <em>{p.cta.h2_accent}</em></h2>
+      <p class="ed-final-sub">{tight(p.cta.sub)}</p>
+      <StartFree lang={lang} label={p.cta.label} plan="pro" note={false} />
     </div>
   </section>
 
 </main>
 
 <SiteFooter lang={lang} />
-
+<script>import '../scripts/desk-scene.ts';</script>
 </Base>
-
-<style>
-.desk-hero { display: flex; flex-direction: column; gap: clamp(36px, 4.5vw, 56px); padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px); }
-.desk-hero-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px clamp(32px, 4.5vw, 72px); align-items: end; }
-.desk-hero h1 { margin-top: 12px; font-family: var(--ed-serif); font-size: clamp(44px, 5.4vw, 80px); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
-.desk-hero-side { display: flex; flex-direction: column; gap: 18px; }
-.desk-hero-sub { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--ed-ink-2); }
-.desk-kicker { font-family: var(--ed-serif); font-size: clamp(22px, 2vw, 27px); line-height: 1.15; color: var(--ed-ink); padding-left: 14px; border-left: 3px solid var(--ed-yellow); }
-.desk-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 4px; }
-.desk-small-link { font-size: 15.5px; }
-.ed-shot img { display: block; width: 100%; height: auto; }
-
-/* A screen of the Desk, composed on its own navy ground; the chart is drawn bare. */
-.desk-shot img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 30px 64px -30px rgba(21, 40, 68, .5); }
-.desk-shot figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.45; color: var(--ed-ink-3); }
-.desk-shot--chart img { border-radius: 0; box-shadow: none; }
-
-/* The six gains at a glance: numbered tiles on navy, each a link to its detail. */
-.desk-white { color: #fff; }
-.desk-on-navy { color: var(--ed-yellow); }
-.desk-six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.desk-six a { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 24px 26px 26px; border-radius: 4px; background: var(--ed-navy-2); border: 1px solid var(--ed-navy-line); color: var(--ed-on-navy); font-size: 16px; line-height: 1.5; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
-.desk-six a:hover { background: #22406B; border-color: var(--ed-yellow); transform: translateY(-2px); }
-.desk-six-n { font-family: var(--ed-serif); font-size: 44px; line-height: 1; color: var(--ed-yellow); }
-.desk-six strong { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(25px, 2.2vw, 30px); line-height: 1.08; color: #fff; }
-.desk-six-go { position: absolute; top: 24px; right: 24px; font-size: 20px; color: var(--ed-on-navy-2); transition: color .2s, transform .2s; }
-.desk-six a:hover .desk-six-go { color: var(--ed-yellow); transform: translateX(3px); }
-
-.desk-problem-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; font-size: 18px; line-height: 1.6; color: var(--ed-ink-2); }
-.desk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-.desk-cards li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 4px; background: #fff; border: 1px solid var(--ed-line); font-size: 16px; line-height: 1.5; color: var(--ed-ink-2); }
-.desk-cards strong { font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1.05; color: var(--ed-ink); }
-.desk-line { margin-top: 28px; font-size: 18px; line-height: 1.55; color: var(--ed-ink-2); max-width: 46em; }
-
-/* The contrast: two columns, the Desk's one lit in navy. */
-.desk-versus { width: 100%; max-width: 1040px; border-collapse: separate; border-spacing: 0; font-size: clamp(16.5px, 1.4vw, 19px); }
-.desk-versus th, .desk-versus td { width: 50%; text-align: left; padding: 17px 22px; border-top: 1px solid var(--ed-line); color: var(--ed-ink-3); }
-.desk-versus thead th { border-top: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.desk-versus .desk-versus-us { color: #fff; font-weight: 600; background: var(--ed-navy); border-top-color: var(--ed-navy-line); }
-.desk-versus thead .desk-versus-us { color: var(--ed-yellow); border-radius: 18px 18px 0 0; }
-.desk-versus tbody tr:last-child .desk-versus-us { border-radius: 0 0 18px 18px; }
-@media (max-width: 640px) {
-  .desk-versus th, .desk-versus td { padding: 14px 12px; font-size: 15.5px; }
-  .desk-versus thead th { font-size: 12.5px; }
-}
-
-.desk-people { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.desk-steps { display: flex; flex-direction: column; gap: 22px; }
-.desk-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; font-size: 16px; line-height: 1.5; color: var(--ed-ink-2); }
-.desk-steps li div { display: flex; flex-direction: column; gap: 4px; }
-.desk-steps strong { font-size: 18px; color: var(--ed-ink); }
-.desk-step-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--ed-navy); color: #fff; font-size: 13.5px; font-weight: 700; }
-
-/* The gains in detail: text beside a screen, alternating sides. */
-#people, #gains, #time, #best, #flow, #spend, #teams, #control { scroll-margin-top: 72px; }
-.desk-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; padding-block: clamp(36px, 4.5vw, 64px); border-top: 1px solid var(--ed-line); }
-.desk-row--flip .desk-row-text { order: 2; }
-.desk-row-text { display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.6; color: var(--ed-ink-2); }
-.desk-gain-n { font-family: var(--ed-serif); font-size: 40px; line-height: 1; color: var(--ed-ink-3); }
-.desk-row h3, .desk-control h3 { font-family: var(--ed-serif); font-weight: 400; font-size: clamp(30px, 3vw, 42px); line-height: 1.04; letter-spacing: -.01em; color: var(--ed-ink); text-wrap: balance; }
-.desk-bill { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 22px; border-radius: 4px; background: var(--ed-mist); font-size: 16px; }
-.desk-bill h4 { font-size: 18px; color: var(--ed-ink); }
-.desk-bill-line { font-weight: 600; color: var(--ed-ink); }
-.desk-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-.desk-figures li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 4px; background: #fff; font-size: 14px; color: var(--ed-ink-3); }
-.desk-figures strong { font-family: var(--ed-serif); font-weight: 400; font-size: 28px; line-height: 1.05; color: var(--ed-ink); }
-.desk-small { font-size: 14px; line-height: 1.5; color: var(--ed-ink-3); }
-
-.desk-control { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px clamp(28px, 4.5vw, 72px); padding-top: clamp(36px, 4.5vw, 64px); border-top: 1px solid var(--ed-line); }
-.desk-access { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-content: start; }
-.desk-access li { padding-block: 14px; border-top: 1px solid var(--ed-line-2); font-size: 16px; line-height: 1.5; color: var(--ed-ink-2); }
-.desk-access strong { font-weight: 700; color: var(--ed-ink); }
-.desk-access-shot { grid-column: 1 / -1; margin-top: 20px; padding: clamp(10px, 1.6vw, 18px); border-radius: 4px; background: var(--ed-mist); }
-.desk-access-shot img { display: block; width: 100%; height: auto; }
-
-.desk-seats { margin-bottom: 0; }
-.desk-seats .ed-link { align-self: flex-start; }
-
-.desk-faq { display: flex; flex-direction: column; max-width: 860px; }
-.desk-faq details { border-top: 1px solid var(--ed-line-2); }
-.desk-faq details:last-child { border-bottom: 1px solid var(--ed-line-2); }
-.desk-faq summary { cursor: pointer; padding-block: 20px; font-size: 19px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-.desk-faq summary::-webkit-details-marker { display: none; }
-.desk-faq summary::after { content: '+'; font-weight: 400; font-size: 24px; line-height: 1; }
-.desk-faq details[open] summary::after { content: '–'; }
-.desk-faq details p { padding-bottom: 22px; color: var(--ed-ink-2); max-width: 46em; }
-.desk-faq details p :global(a) { color: var(--ed-ink); text-decoration: underline; }
-.desk-docs { margin-top: 28px; }
-
-.desk-final h2 { color: #fff; }
-.desk-final .ed-final-sub { color: var(--ed-on-navy); }
-.desk-final :global(.desk-final-note) { color: var(--ed-on-navy); }
-
-@media (max-width: 960px) {
-  .desk-hero-copy, .desk-problem-body, .desk-cards, .desk-people, .desk-row, .desk-control { grid-template-columns: minmax(0, 1fr); }
-  .desk-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .desk-row--flip .desk-row-text { order: 0; }
-}
-@media (max-width: 600px) { .desk-six, .desk-access { grid-template-columns: minmax(0, 1fr); } }
-/* Links written into a text (set:html): underlined like the links of the articles. */
-p :global(a:not([class])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-</style>

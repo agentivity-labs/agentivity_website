@@ -1,4 +1,4 @@
-// The drawings of the Assistant page, made in the page's own font, in the language of the Agents page: a pale ground of hexagons, blue hexagons
+// The drawings of the Assistant and Desk pages, made in the page's own font, in the language of the Agents page: a pale ground of hexagons, blue hexagons
 // for the agents, round nodes for what they use, curves between them; and the same in relief, on a dark ground, for a team of teams.
 export type Point = [number, number];
 export interface Node { key: string; at: Point; kind?: 'hex' | 'round' | 'photo' | 'diamond'; r?: number; icon?: string; logo?: { d: string; c: string }; label: string; sub?: string; above?: boolean }
@@ -26,6 +26,12 @@ export const ICONS: Record<string, string> = {
   swap: '<path d="M4 8h14M14.500 4.500 18 8l-3.500 3.500M20 16H6M9.500 12.500 6 16l3.500 3.500"/>',
   bolt: '<path d="M13.500 3 5 13.500h6L10.500 21 19 10.500h-6z"/>',
   apps: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  home: '<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/>',
+  mail: '<rect x="3.500" y="5.500" width="17" height="13" rx="1.500"/><path d="m4 7 8 6 8-6"/>',
+  help: '<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.300 2.200c-.7.300-1 .8-1 1.600M12 16.300v.2"/>',
+  file: '<path d="M6.500 3.500h7.500l4 4v13H6.500zM14 3.500v4h4M9.500 12h5M9.500 15.500h5"/>',
+  image: '<rect x="3.500" y="5" width="17" height="14" rx="1.500"/><circle cx="9" cy="10" r="1.600"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/>',
   shield: '<path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
 };
 
@@ -105,3 +111,67 @@ export function levels(lead: { name: string; kind: string }, teams: Team[], phon
   }).join('');
   return `<svg class="as-draw as-levels as-draw-${phone ? 'phone' : 'wide'}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${grid}" stroke="#2A3A59" stroke-width="1" opacity=".5" fill="none" class="as-levels-grid"/><ellipse cx="${cx}" cy="${top[1] + 30}" rx="${phone ? 240 : 430}" ry="230" fill="url(#as-glow)" opacity=".7"/>${wires}<g class="as-level" style="--i:0">${prism(top[0], top[1], phone ? 78 : 94, 44, 'people')}${t(top[0], top[1] - (phone ? 84 : 98), lead.name, phone ? 25 : 28, '#fff')}${t(top[0], top[1] - (phone ? 58 : 68), lead.kind, 18, '#8FB6FF', 600)}</g>${blocks}</svg>`;
 }
+
+// ---------- the people, their Desks, and the one platform where the agents are
+export interface DeskOf { dept: string; agents: { name: string; icon: string }[]; face: string }
+export interface Platform { desks: DeskOf[]; platform: string; base: string[] }
+/** Three people, each with their Desk, above the platform: each Desk is linked to its own agents. The second person's Desk stands in front.
+ * The groups are played by desk-scene.ts: pf-desk (a person's Desk) and its pf-row, pf-link (from an agent to its Desk), pf-agent (at work). */
+export function platform(d: Platform, phone: boolean): string {
+  const w = phone ? 460 : 1400, h = phone ? 1010 : 900, mid = w / 2, use = (id: string) => `url(#pf-${id}-${w})`;
+  const text = (x: number, y: number, words: string, size: number, fill: string, weight = 700, anchor = 'middle') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${safe(words)}</text>`;
+  // Where each Desk stands: its middle, its top, its scale.
+  const places: [number, number, number][] = phone ? [[112, 366, .62], [mid, 58, .8], [348, 366, .62]] : [[222, 104, 1], [mid, 66, 1.160], [1178, 104, 1]];
+  const W = 356, H = 272, foot = (i: number): Point => [places[i][0], places[i][1] + H * places[i][2]];
+  const back: [number, number, number] = phone ? [40, 420, 590] : [150, 1250, 500], front: [number, number, number] = phone ? [2, 458, 842] : [12, 1388, 706], edge = phone ? 54 : 70, low = phone ? 44 : 56;
+  const spot = (i: number, k: number): Point => phone ? [mid + (i - 1) * (k ? 146 : 134), k ? 764 : 656] : [mid + (i * 2 + k - 2.500) * 207, 590];
+  const face = rounded([[back[0], back[2]], [back[1], back[2]], [front[1], front[2]], [front[0], front[2]]], phone ? 24 : 38), by = front[2] + edge;
+  // The plate: a blue face with a faint pattern of hexagons, its thick front, and what it stands on.
+  const layers = (from: number, to: number, fill: (k: number) => string, inset = 0) => { let out = ''; for (let k = to; k > from; k -= 3) out += `<path d="${face}" transform="translate(${inset} ${k}) scale(${1 - 2 * inset / w} 1)" fill="${fill(k)}"/>`; return out; };
+  let cells = ''; const cell = phone ? 46 : 88; for (let row = 0; row < 9; row++) for (let k = -1; k < w / (cell * 1.700) + 1; k++) cells += `M${ring(cell, 6, -90, .5).map(([x, y]) => `${(x + (k + (row & 1) / 2) * cell * 1.732).toFixed(0)} ${(y + back[2] + row * cell * .75).toFixed(0)}`).join('L')}Z`;
+  const part = (front[1] - front[0] - 40) / d.base.length, size = phone ? 15.500 : 21;
+  const base = d.base.map((words, i) => { const x = front[0] + 20 + part * (i + .5), y = by + low / 2 + size * .36 + 2; return `${phone ? '' : `<g transform="translate(${x - words.length * size * .28 - 14} ${y - 7.500})">${sign(['shield', 'table', 'apps', 'split'][i], 25, '#1F5FD6')}</g>`}${text(phone ? x : x + 14, y, words, size, '#1B3C78')}`; }).join('');
+  const ground = `<g class="as-level" style="--i:0"><ellipse cx="${mid}" cy="${by + low + 4}" rx="${w * .5}" ry="${phone ? 34 : 54}" fill="url(#as-shade)"/>${layers(edge, edge + low, () => '#D3E2FF', phone ? 6 : 18)}${layers(0, edge, (k) => k > edge - 5 ? '#0F3587' : '#174BB6')}<path d="${face}" fill="${use('top')}"/><g clip-path="${use('clip')}"><path d="${cells}" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/><ellipse cx="${mid}" cy="${back[2]}" rx="${w * .36}" ry="${phone ? 90 : 110}" fill="#fff" opacity=".28" filter="${use('soft')}"/></g><path d="${face}" fill="none" stroke="#A9C8FF" stroke-width="2.500"/>${text(mid, front[2] + edge / 2 + (phone ? 8 : 12), d.platform, phone ? 18.500 : 31, '#fff')}${base}</g>`;
+  // The agents: white hexagons in relief, their name under them.
+  const r = phone ? 33 : 52, deep = phone ? 13 : 20, top = ring(r, 6, 0, .6), p = (q: Point, down = 0) => `${q[0].toFixed(1)} ${(q[1] + down).toFixed(1)}`, side = [top[3], top[2], top[1], top[0]];
+  const agents = `<g class="as-level" style="--i:.5">${d.desks.map((k, i) => k.agents.map((one, n) => { const [x, y] = spot(i, n); return `<g transform="translate(${x} ${y})"><ellipse cy="${deep + 6}" rx="${r * 1.300}" ry="${r * .74}" fill="#0C3486" opacity=".34" filter="${use('near')}"/><g class="pf-agent" data-of="${i}-${n}"><path d="M${side.map((q) => p(q)).join('L')}L${[...side].reverse().map((q) => p(q, deep)).join('L')}Z" fill="${use('side')}" stroke="${use('side')}" stroke-width="3" stroke-linejoin="round"/><path class="pf-face" d="${rounded(top, r * .1)}" fill="#fff" stroke="#fff" stroke-width="2"/>${sign(one.icon, r * .92, '#1F5FD6', .74)}</g>${text(0, r * .6 + deep + (phone ? 21 : 31), one.name, phone ? 15 : 22, '#fff')}</g>`; }).join('')).join('')}</g>`;
+  // From each agent to the Desk of the person who starts it.
+  const wires = d.desks.map((k, i) => k.agents.map((_, n) => {
+    const [x, y] = spot(i, n), [X, Y] = foot(i), from = y - r * .5;
+    const path = phone ? (i === 1 ? `M${mid} ${spot(1, 0)[1] - r * .5}V${Y}` : `M${spot(i, 0)[0]} ${spot(i, 0)[1] - r * .5}C${spot(i, 0)[0]} ${back[2]} ${X} ${back[2]} ${X} ${Y}`) : `M${x} ${from}C${x} ${from - 120} ${X} ${Y + 120} ${X} ${Y}`;
+    return `<g class="as-w pf-link" style="--i:${1.900 + i * .3}"><path class="as-w-line" style="stroke:${use('wire')}" d="${path}" pathLength="1"/></g>`;
+  }).join('')).join('');
+  const sparks = d.desks.map(() => `<circle class="pf-spark" r="${phone ? 6.500 : 10}" fill="#1F5FD6" stroke="#fff" stroke-width="3.500"/>`).join('');
+  // A person and their Desk: their face, their job, the agents they can start.
+  const desk = (i: number) => {
+    const k = d.desks[i], [cx, y, scale] = places[i], x = -W / 2;
+    return `<g class="as-level" style="--i:${.7 + (i === 1 ? 0 : 1) * .5}"><g transform="translate(${cx} ${y}) scale(${scale})"><g class="pf-desk"><rect x="${x + 16}" y="34" width="${W - 32}" height="${H - 10}" rx="26" fill="#1746A8" opacity=".3" filter="${use('soft')}"/><rect class="pf-frame" x="${x}" width="${W}" height="${H}" rx="22" fill="#fff" stroke="#C6D9FB" stroke-width="1.500"/><path d="M${x + 1} 82V22Q${x + 1} 1 ${x + 22} 1H${-x - 22}Q${-x - 1} 1 ${-x - 1} 22V82Z" fill="${use('head')}"/><circle cx="${x + 70}" cy="38" r="55" fill="#fff"/><image href="${k.face}" x="${x + 20}" y="-12" width="100" height="100" clip-path="url(#as-round)" preserveAspectRatio="xMidYMid slice"/>${text(x + 138, 53, k.dept, 29, '#0F1114', 700, 'start')}${text(-x - 22, 52, 'Desk', 23, '#1F5FD6', 700, 'end')}${k.agents.map((one, n) => { const ry = 108 + n * 74, my = ry + 31; return `<g class="pf-row" data-of="${i}-${n}"><rect class="pf-cell" x="${x + 20}" y="${ry}" width="${W - 40}" height="62" rx="14" fill="#F0F5FF"/><g transform="translate(${x + 54} ${my})"><path d="${rounded(ring(21), 4)}" fill="url(#as-lead)"/>${sign(one.icon, 23, '#fff')}</g>${text(x + 88, my + 8, one.name, 24, '#0F1114', 600, 'start')}<g class="pf-done" transform="translate(${-x - 48} ${my})"><circle r="15" fill="#0E8F63"/><path d="m-6.500 .5 4.500 4.700 8.700-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; }).join('')}</g></g></g>`;
+  };
+  const blend = (id: string, from: string, to: string) => `<linearGradient id="pf-${id}-${w}" x2="0" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient>`, blur = (id: string, by: number) => `<filter id="pf-${id}-${w}" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="${by}"/></filter>`;
+  const defs = `<defs>${blend('top', '#5E98FF', '#2263DC')}${blend('side', '#C9DCFF', '#86ACF3')}${blend('head', '#E3EDFF', '#F3F7FF')}${blur('soft', phone ? 12 : 20)}${blur('near', phone ? 6 : 9)}<linearGradient id="pf-wire-${w}" gradientUnits="userSpaceOnUse" x1="0" y1="${phone ? 230 : 370}" x2="0" y2="${back[2] + 20}"><stop offset="0" stop-color="#3F7DF0"/><stop offset=".85" stop-color="#6EA0F8"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="pf-clip-${w}"><path d="${face}"/></clipPath></defs>`;
+  return `<svg class="as-draw as-levels as-draw-${phone ? 'phone' : 'wide'}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${defs}${ground}${wires}${agents}${sparks}${desk(0)}${desk(2)}${desk(1)}</svg>`;
+}
+/** One piece of work, passed on: from a person at their Desk to an agent on the platform, to the next person, and so on. A stop of kind "who" is a person.
+ * Played by desk-scene.ts: rl-stop (in order) and rl-wire (from a stop to the next). */
+export interface Stop { who?: string; face?: string; agent?: string; icon?: string; line: string; act?: string; did?: string }
+export function relay(stops: Stop[], plate: string, phone: boolean): string {
+  const w = phone ? 460 : 1400, h = phone ? 1236 : 632, id = phone ? 'p' : 'w', r = phone ? 40 : 54, deep = phone ? 15 : 20, W = phone ? 244 : 284, H = phone ? 156 : 186;
+  const text = (x: number, y: number, words: string, size: number, fill: string, weight = 700, anchor = 'start') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${safe(words)}</text>`;
+  const at = (i: number): Point => phone ? [stops[i].who ? 4 + W / 2 : 364, 96 + i * 174] : [146 + i * 184.700, stops[i].who ? 104 : 432];
+  const wires = stops.slice(1).map((next, i) => {
+    const [x, y] = at(i), [X, Y] = at(i + 1);
+    const path = phone ? (next.agent ? `M${x + W / 2} ${y}C${X - 30} ${y} ${X} ${y + 26} ${X} ${Y - r * .6}` : `M${x} ${y + 96}C${x} ${Y - 14} ${x - 24} ${Y} ${X + W / 2} ${Y}`) : (next.agent ? `M${x} ${y + H / 2}C${x} ${Y - 40} ${x + 34} ${Y} ${X - r} ${Y}` : `M${x + r} ${y}C${X - 34} ${y} ${X} ${y - 40} ${X} ${Y + H / 2}`);
+    return `<g class="rl-wire"><path d="${path}" fill="none" stroke="#6E9FF5" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path class="rl-run" d="${path}" fill="none" stroke="#CFE0FF" stroke-width="4" pathLength="1"/></g>`;
+  }).join('');
+  const top = ring(r, 6, 0, .6), p = (q: Point, down = 0) => `${q[0].toFixed(1)} ${(q[1] + down).toFixed(1)}`, side = [top[3], top[2], top[1], top[0]];
+  const units = stops.map((one, i) => {
+    const [x, y] = at(i);
+    if (one.agent) return `<g class="rl-stop is-agent" data-stop="${i}"><g transform="translate(${x} ${y})"><ellipse cy="${deep + 6}" rx="${r * 1.300}" ry="${r * .74}" fill="#0A2C74" opacity=".5" filter="url(#rl-soft-${id})"/><g class="rl-body"><path d="M${side.map((q) => p(q)).join('L')}L${[...side].reverse().map((q) => p(q, deep)).join('L')}Z" fill="#9DBDF8" stroke="#9DBDF8" stroke-width="3" stroke-linejoin="round"/><path d="${rounded(top, r * .1)}" fill="#fff" stroke="#fff" stroke-width="2"/>${sign(one.icon!, r * .92, '#1F5FD6', .74)}</g>${text(0, r * .6 + deep + (phone ? 25 : 34), one.agent, phone ? 18 : 24, '#fff', 700, 'middle')}${text(0, r * .6 + deep + (phone ? 45 : 60), one.line, phone ? 14.500 : 18.500, '#DCE8FF', 500, 'middle')}</g></g>`;
+    const l = -W / 2, t = -H / 2, f = phone ? 24 : 30, act = one.act ?? '', did = one.did ?? '', wide = act.length * (phone ? 9.500 : 11) + (phone ? 28 : 36), broad = did.length * (phone ? 9.500 : 11) + (phone ? 50 : 60), last = i === stops.length - 1, by = H / 2 - (phone ? 48 : 58);
+    return `<g class="rl-stop is-person" data-stop="${i}"><g transform="translate(${x} ${y})"><rect class="rl-card" x="${l}" y="${t}" width="${W}" height="${H}" rx="18" fill="#fff"/><path d="M${l} ${t + f * 2 + 6}V${t + 18}Q${l} ${t} ${l + 18} ${t}H${-l - 18}Q${-l} ${t} ${-l} ${t + 18}V${t + f * 2 + 6}Z" fill="#E6EFFF"/><circle cx="${l + f + 14}" cy="${t + f + 3}" r="${f + 4}" fill="#fff"/><image href="${one.face}" x="${l + 14}" y="${t + 3}" width="${f * 2}" height="${f * 2}" clip-path="url(#as-round)" preserveAspectRatio="xMidYMid slice"/>${text(l + f * 2 + 28, t + f + 10, one.who!, phone ? 19 : 23, '#0F1114')}${text(-l - 16, t + f + 10, 'Desk', phone ? 15 : 18, '#1F5FD6', 700, 'end')}${text(l + 18, t + f * 2 + (phone ? 32 : 40), one.line, phone ? 17 : 20.500, '#0F1114', 600)}<g transform="translate(${l + 18} ${by})">${last ? '' : `<g class="rl-ask"><rect width="${wide}" height="${phone ? 34 : 40}" rx="8" fill="#0F1114"/>${text(wide / 2, phone ? 23 : 27, act, phone ? 15.500 : 18, '#fff', 600, 'middle')}</g>`}<g class="rl-yes"><rect width="${broad}" height="${phone ? 34 : 40}" rx="8" fill="#0E8F63"/><path transform="translate(${phone ? 22 : 25} ${phone ? 17 : 20})" d="m-6 .5 4 4.200 8-9" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>${text(broad / 2 + 12, phone ? 23 : 27, did, phone ? 15.500 : 18, '#fff', 600, 'middle')}</g></g></g></g>`;
+  }).join('');
+  const floor = phone ? `<rect x="274" y="150" width="182" height="1014" rx="26" fill="url(#rl-plate-${id})"/>${text(365, 1140, plate, 17, '#fff', 700, 'middle')}` : `<rect x="4" y="330" width="1392" height="292" rx="30" fill="#123F9E"/><rect x="4" y="330" width="1392" height="276" rx="30" fill="url(#rl-plate-${id})"/>${text(38, 582, plate, 21, '#fff')}`;
+  return `<svg class="as-draw as-draw-${phone ? 'phone' : 'wide'} dk-relay" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="rl-plate-${id}" x2="${phone ? 0 : 1}" y2="1"><stop offset="0" stop-color="#3F7DF0"/><stop offset="1" stop-color="#1A4FC0"/></linearGradient><filter id="rl-soft-${id}" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs>${floor}${wires}<circle class="pf-spark" r="${phone ? 7 : 10}" fill="#fff" stroke="#4D8DFF" stroke-width="4"/>${units}</svg>`;
+}
+/** The same platform, small: a plate with AI teams on it. */
+export const plateau = () => `<svg class="dk-plateau" viewBox="-70 -52 140 118" aria-hidden="true">${slab(0, 0, 64, 12)}${prism(-26, -5, 13, 7, 'pen')}${prism(0, -20, 13, 7, 'tag')}${prism(26, -5, 13, 7, 'file')}${prism(0, 9, 13, 7, 'people')}</svg>`;
