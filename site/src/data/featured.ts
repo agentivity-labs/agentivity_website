@@ -1005,4 +1005,11 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
     name: 'ThisTools',
     html: `<a href="https://thistools.app" target="_blank" rel="noopener" title="Listed on ThisTools">Listed on ThisTools</a>`,
   },
+  // 2026-12-31: exactly as the directory gives it, its checker looks for this code.
+  {
+    name: 'RocketsYou',
+    html: `<a href="https://rocketsyou.com/tool/agentivity" target="_blank" title="Ranked on RocketsYou">
+  <img src="https://rocketsyou.com/badge/ranked-light.svg" alt="Ranked on RocketsYou" width="194" height="56" />
+</a>`,
+  },
 ];
