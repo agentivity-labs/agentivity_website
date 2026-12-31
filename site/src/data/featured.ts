@@ -36,8 +36,9 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   },
   {
     name: 'Turbo0',
+    // Their own image: their check did not find the badge with our copy (2026-12-31).
     html: `<a href="https://turbo0.com/item/agentivity" target="_blank" rel="noopener noreferrer">
-  <img src="/media/badges/turbo0-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
+  <img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style="height: 54px; width: auto;" />
 </a>`,
   },
   {
@@ -906,5 +907,102 @@ export const featuredBadges: { name: string; html: string; hidden?: boolean }[] 
   {
     name: 'JustHunt',
     html: `<a href="https://justhunt.co/startups/agentivity" target="_blank" rel="noopener">Featured on JustHunt</a>`,
+  },
+  {
+    name: 'Toolbit',
+    // Their own image: they check the badge, not only the link (2026-12-31).
+    html: `<a href="https://www.toolbit.ai/ai-tool/agentivity-io?ref=embed" target="_blank" style="cursor: pointer;" data-tb-secret="06fe5d0d7b4debfa7a0dc00878a02a37e7f7b72be0311832"><img src="https://cdn.toolbit.ai/external-share-img/light-featured.svg" alt="Featured on Toolbit.ai - Agentivity" style="display:block;width:250px;height:76px" width="250" height="76"></a>`,
+  },
+  {
+    name: 'ToolFame',
+    // Their own image: they check the badge, not only the link (2026-12-31).
+    html: `<a href="https://toolfame.com/" target="_blank" rel="noopener noreferrer">
+<img src="https://toolfame.com/badge-light.svg" alt="Featured on toolfame.com" style="height: 54px; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'SaaSFame',
+    // Their own image: they check the badge, not only the link (2026-12-31).
+    html: `<a href="https://saasfame.com/" target="_blank" rel="noopener noreferrer">
+<img src="https://saasfame.com/badge-light.svg" alt="Featured on saasfame.com" style="height: 54px; width: auto;" />
+</a>`,
+  },
+  {
+    name: 'Toolfio',
+    html: `<a href="https://toolfio.com/item/agentivity" target="_blank" rel="noopener"><img src="/media/badges/toolfio.png" alt="Featured on Toolfio" width="200" height="54" /></a>`,
+  },
+  {
+    name: 'Awesome Tools',
+    html: `<a href="https://awesome.tools/apps/agentivity" target="_blank" rel="noopener"><img src="/media/badges/awesome-tools.svg" alt="Agentivity on Awesome Tools" width="230" height="54" /></a>`,
+  },
+  {
+    name: 'Softgin',
+    html: `<a target="_blank" href="https://softgin.com">
+  <img src="/media/badges/softgin.svg" alt="Softgin" height="40" />
+</a>`,
+  },
+  {
+    name: 'ProductFame',
+    html: `<a href="https://productfame.com/" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/productfame.svg" alt="Featured on ProductFame" width="245" height="54" />
+</a>`,
+  },
+  {
+    name: 'PickApps',
+    html: `<a href="https://pickapps.org/" rel="nofollow"><img src="/media/badges/pickapps.svg" width="158" height="46" alt="PickApps"></a>`,
+  },
+  {
+    name: 'OnlinesTool',
+    html: `<a href="https://onlinestool.com" target="_blank" rel="noopener">OnlinesTool</a>`,
+  },
+  {
+    name: 'SaaSGrow.ai',
+    html: `<a href="https://saasgrow.ai/tools/agentivity" target="_blank" rel="noopener">
+  <img src="/media/badges/saasgrow.svg" alt="Agentivity is featured on saasgrow.ai" width="200" height="54" />
+</a>`,
+  },
+  {
+    name: 'Stackboo',
+    html: `<a href="https://stackboo.com/tools/agentivity" target="_blank" rel="noopener"><img src="/media/badges/stackboo.svg" alt="Featured on Stackboo" height="46" /></a>`,
+  },
+  {
+    name: 'LaunchFill',
+    html: `<a href="https://launchfill.com/?ref=badge" target="_blank"><img src="/media/badges/launchfill.svg" alt="Featured on LaunchFill" width="220" height="54" /></a>`,
+  },
+  {
+    name: 'LaunchDir',
+    html: `<a href="https://launchdir.com/launches/agentivity/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener">
+  <img src="/media/badges/launchdir.svg" alt="Agentivity — Featured on LaunchDir" width="250" height="54" />
+</a>`,
+  },
+  {
+    name: 'AINavDir',
+    html: `<a href="https://www.ainavdir.com/" target="_blank" rel="noopener"><img src="/media/badges/ainavdir.svg" alt="Listed on AINavDir" width="252" height="64" /></a>`,
+  },
+  {
+    name: 'Looking For Tools',
+    html: `<a href="https://lookingfortools.com/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/looking-for-tools.svg" alt="Featured on Looking For Tools" style="height:44px;width:auto"/>
+</a>`,
+  },
+  {
+    name: 'Find Top Tools',
+    html: `<a href="https://findtop.tools/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/find-top-tools.svg" alt="Featured on Find Top Tools" style="height:44px;width:auto"/>
+</a>`,
+  },
+  {
+    name: "There's A Tool For",
+    html: `<a href="https://theresatoolfor.com/projects/agentivity?utm_source=badge" target="_blank" rel="noopener noreferrer">
+  <img src="/media/badges/there-s-a-tool-for.svg" alt="Featured on There's A Tool For" style="height:44px;width:auto"/>
+</a>`,
+  },
+  {
+    name: 'RealRank',
+    html: `<a href="https://www.realrank.lol/listed/agentivity.io" target="_blank" rel="noopener">Listed on RealRank →</a>`,
+  },
+  {
+    name: 'ThisTools',
+    html: `<a href="https://thistools.app" target="_blank" rel="noopener" title="Listed on ThisTools">Listed on ThisTools</a>`,
   },
 ];

@@ -90,6 +90,8 @@
     }
   ],
   "redirects": [
+    { "source": "/og/site-ai-teams-inside.png", "destination": "/media/press/covers/agentivity-01-build-your-own-ai-team.jpg", "permanent": true },
+    { "source": "/og/:page(agents|assistant|how-it-works|knowledge-and-data|prompt-studio|teams|vibeapps|workflows)-:lang(en|fr).png", "destination": "/og/cover-:page-:lang.jpg", "permanent": true },
     { "source": "/blog/ai-team-cost{/}?", "destination": "/blog/how-to-make-ai-agents-use-less-energy/", "permanent": true },
     { "source": "/fr/blog/ai-team-cost{/}?", "destination": "/fr/blog/how-to-make-ai-agents-use-less-energy/", "permanent": true },
     {

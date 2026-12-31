@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="46" viewBox="0 0 236 54" role="img" aria-label="Featured on Stackboo">
+  <rect x="4" y="4" width="232" height="50" rx="6" fill="#000000"/>
+  <rect x="1" y="1" width="231" height="49" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <g transform="translate(11,9) scale(0.40)">
+    <rect x="4" y="4" width="80" height="80" rx="12" fill="#111111"/>
+    <rect x="0" y="0" width="80" height="80" rx="12" fill="#FFD23F" stroke="#111111" stroke-width="3"/>
+    <path d="M18 66 L18 36 A22 22 0 0 1 62 36 L62 66 L51 58 L40 66 L29 58 Z" fill="#ffffff" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="30" cy="38" r="4" fill="#111111"/><circle cx="50" cy="38" r="4" fill="#111111"/>
+  </g>
+  <line x1="178" y1="2" x2="178" y2="49" stroke="#000000" stroke-width="2"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#000000">
+    <text x="56" y="21" font-size="10" font-weight="600" letter-spacing="1.2">FEATURED ON</text>
+    <text x="55" y="40" font-size="20" font-weight="800">Stackboo<tspan fill="#FFD23F">.</tspan></text>
+    <path d="M206 11 L214 21 L198 21 Z" fill="#000000"/>
+    <text x="206" y="40" font-size="13" font-weight="800" text-anchor="middle">Vote</text>
+  </g>
+</svg>
